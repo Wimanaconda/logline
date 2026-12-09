@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "user",
+    "role",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 17,
+      "role": "junior",
+      "user": "alice"
+    },
+    {
+      "count": 22,
+      "role": "senior",
+      "user": "alice"
+    },
+    {
+      "count": 9,
+      "role": "-",
+      "user": "bob"
+    },
+    {
+      "count": 25,
+      "role": "contractor",
+      "user": "bob"
+    },
+    {
+      "count": 34,
+      "role": "-",
+      "user": "carol"
+    }
+  ]
+}

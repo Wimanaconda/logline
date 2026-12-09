@@ -1,0 +1,30 @@
+-- query: index=os sourcetype=linux_secure | stats count by src | iplocation src | table src count City Region Country lat lon
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: src:string count:number City:string Region:string Country:string lat:string lon:string
+-- sql:
+SELECT t5.`src` AS `src`, t5.`count` AS `count`, t5.`City` AS `City`, t5.`Region` AS `Region`, t5.`Country` AS `Country`, t5.`lat` AS `lat`, t5.`lon` AS `lon`
+FROM (
+    SELECT * EXCEPT (`__geo`), dictGet('logline.geoip_v1_loc', 'city', t4.`__geo`) AS `City`, dictGet('logline.geoip_v1_loc', 'region', t4.`__geo`) AS `Region`, dictGet('logline.geoip_v1_loc', 'country', t4.`__geo`) AS `Country`, dictGet('logline.geoip_v1_loc', 'lat', t4.`__geo`) AS `lat`, dictGet('logline.geoip_v1_loc', 'lon', t4.`__geo`) AS `lon`
+    FROM (
+        SELECT *, dictGet('logline.geoip_v1_net', 'loc', tuple(ifNull(toIPv6OrNull(trimBoth(coalesce(t3.`src`, ''))), toIPv6('::')))) AS `__geo`
+        FROM (
+            SELECT `src`, countMerge(`__s1`) AS `count`
+            FROM cluster('logline', view(
+                SELECT toString(t1.`fields`.`src`) AS `src`, countState() AS `__s1`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND ((`index` = 'os') AND (lowerUTF8(`sourcetype`) = 'linux_secure'))
+                ) AS t1
+                WHERE t1.`fields`.`src` IS NOT NULL
+                GROUP BY `src`
+            )) AS t2
+            GROUP BY `src`
+            ORDER BY `src`
+        ) AS t3
+    ) AS t4
+) AS t5

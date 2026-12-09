@@ -1,0 +1,113 @@
+# With a <pri> the first key reads "<189>date"; give it back its name.
+pri, err = parse_regex(raw, r'^<(?P<pri>\d+)>')
+if err == null {
+  k = "<" + to_string(pri.pri) + ">date"
+  v = get!(.fields, [k])
+  if v != null {
+    .fields.date = v
+    .fields = remove!(.fields, [k])
+  }
+}
+.fields.vendor_product = "Fortinet FortiGate"
+if exists(.fields.devname) { .host = .fields.devname }
+.fields.dvc = .host
+# FortiOS's level, as the syslog word.
+levels = {"emergency": "emerg", "alert": "alert", "critical": "crit", "error": "err", "warning": "warning", "notice": "notice", "information": "info", "debug": "debug"}
+if exists(.fields.severity) { .fields.attack_severity = .fields.severity }
+if is_string(.fields.level) { .fields.severity = get(levels, [string!(.fields.level)]) ?? .fields.level }
+# Numbers.
+for_each(["srcport", "dstport", "sessionid", "proto", "policyid", "duration", "sentbyte", "rcvdbyte", "sentpkt", "rcvdpkt", "cat", "attackid", "virusid", "appid", "crscore", "craction", "cfgtid", "tunnelid", "transport", "tranport", "incidentserialno", "cpu", "mem", "totalsession"]) -> |_i, k| {
+  v = get!(.fields, [k])
+  if v != null { .fields = set!(.fields, [k], to_int(v) ?? v) }
+}
+# The event time: eventtime in nanoseconds (FortiOS 6.2 and later) or
+# seconds, else the date and time in the device's zone.
+et = to_int(.fields.eventtime) ?? 0
+if et > 100000000000000000 {
+  ._time = from_unix_timestamp!(et, unit: "nanoseconds")
+} else if et > 0 {
+  ._time = from_unix_timestamp!(et, unit: "seconds")
+} else if exists(.fields.date) && exists(.fields.time) {
+  tz = to_string(.fields.tz) ?? ""
+  if tz == "" { tz = "+0000" }
+  t, err = parse_timestamp((to_string(.fields.date) ?? "") + " " + (to_string(.fields.time) ?? "") + " " + tz, "%Y-%m-%d %H:%M:%S %z")
+  if err == null { ._time = t }
+}
+# Addresses, ports and translations; FortiOS's transport is the NATed
+# source port, so it moves aside for the protocol word.
+if exists(.fields.srcip) { .fields.src = .fields.srcip }
+if exists(.fields.dstip) { .fields.dest = .fields.dstip }
+if exists(.fields.srcport) { .fields.src_port = .fields.srcport }
+if exists(.fields.dstport) { .fields.dest_port = .fields.dstport }
+if exists(.fields.transip) { .fields.src_translated_ip = del(.fields.transip) }
+if exists(.fields.transport) { .fields.src_translated_port = del(.fields.transport) }
+if exists(.fields.tranip) { .fields.dest_translated_ip = del(.fields.tranip) }
+if exists(.fields.tranport) { .fields.dest_translated_port = del(.fields.tranport) }
+protos = {"1": "icmp", "2": "igmp", "6": "tcp", "17": "udp", "47": "gre", "50": "esp", "51": "ah", "58": "ipv6-icmp", "89": "ospf", "132": "sctp"}
+if exists(.fields.proto) {
+  .fields.transport = get(protos, [to_string!(.fields.proto)]) ?? to_string!(.fields.proto)
+}
+if exists(.fields.sentbyte) { .fields.bytes_out = .fields.sentbyte }
+if exists(.fields.rcvdbyte) { .fields.bytes_in = .fields.rcvdbyte }
+if exists(.fields.sentbyte) || exists(.fields.rcvdbyte) { .fields.bytes = (to_int(.fields.sentbyte) ?? 0) + (to_int(.fields.rcvdbyte) ?? 0) }
+if exists(.fields.sentpkt) { .fields.packets_out = .fields.sentpkt }
+if exists(.fields.rcvdpkt) { .fields.packets_in = .fields.rcvdpkt }
+if exists(.fields.sentpkt) || exists(.fields.rcvdpkt) { .fields.packets = (to_int(.fields.sentpkt) ?? 0) + (to_int(.fields.rcvdpkt) ?? 0) }
+if exists(.fields.policyname) {
+  .fields.rule = .fields.policyname
+} else if exists(.fields.policyid) {
+  .fields.rule = to_string!(.fields.policyid)
+}
+if !exists(.fields.app) && exists(.fields.service) { .fields.app = .fields.service }
+# Direction: FortiOS's own word on UTM logs, else from the interface roles.
+dir = .fields.direction
+if dir == "outgoing" { .fields.direction = "outbound" }
+if dir == "incoming" { .fields.direction = "inbound" }
+if !exists(.fields.direction) {
+  if .fields.srcintfrole == "lan" && .fields.dstintfrole == "wan" { .fields.direction = "outbound" }
+  if .fields.srcintfrole == "wan" && .fields.dstintfrole != "wan" { .fields.direction = "inbound" }
+}
+if exists(.fields.logdesc) { .fields.signature = .fields.logdesc }
+if exists(.fields.filename) { .fields.file_name = .fields.filename }
+if exists(.fields.analyticscksum) { .fields.file_hash = .fields.analyticscksum }
+if exists(.fields.remip) && !exists(.fields.src) { .fields.src = .fields.remip }
+# FortiOS's action, kept, and the normalized one.
+va = to_string(.fields.action) ?? ""
+if va != "" { .fields.vendor_action = va }
+typ = to_string(.fields.type) ?? ""
+if typ == "traffic" {
+  .fields.action = if va == "deny" || va == "ip-conn" { "blocked" } else { "allowed" }
+}
+if typ == "utm" {
+  if includes(["blocked", "block", "dropped", "drop", "reset", "quarantine", "quarantined"], va) {
+    .fields.action = "blocked"
+  } else if va != "" {
+    .fields.action = "allowed"
+  }
+}
+if typ == "event" {
+  # Logins: administrators (action login, status) and VPN users.
+  if va == "login" || va == "ssl-login-fail" || va == "tunnel-up" {
+    st = .fields.status
+    .fields.action = if st == "success" || va == "tunnel-up" { "success" } else { "failure" }
+    if is_string(.fields.method) { .fields.app = downcase(string!(.fields.method)) } else if is_string(.fields.tunneltype) { .fields.app = .fields.tunneltype }
+    if !exists(.fields.dest) { .fields.dest = .host }
+  }
+  # Configuration changes: the ui is "GUI(address)" or "ssh(address)".
+  if exists(.fields.cfgpath) {
+    .fields.action = get({"Add": "created", "Edit": "modified", "Delete": "deleted"}, [va]) ?? downcase(va)
+    obj = to_string(.fields.cfgpath) ?? ""
+    if exists(.fields.cfgobj) { obj = obj + " " + (to_string(.fields.cfgobj) ?? "") }
+    .fields.object = obj
+    .fields.object_category = "configuration"
+    if exists(.fields.cfgattr) { .fields.object_attrs = .fields.cfgattr }
+    .fields.status = "success"
+    .fields.dest = .host
+  }
+  if is_string(.fields.ui) && !exists(.fields.src) {
+    u, err = parse_regex(string!(.fields.ui), r'\((?P<addr>[0-9A-Fa-f.:]+)\)')
+    if err == null { .fields.src = u.addr }
+  }
+  # Any other event keeps FortiOS's word in vendor_action only.
+  if va != "" && .fields.action == va { del(.fields.action) }
+}

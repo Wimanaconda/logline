@@ -1,0 +1,33 @@
+-- query: | makeresults | eval v=split("a.evil.example,https://evil.example/login,phisher@bad.example,someone@login.bad.example,0123456789ABCDEF0123456789ABCDEF,203.0.113.44,10.0.0.5", ",") | mvexpand v | ioc v | table v ioc_value ioc_type ioc_confidence
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: v:string ioc_value:string ioc_type:string ioc_confidence:number
+-- sql:
+SELECT t8.`v` AS `v`, t8.`ioc_value` AS `ioc_value`, t8.`ioc_type` AS `ioc_type`, t8.`ioc_confidence` AS `ioc_confidence`
+FROM (
+    SELECT * EXCEPT (`__ioc`, `__iocf`), if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'value', t7.`__ioc`)) AS `ioc_value`, if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'type', t7.`__ioc`)) AS `ioc_type`, nullIf(t7.`__iocf`, '') AS `ioc_field`, if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'feeds', t7.`__ioc`)) AS `ioc_feeds`, if(t7.`__ioc` = 0, NULL, toFloat64(dictGet('logline.intel_v1_ind', 'confidence', t7.`__ioc`))) AS `ioc_confidence`, if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'threat', t7.`__ioc`)) AS `ioc_threat`, if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'tags', t7.`__ioc`)) AS `ioc_tags`, if(t7.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'first_seen', t7.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'first_seen', t7.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_first_seen`, if(t7.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'last_seen', t7.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'last_seen', t7.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_last_seen`, if(t7.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'expires', t7.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'expires', t7.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_expires`, if(t7.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'ref', t7.`__ioc`)) AS `ioc_ref`
+    FROM (
+        SELECT * EXCEPT (`__iocm0`), multiIf(t6.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t6.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t6.`__iocm0`) > now()), t6.`__iocm0`, toUInt64(0)) AS `__ioc`, multiIf(t6.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t6.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t6.`__iocm0`) > now()), 'v', '') AS `__iocf`
+        FROM (
+            SELECT * EXCEPT (`__iock0`, `__ioch0`), multiIf(t5.`__iock0` = '', toUInt64(0), (isIPv4String(t5.`__iock0`) OR isIPv6String(t5.`__iock0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t5.`__iock0`)), toUInt64(0)), dictHas('logline.intel_v1_val', tuple(t5.`__iock0`)), dictGet('logline.intel_v1_val', 'id', tuple(t5.`__iock0`)), (isIPv4String(t5.`__ioch0`) OR isIPv6String(t5.`__ioch0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t5.`__ioch0`)), toUInt64(0)), dictGetOrDefault('logline.intel_v1_val', 'id', tuple(arrayFirst(x -> dictHas('logline.intel_v1_val', tuple(x)), arrayMap(i -> arrayStringConcat(arraySlice(splitByChar('.', t5.`__ioch0`), i), '.'), range(1, length(splitByChar('.', t5.`__ioch0`)))))), toUInt64(0))) AS `__iocm0`
+            FROM (
+                SELECT *, multiIf(position(t4.`__iock0`, '://') > 0, domain(t4.`__iock0`), position(t4.`__iock0`, '@') > 0, splitByChar('@', t4.`__iock0`)[-1], t4.`__iock0`) AS `__ioch0`
+                FROM (
+                    SELECT *, lowerUTF8(trimBoth(coalesce(t3.`v`, ''))) AS `__iock0`
+                    FROM (
+                        WITH if(empty(t2.`v`), [NULL], t2.`v`) AS __mv_values
+                        SELECT * REPLACE (__mv.1 AS `v`)
+                        FROM (
+                            SELECT *, splitByString(',', 'a.evil.example,https://evil.example/login,phisher@bad.example,someone@login.bad.example,0123456789ABCDEF0123456789ABCDEF,203.0.113.44,10.0.0.5') AS `v`
+                            FROM (
+                                SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`
+                                FROM (SELECT arrayJoin(range(1)) AS `__row`)
+                            ) AS t1
+                        ) AS t2
+                        ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+        ) AS t6
+    ) AS t7
+) AS t8

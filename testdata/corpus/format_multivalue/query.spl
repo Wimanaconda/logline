@@ -1,0 +1,1 @@
+| inputlookup hosts | stats values(host) AS host by team | sort team | format mvsep="OR" maxresults=1

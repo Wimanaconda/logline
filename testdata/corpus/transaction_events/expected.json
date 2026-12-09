@@ -1,0 +1,40 @@
+{
+  "columns": [
+    "_time",
+    "_raw",
+    "_indextime",
+    "host",
+    "status",
+    "eventcount",
+    "duration"
+  ],
+  "rows": [
+    {
+      "_indextime": "2026-11-03T22:41:23.561Z",
+      "_raw": "192.168.4.21 - - [03/Nov/2026:22:41:21 +0000] \"GET / HTTP/1.1\" 500 10038 \"-\" \"curl/8.9.1\"",
+      "_time": "2026-11-03T22:41:21.561Z",
+      "duration": 0,
+      "eventcount": 1,
+      "host": "web-02",
+      "status": 500
+    },
+    {
+      "_indextime": "2026-11-03T22:31:23.650Z",
+      "_raw": "10.0.1.7 - - [03/Nov/2026:22:31:21 +0000] \"GET /static/app.js HTTP/1.1\" 502 45764 \"-\" \"curl/8.9.1\"",
+      "_time": "2026-11-03T22:31:21.650Z",
+      "duration": 0,
+      "eventcount": 1,
+      "host": "web-01",
+      "status": 502
+    },
+    {
+      "_indextime": "2026-11-03T20:49:03.487Z",
+      "_raw": "198.51.100.3 - - [03/Nov/2026:20:49:01 +0000] \"GET /static/app.js HTTP/1.1\" 503 10244 \"-\" \"Go-http-client/2.0\"\n198.51.100.3 - - [03/Nov/2026:20:53:26 +0000] \"GET /admin HTTP/1.1\" 503 22102 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15\"",
+      "_time": "2026-11-03T20:49:01.487Z",
+      "duration": 264.575,
+      "eventcount": 2,
+      "host": "web-01",
+      "status": 503
+    }
+  ]
+}

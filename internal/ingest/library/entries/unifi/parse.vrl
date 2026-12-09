@@ -1,0 +1,54 @@
+# An access point's header names the device in parentheses; the process
+# that wrote the line follows it.
+if exists(.fields.device_process) {
+  .fields.app = del(.fields.device_process)
+  if exists(.fields.device_pid) {
+    dp = del(.fields.device_pid)
+    .fields.pid = to_int(dp) ?? dp
+  }
+}
+.fields.vendor_product = "Ubiquiti UniFi"
+.fields.dvc = .host
+# The firewall tag is [RULESET-rule-letter]; the letter is accept, drop
+# or reject, and the rule a number or "default".
+tag = to_string(.fields.rule_tag) ?? ""
+if tag != "" {
+  del(.fields.rule_tag)
+  act = ""
+  rule = []
+  for_each(split(tag, "-")) -> |_i, p| {
+    if includes(["A", "D", "R", "ACCEPT", "DROP", "REJECT"], p) {
+      act = p
+    } else {
+      rule = push(rule, p)
+    }
+  }
+  if act != "" { .fields.rule_action = act }
+  if length(rule) > 0 { .fields.rule = join!(rule, "-") }
+  if act == "A" || act == "ACCEPT" { .fields.action = "allowed" }
+  if includes(["D", "DROP", "R", "REJECT"], act) { .fields.action = "blocked" }
+}
+if .fields.out_interface == "" { del(.fields.out_interface) }
+if is_string(.fields.transport) { .fields.transport = downcase(string!(.fields.transport)) }
+if is_string(.fields.tcp_flags) { .fields.tcp_flags = strip_whitespace(string!(.fields.tcp_flags)) }
+# netfilter's MAC field is the destination MAC, the source MAC and the
+# ethertype, 14 bytes in all.
+if is_string(.fields.mac) && exists(.fields.ruleset) {
+  m = split(string!(.fields.mac), ":")
+  if length(m) == 14 {
+    .fields.dest_mac = join!(slice!(m, 0, 6), ":")
+    .fields.src_mac = join!(slice!(m, 6, 12), ":")
+  }
+}
+# DHCP, named as the dhcpd entry names it: the lease's client is the
+# destination of the exchange.
+if exists(.fields.dhcp_message) {
+  .fields.signature = .fields.dhcp_message
+  if exists(.fields.ip) { .fields.dest_ip = .fields.ip }
+  if exists(.fields.mac) { .fields.dest_mac = .fields.mac }
+  if exists(.fields.hostname) { .fields.dest_nt_host = .fields.hostname }
+  msg = .fields.dhcp_message
+  if msg == "DHCPACK" || msg == "DHCPOFFER" { .fields.action = "success" }
+  if msg == "DHCPNAK" { .fields.action = "failure" }
+}
+if is_string(.fields.sta_event) { .fields.sta_event = downcase(string!(.fields.sta_event)) }

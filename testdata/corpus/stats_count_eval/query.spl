@@ -1,0 +1,1 @@
+index=web | stats count(eval(status>=500)) AS errors, count AS total by host

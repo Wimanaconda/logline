@@ -1,0 +1,60 @@
+{
+  "name": "caddy:json",
+  "version": 2,
+  "title": "Caddy structured access log (JSON)",
+  "category": "web",
+  "description": "Caddy's structured logs, one JSON object per line, in particular the HTTP access log: level, ts, logger, msg, the request object (remote_ip, remote_port, client_ip, proto, method, host, uri, headers, tls), bytes_read, user_id, duration (seconds), size and status, and resp_headers. The record is kept as it is; ts is epoch seconds (a float, so no zone question) or, with a time_format configured, an ISO 8601 string with its offset. The level is given as severity in the syslog words (warn as warning, error as err, fatal and panic as crit). For the Web model: src the client_ip when Caddy knows it, else remote_ip; src_port; dest this host; site the request's host; http_method; uri_path and uri_query from the uri; url; protocol; status; bytes the response size and bytes_in the request body read; duration; user from user_id when set; http_user_agent, http_referrer and http_content_type from the first value of the User-Agent, Referer and response Content-Type headers; and the TLS server name and version as tls_server_name and tls_version. Other Caddy loggers (tls, admin) parse the same way with their own fields",
+  "docs": [
+    "https://caddyserver.com/docs/logging",
+    "https://caddyserver.com/docs/caddyfile/directives/log"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "level",
+    "ts",
+    "logger",
+    "msg",
+    "request",
+    "bytes_read",
+    "user_id",
+    "duration",
+    "size",
+    "status",
+    "resp_headers",
+    "severity",
+    "src",
+    "src_port",
+    "dest",
+    "site",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "protocol",
+    "bytes",
+    "bytes_in",
+    "user",
+    "http_user_agent",
+    "http_referrer",
+    "http_content_type",
+    "tls_server_name",
+    "tls_version",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity in the syslog words: error as err, fatal and panic as crit."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

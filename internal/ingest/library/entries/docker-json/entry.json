@@ -1,0 +1,25 @@
+{
+  "name": "docker:json",
+  "version": 1,
+  "title": "Docker container logs (json-file driver)",
+  "category": "containers",
+  "description": "a container's output as Docker's json-file logging driver writes it: the line becomes _raw, the stream and container id are fields, and a line that is itself a JSON object is parsed into fields",
+  "docs": [
+    "https://docs.docker.com/engine/logging/drivers/json-file/"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "time"
+  },
+  "fields": [
+    "stream",
+    "container_id"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ],
+  "input": "file"
+}

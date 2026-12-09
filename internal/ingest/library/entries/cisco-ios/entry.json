@@ -1,0 +1,94 @@
+{
+  "name": "cisco:ios",
+  "version": 1,
+  "title": "Cisco IOS and IOS XE system messages",
+  "category": "network",
+  "description": "Cisco IOS and IOS XE syslog, '%FACILITY-SEVERITY-MNEMONIC: text' with the optional parts the logging configuration adds before it: the <pri>, a relay's 'Nov  5 14:22:01 host' header, the sequence number (service sequence-numbers), the origin host (logging origin-id hostname) and the device's timestamp (service timestamps log datetime, with or without msec, show-timezone and year). The facility, severity (as the syslog words: emerg, alert, crit, err, warning, notice, info, debug), mnemonic and text are taken from the header; the extractions read interface state changes (LINK and LINEPROTO UPDOWN and CHANGED: interface, state), configuration changes (SYS-5-CONFIG_I: source, user, line, address; PARSER-5-CFGLOG_LOGGEDCMD: user, command; SYS-5-RELOAD: user, line, reason), logins (SEC_LOGIN LOGIN_SUCCESS and LOGIN_FAILED: user, address, local port, reason; SSH-5-SSH2_USERAUTH; SYS-6-LOGOUT), access-list log messages (SEC-6-IPACCESSLOGP, DP, NP and S: list as rule, permitted or denied, protocol, addresses, ports, ICMP type and code, packet count), OSPF neighbor changes and MAC flaps. The device's timestamp sets the event time when the clock is authoritative: a leading '*' marks a clock that was never set and the message then keeps the time it arrived, '.' (set but not synchronized) is trusted; a timestamp without a year is read as the current year; a zone name (show-timezone) is kept as timezone and applied for UTC, GMT and the common fixed abbreviations (EST, EDT, CST, CDT, MST, MDT, PST, PDT, CET, CEST, BST, IST, JST, AEST, AEDT), other names read as UTC. The origin host, else a relay header's host, becomes the host. Configuration changes map to the Change model (action modified, object running-config, status success, dest this device); logins to the Authentication model with action success or failure; access-list messages to the Network Traffic model with action allowed or blocked",
+  "docs": [
+    "https://www.cisco.com/c/en/us/td/docs/ios/system/messages/guide/consol_smg/sm_cnovr.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9300_cg/configuring_system_message_logs.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:<\\d+>)?(?:(?P<syslog_time>[A-Z][a-z]{2} [ 0-9]\\d \\d{2}:\\d{2}:\\d{2}) (?P<syslog_host>[^\\s:]+) )?(?:(?P<sequence>\\d+): )?(?:(?P<origin>[A-Za-z][\\w.-]*): )?(?:(?P<sequence2>\\d+): )?(?:(?P<clock_flag>[*.])?(?P<timestamp>[A-Z][a-z]{2} [ 0-9]?\\d(?: \\d{4})? \\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?)(?: (?P<timezone>[A-Z]{2,5}))?: )?%(?P<facility>[A-Z0-9_]+)-(?:(?P<subfacility>[A-Z0-9_]+)-)?(?P<severity_id>[0-7])-(?P<mnemonic>[A-Z0-9_]+): (?P<message>.*)$",
+  "extract": [
+    "Interface (?P<interface>\\S+), changed state to (?P<state>[a-z ]+)$",
+    "Configured from (?P<config_source>\\S+) by (?P<user>\\S+)(?: on (?P<line>\\S+)(?: \\((?P<src>[0-9A-Fa-f.:]+)\\))?)?",
+    "User:(?P<user>\\S+)\\s+logged command:(?P<command>.*)$",
+    "Reload requested by (?P<user>\\S+) on (?P<line>\\S+)(?: \\((?P<src>[0-9A-Fa-f.:]+)\\))?\\. Reload Reason: (?P<reason>.*?)\\.?$",
+    "Login (?P<login_result>Success|failed) \\[user: (?P<user>[^\\]]*)\\] \\[Source: (?P<src>[^\\]]*)\\] \\[localport: (?P<dest_port>\\d+)\\](?: \\[Reason: (?P<reason>[^\\]]*)\\])?",
+    "User \\x27(?P<user>[^\\x27]+)\\x27 authentication for SSH2 Session from (?P<src>[0-9A-Fa-f.:]+) .* (?P<ssh_result>Succeeded|Failed)$",
+    "SSH2 Session from (?P<src>[0-9A-Fa-f.:]+) \\(tty = \\d+\\) for user \\x27(?P<user>[^\\x27]+)\\x27",
+    "User (?P<user>\\S+) has (?:exited|entered) (?:tty|vty) session (?P<line>\\d+)\\((?P<src>[0-9A-Fa-f.:]+)\\)",
+    "list (?P<rule>\\S+) (?P<acl_action>permitted|denied) (?P<transport>\\w+) (?P<src>[0-9A-Fa-f.:]+)(?:\\((?P<src_port>\\d+)\\))? -> (?P<dest>[0-9A-Fa-f.:]+)(?:\\((?P<dest_port>\\d+)\\))?(?: \\((?P<icmp_type_code>\\d+/\\d+)\\))?, (?P<packets>\\d+) packets?",
+    "list (?P<rule>\\S+) (?P<acl_action>permitted|denied) (?P<src>[0-9A-Fa-f.:]+) (?P<packets>\\d+) packets?$",
+    "Nbr (?P<neighbor>[0-9.]+) on (?P<interface>\\S+) from (?P<old_state>\\w+) to (?P<new_state>\\w+), (?P<reason>.*)$",
+    "Host (?P<src_mac>[0-9a-f]{4}\\.[0-9a-f]{4}\\.[0-9a-f]{4}) in vlan (?P<vlan>\\d+) is flapping between port (?P<port>\\S+) and port (?P<port2>\\S+)"
+  ],
+  "numeric": [
+    "sequence",
+    "src_port",
+    "dest_port",
+    "packets",
+    "vlan"
+  ],
+  "cim": {
+    "models": [
+      "Change",
+      "Authentication",
+      "Network_Traffic"
+    ]
+  },
+  "fields": [
+    "syslog_time",
+    "syslog_host",
+    "sequence",
+    "origin",
+    "clock_flag",
+    "timestamp",
+    "timezone",
+    "facility",
+    "severity_id",
+    "severity",
+    "mnemonic",
+    "signature_id",
+    "message",
+    "interface",
+    "state",
+    "config_source",
+    "user",
+    "line",
+    "src",
+    "command",
+    "reason",
+    "login_result",
+    "dest_port",
+    "ssh_result",
+    "rule",
+    "acl_action",
+    "transport",
+    "src_port",
+    "dest",
+    "icmp_type_code",
+    "packets",
+    "neighbor",
+    "old_state",
+    "new_state",
+    "src_mac",
+    "vlan",
+    "port",
+    "port2",
+    "action",
+    "object",
+    "object_category",
+    "status",
+    "app",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Every route behind a guard (docs/AUTH.md, docs/SECURITY.md). Tests:
+# routes.go.
+rules:
+  - id: logline-route-without-guard
+    message: >-
+      A route registered without s.require(guard, handler). The guard is
+      where the session or token, the capability, the token's scope, the
+      must-change rule and the license are checked on every request; a
+      handler registered bare answers anyone who can reach the port. The
+      routes that are open on purpose (sign-in, the SSO flows, the agent
+      API with its own credentials, embeds, healthz, static files) are
+      listed in this rule; a new one is added here, in the same pull
+      request, with docs/AUTH.md.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include: ["/internal/server/", "/routes.go"]
+    patterns:
+      - pattern-either:
+          - pattern: $S.mux.HandleFunc($PAT, $H)
+          - pattern: $S.mux.Handle($PAT, $H)
+      - pattern-not: $S.mux.HandleFunc($PAT, $S.require(...))
+      - pattern-not: $S.mux.Handle($PAT, $S.require(...))
+      # Open on purpose, each authenticating in its own way or serving
+      # nothing private (docs/AUTH.md, "Without signing in").
+      - pattern-not: $S.mux.HandleFunc($PAT, $S.$OPEN)
+      - pattern-not: $S.mux.Handle("GET /static/", ...)
+      - pattern-not: $S.mux.HandleFunc("GET /{$}", ...)
+      - pattern-not: $S.mux.HandleFunc("/api/", ...)
+      - pattern-not: $S.mux.HandleFunc("/", ...)
+  - id: logline-route-open-handler-reviewed
+    message: >-
+      A route registered without s.require to a handler that is not on the
+      reviewed list of open endpoints. Put it behind a guard, or, if it
+      must answer without a session, add it to the list in
+      .semgrep/routes.yml and to docs/AUTH.md.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include: ["/internal/server/", "/routes.go"]
+    patterns:
+      - pattern: $S.mux.HandleFunc($PAT, $S.$OPEN)
+      - metavariable-regex:
+          metavariable: $OPEN
+          regex: ^(?!(handleLogin|handleAuthProviders|handleOIDCStart|handleOIDCCallback|handleSAMLStart|handleSAMLACS|handleSAMLSLO|handleSAMLMetadata|handleEmbed|handleHealthz|handleAgentEnroll|handleAgentCheckin|handleAgentEvents|handleAgentBuild|handleAgentPackage|handleAgentInstallScript)$)

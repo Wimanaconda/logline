@@ -1,0 +1,1 @@
+(index=web OR index=app) | eval what = coalesce(service, method) | stats count by index, what

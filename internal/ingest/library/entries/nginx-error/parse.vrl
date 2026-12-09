@@ -1,0 +1,12 @@
+# nginx appends ", client: ..., server: ..." to the message; those are
+# fields of their own, so the message keeps only what comes before them.
+if is_string(.fields.message) {
+  parts = split(string!(.fields.message), ", client: ", limit: 2)
+  .fields.message = parts[0]
+}
+# nginx's level words, as the syslog words the library uses for severity:
+# error is err and warn is warning; the rest are the same words.
+if is_string(.fields.level) {
+  lvl = string!(.fields.level)
+  .fields.severity = if lvl == "error" { "err" } else if lvl == "warn" { "warning" } else { lvl }
+}

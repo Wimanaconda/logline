@@ -1,0 +1,34 @@
+-- query: index=web | eval kb=round(bytes/1024, 1) | dedup host sortby -kb | table host, kb, uri
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: host:string kb:number uri:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t4.`host` AS `host`, t4.`kb` AS `kb`, if(t4.`fields`.`uri` IS NULL, NULL, toString(t4.`fields`.`uri`)) AS `uri`
+    FROM (
+        SELECT *
+        FROM cluster('logline', view(
+            SELECT *
+            FROM (
+                SELECT *, round((toFloat64OrNull(toString(t1.`fields`.`bytes`)) / nullIf(1024, 0)), 1) AS `kb`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+            ) AS t2
+            WHERE t2.`host` IS NOT NULL
+            ORDER BY t2.`kb` DESC, t2.`_time` DESC
+            LIMIT 1 BY t2.`host`
+        )) AS t3
+        WHERE t3.`host` IS NOT NULL
+        ORDER BY t3.`kb` DESC, t3.`_time` DESC
+        LIMIT 1 BY t3.`host`
+    ) AS t4
+) AS t5
+ORDER BY t5.`kb` DESC
+LIMIT 1000

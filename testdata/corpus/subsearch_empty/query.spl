@@ -1,0 +1,1 @@
+index=web [| inputlookup hosts | where tier="nope" | fields host] | stats count

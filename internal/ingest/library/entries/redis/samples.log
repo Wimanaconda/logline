@@ -1,0 +1,9 @@
+41822:C 05 Nov 2026 14:22:01.204 * Redis version=7.2.4, bits=64, commit=00000000, modified=0, pid=41822, just started
+41822:M 05 Nov 2026 14:22:01.210 * Running mode=standalone, port=6379.
+41822:M 05 Nov 2026 14:22:01.211 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition.
+41822:M 05 Nov 2026 14:22:01.212 * Ready to accept connections tcp
+41822:M 05 Nov 2026 14:22:09.880 - Accepted 10.0.4.17:51722
+41830:C 05 Nov 2026 14:22:30.006 * DB saved on disk
+41822:S 05 Nov 2026 14:23:10.550 * Connecting to MASTER 10.0.9.3:6379
+41840:X 05 Nov 2026 14:23:40.415 # +sdown master mymaster 10.0.9.3 6379
+41822:M 05 Nov 2026 14:23:41.001 . Client closed connection id=12 addr=10.0.4.17:51722

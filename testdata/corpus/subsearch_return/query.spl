@@ -1,0 +1,1 @@
+index=web [| inputlookup hosts | where tier="prod" | sort host | return 2 host] | stats count by host | sort host

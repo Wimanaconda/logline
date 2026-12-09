@@ -1,0 +1,39 @@
+-- query: earliest=11/02/2026:00:00:00 latest=11/03/2026:00:00:00 index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=3600s count AS event_count by src | where event_count>=3 | stats min(_time) AS first_end, max(_time) AS window_end, max(event_count) AS event_count by src | eval window_start=first_end-3600 | table src, event_count, window_start, window_end
+-- range: 2026-11-02T00:00:00Z to 2026-11-03T00:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: src:string event_count:number window_start:number window_end:number
+-- sql:
+SELECT t7.`src` AS `src`, t7.`event_count` AS `event_count`, t7.`window_start` AS `window_start`, t7.`window_end` AS `window_end`
+FROM (
+    SELECT *, (t6.`first_end` - 3600) AS `window_start`
+    FROM (
+        SELECT toString(t5.`fields`.`src`) AS `src`, min((toFloat64(toUnixTimestamp64Milli(t5.`_time`)) / 1000)) AS `first_end`, max((toFloat64(toUnixTimestamp64Milli(t5.`_time`)) / 1000)) AS `window_end`, max(t5.`event_count`) AS `event_count`
+        FROM (
+            SELECT *
+            FROM (
+                SELECT *, if(t3.`fields`.`src` IS NULL, NULL, count() OVER w) AS `event_count`
+                FROM (
+                    SELECT *, row_number() OVER (ORDER BY t2.`_time` ASC) AS `__streamstats_pos2`
+                    FROM (
+                        SELECT *
+                        FROM cluster('logline', view(
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1793577600000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793664000000, 'UTC')
+                              AND ((NOT startsWith(`index`, '_')) AND (lowerUTF8(`sourcetype`) = 'linux_secure') AND (lowerUTF8(toString(`fields`.`app`)) = 'sshd') AND (lowerUTF8(toString(`fields`.`action`)) = 'failure'))
+                        )) AS t1
+                        ORDER BY t1.`_time` ASC
+                    ) AS t2
+                ) AS t3
+                WINDOW w AS (PARTITION BY if(t3.`fields`.`src` IS NULL, NULL, toString(t3.`fields`.`src`)) ORDER BY toUnixTimestamp64Milli(t3.`_time`) RANGE BETWEEN 3600000 PRECEDING AND CURRENT ROW)
+                ORDER BY t3.`_time` ASC, t3.`__streamstats_pos2` ASC
+            ) AS t4
+            WHERE (t4.`event_count` >= 3)
+        ) AS t5
+        WHERE t5.`fields`.`src` IS NOT NULL
+        GROUP BY `src`
+        ORDER BY `src`
+    ) AS t6
+) AS t7

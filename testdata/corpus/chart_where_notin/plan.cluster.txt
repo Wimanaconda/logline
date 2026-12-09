@@ -1,0 +1,23 @@
+-- query: index=web | chart count over host by status where sum notin top2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string status:string count:number
+-- sql:
+SELECT `host`, `status`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t1.`host` AS `host`, if(t1.`fields`.`status` IS NULL, 'NULL', toString(t1.`fields`.`status`)) AS `status`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`, `status`
+)) AS t2
+GROUP BY `host`, `status`
+ORDER BY `host`, `status`
+-- residual:
+  pivot host by status: count; series where sum notin top2 of count; empty cells null

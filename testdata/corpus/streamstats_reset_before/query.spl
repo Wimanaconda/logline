@@ -1,0 +1,1 @@
+index=web | head 8 | streamstats reset_before="(status!=200)" count AS n | table _time, status, n

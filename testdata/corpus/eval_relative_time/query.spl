@@ -1,0 +1,1 @@
+index=web | head 3 | eval day=relative_time(_time, "@d"), prev_week=relative_time(_time, "-7d@w1"), next_month=relative_time(_time, "+1mon@mon") | eval day_s=strftime(day, "%Y-%m-%d %H:%M:%S"), pw=strftime(prev_week, "%Y-%m-%d"), nm=strftime(next_month, "%Y-%m-%d") | table _time, day, day_s, pw, nm

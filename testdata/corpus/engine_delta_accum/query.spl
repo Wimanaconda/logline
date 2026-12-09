@@ -1,0 +1,1 @@
+index=app | head 5 | fillnull | delta duration_ms AS d | accum duration_ms AS running | table duration_ms, d, running

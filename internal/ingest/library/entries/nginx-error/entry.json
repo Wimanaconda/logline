@@ -1,0 +1,53 @@
+{
+  "name": "nginx:error",
+  "version": 2,
+  "title": "nginx error log",
+  "category": "web",
+  "description": "nginx error log: level, process and connection ids, the message, and the client, server, request and upstream nginx appends to it. The level is kept as nginx writes it and given as severity in the syslog words (error as err, warn as warning)",
+  "docs": [
+    "https://nginx.org/en/docs/ngx_core_module.html#error_log"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}) \\[(?P<level>\\w+)\\] (?P<pid>\\d+)#(?P<tid>\\d+): (?:\\*(?P<connection_id>\\d+) )?(?P<message>.*)$",
+  "extract": [
+    ", client: (?P<src>[^,]+)",
+    ", server: (?P<server>[^,]*)",
+    ", request: \\\"(?P<http_method>\\S+) (?P<uri_path>\\S+) (?P<protocol>[^\\\"]+)\\\"",
+    ", upstream: \\\"(?P<upstream>[^\\\"]+)\\\"",
+    ", host: \\\"(?P<http_host>[^\\\"]+)\\\""
+  ],
+  "numeric": [
+    "pid",
+    "tid",
+    "connection_id"
+  ],
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%Y/%m/%d %H:%M:%S"
+  },
+  "fields": [
+    "level",
+    "pid",
+    "tid",
+    "connection_id",
+    "message",
+    "src",
+    "server",
+    "http_method",
+    "uri_path",
+    "protocol",
+    "upstream",
+    "http_host",
+    "severity"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity from the level, in the syslog words."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

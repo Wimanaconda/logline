@@ -1,0 +1,27 @@
+# The ASA's level is a digit; name it with the syslog words.
+sev = to_int(.fields.severity_id) ?? 6
+.fields.severity = get(["emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"], [sev]) ?? "info"
+.fields.signature_id = .fields.message_id
+.fields.vendor_product = "Cisco ASA"
+if is_string(.fields.device) { .fields.app = downcase(string!(.fields.device)) }
+if exists(.fields.fw_host) { .host = .fields.fw_host }
+.fields.dvc = .host
+if is_string(.fields.transport) { .fields.transport = downcase(string!(.fields.transport)) }
+# duration is h:mm:ss; give it in seconds too.
+if is_string(.fields.duration_text) {
+  p = split(string!(.fields.duration_text), ":")
+  if length(p) == 3 {
+    .fields.duration = (to_int(p[0]) ?? 0) * 3600 + (to_int(p[1]) ?? 0) * 60 + (to_int(p[2]) ?? 0)
+  }
+}
+msg = to_string(.fields.message) ?? ""
+if starts_with(msg, "Built") { .fields.action = "allowed" }
+if starts_with(msg, "Teardown") { .fields.action = "teardown" }
+if starts_with(msg, "Deny") || contains(msg, " denied ") || contains(msg, " discarded ") { .fields.action = "blocked" }
+acl = .fields.acl_action
+if acl == "permitted" || acl == "est-allowed" { .fields.action = "allowed" }
+if acl == "denied" { .fields.action = "blocked" }
+if .fields.aaa_result == "Successful" || .fields.login_result == "permitted" { .fields.action = "success" }
+if .fields.aaa_result == "Rejected" || .fields.aaa_result == "Failed" || .fields.login_result == "denied" { .fields.action = "failure" }
+# An authentication's destination is this device.
+if exists(.fields.user) && !exists(.fields.dest) { .fields.dest = .host }

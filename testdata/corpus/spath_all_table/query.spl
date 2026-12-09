@@ -1,0 +1,1 @@
+index=app | head 2 | spath | table _time, ts, level, duration_ms

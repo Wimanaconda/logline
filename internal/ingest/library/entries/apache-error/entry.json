@@ -1,0 +1,43 @@
+{
+  "name": "apache:error",
+  "version": 2,
+  "title": "Apache HTTP Server error log (2.4 format)",
+  "category": "web",
+  "description": "Apache 2.4 error log: module, level, process and thread, the client address and port, the AH error code and the message. The level is kept as Apache writes it and given as severity in the syslog words (error as err, warn as warning, trace1 to trace8 as debug)",
+  "docs": [
+    "https://httpd.apache.org/docs/2.4/mod/core.html#errorlogformat",
+    "https://httpd.apache.org/docs/2.4/logs.html#errorlog"
+  ],
+  "decoder": "regex",
+  "regex": "^\\[(?P<timestamp>[^\\]]+)\\] \\[(?:(?P<module>[^:\\]]+):)?(?P<level>[^\\]]+)\\] \\[pid (?P<pid>\\d+)(?::tid (?P<tid>\\d+))?\\](?: \\[client (?P<src>.+?):(?P<src_port>\\d+)\\])? (?:(?P<error_code>AH\\d+): )?(?P<message>.*)$",
+  "numeric": [
+    "pid",
+    "tid",
+    "src_port"
+  ],
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%a %b %d %H:%M:%S%.f %Y"
+  },
+  "fields": [
+    "module",
+    "level",
+    "pid",
+    "tid",
+    "src",
+    "src_port",
+    "error_code",
+    "message",
+    "severity"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity from the level, in the syslog words."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

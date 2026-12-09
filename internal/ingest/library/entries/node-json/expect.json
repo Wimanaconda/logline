@@ -1,0 +1,144 @@
+[
+  {
+    "fields": {
+      "hostname": "api-01",
+      "input_id": "test",
+      "level": 30,
+      "logger": "shop",
+      "message": "server listening",
+      "msg": "server listening",
+      "name": "shop",
+      "pid": 4182,
+      "port": 3000,
+      "severity": "info",
+      "time": 1793888521204
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "api-01"
+  },
+  {
+    "fields": {
+      "dest": "api-01",
+      "duration": 0.012,
+      "duration_ms": 12,
+      "hostname": "api-01",
+      "http_method": "GET",
+      "http_user_agent": "curl/8.5.0",
+      "input_id": "test",
+      "level": 30,
+      "logger": "shop",
+      "message": "request completed",
+      "msg": "request completed",
+      "name": "shop",
+      "pid": 4182,
+      "req": {
+        "headers": {
+          "host": "shop.example.com",
+          "user-agent": "curl/8.5.0"
+        },
+        "id": 7,
+        "method": "GET",
+        "remoteAddress": "10.0.4.17",
+        "remotePort": 51722,
+        "url": "/api/orders?customer=42"
+      },
+      "res": {
+        "statusCode": 200
+      },
+      "responseTime": 12,
+      "severity": "info",
+      "site": "shop.example.com",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "status": 200,
+      "time": 1793888524017,
+      "uri_path": "/api/orders",
+      "uri_query": "customer=42",
+      "url": "/api/orders?customer=42"
+    },
+    "time": "2026-11-05T14:22:04.017Z",
+    "host": "api-01"
+  },
+  {
+    "fields": {
+      "err": {
+        "message": "card declined by the issuer",
+        "stack": "Error: card declined by the issuer\n    at charge (/srv/shop/payment.js:88:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
+        "type": "Error"
+      },
+      "exception": "Error",
+      "exception_message": "card declined by the issuer",
+      "hostname": "api-01",
+      "input_id": "test",
+      "level": 50,
+      "logger": "shop",
+      "message": "payment failed",
+      "msg": "payment failed",
+      "name": "shop",
+      "order": 4211,
+      "pid": 4182,
+      "severity": "err",
+      "stack_trace": "Error: card declined by the issuer\n    at charge (/srv/shop/payment.js:88:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
+      "time": 1793888529880
+    },
+    "time": "2026-11-05T14:22:09.880Z",
+    "host": "api-01"
+  },
+  {
+    "fields": {
+      "hostname": "api-01",
+      "input_id": "test",
+      "level": 40,
+      "message": "cache miss rate above 50%",
+      "msg": "cache miss rate above 50%",
+      "pid": 4182,
+      "severity": "warning",
+      "time": "2026-11-05T14:22:12.301Z"
+    },
+    "time": "2026-11-05T14:22:12.301Z",
+    "host": "api-01"
+  },
+  {
+    "fields": {
+      "exception": "TypeError",
+      "exception_message": "Cannot read properties of undefined (reading 'count')",
+      "input_id": "test",
+      "level": "error",
+      "message": "job sync-stock crashed",
+      "service": "shop-worker",
+      "severity": "err",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'count')\n    at sync (/srv/shop/jobs/stock.js:19:22)",
+      "stack_trace": "TypeError: Cannot read properties of undefined (reading 'count')\n    at sync (/srv/shop/jobs/stock.js:19:22)",
+      "timestamp": "2026-11-05T14:22:30.006Z"
+    },
+    "time": "2026-11-05T14:22:30.006Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "attempt": 2,
+      "input_id": "test",
+      "level": "warn",
+      "message": "retrying upstream call",
+      "service": "shop-worker",
+      "severity": "warning",
+      "timestamp": "2026-11-05T14:23:10.550Z"
+    },
+    "time": "2026-11-05T14:23:10.550Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "hostname": "api-01",
+      "input_id": "test",
+      "level": 60,
+      "message": "datasource unreachable, exiting",
+      "msg": "datasource unreachable, exiting",
+      "pid": 4182,
+      "severity": "crit",
+      "time": 1793888620415
+    },
+    "time": "2026-11-05T14:23:40.415Z",
+    "host": "api-01"
+  }
+]

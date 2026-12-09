@@ -1,0 +1,1 @@
+index=app | fillnull value=none | stats count by service, level

@@ -1,0 +1,129 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Resource protection: the banner and Settings, Resource protection
+   (guard.js). The page is built from the settings kit (kit.css); these
+   are its own pieces, from app.css's and the kit's tokens, so the light
+   theme follows. */
+
+.guard-banner { margin: 0; padding: 0; background: var(--panel); color: var(--text); font-size: 13px; border-bottom: 3px solid var(--bad); }
+.guard-banner .rg-block + .rg-block { border-top: 1px solid var(--border); }
+.guard-banner .rg-line { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; padding: 10px 16px; }
+.guard-banner .rg-dot { width: 10px; height: 10px; margin-top: 4px; flex: none; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 25%, transparent); }
+.guard-banner .rg-text { flex: 1 1 28em; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+.guard-banner .rg-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.guard-banner .rg-banner-box { padding: 0 16px 10px 38px; }
+.guard-banner .rg-switch { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; max-width: 70em; }
+.guard-banner .rg-switch h4 { margin: 0 0 6px; font-size: 14px; }
+.guard-banner .rg-busy { color: var(--warn); }
+.guard-banner .rg-plan { margin: 8px 0; }
+.rg-warnword { color: var(--kit-warn); }
+.rg-bad { color: var(--kit-bad); }
+.rg-blocked { margin: 4px 0 0 18px; padding: 0; }
+table.grid.rg-plan-table td { white-space: normal; vertical-align: top; }
+table.grid.rg-plan-table td:first-child { white-space: nowrap; }
+
+/* ---- the page ---- */
+/* Live: a pulsing dot and when it last measured. */
+.rg-live { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.rg-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kit-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--kit-ok) 50%, transparent); animation: rg-pulse 2s ease-out infinite; }
+@keyframes rg-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--kit-ok) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+
+/* The hold, in its callout. */
+#rg-rolloff .kit-sec-inner > div:first-child > .kit-callout { margin-bottom: 14px; }
+.rg-held { margin: 6px 0 4px; padding-left: 18px; }
+.rg-line-note { display: block; margin-top: 4px; }
+
+/* A meter per filesystem and the memory. */
+.rg-gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.rg-gauge { --c: var(--kit-ok); display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--border); border-left: 4px solid var(--c); border-radius: var(--kit-radius); background: var(--kit-field); }
+.rg-gauge.is-warn { --c: var(--kit-warn); }
+.rg-gauge.is-error { --c: var(--kit-bad); }
+.rg-gauge-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.rg-gauge-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.rg-gauge-icon .sv-ic { width: 17px; height: 17px; }
+.rg-gauge-name { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.rg-gauge-name strong { font-size: 14px; overflow-wrap: anywhere; }
+.rg-gauge-holds { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.rg-gauge-pct { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.rg-gauge-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rg-since { font-size: 12px; }
+.rg-gauge-size { margin: -4px 0 0; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.rg-gauge .kit-kv { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.rg-gauge .kit-kv-item { padding: 8px 10px; background: var(--panel); }
+.rg-gauge .kit-callout { padding: 8px 12px; font-size: 12.5px; }
+
+/* The meter with its three marks: tinted zones from warning and from
+   critical, the fill, and the resume point dashed. */
+.rg-meter { --c: var(--kit-ok); display: flex; flex-direction: column; gap: 8px; }
+.rg-meter.is-warn { --c: var(--kit-warn); }
+.rg-meter.is-error { --c: var(--kit-bad); }
+.rg-track { position: relative; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); }
+.rg-zone { position: absolute; top: 0; bottom: 0; }
+.rg-zone.warn { background: color-mix(in srgb, var(--kit-warn) 22%, transparent); }
+.rg-zone.crit { background: color-mix(in srgb, var(--kit-bad) 26%, transparent); border-radius: 0 999px 999px 0; }
+.rg-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--c); transition: width .5s var(--kit-ease); }
+.rg-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; }
+.rg-mark.warn { background: var(--kit-warn); }
+.rg-mark.crit { background: var(--kit-bad); }
+.rg-mark.resume { width: 0; margin-left: 0; border-left: 2px dashed var(--text); opacity: .7; }
+.rg-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 12px; }
+.rg-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rg-key i { display: inline-block; width: 3px; height: 12px; border-radius: 1px; }
+.rg-key.warn i { background: var(--kit-warn); }
+.rg-key.crit i { background: var(--kit-bad); }
+.rg-key.resume i { width: 0; border-left: 2px dashed var(--text); opacity: .7; }
+
+/* What happens at each level. */
+.kit-grid.rg-ladders, .kit-grid.rg-th-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 16px; }
+.rg-ladder { min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.rg-ladder .kit-hint { margin: 10px 0 0; }
+.rg-ladder-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 650; }
+.rg-ladder-title .sv-ic { width: 17px; height: 17px; color: var(--accent); }
+.rg-ladder-title .kit-muted { font-weight: 500; font-size: 12.5px; }
+.rg-steps { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.rg-step { --c: var(--kit-off); position: relative; display: flex; gap: 12px; padding: 0 0 12px; }
+.rg-step.is-ok { --c: var(--kit-ok); }
+.rg-step.is-warn { --c: var(--kit-warn); }
+.rg-step.is-error { --c: var(--kit-bad); }
+.rg-step.is-info { --c: var(--kit-info); }
+.rg-step:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 16px; bottom: 0; width: 2px; background: var(--border); }
+.rg-step-dot { width: 14px; height: 14px; flex: none; margin-top: 2px; border-radius: 50%; border: 2px solid var(--c); background: var(--panel); }
+.rg-step.is-here .rg-step-dot { background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.rg-step-body { flex: 1; min-width: 0; }
+.rg-step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
+.rg-step-head .kit-chip { height: 20px; font-size: 11px; }
+.rg-step p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.rg-step.is-here p { color: var(--text); }
+
+/* Tables. */
+.rg-tablewrap { box-shadow: none; }
+.rg-plan { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.rg-plan-table td { vertical-align: top; }
+.rg-plan-table td:first-child { white-space: nowrap; }
+.rg-frees { min-width: 140px; }
+.rg-frees-track { display: block; height: 6px; margin: 6px 0 4px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); }
+.rg-frees-bar { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.rg-frees-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The settings: the marks per kind, with their bar. */
+.rg-para { margin: -4px 0 0; }
+.rg-th { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.rg-th-title { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 13.5px; }
+.rg-th-title .sv-ic { width: 16px; height: 16px; color: var(--accent); }
+.rg-th-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 10px; }
+.rg-th .kit-num { max-width: 100%; }
+.rg-th .kit-num .kit-input { width: 100%; min-width: 56px; }
+.rg-settings textarea { max-width: 100%; }
+.rg-off { display: flex; align-items: flex-start; gap: 6px; }
+.rg-save-msg:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-fill { transition: none; }
+  .rg-live-dot { animation: none; }
+}
+@media (max-width: 640px) {
+  .kit-head-actions .rg-live { width: auto; }
+  .rg-gauge { padding: 12px 12px 14px; }
+  .rg-gauge-pct { font-size: 19px; }
+}

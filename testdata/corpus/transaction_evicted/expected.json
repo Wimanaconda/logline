@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "closed_txn",
+    "count",
+    "events"
+  ],
+  "rows": [
+    {
+      "closed_txn": 0,
+      "count": 47,
+      "events": 47
+    },
+    {
+      "closed_txn": 1,
+      "count": 13,
+      "events": 26
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[2026-11-05T14:22:01.204Z] "GET /api/orders?customer=42 HTTP/1.1" 200 - 0 512 12 11 "10.0.4.17" "curl/8.5.0" "6a1b9c2e-7d3f-4e5a-8b1c-0d2e3f4a5b6c" "shop.example.com" "10.0.9.3:8080"
+[2026-11-05T14:22:04.017Z] "POST /api/orders HTTP/2" 201 - 318 94 45 44 "10.0.4.17, 10.0.8.2" "shop-web/2.4.1" "0f8e7d6c-5b4a-4392-8170-6e5d4c3b2a19" "shop.example.com" "10.0.9.3:8080"
+[2026-11-05T14:22:09.880Z] "GET /api/stock/4211 HTTP/1.1" 503 UF 0 91 3 - "10.0.4.18" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f" "shop.example.com" "-"
+[2026-11-05T14:22:12.301Z] "GET /nope HTTP/1.1" 404 NR 0 0 0 - "-" "-" "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d" "shop.example.com" "-"
+[2026-11-05T14:22:30.006Z] "- - -" 0 - 1024 2048 5000 - "-" "-" "-" "-" "10.0.9.5:5432"
+[2026-11-05T14:23:40.415Z] "DELETE /api/orders/4211 HTTP/1.1" 401 - 0 27 2 1 "10.0.4.19" "python-requests/2.32.3" "9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a" "shop.example.com" "10.0.9.3:8080"

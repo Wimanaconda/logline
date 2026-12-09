@@ -1,0 +1,27 @@
+-- query: index=* host=web-01 | dedup user keepempty=true | stats count(user) as with_user, count as all
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: with_user:number all:number
+-- sql:
+SELECT countIf(t5.`fields`.`user` IS NOT NULL) AS `with_user`, count() AS `all`
+FROM (
+    SELECT *
+    FROM (
+        SELECT *, row_number() OVER (PARTITION BY t3.`__dedup_empty2`, t3.`__dedup_key2` ORDER BY t3.`__dedup_pos1`) AS `__dedup_rank3`
+        FROM (
+            SELECT *, toUInt8(not(t2.`fields`.`user` IS NOT NULL)) AS `__dedup_empty2`, tuple(toString(t2.`fields`.`user`)) AS `__dedup_key2`
+            FROM (
+                SELECT *, row_number() OVER (ORDER BY t1.`_time` DESC) AS `__dedup_pos1`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND ((NOT startsWith(`index`, '_')) AND (lowerUTF8(`host`) = 'web-01'))
+                ) AS t1
+            ) AS t2
+        ) AS t3
+    ) AS t4
+    WHERE NOT (t4.`__dedup_empty2` = 0 AND t4.`__dedup_rank3` > 1)
+    ORDER BY t4.`_time` DESC, t4.`__dedup_pos1` ASC
+) AS t5

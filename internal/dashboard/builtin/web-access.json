@@ -1,0 +1,193 @@
+{
+  "id": "logline-web-access",
+  "title": "Web access",
+  "description": "Requests over every Web-model sourcetype (nginx:access, apache:access, haproxy:http, iis:w3c, caddy:json, traefik:json, zeek:json's http records): how many and from how many clients, status classes over time, the top URLs and clients, bytes, and latency where the server logs it.",
+  "tags": [
+    "logline",
+    "web",
+    "cim"
+  ],
+  "reads": [
+    "*"
+  ],
+  "earliest": "-24h",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "web",
+      "query": "index=* sourcetype IN (nginx:access, apache:access, haproxy:http, iis:w3c, caddy:json, traefik:json, zeek:json) | where isnotnull(http_method)"
+    }
+  ],
+  "panels": [
+    {
+      "id": "requests",
+      "title": "Requests",
+      "type": "single",
+      "query": "| stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "web"
+    },
+    {
+      "id": "clients",
+      "title": "Clients",
+      "type": "single",
+      "query": "| stats dc(src) as clients",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "web"
+    },
+    {
+      "id": "client-errors",
+      "title": "Client errors (4xx)",
+      "type": "single",
+      "query": "| search status>=400 status<500 | stats count",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "web"
+    },
+    {
+      "id": "server-errors",
+      "title": "Server errors (5xx)",
+      "type": "single",
+      "query": "| search status>=500 | stats count",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "web"
+    },
+    {
+      "id": "classes",
+      "title": "Requests by status class",
+      "type": "area",
+      "query": "| eval class=case(status>=500, \"5xx\", status>=400, \"4xx\", status>=300, \"3xx\", status>=200, \"2xx\", true(), \"1xx\") | timechart count by class",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "statuses",
+      "title": "Status codes",
+      "type": "pie",
+      "query": "| stats count by status",
+      "layout": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "top-urls",
+      "title": "Top URLs",
+      "type": "table",
+      "query": "| stats count, count(eval(status>=400)) as errors, dc(src) as clients by uri_path | sort -count | head 20",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "web"
+    },
+    {
+      "id": "top-clients",
+      "title": "Top clients",
+      "type": "bar",
+      "query": "| top limit=10 src",
+      "layout": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "web"
+    },
+    {
+      "id": "bytes",
+      "title": "Bytes sent",
+      "type": "area",
+      "query": "| timechart sum(bytes) as bytes",
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "latency",
+      "title": "Latency, seconds (where logged)",
+      "type": "line",
+      "query": "| where isnotnull(duration) | timechart avg(duration) as average, perc95(duration) as p95",
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "methods",
+      "title": "Methods",
+      "type": "pie",
+      "query": "| stats count by http_method",
+      "layout": {
+        "x": 0,
+        "y": 15,
+        "w": 4,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "servers",
+      "title": "By sourcetype and server",
+      "type": "table",
+      "query": "| stats count, count(eval(status>=500)) as server_errors, dc(src) as clients, sum(bytes) as bytes by sourcetype, host | sort -count",
+      "layout": {
+        "x": 4,
+        "y": 15,
+        "w": 8,
+        "h": 4
+      },
+      "base": "web"
+    },
+    {
+      "id": "slowest",
+      "title": "Slowest URLs (where latency is logged)",
+      "type": "table",
+      "query": "| where isnotnull(duration) | stats count, avg(duration) as avg_s, perc95(duration) as p95_s, max(duration) as max_s by uri_path | sort -p95_s | head 15",
+      "layout": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 4
+      },
+      "base": "web"
+    }
+  ]
+}

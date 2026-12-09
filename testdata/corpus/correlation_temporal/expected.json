@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "source_address",
+    "rules_seen",
+    "window_start",
+    "window_end"
+  ],
+  "rows": [
+    {
+      "rules_seen": 2,
+      "source_address": "203.0.113.9",
+      "window_end": 1793614799.028,
+      "window_start": 1793612276.753
+    }
+  ]
+}

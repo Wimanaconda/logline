@@ -1,0 +1,1 @@
+index=os NOT host=db-01 OR action=failure | stats count by host, action

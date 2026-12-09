@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "host",
+    "state",
+    "count",
+    "unusual"
+  ],
+  "rows": [
+    {
+      "count": 32,
+      "host": "web-01",
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "count": 3,
+      "host": "web-01",
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "count": 32,
+      "host": "web-02",
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "count": 3,
+      "host": "web-02",
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "count": 33,
+      "host": "web-03",
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "count": 3,
+      "host": "web-03",
+      "state": "warming up",
+      "unusual": 0
+    }
+  ]
+}

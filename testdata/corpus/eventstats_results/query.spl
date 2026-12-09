@@ -1,0 +1,1 @@
+index=web | stats count by host, status | eventstats sum(count) AS total by host | eval pct=round(count * 100 / total, 2) | where status="500" OR status="503"

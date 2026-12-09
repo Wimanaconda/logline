@@ -1,0 +1,18 @@
+-- query: | inputlookup hosts | where NOT [| inputlookup hosts | where tier="none" | return host] | eval in_prod=if([| inputlookup hosts | where tier="prod" | return 10 host], "yes", "no") | table host, in_prod
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string in_prod:string
+-- sql:
+SELECT t3.`host` AS `host`, t3.`in_prod` AS `in_prod`
+FROM (
+    SELECT *, if(or(or((t2.`host` = 'web-01'), (t2.`host` = 'web-02')), (t2.`host` = 'db-01')), 'yes', 'no') AS `in_prod`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT `host`, `team`, `tier`
+            FROM `logline`.`lookup_hosts`
+            ORDER BY `__row`
+        ) AS t1
+        WHERE not(0)
+    ) AS t2
+) AS t3

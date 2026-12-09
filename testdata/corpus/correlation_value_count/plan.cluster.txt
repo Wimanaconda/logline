@@ -1,0 +1,48 @@
+-- query: earliest=11/02/2026:09:00:00 latest=11/02/2026:12:00:00 index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=7200s dc(user) AS value_count by src | addinfo | where _time>=info_max_time-3600 AND value_count>1 | stats min(_time) AS first_end, max(_time) AS window_end, max(value_count) AS value_count by src | eval window_start=first_end-7200 | table src, value_count, window_start, window_end
+-- range: 2026-11-02T09:00:00Z to 2026-11-02T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: src:string value_count:number window_start:number window_end:number
+-- sql:
+SELECT t10.`src` AS `src`, t10.`value_count` AS `value_count`, t10.`window_start` AS `window_start`, t10.`window_end` AS `window_end`
+FROM (
+    SELECT *, (t9.`first_end` - 7200) AS `window_start`
+    FROM (
+        SELECT toString(t8.`fields`.`src`) AS `src`, min((toFloat64(toUnixTimestamp64Milli(t8.`_time`)) / 1000)) AS `first_end`, max((toFloat64(toUnixTimestamp64Milli(t8.`_time`)) / 1000)) AS `window_end`, max(t8.`value_count`) AS `value_count`
+        FROM (
+            SELECT *
+            FROM (
+                SELECT *, 1793880000.000 AS `info_search_time`
+                FROM (
+                    SELECT *, 1793620800.000 AS `info_max_time`
+                    FROM (
+                        SELECT *, 1793610000.000 AS `info_min_time`
+                        FROM (
+                            SELECT *, if(t3.`fields`.`src` IS NULL, NULL, uniqExact(toString(t3.`fields`.`user`)) OVER w) AS `value_count`
+                            FROM (
+                                SELECT *, row_number() OVER (ORDER BY t2.`_time` ASC) AS `__streamstats_pos2`
+                                FROM (
+                                    SELECT *
+                                    FROM cluster('logline', view(
+                                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                        FROM `logline`.`events`
+                                        WHERE `_time` >= fromUnixTimestamp64Milli(1793610000000, 'UTC')
+                                          AND `_time` < fromUnixTimestamp64Milli(1793620800000, 'UTC')
+                                          AND ((NOT startsWith(`index`, '_')) AND (lowerUTF8(`sourcetype`) = 'linux_secure') AND (lowerUTF8(toString(`fields`.`app`)) = 'sshd') AND (lowerUTF8(toString(`fields`.`action`)) = 'failure'))
+                                    )) AS t1
+                                    ORDER BY t1.`_time` ASC
+                                ) AS t2
+                            ) AS t3
+                            WINDOW w AS (PARTITION BY if(t3.`fields`.`src` IS NULL, NULL, toString(t3.`fields`.`src`)) ORDER BY toUnixTimestamp64Milli(t3.`_time`) RANGE BETWEEN 7200000 PRECEDING AND CURRENT ROW)
+                            ORDER BY t3.`_time` ASC, t3.`__streamstats_pos2` ASC
+                        ) AS t4
+                    ) AS t5
+                ) AS t6
+            ) AS t7
+            WHERE and(((toFloat64(toUnixTimestamp64Milli(t7.`_time`)) / 1000) >= (t7.`info_max_time` - 3600)), (t7.`value_count` > 1))
+        ) AS t8
+        WHERE t8.`fields`.`src` IS NOT NULL
+        GROUP BY `src`
+        ORDER BY `src`
+    ) AS t9
+) AS t10

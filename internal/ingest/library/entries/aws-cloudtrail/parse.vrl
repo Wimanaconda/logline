@@ -1,0 +1,19 @@
+# Who, from where, doing what.
+id = object(.fields.userIdentity) ?? {}
+if is_string(id.userName) { .fields.user = id.userName }
+if is_string(id.arn) {
+  .fields.user_arn = id.arn
+  if !exists(.fields.user) { .fields.user = id.arn }
+}
+if is_string(id.type) { .fields.user_type = id.type }
+if exists(.fields.sourceIPAddress) { .fields.src = .fields.sourceIPAddress }
+.fields.app = .fields.eventSource
+.fields.signature = .fields.eventName
+.fields.dest = .fields.recipientAccountId
+.fields.vendor_account = .fields.recipientAccountId
+resp = object(.fields.responseElements) ?? {}
+if .fields.eventName == "ConsoleLogin" && is_string(resp.ConsoleLogin) {
+  .fields.action = downcase(string!(resp.ConsoleLogin))
+} else {
+  .fields.action = if exists(.fields.errorCode) { "failure" } else { "success" }
+}

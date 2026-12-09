@@ -1,0 +1,1 @@
+index=web | search status=500 uri=/api/* | stats count by uri

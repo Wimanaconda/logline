@@ -1,0 +1,1 @@
+index=web | stats count by host | inputlookup append=true hosts where team=data | table host, count, team

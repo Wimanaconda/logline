@@ -1,0 +1,73 @@
+# The per-type object (alert, flow, http, dns, tls, ...) is flattened
+# into prefixed fields: alert.signature becomes alert_signature.
+.fields = flatten(object!(.fields), separator: "_")
+.fields.vendor_product = "Suricata"
+.fields.ids_type = "network"
+.fields.dvc = .host
+if exists(.fields.src_ip) { .fields.src = .fields.src_ip }
+if exists(.fields.dest_ip) { .fields.dest = .fields.dest_ip }
+if is_string(.fields.proto) { .fields.transport = downcase(string!(.fields.proto)) }
+if exists(.fields.app_proto) { .fields.app = .fields.app_proto }
+# The alert, for IDS searches; its severity is a priority, 1 the highest.
+if exists(.fields.alert_signature) { .fields.signature = .fields.alert_signature }
+if exists(.fields.alert_signature_id) { .fields.signature_id = .fields.alert_signature_id }
+if exists(.fields.alert_category) { .fields.category = .fields.alert_category }
+# As the syslog words the library uses: 1 crit, 2 err, 3 warning, 4 info.
+sev = .fields.alert_severity
+if sev == 1 {
+  .fields.severity = "crit"
+} else if sev == 2 {
+  .fields.severity = "err"
+} else if sev == 3 {
+  .fields.severity = "warning"
+} else if sev == 4 {
+  .fields.severity = "info"
+}
+et = .fields.event_type
+if et == "alert" && exists(.fields.alert_action) {
+  .fields.action = .fields.alert_action
+} else if et == "drop" {
+  .fields.action = "blocked"
+} else if exists(.fields.src_ip) {
+  .fields.action = "allowed"
+}
+# Flow counters: in is towards the server, out back to the client.
+if exists(.fields.flow_bytes_toserver) {
+  .fields.bytes_in = .fields.flow_bytes_toserver
+  .fields.bytes_out = .fields.flow_bytes_toclient
+  .fields.bytes = (to_int(.fields.flow_bytes_toserver) ?? 0) + (to_int(.fields.flow_bytes_toclient) ?? 0)
+}
+if exists(.fields.flow_pkts_toserver) {
+  .fields.packets_in = .fields.flow_pkts_toserver
+  .fields.packets_out = .fields.flow_pkts_toclient
+  .fields.packets = (to_int(.fields.flow_pkts_toserver) ?? 0) + (to_int(.fields.flow_pkts_toclient) ?? 0)
+}
+# DNS: version 2 records name the query at the top, version 3 in lists.
+if exists(.fields.dns_rrname) { .fields.query = .fields.dns_rrname }
+if exists(.fields.dns_rrtype) { .fields.query_type = .fields.dns_rrtype }
+if exists(.fields.dns_rcode) { .fields.reply_code = .fields.dns_rcode }
+if is_array(.fields.dns_queries) {
+  q = get(.fields.dns_queries, [0]) ?? {}
+  if is_object(q) {
+    .fields.query = get(q, ["rrname"]) ?? null
+    .fields.query_type = get(q, ["rrtype"]) ?? null
+  }
+}
+if is_array(.fields.dns_answers) {
+  .fields.answer = map_values(array!(.fields.dns_answers)) -> |a| { get(a, ["rdata"]) ?? null }
+}
+# HTTP, for the Web model.
+if exists(.fields.http_http_method) { .fields.http_method = .fields.http_http_method }
+if exists(.fields.http_hostname) { .fields.site = .fields.http_hostname }
+if exists(.fields.http_status) { .fields.status = .fields.http_status }
+if exists(.fields.http_http_user_agent) { .fields.http_user_agent = .fields.http_http_user_agent }
+if exists(.fields.http_http_refer) { .fields.http_referrer = .fields.http_http_refer }
+if exists(.fields.http_http_content_type) { .fields.http_content_type = .fields.http_http_content_type }
+if is_string(.fields.http_url) {
+  .fields.url = .fields.http_url
+  u, err = parse_regex(string!(.fields.http_url), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+}

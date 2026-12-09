@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "user",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 73,
+      "user": "alice"
+    },
+    {
+      "count": 75,
+      "user": "bob"
+    },
+    {
+      "count": 66,
+      "user": "carol"
+    },
+    {
+      "count": 34,
+      "user": "oracle"
+    },
+    {
+      "count": 35,
+      "user": "test"
+    },
+    {
+      "count": 35,
+      "user": "ubuntu"
+    }
+  ]
+}

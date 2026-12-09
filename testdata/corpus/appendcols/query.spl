@@ -1,0 +1,1 @@
+| inputlookup hosts | sort host | fields host | appendcols [search index=web | stats count by host | sort host | rename host AS web_host]

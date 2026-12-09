@@ -1,0 +1,55 @@
+{
+  "columns": [
+    "uri",
+    "parts",
+    "api",
+    "named",
+    "n"
+  ],
+  "rows": [
+    {
+      "api": [],
+      "n": 1,
+      "named": [
+        "login"
+      ],
+      "parts": [
+        "",
+        "login"
+      ],
+      "uri": "/login"
+    },
+    {
+      "api": [],
+      "n": 2,
+      "named": [
+        "static",
+        "style.css"
+      ],
+      "parts": [
+        "",
+        "static",
+        "style.css"
+      ],
+      "uri": "/static/style.css"
+    },
+    {
+      "api": [
+        "v1"
+      ],
+      "n": 3,
+      "named": [
+        "api",
+        "v1",
+        "health"
+      ],
+      "parts": [
+        "",
+        "api",
+        "v1",
+        "health"
+      ],
+      "uri": "/api/v1/health"
+    }
+  ]
+}

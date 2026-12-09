@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "name": "cloudflare",
+  "version": "1.0.0",
+  "title": "Cloudflare",
+  "description": "Cloudflare's account audit log: every change made from the dashboard or the API to zones, DNS, rulesets, Workers, members and API tokens, with who made it and from where, read with the audit logs API (version 2), parsed by the cloudflare:audit sourcetype (Change and Authentication), with a dashboard and saved searches for failed actions, DNS and security changes, and member and token changes. HTTP request logs are Logpush's, delivered to the HTTP endpoint and parsed by cloudflare:http. Verified against documentation only.",
+  "publisher": "Logline",
+  "connects": ["cloudflare"],
+  "docs": [
+    "https://developers.cloudflare.com/api/resources/accounts/subresources/logs/subresources/audit/methods/list/",
+    "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/",
+    "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+    "https://developers.cloudflare.com/fundamentals/api/reference/limits/"
+  ],
+  "connectors": [
+    {
+      "name": "audit-logs",
+      "title": "Account audit logs",
+      "description": "Polls GET /accounts/{account_id}/logs/audit with since and before, oldest first, 1000 records a page, following result_info.cursor. The token is an API token (My Profile, API Tokens) with the permission Account Settings: Read on the account; Cloudflare keeps 18 months of audit logs.",
+      "docs": ["https://developers.cloudflare.com/api/resources/accounts/subresources/logs/subresources/audit/methods/list/"],
+      "hosts": ["api.cloudflare.com"],
+      "settings": [
+        {"name": "account_id", "title": "Account id", "type": "string", "required": true, "example": "4bb334f7c94c4a29a045f03944f072e5", "help": "The 32-character account id (dashboard, Account home, the account's URL)."},
+        {"name": "token", "title": "API token", "type": "secret", "required": true}
+      ],
+      "auth": {"type": "header", "name": "Authorization", "value": "Bearer {{token}}"},
+      "request": {
+        "url": "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/logs/audit",
+        "query": {"since": "{{window.start}}", "before": "{{window.end}}", "direction": "asc", "limit": "1000", "cursor": "{{cursor}}"}
+      },
+      "pagination": {"type": "cursor", "next": "result_info.cursor", "param": "cursor"},
+      "records": {"path": "result", "time": "action.time", "id": "id"},
+      "window": {"start": "1h", "overlap": "5m", "delay": "2m", "max": "24h"},
+      "interval": "120s",
+      "requests_per_minute": 20,
+      "event": {"sourcetype": "cloudflare:audit", "source": "cloudflare:{{account_id}}", "host": "api.cloudflare.com"}
+    }
+  ],
+  "sourcetypes": ["cloudflare:audit"],
+  "dashboards": [
+    {
+      "id": "cloudflare-audit",
+      "title": "Cloudflare account changes",
+      "description": "Cloudflare's account audit log: changes over time and by product, who made them and through what, failed actions and the latest changes.",
+      "tags": ["cloudflare", "change"],
+      "earliest": "-24h",
+      "latest": "now",
+      "refresh_s": 300,
+      "searches": [{"id": "cf", "query": "index=* sourcetype=cloudflare:audit"}],
+      "panels": [
+        {"id": "changes", "title": "Changes", "type": "single", "base": "cf", "query": "| search action=created OR action=modified OR action=deleted | stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "failures", "title": "Failed actions", "type": "single", "base": "cf", "query": "| search result=failure | stats count", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "actors", "title": "People acting", "type": "single", "base": "cf", "query": "| stats dc(user) as users", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "tokens", "title": "API tokens acting", "type": "single", "base": "cf", "query": "| search actor_context=api_token | stats dc(token_name) as tokens", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "over-time", "title": "Actions over time", "type": "area", "base": "cf", "query": "| timechart count by vendor_action", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "products", "title": "Changes by product", "type": "pie", "base": "cf", "query": "| search action=created OR action=modified OR action=deleted | stats count by product | sort - count | head 8", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "who", "title": "Who changed what", "type": "table", "base": "cf", "query": "| search action=created OR action=modified OR action=deleted | stats count as changes, values(product) as products, values(actor_context) as via, dc(src) as addresses by user | sort - changes | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "recent", "title": "Latest changes", "type": "table", "base": "cf", "query": "| table _time, user, message, product, zone_name, result | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "cloudflare-failed-actions",
+      "title": "Cloudflare: failed actions",
+      "description": "Actions Cloudflare refused in the last hour, with the actor, the token and the request's status code: a revoked token still in use, a member past their permissions.",
+      "query": "index=* sourcetype=cloudflare:audit result=failure | table _time, user, token_name, actor_context, message, product, status_code, src",
+      "earliest": "-1h",
+      "latest": "now",
+      "schedule": {"cron": "5 * * * *", "enabled": false}
+    },
+    {
+      "id": "cloudflare-dns-and-security-changes",
+      "title": "Cloudflare: DNS, ruleset and zone setting changes",
+      "description": "DNS records, rulesets, firewall rules, zone settings and Workers created, changed or deleted in the last day.",
+      "query": "index=* sourcetype=cloudflare:audit (product=dns OR product=rulesets OR product=firewall OR product=zone_settings OR product=workers OR product=access) (action=created OR action=modified OR action=deleted) | table _time, user, actor_context, message, product, object_category, zone_name",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "0 7 * * *", "enabled": false}
+    },
+    {
+      "id": "cloudflare-member-and-token-changes",
+      "title": "Cloudflare: member and API token changes",
+      "description": "Account members and API tokens added, changed or removed in the last day: the people and credentials that can change the account.",
+      "query": "index=* sourcetype=cloudflare:audit (object_category=member OR object_category=api_token OR product=members OR product=api_tokens) | table _time, vendor_action, user, message, object_category, src",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "10 7 * * *", "enabled": false}
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+-- query: index=app | head 2 | fillnull | eval t=_time, d="1+02:03:04", m="10m", c="1,234", u="42ms", s="01:30.5" | convert timeformat="%Y-%m-%d %H:%M:%S" ctime(t) AS when dur2sec(d) memk(m) rmcomma(c) rmunit(u) mstime(s) num(c) AS n | table when, d, m, c, u, s, n
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time _raw:string host:string source:string sourcetype:string index:string _indextime:time +fields
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM cluster('logline', view(
+        SELECT *
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'app')
+        ) AS t1
+        ORDER BY t1.`_time` DESC
+        LIMIT 2
+    )) AS t2
+    ORDER BY t2.`_time` DESC
+    LIMIT 2
+) AS t3
+ORDER BY t3.`_time` DESC
+LIMIT 1000
+-- residual:
+  fillnull value="0"
+  eval t = _time, d = "1+02:03:04", m = "10m", c = "1,234", u = "42ms", s = "01:30.5"
+  convert timeformat="%Y-%m-%d %H:%M:%S" ctime(t) AS when dur2sec(d) memk(m) rmcomma(c) rmunit(u) mstime(s) num(c) AS n
+  table when, d, m, c, u, s, n

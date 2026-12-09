@@ -1,0 +1,16 @@
+# What semgrep leaves out (docs/SECURITY-SCANNING.md). The rules in
+# .semgrep/ are about the code the engine, the agent and the CLI run.
+# Their own test files are checked with `semgrep --test .semgrep`.
+.semgrep/
+.github/
+docs/
+testdata/
+*_test.go
+# Fakes that stand in for other products, weakly on purpose (as gosec).
+internal/sso/ssotest/
+internal/s3/s3test/
+internal/sftp/sftptest/
+internal/state/statetest/
+internal/e2e/
+# Released browser libraries, checked in as they ship.
+internal/server/ui/vendor/

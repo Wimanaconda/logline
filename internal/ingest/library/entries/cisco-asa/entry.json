@@ -1,0 +1,96 @@
+{
+  "name": "cisco:asa",
+  "version": 1,
+  "title": "Cisco ASA syslog messages",
+  "category": "network",
+  "description": "Cisco ASA (and FTD and PIX, which share the shape) syslog messages, '%ASA-6-302013: Built inbound TCP connection ...', with or without the <pri>, the ASA's 'Nov 05 2026 14:22:01' timestamp (logging timestamp; it has no zone and is read as UTC) and device id (logging device-id, which becomes the host). The message id, the severity (as the syslog words: emerg, alert, crit, err, warning, notice, info, debug) and the text are taken from the header; the extractions read the connection messages (302013 to 302016: direction, transport, connection id, interfaces, addresses, ports, translated addresses, duration in seconds, bytes and teardown reason), the access-list denials and hits (106001, 106015, 106023, 106100: interfaces, addresses, ports, the access group as rule, TCP flags, hit count), AAA authentication (113004, 113005, 113012, 113015: type, result, reason, server, user, user address), management logins (605005) and commands (111008, 111010). Connection and access-list messages map to the Network Traffic model with action allowed, blocked or teardown; authentication messages to the Authentication model with action success or failure and this device as dest. Lines re-wrapped by a relay with its own syslog header want a copy with the syslog decoder",
+  "docs": [
+    "https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/asa-syslog/syslog-messages-101001-to-199021.html",
+    "https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/asa-syslog/syslog-messages-302003-to-342008.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:<\\d+>)?(?:(?P<timestamp>[A-Z][a-z]{2} [ 0-9]\\d \\d{4} \\d{2}:\\d{2}:\\d{2})(?: (?P<fw_host>[^\\s:]+))? ?: )?%(?P<device>[A-Z]+)-(?:[a-z0-9-]+-)?(?P<severity_id>[0-7])-(?P<message_id>\\d{6}): (?P<message>.*)$",
+  "extract": [
+    "Built (?P<direction>inbound|outbound) (?P<transport>[A-Z]+) connection (?P<connection_id>\\d+) for (?P<src_interface>[^:\\s]+):(?P<src>[0-9A-Fa-f.:]+)/(?P<src_port>\\d+) \\((?P<src_translated_ip>[0-9A-Fa-f.:]+)/(?P<src_translated_port>\\d+)\\)(?:\\((?P<src_user>[^)]+)\\))? to (?P<dest_interface>[^:\\s]+):(?P<dest>[0-9A-Fa-f.:]+)/(?P<dest_port>\\d+) \\((?P<dest_translated_ip>[0-9A-Fa-f.:]+)/(?P<dest_translated_port>\\d+)\\)(?:\\((?P<dest_user>[^)]+)\\))?",
+    "Teardown (?P<transport>[A-Z]+) connection (?P<connection_id>\\d+) for (?P<src_interface>[^:\\s]+):(?P<src>[0-9A-Fa-f.:]+)/(?P<src_port>\\d+)(?:\\([^)]*\\))? to (?P<dest_interface>[^:\\s]+):(?P<dest>[0-9A-Fa-f.:]+)/(?P<dest_port>\\d+)(?:\\([^)]*\\))? duration (?P<duration_text>\\d+:\\d{2}:\\d{2}) bytes (?P<bytes>\\d+)(?: (?P<reason>[^(]+?))?(?: \\([^)]*\\))?$",
+    "Deny (?P<transport>\\w+) src (?P<src_interface>[^:\\s]+):(?P<src>[0-9A-Fa-f.:]+)(?:/(?P<src_port>\\d+))? dst (?P<dest_interface>[^:\\s]+):(?P<dest>[0-9A-Fa-f.:]+)(?:/(?P<dest_port>\\d+))?(?: \\((?P<icmp_type_code>[^)]+)\\))? by access-group \"(?P<rule>[^\"]+)\"",
+    "access-list (?P<rule>\\S+) (?P<acl_action>permitted|denied|est-allowed) (?P<transport>\\w+) (?P<src_interface>[^/\\s]+)/(?P<src>[0-9A-Fa-f.:]+)\\((?P<src_port>\\d+)\\) -> (?P<dest_interface>[^/\\s]+)/(?P<dest>[0-9A-Fa-f.:]+)\\((?P<dest_port>\\d+)\\) hit-cnt (?P<hit_count>\\d+)",
+    ": (?:Deny |Inbound |Outbound )?(?P<transport>TCP|UDP|ICMP) (?:request|connection|\\()",
+    "(?:Deny|denied|discarded) .*?from (?P<src>[0-9A-Fa-f.:]+)/(?P<src_port>\\d+) to (?:(?P<dest_interface>[^:\\s]+):)?(?P<dest>[0-9A-Fa-f.:]+)/(?:(?P<dest_port>\\d+)|(?P<dest_service>[a-z][\\w-]*))(?: flags (?P<tcp_flags>[A-Z]+(?: [A-Z]+)*))?(?:\\s+on interface (?P<interface>\\S+))?",
+    "AAA user (?P<aaa_type>\\w+) (?P<aaa_result>Successful|Rejected|Failed)(?: : reason = (?P<reason>[^:]+?))? : (?:server = (?P<aaa_server>\\S+)|local database) : user = (?P<user>\\S+)(?: : user IP = (?P<src>\\S+))?",
+    "Login (?P<login_result>permitted|denied) from (?P<src>[0-9A-Fa-f.:]+)/(?P<src_port>\\d+) to (?P<dest_interface>[^:\\s]+):(?P<dest>[0-9A-Fa-f.:]+)/(?P<dest_service>\\S+) for user \"(?P<user>[^\"]+)\"",
+    "User \\x27(?P<user>[^\\x27]+)\\x27 executed the \\x27(?P<command>[^\\x27]+)\\x27 command",
+    "User \\x27(?P<user>[^\\x27]+)\\x27, running \\x27(?P<shell>[^\\x27]+)\\x27 from IP (?P<src>\\S+), executed \\x27(?P<command>[^\\x27]+)\\x27"
+  ],
+  "numeric": [
+    "message_id",
+    "connection_id",
+    "src_port",
+    "dest_port",
+    "src_translated_port",
+    "dest_translated_port",
+    "bytes",
+    "hit_count"
+  ],
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%b %d %Y %H:%M:%S"
+  },
+  "cim": {
+    "models": [
+      "Network_Traffic",
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "timestamp",
+    "fw_host",
+    "device",
+    "severity_id",
+    "severity",
+    "message_id",
+    "signature_id",
+    "message",
+    "direction",
+    "transport",
+    "connection_id",
+    "src_interface",
+    "src",
+    "src_port",
+    "src_translated_ip",
+    "src_translated_port",
+    "dest_interface",
+    "dest",
+    "dest_port",
+    "dest_translated_ip",
+    "dest_translated_port",
+    "dest_service",
+    "duration_text",
+    "duration",
+    "bytes",
+    "reason",
+    "icmp_type_code",
+    "rule",
+    "acl_action",
+    "hit_count",
+    "tcp_flags",
+    "interface",
+    "aaa_type",
+    "aaa_result",
+    "aaa_server",
+    "user",
+    "login_result",
+    "shell",
+    "command",
+    "action",
+    "app",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

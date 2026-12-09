@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "duration_ms",
+    "d",
+    "running"
+  ],
+  "rows": [
+    {
+      "d": null,
+      "duration_ms": 1777,
+      "running": 1777
+    },
+    {
+      "d": -63,
+      "duration_ms": 1714,
+      "running": 3491
+    },
+    {
+      "d": -1586,
+      "duration_ms": 128,
+      "running": 3619
+    },
+    {
+      "d": 244,
+      "duration_ms": 372,
+      "running": 3991
+    },
+    {
+      "d": 68,
+      "duration_ms": 440,
+      "running": 4431
+    }
+  ]
+}

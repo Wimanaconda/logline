@@ -1,0 +1,41 @@
+-- query: | makeresults count=4 | streamstats count AS n | eval kind=if(n<3, "a", "b"), size=case(n=1, "10", n=2, "20", n=3, "x"), tags=split("p,q", ",") | fields - _time | fieldsummary maxvals=2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: field:string count:number distinct_count:number is_exact:number max:number mean:number min:number numeric_count:number stdev:number values:string
+-- sql:
+SELECT t9.`field` AS `field`, sum(t9.`__fs_e`) AS `count`, count() AS `distinct_count`, 1 AS `is_exact`, max(t9.`__fs_x`) AS `max`, any(t9.`__fs_mean`) AS `mean`, min(t9.`__fs_x`) AS `min`, sum(if(t9.`__fs_x` IS NULL, 0, t9.`__fs_c`)) AS `numeric_count`, if(sum(if(t9.`__fs_x` IS NULL, 0, t9.`__fs_c`)) < 2, NULL, sqrt(sum(if(t9.`__fs_x` IS NULL, 0, t9.`__fs_c` * pow(t9.`__fs_x` - t9.`__fs_mean`, 2))) / (sum(if(t9.`__fs_x` IS NULL, 0, t9.`__fs_c`)) - 1))) AS `stdev`, concat('[', arrayStringConcat(arrayMap(__t -> concat('{"value":', replaceAll(toJSONString(__t.2), '\\/', '/'), ',"count":', toString(-__t.1), '}'), arraySort(groupArraySorted(2)((-toInt64(t9.`__fs_c`), t9.`value`)))), ','), ']') AS `values`
+FROM (
+    SELECT *, toFloat64OrNull(t8.`value`) AS `__fs_x`, sum(t8.`__fs_c` * toFloat64OrNull(t8.`value`)) OVER (PARTITION BY t8.`field`) / nullIf(sum(if(toFloat64OrNull(t8.`value`) IS NULL, 0, t8.`__fs_c`)) OVER (PARTITION BY t8.`field`), 0) AS `__fs_mean`
+    FROM (
+        SELECT __fs.1 AS `field`, __fs_v AS `value`, count() AS `__fs_c`, countIf(__fs_i = 1) AS `__fs_e`
+        FROM (
+            SELECT * EXCEPT (`_time`)
+            FROM (
+                SELECT *, splitByString(',', 'p,q') AS `tags`
+                FROM (
+                    SELECT *, multiIf((t4.`n` = 1), '10', (t4.`n` = 2), '20', (t4.`n` = 3), 'x', NULL) AS `size`
+                    FROM (
+                        SELECT *, if((t3.`n` < 3), 'a', 'b') AS `kind`
+                        FROM (
+                            SELECT *, count() OVER w AS `n`
+                            FROM (
+                                SELECT *, row_number() OVER () AS `__streamstats_pos1`
+                                FROM (
+                                    SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`
+                                    FROM (SELECT arrayJoin(range(4)) AS `__row`)
+                                ) AS t1
+                            ) AS t2
+                            WINDOW w AS (ORDER BY t2.`__streamstats_pos1` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                            ORDER BY t2.`__streamstats_pos1` ASC
+                        ) AS t3
+                    ) AS t4
+                ) AS t5
+            ) AS t6
+        ) AS t7
+        ARRAY JOIN [('n', if(t7.`n` IS NULL, CAST([], 'Array(String)'), [toString(t7.`n`)])), ('kind', if(t7.`kind` IS NULL, CAST([], 'Array(String)'), [t7.`kind`])), ('size', if(t7.`size` IS NULL, CAST([], 'Array(String)'), [t7.`size`])), ('tags', arrayMap(__v -> toString(__v), t7.`tags`))] AS __fs
+        ARRAY JOIN __fs.2 AS __fs_v, arrayEnumerate(__fs.2) AS __fs_i
+        GROUP BY `field`, `value`
+    ) AS t8
+) AS t9
+GROUP BY t9.`field`
+ORDER BY `field`

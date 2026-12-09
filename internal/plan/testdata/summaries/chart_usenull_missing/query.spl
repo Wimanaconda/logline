@@ -1,0 +1,1 @@
+index=web | chart max(bytes) over sourcetype by status

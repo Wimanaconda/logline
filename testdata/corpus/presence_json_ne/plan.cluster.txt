@@ -1,0 +1,24 @@
+-- query: index=net structured_data.policy@32473.rule!=allow-https | table _time, host, structured_data.policy@32473.rule
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time host:string structured_data.policy@32473.rule:string
+-- sql:
+SELECT *
+FROM cluster('logline', view(
+    SELECT *
+    FROM (
+        SELECT t1.`_time` AS `_time`, t1.`host` AS `host`, if(t1.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t1.`fields`.`structured_data.policy@32473.rule`)) AS `structured_data.policy@32473.rule`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND ((`index` = 'net') AND (`fields`.`structured_data.policy@32473.rule` IS NOT NULL AND NOT (lowerUTF8(toString(`fields`.`structured_data.policy@32473.rule`)) = 'allow-https')))
+        ) AS t1
+    ) AS t2
+    ORDER BY t2.`_time` DESC
+    LIMIT 1000
+)) AS t3
+ORDER BY t3.`_time` DESC
+LIMIT 1000

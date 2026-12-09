@@ -1,0 +1,1 @@
+index=net | fields - structured_data.meta@32473.* | table host, structured_data.*, nothing.*

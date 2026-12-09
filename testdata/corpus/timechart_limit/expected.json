@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "_time",
+    "/admin",
+    "/api/v1/health",
+    "OTHER"
+  ],
+  "rows": [
+    {
+      "/admin": 29,
+      "/api/v1/health": 28,
+      "OTHER": 246,
+      "_time": "2026-11-01T00:00:00.000Z"
+    },
+    {
+      "/admin": 42,
+      "/api/v1/health": 41,
+      "OTHER": 230,
+      "_time": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "/admin": 32,
+      "/api/v1/health": 34,
+      "OTHER": 221,
+      "_time": "2026-11-03T00:00:00.000Z"
+    }
+  ]
+}

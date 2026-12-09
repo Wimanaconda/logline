@@ -1,0 +1,1 @@
+index=web | chart count over host by status | streamstats sum(200) AS running, count AS n | table host, 200, running, n

@@ -1,0 +1,34 @@
+-- query: index=app | head 6 | eval v=if(level="info", duration_ms, "n/a") | streamstats allnum=true sum(v) as total, count(v) as seen | table level, v, total, seen
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: level:string v:string total:number seen:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos3`)
+FROM (
+    SELECT if(t5.`fields`.`level` IS NULL, NULL, toString(t5.`fields`.`level`)) AS `level`, t5.`v` AS `v`, t5.`total` AS `total`, t5.`seen` AS `seen`, t5.`__streamstats_pos3` AS `__streamstats_pos3`
+    FROM (
+        SELECT *, if(countIf(t4.`v` IS NOT NULL AND toFloat64OrNull(t4.`v`) IS NULL) OVER w = 0, sum(toFloat64OrNull(t4.`v`)) OVER w, NULL) AS `total`, count(t4.`v`) OVER w AS `seen`
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t3.`_time` DESC) AS `__streamstats_pos3`
+            FROM (
+                SELECT *, if((if(t2.`fields`.`level` IS NULL, NULL, toString(t2.`fields`.`level`)) = 'info'), toString(t2.`fields`.`duration_ms`), 'n/a') AS `v`
+                FROM (
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'app')
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 6
+                ) AS t2
+            ) AS t3
+        ) AS t4
+        WINDOW w AS (ORDER BY t4.`__streamstats_pos3` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t4.`_time` DESC, t4.`__streamstats_pos3` ASC
+    ) AS t5
+) AS t6
+ORDER BY t6.`__streamstats_pos3` ASC
+LIMIT 1000

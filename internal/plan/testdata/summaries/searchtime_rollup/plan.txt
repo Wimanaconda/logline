@@ -1,0 +1,30 @@
+-- query: index=os | stats count by ssh_outcome
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: ssh_outcomes (span 1h)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T11:00:00Z
+--   from the events: 2026-11-05T11:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: ssh_outcome:string count:number
+-- sql:
+SELECT `ssh_outcome`, countMerge(`__s1`) AS `count`
+FROM (
+    SELECT `sm`.`ssh_outcome` AS `ssh_outcome`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_d4` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793876400000, 'UTC')
+    UNION ALL
+    SELECT t2.`ssh_outcome` AS `ssh_outcome`, countState() AS `__s1`
+    FROM (
+        WITH if(t1.`sourcetype` = 'linux_secure', extractGroups(t1.`_raw`, 'sshd\\[\\d+\\]: (?P<ssh_outcome>Accepted|Failed) (?P<ssh_method>\\w+) for '), []) AS __rex
+        SELECT *, if(length(__rex) = 0, if(t1.`fields`.`ssh_outcome` IS NULL, NULL, toString(t1.`fields`.`ssh_outcome`)), __rex[1]) AS `ssh_outcome`, if(length(__rex) = 0, if(t1.`fields`.`ssh_method` IS NULL, NULL, toString(t1.`fields`.`ssh_method`)), __rex[2]) AS `ssh_method`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1793876400000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'os')
+        ) AS t1
+    ) AS t2
+    WHERE t2.`ssh_outcome` IS NOT NULL
+    GROUP BY `ssh_outcome`
+) AS t3
+GROUP BY `ssh_outcome`
+ORDER BY `ssh_outcome`

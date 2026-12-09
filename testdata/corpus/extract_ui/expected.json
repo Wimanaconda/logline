@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "ssh_outcome",
+    "ssh_method",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 6,
+      "ssh_method": "password",
+      "ssh_outcome": "Accepted"
+    },
+    {
+      "count": 12,
+      "ssh_method": "password",
+      "ssh_outcome": "Failed"
+    }
+  ]
+}

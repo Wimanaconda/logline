@@ -1,0 +1,1 @@
+index=web | stats sum(bytes) AS total by uri | sort 3 -total

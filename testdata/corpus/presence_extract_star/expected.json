@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "fw_rule"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-04T00:04:00.000Z",
+      "fw_rule": "",
+      "host": "fw-01"
+    },
+    {
+      "_time": "2026-11-04T00:03:00.000Z",
+      "fw_rule": "allow-https",
+      "host": "fw-02"
+    },
+    {
+      "_time": "2026-11-04T00:01:00.000Z",
+      "fw_rule": "",
+      "host": "fw-02"
+    },
+    {
+      "_time": "2026-11-04T00:00:00.000Z",
+      "fw_rule": "allow-https",
+      "host": "fw-01"
+    }
+  ]
+}

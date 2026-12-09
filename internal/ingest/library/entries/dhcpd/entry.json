@@ -1,0 +1,50 @@
+{
+  "name": "dhcpd",
+  "version": 1,
+  "title": "ISC DHCP server (dhcpd) over syslog",
+  "category": "network",
+  "description": "the ISC DHCP server's syslog lines: the DHCP message type (DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK, DHCPNAK, DHCPRELEASE, DHCPDECLINE, DHCPINFORM), the client's MAC and the address offered, requested or released, the client's host name in parentheses, the server that a request names, the interface or relay the message came through (via), the network and reason of a refused request (no free leases, wrong network) and whether a released lease was found. The syslog header gives host, time, process and severity; a header without a zone is read as UTC, one without a year as the current year. The lease's client is the destination: dest_ip, dest_mac and dest_nt_host carry the address, MAC and host name, signature the message type, dvc this server, and action is success for an offer or acknowledgement, failure for a refusal. No CIM model in the engine covers DHCP sessions, so none is declared",
+  "docs": [
+    "https://kb.isc.org/docs/isc-dhcp-44-manual-pages-dhcpd",
+    "https://www.rfc-editor.org/rfc/rfc2131"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\]: (?P<dhcp_message>DHCP[A-Z]+) (?:on|for|of|from|to) (?P<ip>\\d{1,3}(?:\\.\\d{1,3}){3})",
+    "\\]: (?P<dhcp_message>DHCP[A-Z]+) from (?P<mac>(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})",
+    "(?:from |to |\\()(?P<mac>(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})\\)?(?: \\((?P<hostname>[^)]*)\\))? via",
+    "DHCPREQUEST for \\S+ \\((?P<server_ip>\\d{1,3}(?:\\.\\d{1,3}){3})\\)",
+    " via (?P<via>[^\\s:]+)",
+    " via [^\\s:]+: (?:network (?P<network>\\S+): )?(?P<reason>.+)$",
+    " via \\S+ \\((?P<lease_state>found|not found)\\)$"
+  ],
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "dhcp_message",
+    "ip",
+    "mac",
+    "hostname",
+    "server_ip",
+    "via",
+    "network",
+    "reason",
+    "lease_state",
+    "dest_ip",
+    "dest_mac",
+    "dest_nt_host",
+    "signature",
+    "dvc",
+    "action",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

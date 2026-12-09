@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "Country",
+    "count"
+  ],
+  "rows": [
+    {
+      "Country": "",
+      "count": 308
+    },
+    {
+      "Country": "United States",
+      "count": 72
+    }
+  ]
+}

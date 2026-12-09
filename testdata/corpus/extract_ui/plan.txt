@@ -1,0 +1,32 @@
+-- query: index=os sourcetype=linux_secure src_port=6* | stats count by ssh_outcome, ssh_method | sort ssh_outcome, ssh_method
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: ssh_outcome:string ssh_method:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t4.`ssh_outcome` AS `ssh_outcome`, t4.`ssh_method` AS `ssh_method`, count() AS `count`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT *, if(t2.`sourcetype` = 'linux_secure', coalesce(t2.`ssh_port`, if(t2.`fields`.`src_port` IS NULL, NULL, toString(t2.`fields`.`src_port`))), if(t2.`fields`.`src_port` IS NULL, NULL, toString(t2.`fields`.`src_port`))) AS `src_port`
+            FROM (
+                WITH if(t1.`sourcetype` = 'linux_secure', extractGroups(t1.`_raw`, 'sshd\\[\\d+\\]: (?P<ssh_outcome>Accepted|Failed) (?P<ssh_method>\\w+) for (?:invalid user )?(?P<ssh_user>[\\w.-]+) from (?P<ssh_src>\\d{1,3}(?:\\.\\d{1,3}){3}) port (?P<ssh_port>\\d+)'), []) AS __rex
+                SELECT *, if(length(__rex) = 0, if(t1.`fields`.`ssh_outcome` IS NULL, NULL, toString(t1.`fields`.`ssh_outcome`)), __rex[1]) AS `ssh_outcome`, if(length(__rex) = 0, if(t1.`fields`.`ssh_method` IS NULL, NULL, toString(t1.`fields`.`ssh_method`)), __rex[2]) AS `ssh_method`, if(length(__rex) = 0, if(t1.`fields`.`ssh_user` IS NULL, NULL, toString(t1.`fields`.`ssh_user`)), __rex[3]) AS `ssh_user`, if(length(__rex) = 0, if(t1.`fields`.`ssh_src` IS NULL, NULL, toString(t1.`fields`.`ssh_src`)), __rex[4]) AS `ssh_src`, if(length(__rex) = 0, if(t1.`fields`.`ssh_port` IS NULL, NULL, toString(t1.`fields`.`ssh_port`)), __rex[5]) AS `ssh_port`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND ((`index` = 'os') AND (lowerUTF8(`sourcetype`) = 'linux_secure'))
+                ) AS t1
+            ) AS t2
+        ) AS t3
+        WHERE ((t3.`index` = 'os') AND (lowerUTF8(t3.`sourcetype`) = 'linux_secure') AND (t3.`src_port` IS NOT NULL AND (t3.`src_port` ILIKE '6%')))
+    ) AS t4
+    WHERE t4.`ssh_outcome` IS NOT NULL AND t4.`ssh_method` IS NOT NULL
+    GROUP BY `ssh_outcome`, `ssh_method`
+    ORDER BY `ssh_outcome`, `ssh_method`
+) AS t5
+ORDER BY toFloat64OrNull(t5.`ssh_outcome`) ASC NULLS LAST, t5.`ssh_outcome` ASC, toFloat64OrNull(t5.`ssh_method`) ASC NULLS LAST, t5.`ssh_method` ASC
+LIMIT 10000

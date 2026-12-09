@@ -1,0 +1,56 @@
+[
+  {
+    "fields": {
+      "connection_id": 4317,
+      "http_host": "shop.example.com",
+      "http_method": "GET",
+      "input_id": "test",
+      "level": "error",
+      "message": "open() \"/srv/www/favicon.ico\" failed (2: No such file or directory)",
+      "pid": 812,
+      "protocol": "HTTP/1.1",
+      "server": "shop.example.com",
+      "severity": "err",
+      "src": "198.51.100.23",
+      "tid": 812,
+      "timestamp": "2026/11/05 14:22:01",
+      "uri_path": "/favicon.ico"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "connection_id": 4321,
+      "http_host": "shop.example.com",
+      "http_method": "GET",
+      "input_id": "test",
+      "level": "warn",
+      "message": "an upstream response is buffered to a temporary file /var/cache/nginx/proxy_temp/1/00/0000000001 while reading upstream",
+      "pid": 812,
+      "protocol": "HTTP/2.0",
+      "server": "shop.example.com",
+      "severity": "warning",
+      "src": "203.0.113.40",
+      "tid": 812,
+      "timestamp": "2026/11/05 14:22:07",
+      "upstream": "http://127.0.0.1:8080/export.csv",
+      "uri_path": "/export.csv"
+    },
+    "time": "2026-11-05T14:22:07Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "notice",
+      "message": "signal process started",
+      "pid": 801,
+      "severity": "notice",
+      "tid": 801,
+      "timestamp": "2026/11/05 14:23:00"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  }
+]

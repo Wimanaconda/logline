@@ -1,0 +1,113 @@
+[
+  {
+    "id": "a1",
+    "name": "web_errors_5m",
+    "query": "index=web status>=500 | timechart count, avg(bytes) by host",
+    "span": "5m",
+    "covered": [
+      {
+        "from": "-60d@d",
+        "to": "-2h@h"
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "name": "web_status_1h",
+    "query": "index=web | stats count, sum(bytes), dc(clientip), perc95(duration_ms) by status",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-90d@d"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "name": "web_total_1d",
+    "query": "index=web | timechart count",
+    "span": "1d",
+    "covered": [
+      {
+        "from": "-20d@d",
+        "to": "-10d@d"
+      }
+    ]
+  },
+  {
+    "id": "d4",
+    "name": "ssh_outcomes",
+    "query": "index=os | stats count by ssh_outcome",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-30d@d",
+        "to": "-1h@h"
+      }
+    ]
+  },
+  {
+    "id": "e5",
+    "name": "web_total_1h",
+    "query": "index=web | timechart count",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-60d@d",
+        "to": "-3d@d"
+      },
+      {
+        "from": "-2d@d",
+        "to": "-1d@d"
+      }
+    ]
+  },
+  {
+    "id": "f6",
+    "name": "web_status_sourcetype",
+    "query": "index=web | stats count, max(bytes) by status, sourcetype",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-45d@d",
+        "to": "-1h@h"
+      }
+    ]
+  },
+  {
+    "id": "g7",
+    "name": "web_errors_host_status",
+    "query": "index=web status>=500 | stats count, avg(bytes) by host, status",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-30d@d",
+        "to": "-1h@h"
+      }
+    ]
+  },
+  {
+    "id": "h8",
+    "name": "web_not_304_host_status",
+    "query": "index=web status!=304 | stats count by host, status",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-30d@d",
+        "to": "-1h@h"
+      }
+    ]
+  },
+  {
+    "id": "i9",
+    "name": "web_negated_304_host_status",
+    "query": "index=web NOT status=304 | stats count by host, status",
+    "span": "1h",
+    "covered": [
+      {
+        "from": "-30d@d",
+        "to": "-1h@h"
+      }
+    ]
+  }
+]

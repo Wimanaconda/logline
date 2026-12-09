@@ -1,0 +1,1 @@
+index=web | stats perc95(duration_ms) by status

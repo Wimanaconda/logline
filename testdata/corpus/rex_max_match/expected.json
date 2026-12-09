@@ -1,0 +1,55 @@
+{
+  "columns": [
+    "_time",
+    "uri",
+    "seg",
+    "segs",
+    "last",
+    "octet"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:23:25.271Z",
+      "last": "orders",
+      "octet": [
+        "192",
+        "168"
+      ],
+      "seg": [
+        "api",
+        "v1",
+        "orders"
+      ],
+      "segs": 3,
+      "uri": "/api/v1/orders"
+    },
+    {
+      "_time": "2026-11-03T23:19:40.442Z",
+      "last": "users",
+      "octet": [
+        "203",
+        "0"
+      ],
+      "seg": [
+        "api",
+        "v1",
+        "users"
+      ],
+      "segs": 3,
+      "uri": "/api/v1/users"
+    },
+    {
+      "_time": "2026-11-03T23:08:32.238Z",
+      "last": "login",
+      "octet": [
+        "203",
+        "0"
+      ],
+      "seg": [
+        "login"
+      ],
+      "segs": 1,
+      "uri": "/login"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "shop.app",
+      "message": "Starting shop 2.4.1 on port 8000",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:01,204"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "WARNING",
+      "logger": "shop.cache",
+      "message": "Redis at 10.0.9.7:6379 unreachable, serving without cache",
+      "severity": "warning",
+      "timestamp": "2026-11-05 14:22:04,017"
+    },
+    "time": "2026-11-05T14:22:04.017Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "exception": "psycopg2.errors.UndefinedTable",
+      "exception_message": "relation \"orders_archive\" does not exist",
+      "file_path": "/srv/shop/vendor/pg.py",
+      "function": "execute",
+      "input_id": "test",
+      "level": "ERROR",
+      "line": 318,
+      "logger": "shop.db",
+      "message": "Query failed for order 4211",
+      "severity": "err",
+      "timestamp": "2026-11-05 14:22:09,880",
+      "traceback": "Traceback (most recent call last):\n  File \"/srv/shop/db.py\", line 42, in run\n    cur.execute(sql, params)\n  File \"/srv/shop/vendor/pg.py\", line 318, in execute\n    return self._exec(sql, params)\npsycopg2.errors.UndefinedTable: relation \"orders_archive\" does not exist"
+    },
+    "time": "2026-11-05T14:22:09.880Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "DEBUG",
+      "logger": "shop.app",
+      "message": "Session 9f3c1 refreshed for user alice",
+      "severity": "debug",
+      "timestamp": "2026-11-05 14:22:12,301"
+    },
+    "time": "2026-11-05T14:22:12.301Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "exception": "ZeroDivisionError",
+      "exception_message": "division by zero",
+      "file_path": "/srv/shop/jobs/stock.py",
+      "function": "sync",
+      "input_id": "test",
+      "level": "ERROR",
+      "line": 19,
+      "logger": "shop.worker",
+      "message": "Job sync-stock crashed",
+      "severity": "err",
+      "timestamp": "2026-11-05 14:22:30,006",
+      "traceback": "Traceback (most recent call last):\n  File \"/srv/shop/worker.py\", line 71, in run_job\n    job()\n  File \"/srv/shop/jobs/stock.py\", line 19, in sync\n    total = sold / count\nZeroDivisionError: division by zero"
+    },
+    "time": "2026-11-05T14:22:30.006Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "CRITICAL",
+      "logger": "shop.app",
+      "message": "Datasource unreachable, shutting down",
+      "severity": "crit",
+      "timestamp": "2026-11-05 14:23:40,415"
+    },
+    "time": "2026-11-05T14:23:40.415Z",
+    "host": "test-host"
+  }
+]

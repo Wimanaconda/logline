@@ -1,0 +1,56 @@
+# Example rules written for Logline's tests: cloud audit trails with
+# nested field paths and renamed fields, a web server rule with W3C
+# names, and a field that must be missing or present.
+title: Root account used in the cloud console
+id: 1c2d3e4f-5a6b-4c7d-8e9f-a0b1c2d3e406
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    userIdentity.type: Root
+    eventName: ConsoleLogin
+  filter:
+    errorCode|exists: true
+  condition: selection and not filter
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.t1078.004
+---
+title: Okta user signed in from a new device and then changed their factor
+logsource:
+  product: okta
+  service: okta
+detection:
+  selection:
+    eventtype:
+      - user.mfa.factor.deactivate
+      - user.mfa.factor.reset_all
+    displaymessage|contains: factor
+  condition: selection
+level: medium
+---
+title: Path traversal in a web request
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - '../../'
+      - '..%2f..%2f'
+    sc-status: 200
+  filter:
+    cs-user-agent: null
+  condition: selection and not filter
+level: medium
+---
+title: GitHub repository deleted
+logsource:
+  product: github
+  service: audit
+detection:
+  selection:
+    action: repo.destroy
+  condition: selection
+level: low

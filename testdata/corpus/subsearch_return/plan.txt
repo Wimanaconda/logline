@@ -1,0 +1,21 @@
+-- query: index=web [| inputlookup hosts | where tier="prod" | sort host | return 2 host] | stats count by host | sort host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t1.`host` AS `host`, count() AS `count`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'web') AND ((lowerUTF8(`host`) = 'db-01') OR (lowerUTF8(`host`) = 'web-01')))
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`
+    ORDER BY `host`
+) AS t2
+ORDER BY toFloat64OrNull(t2.`host`) ASC NULLS LAST, t2.`host` ASC
+LIMIT 10000

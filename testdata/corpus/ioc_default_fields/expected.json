@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "ioc_field",
+    "ioc_feeds",
+    "ioc_tags",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 59,
+      "ioc_feeds": "corpus",
+      "ioc_field": "src",
+      "ioc_tags": "botnet"
+    },
+    {
+      "count": 72,
+      "ioc_feeds": "corpus",
+      "ioc_field": "src",
+      "ioc_tags": "scanner"
+    },
+    {
+      "count": 66,
+      "ioc_feeds": "corpus",
+      "ioc_field": "src",
+      "ioc_tags": "weak"
+    }
+  ]
+}

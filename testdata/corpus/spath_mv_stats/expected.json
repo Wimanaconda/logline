@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "tags",
+    "count",
+    "ns"
+  ],
+  "rows": [
+    {
+      "count": 2,
+      "ns": 4,
+      "tags": "a"
+    },
+    {
+      "count": 1,
+      "ns": 1,
+      "tags": "b"
+    }
+  ]
+}

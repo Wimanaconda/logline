@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "host",
+    "status",
+    "count",
+    "cumulative"
+  ],
+  "rows": [
+    {
+      "count": 234,
+      "cumulative": 234,
+      "host": "web-01",
+      "status": "200"
+    },
+    {
+      "count": 8,
+      "cumulative": 314,
+      "host": "web-01",
+      "status": "503"
+    },
+    {
+      "count": 224,
+      "cumulative": 224,
+      "host": "web-02",
+      "status": "200"
+    },
+    {
+      "count": 6,
+      "cumulative": 299,
+      "host": "web-02",
+      "status": "503"
+    },
+    {
+      "count": 201,
+      "cumulative": 201,
+      "host": "web-03",
+      "status": "200"
+    },
+    {
+      "count": 9,
+      "cumulative": 290,
+      "host": "web-03",
+      "status": "503"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "ti_value",
+    "ti_type",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 59,
+      "ti_type": "cidr",
+      "ti_value": "203.0.113.0/26"
+    }
+  ]
+}

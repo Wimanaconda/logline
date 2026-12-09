@@ -1,0 +1,61 @@
+# The host is the syslog header's, when the event came after one.
+if is_string(.fields.syslog_host) { .host = del(.fields.syslog_host) }
+# The attributes: tab-separated in LEEF 1.0; in 2.0 by the character the
+# header names before them (one character, or its code as x5E or 0x5E),
+# a tab when it names none.
+attrs = string(del(.fields.attributes)) ?? ""
+delim = "\t"
+if .fields.leef_version == "2.0" {
+  d, err = parse_regex(attrs, r'^(?P<d>0?[xX][0-9A-Fa-f]{2}|[^=|]?)\|(?P<rest>.*)$')
+  if err == null {
+    attrs = string(d.rest) ?? ""
+    named = string(d.d) ?? ""
+    code = replace(replace(named, "0x", ""), r'^[xX]', "")
+    if named == "" {
+      delim = "\t"
+    } else if code != named {
+      delim = decode_base16(code) ?? "\t"
+    } else {
+      delim = named
+    }
+  }
+}
+kv = {}
+for_each(split(attrs, delim)) -> |_i, pair| {
+  p = split(pair, "=", limit: 2)
+  k = strip_whitespace(string(p[0]) ?? "")
+  if length(p) == 2 && k != "" {
+    kv = set!(kv, [k], p[1])
+  }
+}
+.fields = merge(object(.fields) ?? {}, kv)
+.fields.vendor_product = strip_whitespace(join!([.fields.vendor, .fields.product], " "))
+.fields.signature_id = .fields.event_id
+# The shared names of the attributes LEEF predefines.
+if !is_string(.fields.src) && is_string(.fields.identSrc) { .fields.src = .fields.identSrc }
+if is_string(.fields.dst) { .fields.dest = .fields.dst }
+if is_string(.fields.srcPort) { .fields.src_port = to_int(.fields.srcPort) ?? .fields.srcPort }
+if is_string(.fields.dstPort) { .fields.dest_port = to_int(.fields.dstPort) ?? .fields.dstPort }
+if is_string(.fields.usrName) && .fields.usrName != "-" && .fields.usrName != "" { .fields.user = .fields.usrName }
+if is_string(.fields.proto) { .fields.transport = downcase(string!(.fields.proto)) }
+# devTime in LEEF's default form, or epoch milliseconds; a devTimeFormat
+# of the sender's own is a Java pattern, and the time is left to the
+# syslog header or the arrival. Without a devTime, the syslog header's
+# time (an RFC 3164 one is in the current year, as parse_syslog has it).
+dated = false
+if is_string(.fields.devTime) && !exists(.fields.devTimeFormat) {
+  t, err = parse_timestamp(.fields.devTime, "%b %d %Y %H:%M:%S")
+  if err != null {
+    n = to_int(.fields.devTime) ?? 0
+    if n > 100000000000 { t = from_unix_timestamp!(n, unit: "milliseconds"); err = null }
+  }
+  if err == null { ._time = t; dated = true }
+}
+header_time = string(del(.fields.syslog_time)) ?? ""
+if !dated && header_time != "" {
+  t, err = parse_timestamp(header_time, "%+")
+  if err != null {
+    t, err = parse_timestamp(format_timestamp!(now(), "%Y") + " " + header_time, "%Y %b %e %H:%M:%S")
+  }
+  if err == null { ._time = t }
+}

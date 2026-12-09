@@ -1,0 +1,1 @@
+index=* | eventstats count AS total | eventstats count AS per_action by action | fillnull value=none per_action | stats count by index, total, per_action

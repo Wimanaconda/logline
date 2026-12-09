@@ -1,0 +1,1 @@
+index=web [search index=os "Accepted password" | stats count by host | fields host] | stats count by host | sort host

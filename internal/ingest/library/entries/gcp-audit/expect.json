@@ -1,0 +1,132 @@
+[
+  {
+    "fields": {
+      "action": "deleted",
+      "app": "compute.googleapis.com",
+      "audit_log": "activity",
+      "dest": "shop-prod",
+      "input_id": "test",
+      "insertId": "1x9k2a3b4c5d",
+      "logName": "projects/shop-prod/logs/cloudaudit.googleapis.com%2Factivity",
+      "object": "projects/shop-prod/zones/us-central1-a/instances/web-3",
+      "object_category": "gce_instance",
+      "project": "shop-prod",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "jdoe@example.com"
+        },
+        "methodName": "v1.compute.instances.delete",
+        "requestMetadata": {
+          "callerIp": "198.51.100.23",
+          "callerSuppliedUserAgent": "google-cloud-sdk gcloud/470.0.0"
+        },
+        "resourceName": "projects/shop-prod/zones/us-central1-a/instances/web-3",
+        "serviceName": "compute.googleapis.com"
+      },
+      "receiveTimestamp": "2026-11-05T14:22:02.004Z",
+      "resource": {
+        "labels": {
+          "instance_id": "4523177730123456789",
+          "project_id": "shop-prod",
+          "zone": "us-central1-a"
+        },
+        "type": "gce_instance"
+      },
+      "severity": "notice",
+      "signature": "v1.compute.instances.delete",
+      "src": "198.51.100.23",
+      "status": "success",
+      "timestamp": "2026-11-05T14:22:01.123456Z",
+      "user": "jdoe@example.com"
+    },
+    "time": "2026-11-05T14:22:01.123456Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "app": "iam.googleapis.com",
+      "audit_log": "activity",
+      "dest": "shop-prod",
+      "input_id": "test",
+      "insertId": "7q8w9e0r1t2y",
+      "logName": "projects/shop-prod/logs/cloudaudit.googleapis.com%2Factivity",
+      "object": "projects/-/serviceAccounts/104422334455667788990",
+      "object_category": "service_account",
+      "project": "shop-prod",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "ci-deployer@shop-prod.iam.gserviceaccount.com"
+        },
+        "methodName": "google.iam.admin.v1.CreateServiceAccountKey",
+        "requestMetadata": {
+          "callerIp": "203.0.113.40"
+        },
+        "resourceName": "projects/-/serviceAccounts/104422334455667788990",
+        "serviceName": "iam.googleapis.com",
+        "status": {
+          "code": 7,
+          "message": "PERMISSION_DENIED"
+        }
+      },
+      "resource": {
+        "labels": {
+          "project_id": "shop-prod"
+        },
+        "type": "service_account"
+      },
+      "result": "PERMISSION_DENIED",
+      "severity": "err",
+      "signature": "google.iam.admin.v1.CreateServiceAccountKey",
+      "src": "203.0.113.40",
+      "status": "failure",
+      "timestamp": "2026-11-05T14:22:09Z",
+      "user": "ci-deployer@shop-prod.iam.gserviceaccount.com"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "app": "storage.googleapis.com",
+      "audit_log": "data_access",
+      "dest": "shop-prod",
+      "input_id": "test",
+      "insertId": "3z4x5c6v7b8n",
+      "logName": "projects/shop-prod/logs/cloudaudit.googleapis.com%2Fdata_access",
+      "object": "projects/_/buckets/shop-exports/objects/orders-2026-11.csv",
+      "object_category": "gcs_bucket",
+      "project": "shop-prod",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "report@example.com"
+        },
+        "methodName": "storage.objects.get",
+        "requestMetadata": {
+          "callerIp": "10.0.4.17"
+        },
+        "resourceName": "projects/_/buckets/shop-exports/objects/orders-2026-11.csv",
+        "serviceName": "storage.googleapis.com"
+      },
+      "resource": {
+        "labels": {
+          "bucket_name": "shop-exports",
+          "project_id": "shop-prod"
+        },
+        "type": "gcs_bucket"
+      },
+      "severity": "info",
+      "signature": "storage.objects.get",
+      "src": "10.0.4.17",
+      "status": "success",
+      "timestamp": "2026-11-05T14:23:00Z",
+      "user": "report@example.com"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  }
+]

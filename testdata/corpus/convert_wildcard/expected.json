@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "host",
+    "count",
+    "c1",
+    "c2"
+  ],
+  "rows": [
+    {
+      "c1": 314,
+      "c2": null,
+      "count": 314,
+      "host": "web-01"
+    },
+    {
+      "c1": 299,
+      "c2": null,
+      "count": 299,
+      "host": "web-02"
+    },
+    {
+      "c1": 290,
+      "c2": null,
+      "count": 290,
+      "host": "web-03"
+    }
+  ]
+}

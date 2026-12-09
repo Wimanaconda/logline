@@ -1,0 +1,33 @@
+-- query: index=net | eval ne=if('structured_data.policy@32473.rule'!="allow-https", "yes", "no"), empty=if('structured_data.policy@32473.rule'="", "yes", "no"), not_allowed=if(NOT 'structured_data.policy@32473.rule'="allow-https", "yes", "no"), like_any=if(like('structured_data.policy@32473.rule', "%"), "yes", "no"), present=if(isnotnull('structured_data.policy@32473.rule'), "yes", "no") | table _time, host, ne, empty, not_allowed, like_any, present
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time host:string ne:string empty:string not_allowed:string like_any:string present:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t6.`_time` AS `_time`, t6.`host` AS `host`, t6.`ne` AS `ne`, t6.`empty` AS `empty`, t6.`not_allowed` AS `not_allowed`, t6.`like_any` AS `like_any`, t6.`present` AS `present`
+    FROM (
+        SELECT *, if(isNotNull(t5.`fields`.`structured_data.policy@32473.rule`), 'yes', 'no') AS `present`
+        FROM (
+            SELECT *, if(like(if(t4.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t4.`fields`.`structured_data.policy@32473.rule`)), '%'), 'yes', 'no') AS `like_any`
+            FROM (
+                SELECT *, if(not((if(t3.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t3.`fields`.`structured_data.policy@32473.rule`)) = 'allow-https')), 'yes', 'no') AS `not_allowed`
+                FROM (
+                    SELECT *, if((if(t2.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t2.`fields`.`structured_data.policy@32473.rule`)) = ''), 'yes', 'no') AS `empty`
+                    FROM (
+                        SELECT *, if((if(t1.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t1.`fields`.`structured_data.policy@32473.rule`)) != 'allow-https'), 'yes', 'no') AS `ne`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'net')
+                        ) AS t1
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+        ) AS t5
+    ) AS t6
+) AS t7
+ORDER BY t7.`_time` DESC
+LIMIT 1000

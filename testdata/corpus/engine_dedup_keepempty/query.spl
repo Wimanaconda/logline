@@ -1,0 +1,1 @@
+index=* host=web-01 | fillnull value=NONE user | fillnull | eval user=if(user="NONE", null(), user) | dedup user keepempty=true | stats count(user) as with_user, count as all

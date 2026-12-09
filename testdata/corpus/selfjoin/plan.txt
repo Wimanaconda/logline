@@ -1,0 +1,28 @@
+-- query: index=os | stats count by user, action | eval fail=if(action="failure", count, null()), ok=if(action="success", count, null()) | fields user, fail, ok | selfjoin user | sort user
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: user:string fail:string ok:string
+-- sql:
+SELECT t4.`user` AS `user`, t4.`fail` AS `fail`, t4.`ok` AS `ok`
+FROM (
+    SELECT *, if((t3.`action` = 'success'), toString(t3.`count`), NULL) AS `ok`
+    FROM (
+        SELECT *, if((t2.`action` = 'failure'), toString(t2.`count`), NULL) AS `fail`
+        FROM (
+            SELECT toString(t1.`fields`.`user`) AS `user`, toString(t1.`fields`.`action`) AS `action`, count() AS `count`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'os')
+            ) AS t1
+            WHERE t1.`fields`.`user` IS NOT NULL AND t1.`fields`.`action` IS NOT NULL
+            GROUP BY `user`, `action`
+            ORDER BY `user`, `action`
+        ) AS t2
+    ) AS t3
+) AS t4
+-- residual:
+  selfjoin user
+  sort 10000 +user

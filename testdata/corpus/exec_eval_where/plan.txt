@@ -1,0 +1,20 @@
+-- query: index=web | timechart span=1d count by status | eval errors='500'+'503', ratio=round(errors/'200',3), tag=if(errors>12,"bad","ok") | where errors > 10 | table _time, errors, ratio, tag
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time status:string count:number
+-- sql:
+SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, if(t1.`fields`.`status` IS NULL, 'NULL', toString(t1.`fields`.`status`)) AS `status`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND (`index` = 'web')
+) AS t1
+GROUP BY `_time`, `status`
+ORDER BY `_time`, `status`
+-- residual:
+  pivot _time by status: count; top 10 series by sum of count, the rest as "OTHER"
+  eval errors = ('500' + '503'), ratio = round((errors / '200'), 3), tag = if((errors > 12), "bad", "ok")
+  where (errors > 10)
+  table _time, errors, ratio, tag

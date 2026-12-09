@@ -1,0 +1,49 @@
+.fields.vendor_product = "GitHub"
+# The time is epoch milliseconds in @timestamp, else created_at.
+ts = .fields."@timestamp"
+if !exists(.fields."@timestamp") { ts = .fields.created_at }
+if is_integer(ts) || is_float(ts) { ._time = from_unix_timestamp!(to_int!(ts), unit: "milliseconds") }
+# GitHub's action is the signature; the normalized one takes its name.
+ga = to_string(.fields.action) ?? ""
+if ga != "" {
+  .fields.signature = ga
+  del(.fields.action)
+}
+if exists(.fields._document_id) { .fields.event_id = .fields._document_id }
+# GitHub's user is the account acted on; the actor did it.
+if exists(.fields.user) { .fields.target_user = .fields.user }
+if exists(.fields.actor) { .fields.user = .fields.actor }
+if exists(.fields.actor_ip) { .fields.src = .fields.actor_ip }
+if exists(.fields.actor_location.country_code) { .fields.src_country = .fields.actor_location.country_code }
+category = replace(ga, r'\..*$', "")
+verb = replace(ga, r'^.*\.', "")
+ops = {"create": "created", "modify": "modified", "remove": "deleted", "access": "read", "transfer": "modified", "restore": "created"}
+verbs = {"create": "created", "add": "created", "destroy": "deleted", "delete": "deleted", "remove": "deleted", "update": "modified", "access": "read", "clone": "read", "fetch": "read", "login": "success", "failed_login": "failure"}
+ot = to_string(.fields.operation_type) ?? ""
+if ot == "authentication" || category == "user" && (verb == "login" || verb == "failed_login") {
+  # A Server instance's sign-ins.
+  .fields.action = if verb == "failed_login" { "failure" } else { "success" }
+  .fields.app = "GitHub"
+  .fields.dest = .host
+} else if ga != "" {
+  a = get(ops, [ot]) ?? null
+  if a == null { a = get(verbs, [verb]) ?? null }
+  if a == null { a = "modified" }
+  .fields.action = a
+  .fields.object_category = category
+  if exists(.fields.repo) {
+    .fields.object = .fields.repo
+    .fields.dest = .fields.repo
+  } else if exists(.fields.team) {
+    .fields.object = .fields.team
+  } else if exists(.fields.target_user) {
+    .fields.object = .fields.target_user
+  } else if exists(.fields.org) {
+    .fields.object = .fields.org
+  } else if exists(.fields.business) {
+    .fields.object = .fields.business
+  }
+  if !exists(.fields.dest) && exists(.fields.org) { .fields.dest = .fields.org }
+  if !exists(.fields.dest) && exists(.fields.business) { .fields.dest = .fields.business }
+  .fields.status = "success"
+}

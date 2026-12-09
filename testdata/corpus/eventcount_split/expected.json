@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "count",
+    "index"
+  ],
+  "rows": [
+    {
+      "count": 380,
+      "index": "os"
+    },
+    {
+      "count": 903,
+      "index": "web"
+    }
+  ]
+}

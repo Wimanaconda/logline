@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "host",
+    "methods"
+  ],
+  "rows": [
+    {
+      "host": "web-01",
+      "methods": "GET"
+    },
+    {
+      "host": "web-01",
+      "methods": "POST"
+    },
+    {
+      "host": "web-02",
+      "methods": "GET"
+    },
+    {
+      "host": "web-02",
+      "methods": "POST"
+    },
+    {
+      "host": "web-03",
+      "methods": "GET"
+    },
+    {
+      "host": "web-03",
+      "methods": "POST"
+    }
+  ]
+}

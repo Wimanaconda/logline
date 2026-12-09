@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "level",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 23,
+      "level": "error"
+    },
+    {
+      "count": 144,
+      "level": "info"
+    },
+    {
+      "count": 50,
+      "level": "warn"
+    }
+  ]
+}

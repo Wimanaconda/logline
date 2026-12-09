@@ -1,0 +1,1 @@
+index=web | eval kb=round(bytes/1024, 1) | dedup host sortby -kb | table host, kb, uri

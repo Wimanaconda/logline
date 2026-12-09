@@ -1,0 +1,17 @@
+-- query: | eventcount index=web index=os summarize=false
+-- range: 1970-01-01T00:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: count:number index:string
+-- sql:
+SELECT t2.`count` AS `count`, t2.`index` AS `index`
+FROM (
+    SELECT t1.`index` AS `index`, count() AS `count`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE ((`index` = 'web') OR (`index` = 'os'))
+    ) AS t1
+    WHERE t1.`index` IS NOT NULL
+    GROUP BY `index`
+    ORDER BY `index`
+) AS t2

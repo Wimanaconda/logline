@@ -1,0 +1,26 @@
+# Build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Go
+/vendor/
+coverage.*
+
+# Local state
+*.log
+!internal/ingest/library/entries/*/samples.log
+.env
+.env.*
+/data/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Worktrees the Claude Code app makes for subagents
+.claude/worktrees/

@@ -1,0 +1,1 @@
+index=web | timechart span=1h count

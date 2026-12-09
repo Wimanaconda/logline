@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "host",
+    "count",
+    "clients"
+  ],
+  "rows": [
+    {
+      "clients": 10,
+      "count": 314,
+      "host": "web-01"
+    },
+    {
+      "clients": 10,
+      "count": 299,
+      "host": "web-02"
+    },
+    {
+      "clients": 10,
+      "count": 290,
+      "host": "web-03"
+    },
+    {
+      "clients": 30,
+      "count": 903,
+      "host": "all"
+    }
+  ]
+}

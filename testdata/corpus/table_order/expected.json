@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "uri",
+    "status"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T20:53:26.062Z",
+      "host": "web-01",
+      "status": "503",
+      "uri": "/admin"
+    },
+    {
+      "_time": "2026-11-03T20:49:01.487Z",
+      "host": "web-01",
+      "status": "503",
+      "uri": "/static/app.js"
+    },
+    {
+      "_time": "2026-11-03T05:46:31.703Z",
+      "host": "web-02",
+      "status": "503",
+      "uri": "/api/v1/orders"
+    },
+    {
+      "_time": "2026-11-03T03:26:07.485Z",
+      "host": "web-01",
+      "status": "503",
+      "uri": "/api/v1/users"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# java.util.logging's levels as the syslog words the library uses for
+# severity: SEVERE is err, WARNING warning, INFO and CONFIG info, FINE,
+# FINER and FINEST debug. An unknown level is its own word.
+if is_string(.fields.level) {
+  l = string!(.fields.level)
+  sev = get({"SEVERE": "err", "WARNING": "warning", "INFO": "info", "CONFIG": "info", "FINE": "debug", "FINER": "debug", "FINEST": "debug"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { downcase(l) }
+}

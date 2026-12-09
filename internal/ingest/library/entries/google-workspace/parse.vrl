@@ -1,0 +1,94 @@
+.fields.vendor_product = "Google Workspace"
+# The event time is nested, so it is read here.
+if is_string(.fields.id.time) {
+  t, err = parse_timestamp(.fields.id.time, "%+")
+  if err == null { ._time = t }
+}
+# The id: the application the activity belongs to, the unique qualifier
+# that tells events of the same time apart, the customer.
+if is_string(.fields.id.applicationName) { .fields.application = .fields.id.applicationName }
+if exists(.fields.id.uniqueQualifier) { .fields.event_id = to_string!(.fields.id.uniqueQualifier) }
+if is_string(.fields.id.customerId) { .fields.customer_id = .fields.id.customerId }
+# The actor.
+if is_object(.fields.actor) {
+  if exists(.fields.actor.email) { .fields.user = .fields.actor.email }
+  if exists(.fields.actor.profileId) { .fields.user_id = to_string!(.fields.actor.profileId) }
+  if exists(.fields.actor.callerType) { .fields.caller_type = .fields.actor.callerType }
+}
+if exists(.fields.ipAddress) { .fields.src = .fields.ipAddress }
+# The first event: its name and type, and its parameters as fields of
+# their own, named in lower case. A parameter carries one of value,
+# boolValue, intValue, multiValue or multiIntValue.
+events = array(.fields.events) ?? []
+ev = {}
+if length(events) > 0 { ev = object(events[0]) ?? {} }
+name = to_string(ev.name) ?? ""
+if name != "" { .fields.signature = name }
+if is_string(ev.type) { .fields.event_type = ev.type }
+params = {}
+for_each(array(ev.parameters) ?? []) -> |_i, p| {
+  p = object(p) ?? {}
+  n = downcase(to_string(p.name) ?? "")
+  val = null
+  if exists(p.value) {
+    val = p.value
+  } else if exists(p.boolValue) {
+    val = p.boolValue
+  } else if exists(p.intValue) {
+    val = p.intValue
+  } else if exists(p.multiValue) {
+    val = p.multiValue
+  } else if exists(p.multiIntValue) {
+    val = p.multiIntValue
+  }
+  if n != "" && val != null { params = set!(params, [n], val) }
+}
+# A parameter never overrides a field the record itself gave.
+.fields = merge(params, .fields)
+application = to_string(.fields.application) ?? ""
+lname = downcase(name)
+if application == "login" {
+  # Sign-ins are Authentication; an account warning is a warning.
+  results = {"login_success": "success", "login_failure": "failure", "login_challenge": "challenged", "login_verification": "challenged", "risky_sensitive_action_blocked": "failure", "risky_sensitive_action_allowed": "success"}
+  a = get(results, [lname]) ?? null
+  if a != null {
+    .fields.action = a
+    .fields.app = "Google Workspace"
+    .fields.dest = "Google Workspace"
+  }
+  if .fields.event_type == "account_warning" || .fields.event_type == "attack_warning" { .fields.severity = "warning" }
+} else if name != "" {
+  # Everything else is a change to something: the verb says what kind.
+  .fields.action = if match(lname, r'^(create|add|upload|copy|authorize|user_invite)') {
+    "created"
+  } else if match(lname, r'^(delete|remove|trash|revoke|unassign|cancel|purge)') {
+    "deleted"
+  } else if match(lname, r'^(view|preview|download|print|read|list|export)') {
+    "read"
+  } else {
+    "modified"
+  }
+  obj = null
+  if is_string(.fields.user_email) {
+    obj = .fields.user_email
+  } else if is_string(.fields.group_email) {
+    obj = .fields.group_email
+  } else if is_string(.fields.setting_name) {
+    obj = .fields.setting_name
+  } else if is_string(.fields.doc_title) {
+    obj = .fields.doc_title
+  } else if is_string(.fields.app_name) {
+    obj = .fields.app_name
+  } else if is_string(.fields.role_name) {
+    obj = .fields.role_name
+  } else if is_string(.fields.domain_name) {
+    obj = .fields.domain_name
+  } else if is_string(.fields.device_id) {
+    obj = .fields.device_id
+  }
+  if obj != null { .fields.object = obj }
+  if exists(.fields.event_type) { .fields.object_category = .fields.event_type }
+  if is_string(.fields.user_email) { .fields.target_user = .fields.user_email }
+  .fields.status = "success"
+  .fields.dest = "Google Workspace"
+}

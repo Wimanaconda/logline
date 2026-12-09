@@ -1,0 +1,1 @@
+| makeresults annotate=true | table _time, host, source, sourcetype, _raw

@@ -1,0 +1,75 @@
+.fields.vendor_product = "Microsoft 365"
+if exists(.fields.Id) { .fields.event_id = .fields.Id }
+op = to_string(.fields.Operation) ?? ""
+if op != "" { .fields.signature = op }
+# The record type number, as its documented name.
+types = {"1": "ExchangeAdmin", "2": "ExchangeItem", "3": "ExchangeItemGroup", "4": "SharePoint", "6": "SharePointFileOperation", "7": "OneDrive", "8": "AzureActiveDirectory", "9": "AzureActiveDirectoryAccountLogon", "11": "ComplianceDLPSharePoint", "14": "SharePointSharingOperation", "15": "AzureActiveDirectoryStsLogon", "18": "SecurityComplianceCenterEOPCmdlet", "20": "PowerBIAudit", "25": "MicrosoftTeams", "28": "ThreatIntelligence", "30": "MicrosoftFlow", "38": "DataGovernance", "40": "SecurityComplianceAlerts", "50": "ExchangeItemAggregated", "64": "AirInvestigation"}
+rt = to_string(.fields.RecordType) ?? ""
+rtype = get(types, [rt]) ?? null
+if rtype != null {
+  .fields.record_type = rtype
+} else if rt != "" {
+  .fields.record_type = rt
+}
+if is_string(.fields.UserId) { .fields.user = .fields.UserId }
+users = {"0": "Regular", "1": "Reserved", "2": "Admin", "3": "DcAdmin", "4": "System", "5": "Application", "6": "ServicePrincipal", "7": "CustomPolicy", "8": "SystemPolicy"}
+ut = get(users, [to_string(.fields.UserType) ?? ""]) ?? null
+if ut != null { .fields.user_type = ut }
+if is_string(.fields.ClientIP) && .fields.ClientIP != "" { .fields.src = .fields.ClientIP }
+if is_string(.fields.Workload) {
+  .fields.app = .fields.Workload
+  .fields.dest = .fields.Workload
+}
+rs = to_string(.fields.ResultStatus) ?? ""
+if rs != "" { .fields.result = rs }
+if is_string(.fields.ObjectId) && .fields.ObjectId != "" { .fields.object = .fields.ObjectId }
+if is_string(.fields.LogonError) && .fields.LogonError != "" { .fields.reason = .fields.LogonError }
+# The workloads' own properties worth a short name.
+if is_string(.fields.UserAgent) {
+  .fields.http_user_agent = .fields.UserAgent
+} else {
+  for_each(array(.fields.ExtendedProperties) ?? []) -> |_i, p| {
+    p = object(p) ?? {}
+    if p.Name == "UserAgent" && is_string(p.Value) { .fields.http_user_agent = p.Value }
+  }
+}
+if is_string(.fields.SourceFileName) { .fields.file_name = .fields.SourceFileName }
+if is_string(.fields.SiteUrl) { .fields.site = .fields.SiteUrl }
+if is_string(.fields.TargetUserOrGroupName) {
+  .fields.target_user = .fields.TargetUserOrGroupName
+} else {
+  for_each(array(.fields.Target) ?? []) -> |_i, t| {
+    t = object(t) ?? {}
+    if t.Type == 5 && is_string(t.ID) && !exists(.fields.target_user) { .fields.target_user = t.ID }
+  }
+}
+if is_string(.fields.Severity) {
+  sev = downcase(string!(.fields.Severity))
+  .fields.severity = if sev == "high" { "err" } else if sev == "medium" { "warning" } else if sev == "low" { "info" } else { sev }
+}
+# Sign-ins are Authentication; the rest is a change to something.
+lrs = downcase(rs)
+failed = lrs == "failed" || lrs == "false" || lrs == "partiallysucceeded"
+if op == "UserLoggedIn" || op == "UserLoginFailed" || rt == "9" || rt == "15" {
+  .fields.action = if op == "UserLoginFailed" || failed { "failure" } else { "success" }
+  if !exists(.fields.app) { .fields.app = "Microsoft 365" }
+  if !exists(.fields.dest) { .fields.dest = "Microsoft 365" }
+} else if op != "" {
+  lop = downcase(op)
+  .fields.action = if match(lop, r'^add (member|owner|eligible|app role|delegated|service principal credential)') {
+    # Granting a role or a permission changes the member, it creates nothing.
+    "modified"
+  } else if match(lop, r'^(add|new-|create|upload|enable-|set-?inboxrule)') || match(lop, r'^(fileuploaded|sharingset|sharinginvitationcreated|memberadded|teamcreated)') {
+    "created"
+  } else if match(lop, r'^(delete|remove|hard delete|disable-|filedeleted|filerecycled|memberremoved|sharingrevoked|teamdeleted)') {
+    "deleted"
+  } else if match(lop, r'^(fileaccessed|filedownloaded|filepreviewed|filesyncdownloaded|mailitemsaccessed|get-|search|view)') {
+    "read"
+  } else {
+    "modified"
+  }
+  if exists(.fields.record_type) { .fields.object_category = .fields.record_type }
+  if !exists(.fields.object) && exists(.fields.file_name) { .fields.object = .fields.file_name }
+  if !exists(.fields.object) && exists(.fields.target_user) { .fields.object = .fields.target_user }
+  .fields.status = if failed { "failure" } else { "success" }
+}

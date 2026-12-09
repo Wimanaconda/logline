@@ -1,0 +1,56 @@
+[
+  {
+    "fields": {
+      "app": "sshd",
+      "facility": "auth",
+      "input_id": "test",
+      "message": "Connection closed by 198.51.100.23 port 51722 [preauth]",
+      "pid": 2231,
+      "severity": "info"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "bastion"
+  },
+  {
+    "fields": {
+      "app": "shop",
+      "facility": "local4",
+      "input_id": "test",
+      "message": "order 4211 shipped",
+      "msgid": "ID47",
+      "pid": 4211,
+      "severity": "notice",
+      "structured_data": {
+        "exampleSDID@32473": {
+          "order": "4211"
+        }
+      }
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "app": "cron",
+      "facility": "user",
+      "input_id": "test",
+      "message": "(root) CMD (/usr/local/bin/rotate-logs)",
+      "pid": 811,
+      "severity": "info"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "app": "su",
+      "facility": "auth",
+      "input_id": "test",
+      "message": "'su root' failed for lonvick on /dev/pts/8",
+      "pid": 12345,
+      "severity": "crit"
+    },
+    "time": "YYYY-10-11T22:14:15Z",
+    "host": "mymachine"
+  }
+]

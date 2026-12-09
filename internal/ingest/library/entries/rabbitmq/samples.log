@@ -1,0 +1,11 @@
+2026-11-05 14:22:01.204000+00:00 [info] <0.229.0> Server startup complete; 4 plugins started.
+2026-11-05 14:22:01.204512+00:00 [info] <0.229.0>  * rabbitmq_management
+2026-11-05 14:22:09.880127+00:00 [info] <0.1042.0> accepting AMQP connection <0.1042.0> (10.0.4.17:51722 -> 10.0.9.3:5672)
+2026-11-05 14:22:09.902331+00:00 [info] <0.1042.0> connection <0.1042.0> (10.0.4.17:51722 -> 10.0.9.3:5672): user 'shop' authenticated and granted access to vhost '/'
+2026-11-05 14:22:12.301004+00:00 [error] <0.1050.0> Error on AMQP connection <0.1050.0> (10.0.4.18:51730 -> 10.0.9.3:5672, state: starting):
+PLAIN login refused: user 'report' - invalid credentials
+2026-11-05 14:22:30.006220+00:00 [warning] <0.1042.0> closing AMQP connection <0.1042.0> (10.0.4.17:51722 -> 10.0.9.3:5672, vhost: '/', user: 'shop'):
+client unexpectedly closed TCP connection
+2026-11-05 14:23:10.550 [warning] <0.345.0> memory resource limit alarm set on node rabbit@mq-01.
+2026-11-05 14:23:40.415819+01:00 [notice] <0.44.0> Application rabbitmq_management exited with reason: stopped
+2026-11-05 14:23:41.001000+00:00 [debug] <0.1042.0> Closing all channels from connection '10.0.4.17:51722 -> 10.0.9.3:5672' because it has been closed

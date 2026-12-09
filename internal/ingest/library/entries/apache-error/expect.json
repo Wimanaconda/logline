@@ -1,0 +1,49 @@
+[
+  {
+    "fields": {
+      "error_code": "AH00126",
+      "input_id": "test",
+      "level": "error",
+      "message": "Invalid URI in request GET /../../etc/passwd HTTP/1.1",
+      "module": "core",
+      "pid": 2231,
+      "severity": "err",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "tid": 140230592427584,
+      "timestamp": "Thu Nov 05 14:22:01.482913 2026"
+    },
+    "time": "2026-11-05T14:22:01.482913Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "error_code": "AH01909",
+      "input_id": "test",
+      "level": "warn",
+      "message": "shop.example.com:443:0 server certificate does NOT include an ID which matches the server name",
+      "module": "ssl",
+      "pid": 2231,
+      "severity": "warning",
+      "tid": 140230592427584,
+      "timestamp": "Thu Nov 05 14:22:09.004127 2026"
+    },
+    "time": "2026-11-05T14:22:09.004127Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "error_code": "AH00489",
+      "input_id": "test",
+      "level": "notice",
+      "message": "Apache/2.4.58 (Ubuntu) configured -- resuming normal operations",
+      "module": "mpm_event",
+      "pid": 2200,
+      "severity": "notice",
+      "tid": 140230601123456,
+      "timestamp": "Thu Nov 05 14:23:44.120006 2026"
+    },
+    "time": "2026-11-05T14:23:44.120006Z",
+    "host": "test-host"
+  }
+]

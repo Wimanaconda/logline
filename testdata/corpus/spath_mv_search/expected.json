@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "n",
+    "tags",
+    "event.tag"
+  ],
+  "rows": [
+    {
+      "event.tag": null,
+      "n": 3,
+      "tags": "a"
+    }
+  ]
+}

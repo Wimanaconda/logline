@@ -1,0 +1,43 @@
+-- query: index=os | head 10 | dedup action consecutive=true | table _time, action
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time action:string
+-- sql:
+SELECT * EXCEPT (`__dedup_pos2`, `__dedup_empty3`, `__dedup_key3`, `__dedup_start4`, `__dedup_run5`, `__dedup_rank6`)
+FROM (
+    SELECT t8.`_time` AS `_time`, if(t8.`fields`.`action` IS NULL, NULL, toString(t8.`fields`.`action`)) AS `action`, t8.`__dedup_pos2` AS `__dedup_pos2`, t8.`__dedup_empty3` AS `__dedup_empty3`, t8.`__dedup_key3` AS `__dedup_key3`, t8.`__dedup_start4` AS `__dedup_start4`, t8.`__dedup_run5` AS `__dedup_run5`, t8.`__dedup_rank6` AS `__dedup_rank6`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT *, row_number() OVER (PARTITION BY t6.`__dedup_empty3`, t6.`__dedup_run5` ORDER BY t6.`__dedup_pos2`) AS `__dedup_rank6`
+            FROM (
+                SELECT *, sum(t5.`__dedup_start4`) OVER (PARTITION BY t5.`__dedup_empty3` ORDER BY t5.`__dedup_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__dedup_run5`
+                FROM (
+                    SELECT *, toUInt8(lagInFrame(t4.`__dedup_key3`, 1, t4.`__dedup_key3`) OVER (PARTITION BY t4.`__dedup_empty3` ORDER BY t4.`__dedup_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) != t4.`__dedup_key3`) AS `__dedup_start4`
+                    FROM (
+                        SELECT *, toUInt8(not(t3.`fields`.`action` IS NOT NULL)) AS `__dedup_empty3`, tuple(toString(t3.`fields`.`action`)) AS `__dedup_key3`
+                        FROM (
+                            SELECT *, row_number() OVER (ORDER BY t2.`_time` DESC) AS `__dedup_pos2`
+                            FROM (
+                                SELECT *
+                                FROM (
+                                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                    FROM `logline`.`events`
+                                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                      AND (`index` = 'os')
+                                ) AS t1
+                                ORDER BY t1.`_time` DESC
+                                LIMIT 10
+                            ) AS t2
+                        ) AS t3
+                    ) AS t4
+                ) AS t5
+            ) AS t6
+        ) AS t7
+        WHERE t7.`__dedup_empty3` = 0 AND NOT (t7.`__dedup_empty3` = 0 AND t7.`__dedup_rank6` > 1)
+        ORDER BY t7.`_time` DESC, t7.`__dedup_pos2` ASC
+    ) AS t8
+) AS t9
+ORDER BY t9.`_time` DESC, t9.`__dedup_pos2` ASC
+LIMIT 1000

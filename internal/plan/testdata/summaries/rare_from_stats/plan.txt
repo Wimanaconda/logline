@@ -1,0 +1,27 @@
+-- query: index=web | rare status by sourcetype
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_status_sourcetype (span 1h)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T11:00:00Z
+--   from the events: 2026-11-05T11:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: sourcetype:string status:string count:number percent:number
+-- sql:
+SELECT `sourcetype`, `status`, countMerge(`__s1`) AS `count`, countMerge(`__s1`) * 100 / sum(countMerge(`__s1`)) OVER (PARTITION BY `sourcetype`) AS `percent`
+FROM (
+    SELECT `sm`.`sourcetype` AS `sourcetype`, `sm`.`status` AS `status`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_f6` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793876400000, 'UTC')
+    UNION ALL
+    SELECT t1.`sourcetype` AS `sourcetype`, toString(t1.`fields`.`status`) AS `status`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1793876400000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`sourcetype` IS NOT NULL AND t1.`fields`.`status` IS NOT NULL
+    GROUP BY `sourcetype`, `status`
+) AS t2
+GROUP BY `sourcetype`, `status`
+ORDER BY `sourcetype`, `count` ASC, `status`
+LIMIT 10 BY `sourcetype`

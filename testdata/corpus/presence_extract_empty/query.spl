@@ -1,0 +1,1 @@
+index=net fw_rule="" | table _time, host, fw_rule

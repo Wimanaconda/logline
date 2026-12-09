@@ -1,0 +1,50 @@
+{
+  "columns": [
+    "n",
+    "tags",
+    "event.tag",
+    "c",
+    "x",
+    "j"
+  ],
+  "rows": [
+    {
+      "c": 2,
+      "event.tag": null,
+      "j": "a+b",
+      "n": 1,
+      "tags": [
+        "a",
+        "b"
+      ],
+      "x": null
+    },
+    {
+      "c": null,
+      "event.tag": [
+        "a",
+        "c"
+      ],
+      "j": null,
+      "n": 2,
+      "tags": null,
+      "x": 2
+    },
+    {
+      "c": 1,
+      "event.tag": null,
+      "j": "a",
+      "n": 3,
+      "tags": "a",
+      "x": null
+    },
+    {
+      "c": null,
+      "event.tag": null,
+      "j": null,
+      "n": 4,
+      "tags": null,
+      "x": null
+    }
+  ]
+}

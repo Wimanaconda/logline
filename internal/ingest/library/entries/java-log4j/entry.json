@@ -1,0 +1,39 @@
+{
+  "name": "java:log4j",
+  "version": 1,
+  "title": "Java application log (Log4j 2 and Logback pattern layout)",
+  "category": "application",
+  "description": "a Java application's log in the pattern layout most Log4j 2 and Logback configurations use: '2026-11-05 14:22:01,204 ERROR [thread] logger - message', that is %d %-5level [%thread] %logger - %msg, with the stack trace of a logged exception on the lines below. The multiline pattern keeps the trace with the line that logged it, and the trace's first line gives exception and exception_message. severity is the level as one of the syslog words: TRACE and DEBUG debug, INFO info, WARN warning, ERROR err, FATAL crit. The time has milliseconds after a comma (Log4j's default) or a dot (Logback's); it is the JVM's local time with no zone, read as UTC; set timezone in the timestamp spec for a server in another zone (the dot form is read as UTC either way)",
+  "docs": [
+    "https://logging.apache.org/log4j/2.x/manual/pattern-layout.html",
+    "https://logback.qos.ch/manual/layouts.html",
+    "https://logging.apache.org/log4j/2.x/manual/customloglevels.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}[,.]\\d{3}) +(?P<level>[A-Z]+) +\\[(?P<thread>[^\\]]*)\\] +(?P<logger>\\S+) - (?P<message>[^\\n]*)(?:\\n(?P<stack_trace>[\\s\\S]*))?$",
+  "extract": [
+    "\\n[\\t ]?(?P<exception>[A-Za-z_$][\\w$.]*(?:Exception|Error|Throwable))(?:: (?P<exception_message>[^\\n]*))?"
+  ],
+  "multiline": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}[,.]\\d{3} ",
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%Y-%m-%d %H:%M:%S,%3f"
+  },
+  "fields": [
+    "timestamp",
+    "level",
+    "severity",
+    "thread",
+    "logger",
+    "message",
+    "stack_trace",
+    "exception",
+    "exception_message"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

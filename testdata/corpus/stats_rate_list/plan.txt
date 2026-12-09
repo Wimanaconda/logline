@@ -1,0 +1,22 @@
+-- query: index=web | stats rate(bytes) AS bps, count, list(uri) AS uris by host | eval listed=mvcount(uris) | fields host, bps, count, listed
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string bps:number count:number listed:number
+-- sql:
+SELECT t3.`host` AS `host`, t3.`bps` AS `bps`, t3.`count` AS `count`, t3.`listed` AS `listed`
+FROM (
+    SELECT *, length(t2.`uris`) AS `listed`
+    FROM (
+        SELECT t1.`host` AS `host`, (argMaxIf(toFloat64OrNull(toString(t1.`fields`.`bytes`)), t1.`_time`, toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) - argMinIf(toFloat64OrNull(toString(t1.`fields`.`bytes`)), t1.`_time`, toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL)) / nullIf(maxIf((toFloat64(toUnixTimestamp64Milli(t1.`_time`)) / 1000), toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) - minIf((toFloat64(toUnixTimestamp64Milli(t1.`_time`)) / 1000), toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL), 0) AS `bps`, count() AS `count`, groupArray(100)(toString(t1.`fields`.`uri`)) AS `uris`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+        WHERE t1.`host` IS NOT NULL
+        GROUP BY `host`
+        ORDER BY `host`
+    ) AS t2
+) AS t3

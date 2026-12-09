@@ -1,0 +1,76 @@
+{
+  "name": "cloudflare:http",
+  "version": 1,
+  "title": "Cloudflare Logpush HTTP requests",
+  "category": "web",
+  "description": "the HTTP requests dataset Cloudflare Logpush delivers as JSON, one record per line, with the field names Cloudflare documents (ClientIP, ClientRequestHost, ClientRequestMethod, ClientRequestURI, EdgeResponseStatus, EdgeStartTimestamp, SecurityAction, RayID and so on); the record is kept whole and read into the Web fields: src and src_port from the client, dest and site from the requested host, dest_ip from the origin when one was contacted, http_method, uri_path (ClientRequestPath, else the URI before its query) and uri_query, url, status from the edge's response, origin_status and cache_status, bytes_in and bytes_out and their sum, http_user_agent, http_referrer, http_content_type, http_version from the request protocol, duration as the edge's milliseconds from start to end, response_time as the origin's; SecurityAction is kept in vendor_action and normalized to action blocked (block, drop, connection close), challenged (any challenge not yet solved) or allowed, with SecurityRuleID and its description as signature_id and signature; RayID, the colo, the client's country, ASN and device type, the TLS protocol and the bot score are given short names. The event time is EdgeStartTimestamp, whichever of the three output forms the job uses: unixnano, unix seconds or an RFC 3339 string. The zone's name is the host",
+  "docs": [
+    "https://developers.cloudflare.com/logs/reference/log-fields/zone/http_requests/",
+    "https://developers.cloudflare.com/logs/reference/log-output-options/",
+    "https://developers.cloudflare.com/logs/logpush/"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "ClientIP",
+    "ClientRequestHost",
+    "ClientRequestMethod",
+    "ClientRequestURI",
+    "ClientRequestProtocol",
+    "ClientRequestUserAgent",
+    "EdgeStartTimestamp",
+    "EdgeEndTimestamp",
+    "EdgeResponseStatus",
+    "EdgeResponseBytes",
+    "CacheCacheStatus",
+    "OriginIP",
+    "OriginResponseStatus",
+    "RayID",
+    "SecurityAction",
+    "SecurityRuleID",
+    "ZoneName",
+    "src",
+    "src_port",
+    "dest",
+    "dest_ip",
+    "site",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "status",
+    "origin_status",
+    "cache_status",
+    "bytes_in",
+    "bytes_out",
+    "bytes",
+    "http_user_agent",
+    "http_referrer",
+    "http_content_type",
+    "http_version",
+    "duration",
+    "response_time",
+    "action",
+    "vendor_action",
+    "signature_id",
+    "signature",
+    "ray_id",
+    "colo",
+    "src_country",
+    "src_asn",
+    "device_type",
+    "ssl_protocol",
+    "bot_score",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

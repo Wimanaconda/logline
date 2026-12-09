@@ -1,0 +1,29 @@
+-- query: index=app | eval big=case(duration_ms>1900, 0, duration_ms>200, 1) | head (big=1) null=true | table _time, duration_ms, big
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time duration_ms:string big:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t4.`_time` AS `_time`, if(t4.`fields`.`duration_ms` IS NULL, NULL, toString(t4.`fields`.`duration_ms`)) AS `duration_ms`, t4.`big` AS `big`
+    FROM (
+        SELECT * EXCEPT (`__head_stop`, `__head_stops`, `__head_pos`)
+        FROM (
+            SELECT *, toUInt8(not(ifNull((t2.`big` = 1), 1))) AS `__head_stop`, sum(toUInt8(not(ifNull((t2.`big` = 1), 1)))) OVER (ORDER BY t2.`_time` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__head_stops`, row_number() OVER (ORDER BY t2.`_time` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__head_pos`
+            FROM (
+                SELECT *, multiIf((toFloat64OrNull(toString(t1.`fields`.`duration_ms`)) > 1900), 0, (toFloat64OrNull(toString(t1.`fields`.`duration_ms`)) > 200), 1, NULL) AS `big`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'app')
+                ) AS t1
+            ) AS t2
+        ) AS t3
+        WHERE t3.`__head_stops` = 0
+        ORDER BY t3.`__head_pos` ASC
+    ) AS t4
+) AS t5
+ORDER BY t5.`_time` DESC
+LIMIT 1000

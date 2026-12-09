@@ -1,0 +1,1 @@
+index=web | stats count AS hits, dc(clientip) AS users by status | sort -hits

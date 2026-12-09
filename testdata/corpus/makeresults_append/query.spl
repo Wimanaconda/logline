@@ -1,0 +1,1 @@
+index=os | stats count by action | append [| makeresults | eval action="none", count=0 | fields action, count]

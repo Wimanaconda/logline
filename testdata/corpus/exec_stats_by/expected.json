@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "band",
+    "total",
+    "hosts"
+  ],
+  "rows": [
+    {
+      "band": "high",
+      "hosts": [
+        "web-01",
+        "web-02"
+      ],
+      "total": 458
+    },
+    {
+      "band": "low",
+      "hosts": [
+        "web-03"
+      ],
+      "total": 201
+    }
+  ]
+}

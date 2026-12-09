@@ -1,0 +1,1 @@
+owner=* | stats count by index, sourcetype, owner, tier | sort index, owner, tier

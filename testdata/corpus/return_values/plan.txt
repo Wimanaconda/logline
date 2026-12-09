@@ -1,0 +1,15 @@
+-- query: | inputlookup hosts | sort host | return 3 $host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT *
+FROM (
+    SELECT `host`, `team`, `tier`
+    FROM `logline`.`lookup_hosts`
+    ORDER BY `__row`
+) AS t1
+ORDER BY toFloat64OrNull(t1.`host`) ASC NULLS LAST, t1.`host` ASC
+LIMIT 10000
+-- residual:
+  return 3 $host

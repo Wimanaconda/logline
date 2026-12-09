@@ -1,0 +1,69 @@
+# ts is epoch seconds as a float, or an ISO 8601 string when Zeek is told
+# to write one.
+ts = .fields.ts
+if is_float(ts) || is_integer(ts) {
+  ._time = from_unix_timestamp!(to_int!(round(to_float!(ts) * 1000000.0)), unit: "microseconds")
+} else if is_string(ts) {
+  t, err = parse_timestamp(string!(ts), "%+")
+  if err == null { ._time = t }
+}
+.fields.vendor_product = "Zeek"
+.fields.dvc = .host
+# The four-tuple, under the CIM names rather than Zeek's dotted ones.
+if exists(.fields."id.orig_h") { .fields.src = del(.fields."id.orig_h") }
+if exists(.fields."id.orig_p") { .fields.src_port = del(.fields."id.orig_p") }
+if exists(.fields."id.resp_h") { .fields.dest = del(.fields."id.resp_h") }
+if exists(.fields."id.resp_p") { .fields.dest_port = del(.fields."id.resp_p") }
+# Which log the record is from: said by _path, or told by its fields.
+log = del(.fields._path)
+if !is_string(log) {
+  log = if exists(.fields.conn_state) {
+    "conn"
+  } else if exists(.fields.qtype_name) || exists(.fields.trans_id) {
+    "dns"
+  } else if exists(.fields.method) || exists(.fields.status_code) {
+    "http"
+  } else if exists(.fields.server_name) || exists(.fields.cipher) {
+    "ssl"
+  } else if exists(.fields.note) {
+    "notice"
+  } else if exists(.fields.name) && exists(.fields.addl) {
+    "weird"
+  } else {
+    null
+  }
+}
+if log != null { .fields.zeek_log = log }
+# conn, for the Network Traffic model.
+if exists(.fields.proto) { .fields.transport = .fields.proto }
+if exists(.fields.service) { .fields.app = .fields.service }
+if exists(.fields.conn_state) { .fields.action = "allowed" }
+if exists(.fields.orig_bytes) || exists(.fields.resp_bytes) {
+  .fields.bytes_in = .fields.orig_bytes
+  .fields.bytes_out = .fields.resp_bytes
+  .fields.bytes = (to_int(.fields.orig_bytes) ?? 0) + (to_int(.fields.resp_bytes) ?? 0)
+}
+if exists(.fields.orig_pkts) || exists(.fields.resp_pkts) {
+  .fields.packets_in = .fields.orig_pkts
+  .fields.packets_out = .fields.resp_pkts
+  .fields.packets = (to_int(.fields.orig_pkts) ?? 0) + (to_int(.fields.resp_pkts) ?? 0)
+}
+# dns.
+if exists(.fields.qtype_name) { .fields.query_type = .fields.qtype_name }
+if exists(.fields.rcode_name) { .fields.reply_code = .fields.rcode_name }
+if exists(.fields.answers) { .fields.answer = .fields.answers }
+# http, for the Web model.
+if exists(.fields.method) { .fields.http_method = .fields.method }
+if exists(.fields.status_code) { .fields.status = .fields.status_code }
+if exists(.fields.user_agent) { .fields.http_user_agent = .fields.user_agent }
+if exists(.fields.referrer) { .fields.http_referrer = .fields.referrer }
+if log == "http" && exists(.fields.host) { .fields.site = .fields.host }
+if is_string(.fields.uri) {
+  .fields.url = .fields.uri
+  u, err = parse_regex(string!(.fields.uri), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+}
+if exists(.fields.note) { .fields.signature = .fields.note }

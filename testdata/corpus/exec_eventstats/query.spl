@@ -1,0 +1,1 @@
+index=web | chart count over host by status | eventstats sum(200) AS total, avg(404) AS nf | eval share=round(100*'200'/total,1) | table host, 200, total, nf, share

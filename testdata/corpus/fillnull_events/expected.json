@@ -1,0 +1,92 @@
+{
+  "columns": [
+    "_time",
+    "index",
+    "host",
+    "status",
+    "user",
+    "level"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:56:24.354Z",
+      "host": "web-02",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:52:39.032Z",
+      "host": "web-01",
+      "index": "os",
+      "level": "-",
+      "status": "-",
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-03T23:51:55.159Z",
+      "host": "web-03",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:51:32.368Z",
+      "host": "web-02",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:49:13.979Z",
+      "host": "web-02",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:47:47.115Z",
+      "host": "web-02",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:42:06.224Z",
+      "host": "web-03",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:37:12.346Z",
+      "host": "web-02",
+      "index": "os",
+      "level": "-",
+      "status": "-",
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-03T23:36:04.159Z",
+      "host": "web-01",
+      "index": "web",
+      "level": "-",
+      "status": 200,
+      "user": "-"
+    },
+    {
+      "_time": "2026-11-03T23:33:32.888Z",
+      "host": "web-01",
+      "index": "app",
+      "level": "info",
+      "status": "-",
+      "user": "-"
+    }
+  ]
+}

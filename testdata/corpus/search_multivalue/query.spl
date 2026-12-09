@@ -1,0 +1,1 @@
+| inputlookup hosts | stats values(host) AS hosts, values(tier) AS tiers by team | search (hosts=web-0* tiers!=canary) OR team=data

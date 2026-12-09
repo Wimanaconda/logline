@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "unusual",
+    "direction",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 10,
+      "direction": "",
+      "unusual": 0
+    },
+    {
+      "count": 23,
+      "direction": "drop",
+      "unusual": 0
+    },
+    {
+      "count": 22,
+      "direction": "spike",
+      "unusual": 0
+    },
+    {
+      "count": 5,
+      "direction": "drop",
+      "unusual": 1
+    }
+  ]
+}

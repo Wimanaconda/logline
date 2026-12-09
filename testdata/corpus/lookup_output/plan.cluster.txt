@@ -1,0 +1,31 @@
+-- query: index=web | lookup hosts host OUTPUT team, tier | stats count by team, tier
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: team:string tier:string count:number
+-- sql:
+SELECT `team`, `tier`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t2.`team` AS `team`, t2.`tier` AS `tier`, countState() AS `__s1`
+    FROM (
+        SELECT * EXCEPT (`__m`, `__lk0`, `__o0`, `__o1`), if(`__m` = 1, `__o0`, NULL) AS `team`, if(`__m` = 1, `__o1`, NULL) AS `tier`
+        FROM (
+            SELECT *, coalesce(t1.`host`, '') AS `__lk0`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+        ) AS j1
+        LEFT ANY JOIN (
+            SELECT `host` AS `__lk0`, 1 AS `__m`, `team` AS `__o0`, `tier` AS `__o1`
+            FROM `logline`.`lookup_hosts`
+        ) AS l1 USING (`__lk0`)
+    ) AS t2
+    WHERE t2.`team` IS NOT NULL AND t2.`tier` IS NOT NULL
+    GROUP BY `team`, `tier`
+)) AS t3
+GROUP BY `team`, `tier`
+ORDER BY `team`, `tier`

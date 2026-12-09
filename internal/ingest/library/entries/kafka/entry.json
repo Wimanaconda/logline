@@ -1,0 +1,49 @@
+{
+  "name": "kafka",
+  "version": 1,
+  "title": "Apache Kafka broker log (server.log)",
+  "category": "messaging",
+  "description": "a Kafka broker's server.log (and the controller, state change and request logs, which share the layout) as the log4j configuration Kafka ships writes it, '[%d] %p %m (%c)%n': '[2026-11-05 14:22:01,204] INFO [KafkaServer id=1] started (kafka.server.KafkaServer)', with the stack trace of a logged exception on the lines below. The multiline pattern keeps the trace with its line and the trace's first line gives exception and exception_message. The message's leading bracket names the component (KafkaServer, Controller, Partition, ReplicaManager), with broker_id from its id= or broker= and topic and partition from a Partition's name. severity is the level as one of the syslog words: TRACE and DEBUG debug, INFO info, WARN warning, ERROR err, FATAL crit. The time has a comma before the milliseconds and is the JVM's local time with no zone, read as UTC; set timezone in the timestamp spec for a broker in another zone",
+  "docs": [
+    "https://github.com/apache/kafka/blob/3.9/config/log4j.properties",
+    "https://github.com/apache/kafka/blob/4.0/config/log4j2.yaml",
+    "https://logging.apache.org/log4j/2.x/manual/pattern-layout.html"
+  ],
+  "decoder": "regex",
+  "regex": "^\\[(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3})\\] (?P<level>[A-Z]+) (?P<message>[^\\n]*?)(?: \\((?P<logger>[\\w.$]+)\\))?(?:\\n(?P<stack_trace>[\\s\\S]*))?$",
+  "extract": [
+    "\\n[\\t ]?(?P<exception>[A-Za-z_$][\\w$.]*(?:Exception|Error|Throwable))(?:: (?P<exception_message>[^\\n]*))?",
+    "^\\[[^\\]]+\\] [A-Z]+ \\[(?P<component>[A-Za-z]+)",
+    "\\b(?:id|broker)=(?P<broker_id>\\d+)",
+    "\\[Partition (?P<topic>\\S+)-(?P<partition>\\d+) "
+  ],
+  "numeric": [
+    "broker_id",
+    "partition"
+  ],
+  "multiline": "^\\[\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3}\\] ",
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%Y-%m-%d %H:%M:%S,%3f"
+  },
+  "fields": [
+    "timestamp",
+    "level",
+    "severity",
+    "message",
+    "logger",
+    "component",
+    "broker_id",
+    "topic",
+    "partition",
+    "stack_trace",
+    "exception",
+    "exception_message"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

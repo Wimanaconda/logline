@@ -1,0 +1,23 @@
+-- query: index=web | top limit=3 useother=true uri
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: uri:string count:number percent:number
+-- sql:
+SELECT * EXCEPT (`__top_rank`)
+FROM (
+    SELECT if(t2.`__top_rank` <= 3, t2.`uri`, 'OTHER') AS `uri`, sum(t2.`count`) AS `count`, sum(t2.`percent`) AS `percent`, min(t2.`__top_rank`) AS `__top_rank`
+    FROM (
+        SELECT toString(t1.`fields`.`uri`) AS `uri`, count() AS `count`, count() * 100 / sum(count()) OVER () AS `percent`, row_number() OVER (ORDER BY count() DESC, `uri`) AS `__top_rank`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+        WHERE t1.`fields`.`uri` IS NOT NULL
+        GROUP BY `uri`
+    ) AS t2
+    GROUP BY `uri`
+) AS t3
+ORDER BY t3.`__top_rank`

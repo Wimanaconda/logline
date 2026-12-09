@@ -1,0 +1,700 @@
+[
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "success",
+      "actor": {
+        "context": "dash",
+        "email": "alice@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec001",
+        "ip_address": "203.0.113.40",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "app": "Cloudflare",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c001",
+      "http_method": "POST",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c001",
+      "input_id": "test",
+      "message": "Login",
+      "object": "4bb334f7c94c4a29a045f03944f072e5",
+      "object_category": "account",
+      "product": "account",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c01",
+        "method": "POST",
+        "status_code": 200,
+        "uri": "/login",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c01",
+      "resource": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "product": "account",
+        "request": {},
+        "response": {},
+        "scope": "accounts",
+        "type": "account"
+      },
+      "result": "success",
+      "scope": "accounts",
+      "signature": "Login",
+      "src": "203.0.113.40",
+      "status_code": 200,
+      "uri_path": "/login",
+      "user": "alice@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec001",
+      "user_type": "user",
+      "vendor_action": "login",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "created",
+      "actor": {
+        "context": "dash",
+        "email": "alice@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec001",
+        "ip_address": "203.0.113.40",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c002",
+      "http_method": "POST",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c002",
+      "input_id": "test",
+      "message": "Add Member",
+      "object": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "object_category": "member",
+      "product": "members",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c02",
+        "method": "POST",
+        "status_code": 200,
+        "uri": "/accounts/4bb334f7c94c4a29a045f03944f072e5/members",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c02",
+      "resource": {
+        "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "product": "members",
+        "request": {
+          "email": "dave@example.com",
+          "roles": [
+            "Administrator Read Only"
+          ]
+        },
+        "response": {},
+        "scope": "accounts",
+        "type": "member"
+      },
+      "result": "success",
+      "scope": "accounts",
+      "signature": "Add Member",
+      "src": "203.0.113.40",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/accounts/4bb334f7c94c4a29a045f03944f072e5/members",
+      "user": "alice@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec001",
+      "user_type": "user",
+      "vendor_action": "create",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:23:07Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "created",
+      "actor": {
+        "context": "api_token",
+        "email": "bob@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec002",
+        "ip_address": "203.0.113.41",
+        "token_id": "5d2e0b4ebc1e1b9d3f3a6a7c8e9f0a1b",
+        "token_name": "terraform-ci",
+        "type": "user"
+      },
+      "actor_context": "api_token",
+      "dest": "example.com",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c003",
+      "http_method": "POST",
+      "http_user_agent": "terraform-provider-cloudflare/4.40.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c003",
+      "input_id": "test",
+      "message": "Create DNS record",
+      "object": "372e67954025e0ba6aaa6d586b9e0b59",
+      "object_category": "dns_record",
+      "product": "dns",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c03",
+        "method": "POST",
+        "status_code": 200,
+        "uri": "/zones/023e105f4ecef8ad9ca31a8372d0c353/dns_records",
+        "user_agent": "terraform-provider-cloudflare/4.40.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c03",
+      "resource": {
+        "id": "372e67954025e0ba6aaa6d586b9e0b59",
+        "product": "dns",
+        "request": {
+          "content": "198.51.100.10",
+          "name": "api.example.com",
+          "proxied": true,
+          "type": "A"
+        },
+        "response": {},
+        "scope": "zones",
+        "type": "dns_record"
+      },
+      "result": "success",
+      "scope": "zones",
+      "signature": "Create DNS record",
+      "src": "203.0.113.41",
+      "status": "success",
+      "status_code": 200,
+      "token_id": "5d2e0b4ebc1e1b9d3f3a6a7c8e9f0a1b",
+      "token_name": "terraform-ci",
+      "uri_path": "/zones/023e105f4ecef8ad9ca31a8372d0c353/dns_records",
+      "user": "bob@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec002",
+      "user_type": "user",
+      "vendor_action": "create",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "023e105f4ecef8ad9ca31a8372d0c353",
+        "name": "example.com"
+      },
+      "zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+      "zone_name": "example.com"
+    },
+    "time": "2026-11-05T14:24:12Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "modified",
+      "actor": {
+        "context": "dash",
+        "email": "alice@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec001",
+        "ip_address": "203.0.113.40",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "example.com",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c004",
+      "http_method": "PATCH",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c004",
+      "input_id": "test",
+      "message": "Update ruleset rule",
+      "object": "3a03d665bac047339bb530ecb439a90d",
+      "object_category": "ruleset_rule",
+      "product": "rulesets",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c04",
+        "method": "PATCH",
+        "status_code": 200,
+        "uri": "/zones/023e105f4ecef8ad9ca31a8372d0c353/rulesets/2f2feab2026849078ba485f918791bdc/rules/3a03d665bac047339bb530ecb439a90d",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c04",
+      "resource": {
+        "id": "3a03d665bac047339bb530ecb439a90d",
+        "product": "rulesets",
+        "request": {
+          "action": "block",
+          "description": "Block Tor exits",
+          "expression": "(ip.geoip.country eq \"T1\")"
+        },
+        "response": {},
+        "scope": "zones",
+        "type": "ruleset_rule"
+      },
+      "result": "success",
+      "scope": "zones",
+      "signature": "Update ruleset rule",
+      "src": "203.0.113.40",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/zones/023e105f4ecef8ad9ca31a8372d0c353/rulesets/2f2feab2026849078ba485f918791bdc/rules/3a03d665bac047339bb530ecb439a90d",
+      "user": "alice@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec001",
+      "user_type": "user",
+      "vendor_action": "update",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "023e105f4ecef8ad9ca31a8372d0c353",
+        "name": "example.com"
+      },
+      "zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+      "zone_name": "example.com"
+    },
+    "time": "2026-11-05T14:25:30Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "created",
+      "actor": {
+        "context": "dash",
+        "email": "bob@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec002",
+        "ip_address": "203.0.113.41",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c005",
+      "http_method": "POST",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c005",
+      "input_id": "test",
+      "message": "Create API token",
+      "object": "8f1d2c3b4a5968778695a4b3c2d1e0f0",
+      "object_category": "api_token",
+      "product": "api_tokens",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c05",
+        "method": "POST",
+        "status_code": 200,
+        "uri": "/user/tokens",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c05",
+      "resource": {
+        "id": "8f1d2c3b4a5968778695a4b3c2d1e0f0",
+        "product": "api_tokens",
+        "request": {
+          "name": "deploy-bot",
+          "policies": [
+            {
+              "effect": "allow",
+              "permission_groups": [
+                "Zone Read",
+                "DNS Write"
+              ]
+            }
+          ]
+        },
+        "response": {},
+        "scope": "user",
+        "type": "api_token"
+      },
+      "result": "success",
+      "scope": "user",
+      "signature": "Create API token",
+      "src": "203.0.113.41",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/user/tokens",
+      "user": "bob@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec002",
+      "user_type": "user",
+      "vendor_action": "create",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "modified",
+      "actor": {
+        "context": "dash",
+        "email": "carol@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec003",
+        "ip_address": "198.51.100.23",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "example.com",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c006",
+      "http_method": "PATCH",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "id": "023e105f4ecef8ad9ca31a8372d0c006",
+      "input_id": "test",
+      "message": "Update zone setting",
+      "object": "ssl",
+      "object_category": "zone_setting",
+      "product": "zone_settings",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c06",
+        "method": "PATCH",
+        "status_code": 200,
+        "uri": "/zones/023e105f4ecef8ad9ca31a8372d0c353/settings/ssl",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+      },
+      "ray_id": "8e9b1c60ef9e1c06",
+      "resource": {
+        "id": "ssl",
+        "product": "zone_settings",
+        "request": {
+          "value": "strict"
+        },
+        "response": {
+          "previous": "full",
+          "value": "strict"
+        },
+        "scope": "zones",
+        "type": "zone_setting"
+      },
+      "result": "success",
+      "scope": "zones",
+      "signature": "Update zone setting",
+      "src": "198.51.100.23",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/zones/023e105f4ecef8ad9ca31a8372d0c353/settings/ssl",
+      "user": "carol@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec003",
+      "user_type": "user",
+      "vendor_action": "update",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "023e105f4ecef8ad9ca31a8372d0c353",
+        "name": "example.com"
+      },
+      "zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+      "zone_name": "example.com"
+    },
+    "time": "2026-11-05T14:27:45Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "deleted",
+      "actor": {
+        "context": "dash",
+        "email": "alice@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec001",
+        "ip_address": "203.0.113.40",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c007",
+      "http_method": "DELETE",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c007",
+      "input_id": "test",
+      "message": "Delete Member",
+      "object": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "object_category": "member",
+      "product": "members",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c07",
+        "method": "DELETE",
+        "status_code": 200,
+        "uri": "/accounts/4bb334f7c94c4a29a045f03944f072e5/members/0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c07",
+      "resource": {
+        "id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "product": "members",
+        "request": {},
+        "response": {},
+        "scope": "accounts",
+        "type": "member"
+      },
+      "result": "success",
+      "scope": "accounts",
+      "signature": "Delete Member",
+      "src": "203.0.113.40",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/accounts/4bb334f7c94c4a29a045f03944f072e5/members/0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "user": "alice@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec001",
+      "user_type": "user",
+      "vendor_action": "delete",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:28:10Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "read",
+      "actor": {
+        "context": "dash",
+        "email": "bob@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec002",
+        "ip_address": "203.0.113.41",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c008",
+      "http_method": "GET",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c008",
+      "input_id": "test",
+      "message": "View API token",
+      "object": "8f1d2c3b4a5968778695a4b3c2d1e0f0",
+      "object_category": "api_token",
+      "product": "api_tokens",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c08",
+        "method": "GET",
+        "status_code": 200,
+        "uri": "/user/tokens/8f1d2c3b4a5968778695a4b3c2d1e0f0",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c08",
+      "resource": {
+        "id": "8f1d2c3b4a5968778695a4b3c2d1e0f0",
+        "product": "api_tokens",
+        "request": {},
+        "response": {},
+        "scope": "user",
+        "type": "api_token"
+      },
+      "result": "success",
+      "scope": "user",
+      "signature": "View API token",
+      "src": "203.0.113.41",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/user/tokens/8f1d2c3b4a5968778695a4b3c2d1e0f0",
+      "user": "bob@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec002",
+      "user_type": "user",
+      "vendor_action": "view",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "modified",
+      "actor": {
+        "context": "api_token",
+        "email": "",
+        "id": "f6b5de0326bb5182b8a4840ee01ec004",
+        "ip_address": "198.51.100.77",
+        "token_id": "9e8d7c6b5a4938271605f4e3d2c1b0a9",
+        "token_name": "legacy-deploy",
+        "type": "user"
+      },
+      "actor_context": "api_token",
+      "dest": "Example Account",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c009",
+      "http_method": "PUT",
+      "http_user_agent": "wrangler/3.80.0",
+      "id": "023e105f4ecef8ad9ca31a8372d0c009",
+      "input_id": "test",
+      "message": "Update Worker script",
+      "object": "edge-router",
+      "object_category": "script",
+      "product": "workers",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c09",
+        "method": "PUT",
+        "status_code": 403,
+        "uri": "/accounts/4bb334f7c94c4a29a045f03944f072e5/workers/scripts/edge-router",
+        "user_agent": "wrangler/3.80.0"
+      },
+      "ray_id": "8e9b1c60ef9e1c09",
+      "resource": {
+        "id": "edge-router",
+        "product": "workers",
+        "request": {},
+        "response": {
+          "errors": [
+            {
+              "code": 10000,
+              "message": "Authentication error"
+            }
+          ]
+        },
+        "scope": "accounts",
+        "type": "script"
+      },
+      "result": "failure",
+      "scope": "accounts",
+      "signature": "Update Worker script",
+      "src": "198.51.100.77",
+      "status": "failure",
+      "status_code": 403,
+      "token_id": "9e8d7c6b5a4938271605f4e3d2c1b0a9",
+      "token_name": "legacy-deploy",
+      "uri_path": "/accounts/4bb334f7c94c4a29a045f03944f072e5/workers/scripts/edge-router",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec004",
+      "user_type": "user",
+      "vendor_action": "update",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "",
+        "name": ""
+      }
+    },
+    "time": "2026-11-05T14:30:22Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "account": {
+        "id": "4bb334f7c94c4a29a045f03944f072e5",
+        "name": "Example Account"
+      },
+      "account_id": "4bb334f7c94c4a29a045f03944f072e5",
+      "account_name": "Example Account",
+      "action": "deleted",
+      "actor": {
+        "context": "dash",
+        "email": "carol@example.com",
+        "id": "f6b5de0326bb5182b8a4840ee01ec003",
+        "ip_address": "198.51.100.23",
+        "token_id": "",
+        "token_name": "",
+        "type": "user"
+      },
+      "actor_context": "dash",
+      "dest": "example.com",
+      "event_id": "023e105f4ecef8ad9ca31a8372d0c010",
+      "http_method": "DELETE",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "id": "023e105f4ecef8ad9ca31a8372d0c010",
+      "input_id": "test",
+      "message": "Delete DNS record",
+      "object": "7d3c2b1a0f9e8d7c6b5a4938271605f4",
+      "object_category": "dns_record",
+      "product": "dns",
+      "raw": {
+        "cf_ray_id": "8e9b1c60ef9e1c10",
+        "method": "DELETE",
+        "status_code": 200,
+        "uri": "/zones/023e105f4ecef8ad9ca31a8372d0c353/dns_records/7d3c2b1a0f9e8d7c6b5a4938271605f4",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+      },
+      "ray_id": "8e9b1c60ef9e1c10",
+      "resource": {
+        "id": "7d3c2b1a0f9e8d7c6b5a4938271605f4",
+        "product": "dns",
+        "request": {},
+        "response": {},
+        "scope": "zones",
+        "type": "dns_record"
+      },
+      "result": "success",
+      "scope": "zones",
+      "signature": "Delete DNS record",
+      "src": "198.51.100.23",
+      "status": "success",
+      "status_code": 200,
+      "uri_path": "/zones/023e105f4ecef8ad9ca31a8372d0c353/dns_records/7d3c2b1a0f9e8d7c6b5a4938271605f4",
+      "user": "carol@example.com",
+      "user_id": "f6b5de0326bb5182b8a4840ee01ec003",
+      "user_type": "user",
+      "vendor_action": "delete",
+      "vendor_product": "Cloudflare",
+      "zone": {
+        "id": "023e105f4ecef8ad9ca31a8372d0c353",
+        "name": "example.com"
+      },
+      "zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+      "zone_name": "example.com"
+    },
+    "time": "2026-11-05T14:31:05Z",
+    "host": "test-host"
+  }
+]

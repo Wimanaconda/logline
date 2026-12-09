@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "inside",
+    "host_inside",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 643,
+      "host_inside": "no",
+      "inside": "other"
+    },
+    {
+      "count": 260,
+      "host_inside": "no",
+      "inside": "private"
+    }
+  ]
+}

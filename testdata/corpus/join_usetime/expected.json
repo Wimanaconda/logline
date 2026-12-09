@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "user",
+    "failures"
+  ],
+  "rows": [
+    {
+      "failures": 34,
+      "user": "alice"
+    },
+    {
+      "failures": null,
+      "user": "bob"
+    },
+    {
+      "failures": null,
+      "user": "carol"
+    }
+  ]
+}

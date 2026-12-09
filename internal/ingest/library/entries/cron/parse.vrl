@@ -1,0 +1,31 @@
+# What the parenthesized detail is depends on the action: the command
+# of a job, the crontab (a user or a file) of a change, a note otherwise.
+# A crontab change takes the Change model's words: updated, deleted, read.
+act = .fields.cron_action
+if act == "CMD" || act == "CMDOUT" {
+  .fields.command = del(.fields.detail)
+  .fields.action = "started"
+} else if act == "RELOAD" || act == "REPLACE" || act == "BEGIN EDIT" || act == "END EDIT" {
+  .fields.object = del(.fields.detail)
+  .fields.action = "updated"
+} else if act == "DELETE" {
+  .fields.object = del(.fields.detail)
+  .fields.action = "deleted"
+} else if act == "LIST" {
+  .fields.object = del(.fields.detail)
+  .fields.action = "read"
+} else if act == "FAILED" {
+  .fields.action = "failure"
+}
+# The daemon's own notes are logged as "(CRON) INFO (...)": no user there.
+if .fields.user == "CRON" || .fields.user == "*system*" {
+  del(.fields.user)
+}
+if .fields.session_action == "opened" { .fields.action = "success" }
+if .fields.session_action == "closed" { .fields.action = "success" }
+if .fields.job_action == "terminated" {
+  .fields.action = if .fields.exit_status == null || .fields.exit_status == 0 { "success" } else { "failure" }
+}
+if .fields.job_action == "started" { .fields.action = "started" }
+.fields.dest = .host
+.fields.vendor_product = "cron"

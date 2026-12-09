@@ -1,0 +1,66 @@
+# pino numbers its levels (10 trace to 60 fatal); winston names them
+# (npm's silly to error, or syslog's own). Both become the syslog words
+# the library uses for severity: trace and debug are debug, info info,
+# warn warning, error err, fatal crit.
+lvl = .fields.level
+if is_integer(lvl) || is_float(lvl) {
+  sev = get({"10": "debug", "20": "debug", "30": "info", "40": "warning", "50": "err", "60": "crit"}, [to_string(lvl) ?? ""]) ?? null
+  .fields.severity = if sev != null { sev } else { "info" }
+} else if is_string(lvl) {
+  l = downcase(string!(lvl))
+  sev = get({"silly": "debug", "verbose": "debug", "debug": "debug", "trace": "debug", "http": "info", "info": "info", "warn": "warning", "warning": "warning", "error": "err", "fatal": "crit"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { l }
+}
+# pino's msg is winston's message.
+if exists(.fields.msg) && !exists(.fields.message) { .fields.message = .fields.msg }
+# pino's time (epoch milliseconds, or ISO 8601 with isoTime) is read by
+# the timestamp spec; winston's timestamp (ISO 8601) here.
+if ._time == null && exists(.fields.timestamp) {
+  t, err = parse_timestamp(to_string(.fields.timestamp) ?? "", "%+")
+  if err == null { ._time = t }
+}
+# pino names the machine; winston does not.
+if is_string(.fields.hostname) && .fields.hostname != "" { .host = .fields.hostname }
+if exists(.fields.name) { .fields.logger = .fields.name }
+# A serialized error: pino's err (type, message, stack), or winston's
+# stack with format.errors({stack: true}).
+e = object(.fields.err) ?? {}
+if e != {} {
+  if exists(e.type) { .fields.exception = e.type }
+  if exists(e.message) { .fields.exception_message = e.message }
+  if exists(e.stack) { .fields.stack_trace = e.stack }
+} else if is_string(.fields.stack) {
+  .fields.stack_trace = .fields.stack
+  m, err = parse_regex(string!(.fields.stack), r'^(?P<exception>[A-Za-z_$][\w$.]*)(?:: (?P<exception_message>[^\n]*))?')
+  if err == null {
+    .fields.exception = m.exception
+    if m.exception_message != null { .fields.exception_message = m.exception_message }
+  }
+}
+# pino-http's request and response, for the Web model.
+req = object(.fields.req) ?? {}
+if req != {} {
+  .fields.dest = .host
+  if exists(req.method) { .fields.http_method = req.method }
+  if exists(req.remoteAddress) { .fields.src = req.remoteAddress }
+  if exists(req.remotePort) { .fields.src_port = req.remotePort }
+  if is_string(req.url) {
+    .fields.url = req.url
+    u, err = parse_regex(string!(req.url), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+    if err == null {
+      .fields.uri_path = u.uri_path
+      if u.uri_query != null { .fields.uri_query = u.uri_query }
+    }
+  }
+  ua = get(req, ["headers", "user-agent"]) ?? null
+  if ua != null { .fields.http_user_agent = ua }
+  site = get(req, ["headers", "host"]) ?? null
+  if site != null { .fields.site = site }
+}
+res = object(.fields.res) ?? {}
+if exists(res.statusCode) { .fields.status = res.statusCode }
+# responseTime is milliseconds.
+if exists(.fields.responseTime) {
+  .fields.duration_ms = .fields.responseTime
+  .fields.duration = (to_float(.fields.responseTime) ?? 0.0) / 1000.0
+}

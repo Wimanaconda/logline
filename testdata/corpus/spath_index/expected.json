@@ -1,0 +1,38 @@
+{
+  "columns": [
+    "first",
+    "second",
+    "none",
+    "all",
+    "inner",
+    "nested"
+  ],
+  "rows": [
+    {
+      "all": [
+        "1",
+        "two"
+      ],
+      "first": "1",
+      "inner": [
+        "y"
+      ],
+      "nested": "z",
+      "none": null,
+      "second": "two"
+    },
+    {
+      "all": [
+        "1",
+        "two"
+      ],
+      "first": "1",
+      "inner": [
+        "y"
+      ],
+      "nested": "z",
+      "none": null,
+      "second": "two"
+    }
+  ]
+}

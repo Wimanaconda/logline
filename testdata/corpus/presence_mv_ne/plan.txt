@@ -1,0 +1,44 @@
+-- query: index=app | head 4 | streamstats count AS n | eval _raw=case(n=1, "{\"tags\":[\"x\",\"y\"]}", n=2, "{\"tags\":[]}", n=3, "{\"tags\":\"\"}", true(), "{}") | spath | search tags!=x | table n, tags
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: n:number tags:dynamic +multi
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos2`)
+FROM (
+    WITH arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t7.`fields`.`tags`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t7.`fields`.`tags`), '')), [ifNull(toJSONString(t7.`fields`.`tags`), '')]))) AS __values7_0
+    SELECT t7.`n` AS `n`, if(length(__values7_0) > 1, CAST(__values7_0, 'Variant(Array(String), String)'), CAST(arrayElementOrNull(__values7_0, 1), 'Variant(Array(String), String)')) AS `tags`, t7.`__streamstats_pos2` AS `__streamstats_pos2`
+    FROM (
+        SELECT *
+        FROM (
+            WITH if(match(t5.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayFilter(__p -> __p.1 != '', arrayFold((__a, __t) -> multiIf(startsWith(__t, '<![CDATA['), (__a.1, arrayPushBack(__a.2, (arrayStringConcat(__a.1, '.'), substring(__t, 10, length(__t) - 12)))), startsWith(__t, '<?') OR startsWith(__t, '<!'), __a, startsWith(__t, '</'), (arrayPopBack(__a.1), __a.2), startsWith(__t, '<'), (if(endsWith(__t, '/>'), __a.1, arrayPushBack(__a.1, extract(__t, '^<([^\\s/>]+)'))), arrayConcat(__a.2, arrayMap(__g -> (concat(arrayStringConcat(arrayPushBack(__a.1, extract(__t, '^<([^\\s/>]+)')), '.'), '{@', __g[1], '}'), decodeXMLComponent(concat(__g[2], __g[3]))), extractAllGroupsVertical(__t, '\\s([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')')))), replaceRegexpAll(__t, '^\\s+|\\s+$', '') = '', __a, (__a.1, arrayPushBack(__a.2, (arrayStringConcat(__a.1, '.'), decodeXMLComponent(replaceRegexpAll(__t, '^\\s+|\\s+$', '')))))), extractAll(t5.`_raw`, '<!\\[CDATA\\[(?s:.*?)\\]\\]>|<!--(?s:.*?)-->|<[^>]*>|[^<]+'), (CAST([], 'Array(String)'), CAST([], 'Array(Tuple(String, String))'))).2), CAST([], 'Array(Tuple(String, String))')) AS __spath_xml
+            SELECT * REPLACE (CAST(JSONMergePatch(toJSONString(t5.`fields`), multiIf(match(t5.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), concat('{', arrayStringConcat(arrayMap(__k -> concat(toJSONString(__k), ':', if(countEqual(arrayMap(__p -> __p.1, __spath_xml), __k) = 1, toJSONString(arrayFirst(__p -> __p.1 = __k, __spath_xml).2), toJSONString(arrayMap(__p -> __p.2, arrayFilter(__p -> __p.1 = __k, __spath_xml))))), arrayDistinct(arrayMap(__p -> __p.1, __spath_xml))), ','), '}'), JSONType(t5.`_raw`) = 'Object', t5.`_raw`, '{}')), 'JSON') AS `fields`)
+            FROM (
+                SELECT * EXCEPT (`_raw`), multiIf((t4.`n` = 1), '{"tags":["x","y"]}', (t4.`n` = 2), '{"tags":[]}', (t4.`n` = 3), '{"tags":""}', 1, '{}', NULL) AS `_raw`
+                FROM (
+                    SELECT *, count() OVER w AS `n`
+                    FROM (
+                        SELECT *, row_number() OVER (ORDER BY t2.`_time` DESC) AS `__streamstats_pos2`
+                        FROM (
+                            SELECT *
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                  AND (`index` = 'app')
+                            ) AS t1
+                            ORDER BY t1.`_time` DESC
+                            LIMIT 4
+                        ) AS t2
+                    ) AS t3
+                    WINDOW w AS (ORDER BY t3.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    ORDER BY t3.`_time` DESC, t3.`__streamstats_pos2` ASC
+                ) AS t4
+            ) AS t5
+            SETTINGS input_format_try_infer_dates = 0, input_format_try_infer_datetimes = 0
+        ) AS t6
+        WHERE (notEmpty(arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t6.`fields`.`tags`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t6.`fields`.`tags`), '')), [ifNull(toJSONString(t6.`fields`.`tags`), '')])))) AND NOT arrayExists(`__v` -> (lowerUTF8(`__v`) = 'x'), arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t6.`fields`.`tags`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t6.`fields`.`tags`), '')), [ifNull(toJSONString(t6.`fields`.`tags`), '')])))))
+    ) AS t7
+) AS t8
+ORDER BY t8.`__streamstats_pos2` ASC
+LIMIT 1000

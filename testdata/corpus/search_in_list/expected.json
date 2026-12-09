@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "status",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 27,
+      "status": "500"
+    },
+    {
+      "count": 18,
+      "status": "502"
+    },
+    {
+      "count": 23,
+      "status": "503"
+    }
+  ]
+}

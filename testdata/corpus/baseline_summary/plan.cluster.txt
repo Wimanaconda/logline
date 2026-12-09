@@ -1,0 +1,45 @@
+-- query: index=os earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline count by host season=day summary=true | stats count, sum(samples) AS samples, sum(total) AS total by host, season
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string season:string count:number samples:number total:number
+-- sql:
+SELECT t8.`host` AS `host`, t8.`season` AS `season`, count() AS `count`, sum(t8.`samples`) AS `samples`, sum(t8.`total`) AS `total`
+FROM (
+    SELECT t7.`host` AS `host`, t7.`season` AS `season`, t7.`key` AS `key`, t7.`expected` AS `expected`, t7.`mad` AS `mad`, t7.`samples` AS `samples`, t7.`first_seen` AS `first_seen`, t7.`last_seen` AS `last_seen`, t7.`total` AS `total`, t7.`entities` AS `entities`, t7.`rank` AS `rank`
+    FROM (
+        SELECT t6.`host` AS `host`, t6.`season` AS `season`, t6.`key` AS `key`, round(`__med`, 6) AS `expected`, round(`__mad`, 6) AS `mad`, length(t6.`__h`) AS `samples`, t6.`first_seen` AS `first_seen`, t6.`last_seen` AS `last_seen`, t6.`total` AS `total`, t6.`entities` AS `entities`, t6.`rank` AS `rank`, arrayReduce('quantileExactInclusive(0.5)', t6.`__h`) AS `__med`, arrayReduce('quantileExactInclusive(0.5)', arrayMap(x -> abs(x - `__med`), t6.`__h`)) AS `__mad`
+        FROM (
+            SELECT t5.`host` AS `host`, t5.`__season` AS `season`, multiIf(t5.`__season` = 'week', t5.`__kw`, t5.`__season` = 'day', t5.`__kd`, toUInt16(0)) AS `key`, groupArray(if(t5.`__partial`, NULL, t5.`__v`)) AS `__h`, any(t5.`__first`) AS `first_seen`, maxIf(t5.`_time`, t5.`__v` > 0) AS `last_seen`, sum(coalesce(t5.`__v`, 0)) AS `total`, any(t5.`__ents`) AS `entities`, any(t5.`__rank`) AS `rank`
+            FROM (
+                SELECT *, dense_rank() OVER (ORDER BY t4.`__tot` DESC, t4.`host`) AS `__rank`, 'day' AS `__season`
+                FROM (
+                    SELECT t3.`host` AS `host`, t3.`_time` AS `_time`, toFloat64(coalesce(t3.`__v`, 0)) AS `__v`, toUInt16((toDayOfWeek(t3.`_time`, 0, 'UTC') - 1) * 24 + toHour(t3.`_time`, 'UTC')) AS `__kw`, toUInt16(toHour(t3.`_time`, 'UTC')) AS `__kd`, (t3.`_time` < fromUnixTimestamp64Milli(1793491200000, 'UTC') OR t3.`_time` + INTERVAL 1 HOUR > fromUnixTimestamp64Milli(1793750400000, 'UTC')) AS `__partial`, min(t3.`_time`) OVER (PARTITION BY t3.`host`) AS `__first`, sum(toFloat64(coalesce(t3.`__v`, 0))) OVER (PARTITION BY t3.`host`) AS `__tot`, uniqExact(t3.`host`) OVER () AS `__ents`
+                    FROM (
+                        SELECT `host`, `_time`, countMerge(`__s1`) AS `__v`
+                        FROM cluster('logline', view(
+                            SELECT t1.`host` AS `host`, toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 HOUR, 'UTC'), 3, 'UTC') AS `_time`, countState() AS `__s1`
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                                  AND (`index` = 'os')
+                            ) AS t1
+                            WHERE t1.`host` IS NOT NULL
+                            GROUP BY `host`, `_time`
+                        )) AS t2
+                        GROUP BY `host`, `_time`
+                        ORDER BY `host`, `_time` WITH FILL TO fromUnixTimestamp64Milli(1793750400000, 'UTC') STEP INTERVAL 1 HOUR
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+            WHERE t5.`__rank` <= 2000
+            GROUP BY t5.`host`, t5.`__season`, multiIf(t5.`__season` = 'week', t5.`__kw`, t5.`__season` = 'day', t5.`__kd`, toUInt16(0))
+        ) AS t6
+        ORDER BY t6.`host`, t6.`season`, t6.`key`
+    ) AS t7
+) AS t8
+WHERE t8.`host` IS NOT NULL AND t8.`season` IS NOT NULL
+GROUP BY `host`, `season`
+ORDER BY `host`, `season`

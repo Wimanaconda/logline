@@ -1,0 +1,1 @@
+index=app | head 2 | table _raw | spath | fields - _raw

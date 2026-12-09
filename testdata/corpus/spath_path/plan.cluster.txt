@@ -1,0 +1,38 @@
+-- query: index=app | head 3 | spath output=when path=ts | spath output=dur path=duration_ms | spath nosuch | table _time, when, dur, nosuch
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time when:string dur:string nosuch:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t6.`_time` AS `_time`, t6.`when` AS `when`, t6.`dur` AS `dur`, t6.`nosuch` AS `nosuch`
+    FROM (
+        SELECT *, if(match(t5.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<nosuch(\\s[^>]*?)?(?:/>|>(.*?)</nosuch\\s*>)')), [('', t5.`_raw`)])))), 1), multiIf(JSONType(t5.`_raw`, 'nosuch') = 'String', JSONExtractString(t5.`_raw`, 'nosuch'), JSONType(t5.`_raw`, 'nosuch') = 'Null', NULL, JSONExtractRaw(t5.`_raw`, 'nosuch'))) AS `nosuch`
+        FROM (
+            SELECT *, if(match(t4.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<duration_ms(\\s[^>]*?)?(?:/>|>(.*?)</duration_ms\\s*>)')), [('', t4.`_raw`)])))), 1), multiIf(JSONType(t4.`_raw`, 'duration_ms') = 'String', JSONExtractString(t4.`_raw`, 'duration_ms'), JSONType(t4.`_raw`, 'duration_ms') = 'Null', NULL, JSONExtractRaw(t4.`_raw`, 'duration_ms'))) AS `dur`
+            FROM (
+                SELECT *, if(match(t3.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<ts(\\s[^>]*?)?(?:/>|>(.*?)</ts\\s*>)')), [('', t3.`_raw`)])))), 1), multiIf(JSONType(t3.`_raw`, 'ts') = 'String', JSONExtractString(t3.`_raw`, 'ts'), JSONType(t3.`_raw`, 'ts') = 'Null', NULL, JSONExtractRaw(t3.`_raw`, 'ts'))) AS `when`
+                FROM (
+                    SELECT *
+                    FROM cluster('logline', view(
+                        SELECT *
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'app')
+                        ) AS t1
+                        ORDER BY t1.`_time` DESC
+                        LIMIT 3
+                    )) AS t2
+                    ORDER BY t2.`_time` DESC
+                    LIMIT 3
+                ) AS t3
+            ) AS t4
+        ) AS t5
+    ) AS t6
+) AS t7
+ORDER BY t7.`_time` DESC
+LIMIT 1000

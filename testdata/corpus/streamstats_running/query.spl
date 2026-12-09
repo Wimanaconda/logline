@@ -1,0 +1,1 @@
+index=web | head 5 | streamstats count AS n, sum(bytes) AS running | table _time, host, bytes, n, running

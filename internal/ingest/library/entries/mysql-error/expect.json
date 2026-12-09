@@ -1,0 +1,63 @@
+[
+  {
+    "fields": {
+      "error_code": "MY-010931",
+      "input_id": "test",
+      "level": "System",
+      "message": "/usr/sbin/mysqld: ready for connections. Version: '8.0.40'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.",
+      "severity": "notice",
+      "subsystem": "Server",
+      "thread": 0,
+      "timestamp": "2026-11-05T14:22:01.204913Z"
+    },
+    "time": "2026-11-05T14:22:01.204913Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "mysql",
+      "dest": "test-host",
+      "error_code": "MY-010926",
+      "input_id": "test",
+      "level": "Note",
+      "message": "Access denied for user 'report'@'10.0.4.17' (using password: YES)",
+      "severity": "info",
+      "src": "10.0.4.17",
+      "subsystem": "Server",
+      "thread": 18,
+      "timestamp": "2026-11-05T14:22:09.880122Z",
+      "user": "report"
+    },
+    "time": "2026-11-05T14:22:09.880122Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "error_code": "MY-010068",
+      "input_id": "test",
+      "level": "Warning",
+      "message": "CA certificate ca.pem is self signed.",
+      "severity": "warning",
+      "subsystem": "Server",
+      "thread": 0,
+      "timestamp": "2026-11-05T14:23:12.001003Z"
+    },
+    "time": "2026-11-05T14:23:12.001003Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "error_code": "MY-012592",
+      "input_id": "test",
+      "level": "ERROR",
+      "message": "Operating system error number 28 in a file operation.",
+      "severity": "err",
+      "subsystem": "InnoDB",
+      "thread": 7,
+      "timestamp": "2026-11-05T14:23:40.415550Z"
+    },
+    "time": "2026-11-05T14:23:40.415550Z",
+    "host": "test-host"
+  }
+]

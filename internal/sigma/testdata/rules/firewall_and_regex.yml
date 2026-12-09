@@ -1,0 +1,41 @@
+# Example rules written for Logline's tests, two in one file: a network
+# range, a regular expression with a flag, a single-character wildcard,
+# a case-sensitive value, a comparison and a field compared with another.
+title: Remote administration ports reached from outside the private ranges
+id: 9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c04
+status: test
+description: A firewall lets a connection to SSH or RDP through from an address outside RFC 1918.
+logsource:
+  category: firewall
+detection:
+  selection:
+    dst_port:
+      - 22
+      - 3389
+    action: allowed
+  filter_private:
+    src_ip|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+  condition: selection and not filter_private
+level: medium
+---
+title: Odd shapes of a command line
+id: 9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c05
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  sel_re:
+    CommandLine|re|i: 'net\s+user\s+\S+\s+/add'
+  sel_single:
+    Image: 'C:\Windows\System32\cm?.exe'
+  sel_cased:
+    CommandLine|cased|contains: 'IEX'
+  sel_size:
+    TerminalSessionId|gte: 2
+  sel_same:
+    ParentUser|fieldref: User
+  condition: 1 of sel_* and not sel_same
+level: low

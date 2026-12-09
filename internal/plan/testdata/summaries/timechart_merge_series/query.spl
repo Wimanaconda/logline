@@ -1,0 +1,1 @@
+index=web status>=500 | timechart span=1h count

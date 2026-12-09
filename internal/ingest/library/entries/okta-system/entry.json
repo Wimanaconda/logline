@@ -1,0 +1,69 @@
+{
+  "name": "okta:system",
+  "version": 1,
+  "title": "Okta System Log",
+  "category": "security",
+  "description": "Okta's System Log events as the API and the log streaming integrations deliver them, one JSON object per line: uuid, published, eventType, severity, displayMessage, actor, client, outcome, target, transaction, debugContext, authenticationContext, securityContext and request. The object is kept whole and read into flat fields: severity as the syslog word (DEBUG, INFO, WARN, ERROR as debug, info, warning, err), signature from eventType, message from displayMessage, event_id from uuid and transaction_id; user, user_id, user_name and user_type from the actor; src, src_country, src_city, http_user_agent, client_os and client_browser from the client; vendor_action from outcome.result and reason from outcome.reason; the first target's id, name, type and alternateId as target_id, target_name, target_type and target_user, and the AppInstance target, when one is, as app. A sign-in (user.session.start and the user.authentication events) maps to the Authentication model: action success when the outcome is SUCCESS or ALLOW, failure when it is FAILURE or DENY, challenged for CHALLENGE, skipped for SKIPPED, with app and dest the application signed into (Okta itself when none). An event whose eventType ends in a change verb maps to the Change model: create as created, delete as deleted, the rest (update, add, remove, activate, deactivate, suspend, unsuspend, reset, change, lock, unlock, enroll, revoke, grant, assign, unassign, set) as modified, with the first target's name as object and its type as object_category, status success or failure from the outcome, and dest Okta. The event time is published",
+  "docs": [
+    "https://developer.okta.com/docs/reference/api/system-log/",
+    "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/SystemLog/",
+    "https://developer.okta.com/docs/reference/api/event-types/"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "published"
+  },
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "uuid",
+    "published",
+    "eventType",
+    "severity",
+    "displayMessage",
+    "actor",
+    "client",
+    "outcome",
+    "target",
+    "transaction",
+    "debugContext",
+    "authenticationContext",
+    "signature",
+    "message",
+    "event_id",
+    "transaction_id",
+    "user",
+    "user_id",
+    "user_name",
+    "user_type",
+    "src",
+    "src_country",
+    "src_city",
+    "http_user_agent",
+    "client_os",
+    "client_browser",
+    "vendor_action",
+    "reason",
+    "target_id",
+    "target_name",
+    "target_type",
+    "target_user",
+    "app",
+    "action",
+    "dest",
+    "object",
+    "object_category",
+    "status",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

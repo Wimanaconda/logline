@@ -1,0 +1,33 @@
+-- query: index=web | timechart span=1d count | accum count AS total | accum count
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time count:number total:number
+-- sql:
+SELECT * EXCEPT (`__accum_pos2`, `__accum_pos4`)
+FROM (
+    SELECT * REPLACE (if(isNull(toNullable(toFloat64(t5.`count`))), NULL, sum(toNullable(toFloat64(t5.`count`))) OVER (PARTITION BY isNull(toNullable(toFloat64(t5.`count`))) ORDER BY t5.`__accum_pos4` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) AS `count`)
+    FROM (
+        SELECT *, row_number() OVER (ORDER BY t4.`__accum_pos2` ASC) AS `__accum_pos4`
+        FROM (
+            SELECT *, if(isNull(toNullable(toFloat64(t3.`count`))), NULL, sum(toNullable(toFloat64(t3.`count`))) OVER (PARTITION BY isNull(toNullable(toFloat64(t3.`count`))) ORDER BY t3.`__accum_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) AS `total`
+            FROM (
+                SELECT *, row_number() OVER () AS `__accum_pos2`
+                FROM (
+                    SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, count() AS `count`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    GROUP BY `_time`
+                    ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791288000000, 'UTC'), INTERVAL 1 DAY, 'UTC'), 3, 'UTC') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 1 DAY
+                ) AS t2
+            ) AS t3
+            ORDER BY t3.`__accum_pos2` ASC
+        ) AS t4
+    ) AS t5
+    ORDER BY t5.`__accum_pos2` ASC, t5.`__accum_pos4` ASC
+) AS t6
+ORDER BY t6.`__accum_pos2` ASC, t6.`__accum_pos4` ASC

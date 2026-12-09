@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "service",
+    "duration_ms"
+  ],
+  "rows": [
+    {
+      "duration_ms": "1777",
+      "service": "auth-svc"
+    },
+    {
+      "duration_ms": "1714",
+      "service": "auth-svc"
+    },
+    {
+      "duration_ms": "128",
+      "service": "checkout"
+    }
+  ]
+}

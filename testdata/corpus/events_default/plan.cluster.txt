@@ -1,0 +1,26 @@
+-- query: index=os action=success | head 2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time _raw:string host:string source:string sourcetype:string index:string _indextime:time +fields
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM cluster('logline', view(
+        SELECT *
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND ((`index` = 'os') AND (lowerUTF8(toString(`fields`.`action`)) = 'success'))
+        ) AS t1
+        ORDER BY t1.`_time` DESC
+        LIMIT 2
+    )) AS t2
+    ORDER BY t2.`_time` DESC
+    LIMIT 2
+) AS t3
+ORDER BY t3.`_time` DESC
+LIMIT 1000

@@ -1,0 +1,1 @@
+index=web | chart count over host by status | bin 200 span=10 | chart sum(404) AS nf over 200

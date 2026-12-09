@@ -1,0 +1,1 @@
+index=app | dedup 2 service sortby +duration_ms | table service, duration_ms, msg

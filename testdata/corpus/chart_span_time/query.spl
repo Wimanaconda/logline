@@ -1,0 +1,1 @@
+index=web | chart span=1d count over _time by status

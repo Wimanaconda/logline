@@ -1,0 +1,41 @@
+# The shipper's own objects describe the shipping, not the event.
+del(.fields.agent)
+del(.fields.ecs)
+if is_string(.fields.winlog.computer_name) {
+  .host = .fields.winlog.computer_name
+} else if is_string(.fields.host.name) {
+  .host = .fields.host.name
+}
+ts = .fields."@timestamp"
+if is_string(ts) {
+  t, err = parse_timestamp(ts, "%+")
+  if err == null { ._time = t }
+}
+# Winlogbeat 8 writes the event id as a string, 7 as a number.
+id = .fields.winlog.event_id
+if id != null { .fields.signature_id = to_int(id) ?? id }
+if is_string(.fields.message) {
+  first = split(string!(.fields.message), "\n", limit: 2)[0]
+  .fields.signature = strip_whitespace(string(first) ?? "")
+}
+# log.level as the syslog words the library uses for severity.
+if is_string(.fields.log.level) {
+  lvl = downcase(string!(.fields.log.level))
+  .fields.severity = if lvl == "information" { "info" } else if lvl == "error" { "err" } else if lvl == "critical" { "crit" } else if lvl == "verbose" { "debug" } else { lvl }
+}
+.fields.dest = .host
+.fields.app = "windows"
+data = object(.fields.winlog.event_data) ?? {}
+if is_string(data.TargetUserName) && data.TargetUserName != "-" {
+  .fields.user = data.TargetUserName
+} else if is_string(data.SubjectUserName) && data.SubjectUserName != "-" {
+  .fields.user = data.SubjectUserName
+}
+if is_string(data.IpAddress) && data.IpAddress != "-" { .fields.src = data.IpAddress }
+# The client's port of a network logon; 0 and - say there is none.
+if is_string(data.IpPort) && data.IpPort != "-" && data.IpPort != "0" {
+  .fields.src_port = to_int(data.IpPort) ?? data.IpPort
+}
+if is_string(data.NewProcessName) { .fields.process = data.NewProcessName }
+if .fields.signature_id == 4624 { .fields.action = "success" }
+if .fields.signature_id == 4625 { .fields.action = "failure" }

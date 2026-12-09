@@ -1,0 +1,16 @@
+-- query: index=web | stats count(eval(status>=500)) AS errors, count AS total by host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string errors:number total:number
+-- sql:
+SELECT t1.`host` AS `host`, countIf((toFloat64OrNull(toString(t1.`fields`.`status`)) >= 500)) AS `errors`, count() AS `total`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND (`index` = 'web')
+) AS t1
+WHERE t1.`host` IS NOT NULL
+GROUP BY `host`
+ORDER BY `host`

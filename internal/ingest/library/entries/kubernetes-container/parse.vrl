@@ -1,0 +1,23 @@
+# The line itself is the event; a line that is a JSON object is parsed.
+if is_string(.fields.log) {
+  line = string!(.fields.log)
+  ._raw = line
+  inner, err = parse_json(line)
+  if err == null && is_object(inner) {
+    .fields = merge(.fields, object!(inner))
+  }
+}
+.fields.partial = .fields.logtag == "P"
+del(.fields.log)
+del(.fields.logtag)
+del(.fields.time)
+# /var/log/pods/<namespace>_<pod>_<uid>/<container>/<n>.log, or the
+# /var/log/containers/<pod>_<namespace>_<container>-<id>.log links.
+if is_string(.source) {
+  src = string!(.source)
+  m, err = parse_regex(src, r'/var/log/pods/(?P<namespace>[^_/]+)_(?P<pod>[^_/]+)_(?P<pod_uid>[^/]+)/(?P<container>[^/]+)/')
+  if err != null {
+    m, err = parse_regex(src, r'/var/log/containers/(?P<pod>[^_/]+)_(?P<namespace>[^_/]+)_(?P<container>.+)-[0-9a-f]{64}\.log$')
+  }
+  if err == null { .fields = merge(.fields, m) }
+}

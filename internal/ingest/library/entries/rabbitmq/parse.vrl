@@ -1,0 +1,21 @@
+# RabbitMQ's levels (debug, info, notice, warning, error, critical, and
+# the Erlang logger's alert and emergency) as the syslog words the
+# library uses for severity: error is err, critical crit, emergency
+# emerg; the rest are the same word.
+if is_string(.fields.level) {
+  l = string!(.fields.level)
+  sev = get({"error": "err", "critical": "crit", "emergency": "emerg"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { l }
+}
+# Logins, for the Authentication model. The refusal is on the message's
+# second line, so the whole event is searched.
+raw = to_string(._raw) ?? ""
+if contains(raw, "authenticated and granted access") {
+  .fields.action = "success"
+} else if contains(raw, "login refused: user") {
+  .fields.action = "failure"
+}
+if exists(.fields.action) {
+  .fields.app = "rabbitmq"
+  if !exists(.fields.dest) { .fields.dest = .host }
+}

@@ -1,0 +1,7 @@
+<38>2026-11-05T14:22:01+00:00 bastion sshd[2231]: Accepted publickey for deploy from 198.51.100.23 port 51722 ssh2: ED25519 SHA256:q8Yd2l3k
+<38>2026-11-05T14:22:04+00:00 bastion sshd[2240]: Failed password for invalid user admin from 203.0.113.40 port 40112 ssh2
+<85>2026-11-05T14:22:30+00:00 bastion sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+<34>Oct 11 22:14:15 mymachine su[12345]: 'su root' failed for lonvick on /dev/pts/8
+<86>2026-11-05T14:23:10+00:00 bastion su[3310]: FAILED SU (to root) deploy on pts/1
+<86>2026-11-05T14:23:20+00:00 bastion su[3312]: (to postgres) deploy on pts/1
+<85>2026-11-05T14:23:30+00:00 bastion su[3320]: FAILED su for root by deploy

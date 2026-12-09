@@ -1,0 +1,17 @@
+-- query: index=os earliest=-4d@d latest=-3d@d+12h | stats count by action
+-- range: 2026-11-01T04:00:00Z to 2026-11-02T17:00:00Z
+-- time zone: America/New_York
+-- output: results
+-- schema: action:string count:number
+-- sql:
+SELECT toString(t1.`fields`.`action`) AS `action`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1793505600000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793638800000, 'UTC')
+      AND (`index` = 'os')
+) AS t1
+WHERE t1.`fields`.`action` IS NOT NULL
+GROUP BY `action`
+ORDER BY `action`

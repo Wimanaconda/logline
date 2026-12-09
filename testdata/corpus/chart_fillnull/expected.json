@@ -1,0 +1,53 @@
+{
+  "columns": [
+    "host",
+    "app",
+    "net",
+    "os",
+    "web"
+  ],
+  "rows": [
+    {
+      "app": 0,
+      "host": "db-01",
+      "net": 0,
+      "os": 107,
+      "web": 0
+    },
+    {
+      "app": 0,
+      "host": "fw-01",
+      "net": 3,
+      "os": 0,
+      "web": 0
+    },
+    {
+      "app": 0,
+      "host": "fw-02",
+      "net": 3,
+      "os": 0,
+      "web": 0
+    },
+    {
+      "app": 85,
+      "host": "web-01",
+      "net": 0,
+      "os": 88,
+      "web": 314
+    },
+    {
+      "app": 57,
+      "host": "web-02",
+      "net": 0,
+      "os": 87,
+      "web": 299
+    },
+    {
+      "app": 75,
+      "host": "web-03",
+      "net": 0,
+      "os": 98,
+      "web": 290
+    }
+  ]
+}

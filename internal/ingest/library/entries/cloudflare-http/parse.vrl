@@ -1,0 +1,81 @@
+.fields.vendor_product = "Cloudflare"
+if is_string(.fields.ZoneName) && .fields.ZoneName != "" { .host = .fields.ZoneName }
+# The edge's timestamps come as unixnano, unix seconds or RFC 3339 strings,
+# whichever the job was told to write.
+start = null
+ts = .fields.EdgeStartTimestamp
+if is_integer(ts) || is_float(ts) {
+  n = to_int!(ts)
+  start = if n > 100000000000000000 { from_unix_timestamp!(n, unit: "nanoseconds") } else { from_unix_timestamp!(n, unit: "seconds") }
+} else if is_string(ts) {
+  start = parse_timestamp(string!(ts), "%+") ?? null
+}
+end = null
+te = .fields.EdgeEndTimestamp
+if is_integer(te) || is_float(te) {
+  n = to_int!(te)
+  end = if n > 100000000000000000 { from_unix_timestamp!(n, unit: "nanoseconds") } else { from_unix_timestamp!(n, unit: "seconds") }
+} else if is_string(te) {
+  end = parse_timestamp(string!(te), "%+") ?? null
+}
+if start != null { ._time = start }
+if start != null && end != null {
+  .fields.duration = to_unix_timestamp(timestamp!(end), unit: "milliseconds") - to_unix_timestamp(timestamp!(start), unit: "milliseconds")
+}
+# The Web fields.
+if exists(.fields.ClientIP) { .fields.src = .fields.ClientIP }
+if exists(.fields.ClientSrcPort) { .fields.src_port = .fields.ClientSrcPort }
+if exists(.fields.ClientRequestHost) {
+  .fields.dest = .fields.ClientRequestHost
+  .fields.site = .fields.ClientRequestHost
+}
+if is_string(.fields.OriginIP) && .fields.OriginIP != "" { .fields.dest_ip = .fields.OriginIP }
+if exists(.fields.ClientRequestMethod) { .fields.http_method = .fields.ClientRequestMethod }
+uri = to_string(.fields.ClientRequestURI) ?? ""
+if uri != "" {
+  parts = split(uri, "?", limit: 2)
+  .fields.uri_path = parts[0]
+  if length(parts) > 1 { .fields.uri_query = parts[1] }
+}
+if is_string(.fields.ClientRequestPath) && .fields.ClientRequestPath != "" { .fields.uri_path = .fields.ClientRequestPath }
+host = to_string(.fields.ClientRequestHost) ?? ""
+if host != "" && uri != "" {
+  scheme = to_string(.fields.ClientRequestScheme) ?? ""
+  if scheme == "" { scheme = "https" }
+  .fields.url = scheme + "://" + host + uri
+}
+if exists(.fields.EdgeResponseStatus) { .fields.status = .fields.EdgeResponseStatus }
+if is_integer(.fields.OriginResponseStatus) && .fields.OriginResponseStatus != 0 { .fields.origin_status = .fields.OriginResponseStatus }
+if is_string(.fields.CacheCacheStatus) && .fields.CacheCacheStatus != "" { .fields.cache_status = .fields.CacheCacheStatus }
+if exists(.fields.ClientRequestBytes) { .fields.bytes_in = .fields.ClientRequestBytes }
+if exists(.fields.EdgeResponseBytes) { .fields.bytes_out = .fields.EdgeResponseBytes }
+if exists(.fields.ClientRequestBytes) || exists(.fields.EdgeResponseBytes) {
+  .fields.bytes = (to_int(.fields.ClientRequestBytes) ?? 0) + (to_int(.fields.EdgeResponseBytes) ?? 0)
+}
+if is_string(.fields.ClientRequestUserAgent) && .fields.ClientRequestUserAgent != "" { .fields.http_user_agent = .fields.ClientRequestUserAgent }
+if is_string(.fields.ClientRequestReferer) && .fields.ClientRequestReferer != "" { .fields.http_referrer = .fields.ClientRequestReferer }
+if is_string(.fields.EdgeResponseContentType) && .fields.EdgeResponseContentType != "" { .fields.http_content_type = .fields.EdgeResponseContentType }
+proto = to_string(.fields.ClientRequestProtocol) ?? ""
+if starts_with(proto, "HTTP/") { .fields.http_version = replace(proto, "HTTP/", "") }
+if is_integer(.fields.OriginResponseDurationMs) && .fields.OriginResponseDurationMs != 0 { .fields.response_time = .fields.OriginResponseDurationMs }
+# Cloudflare's security verdict, kept, and the normalized action.
+sa = downcase(to_string(.fields.SecurityAction) ?? "")
+if sa != "" { .fields.vendor_action = sa }
+if includes(["block", "drop", "connection_close", "connectionclose"], sa) {
+  .fields.action = "blocked"
+} else if contains(sa, "challenge") && !contains(sa, "solved") && !contains(sa, "bypassed") {
+  .fields.action = "challenged"
+} else {
+  .fields.action = "allowed"
+}
+if is_string(.fields.SecurityRuleID) && .fields.SecurityRuleID != "" {
+  .fields.signature_id = .fields.SecurityRuleID
+  if is_string(.fields.SecurityRuleDescription) && .fields.SecurityRuleDescription != "" { .fields.signature = .fields.SecurityRuleDescription }
+}
+if exists(.fields.RayID) { .fields.ray_id = .fields.RayID }
+if exists(.fields.EdgeColoCode) { .fields.colo = .fields.EdgeColoCode }
+if exists(.fields.ClientCountry) { .fields.src_country = .fields.ClientCountry }
+if exists(.fields.ClientASN) { .fields.src_asn = .fields.ClientASN }
+if exists(.fields.ClientDeviceType) { .fields.device_type = .fields.ClientDeviceType }
+if is_string(.fields.ClientSSLProtocol) && .fields.ClientSSLProtocol != "none" { .fields.ssl_protocol = .fields.ClientSSLProtocol }
+if exists(.fields.BotScore) { .fields.bot_score = .fields.BotScore }

@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "uri",
+    "api"
+  ],
+  "rows": [
+    {
+      "api": null,
+      "uri": "/login"
+    },
+    {
+      "api": null,
+      "uri": "/static/style.css"
+    },
+    {
+      "api": "v1",
+      "uri": "/api/v1/health"
+    }
+  ]
+}

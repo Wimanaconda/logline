@@ -1,0 +1,64 @@
+{
+  "columns": [
+    "_time",
+    "_raw",
+    "host",
+    "source",
+    "sourcetype",
+    "index",
+    "_indextime",
+    "bytes",
+    "clientip",
+    "method",
+    "status",
+    "uri",
+    "useragent"
+  ],
+  "rows": [
+    {
+      "_indextime": "2026-11-03T23:23:27.271Z",
+      "_raw": "192.168.4.20 - - [03/Nov/2026:23:23:25 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 9264 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/131.0\"",
+      "_time": "2026-11-03T23:23:25.271Z",
+      "bytes": 9264,
+      "clientip": "192.168.4.20",
+      "host": "web-02",
+      "index": "web",
+      "method": "GET",
+      "source": "/var/log/nginx/access.log",
+      "sourcetype": "nginx:access",
+      "status": 404,
+      "uri": "/api/v1/orders",
+      "useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/131.0"
+    },
+    {
+      "_indextime": "2026-11-03T23:19:42.442Z",
+      "_raw": "203.0.113.44 - - [03/Nov/2026:23:19:40 +0000] \"GET /api/v1/users HTTP/1.1\" 404 42979 \"-\" \"curl/8.9.1\"",
+      "_time": "2026-11-03T23:19:40.442Z",
+      "bytes": 42979,
+      "clientip": "203.0.113.44",
+      "host": "web-01",
+      "index": "web",
+      "method": "GET",
+      "source": "/var/log/nginx/access.log",
+      "sourcetype": "nginx:access",
+      "status": 404,
+      "uri": "/api/v1/users",
+      "useragent": "curl/8.9.1"
+    },
+    {
+      "_indextime": "2026-11-03T23:08:34.238Z",
+      "_raw": "203.0.113.44 - - [03/Nov/2026:23:08:32 +0000] \"GET /login HTTP/1.1\" 404 8649 \"-\" \"curl/8.9.1\"",
+      "_time": "2026-11-03T23:08:32.238Z",
+      "bytes": 8649,
+      "clientip": "203.0.113.44",
+      "host": "web-02",
+      "index": "web",
+      "method": "GET",
+      "source": "/var/log/nginx/access.log",
+      "sourcetype": "nginx:access",
+      "status": 404,
+      "uri": "/login",
+      "useragent": "curl/8.9.1"
+    }
+  ]
+}

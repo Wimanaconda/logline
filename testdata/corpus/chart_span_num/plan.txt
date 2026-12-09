@@ -1,0 +1,19 @@
+-- query: index=web | chart span=10000 count over bytes
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: bytes:number count:number
+-- sql:
+SELECT t2.`bytes` AS `bytes`, count() AS `count`
+FROM (
+    SELECT *, floor(toFloat64OrNull(toString(t1.`fields`.`bytes`)) / 10000) * 10000 AS `bytes`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+) AS t2
+WHERE t2.`bytes` IS NOT NULL
+GROUP BY `bytes`
+ORDER BY `bytes`

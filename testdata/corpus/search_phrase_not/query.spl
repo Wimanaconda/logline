@@ -1,0 +1,1 @@
+index=os "Failed password" NOT "invalid user" | stats count by user

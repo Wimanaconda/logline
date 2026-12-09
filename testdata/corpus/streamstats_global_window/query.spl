@@ -1,0 +1,1 @@
+index=os | head 8 | streamstats current=f window=2 count AS prior, last(user) AS prev_user by host | table _time, host, user, prior, prev_user

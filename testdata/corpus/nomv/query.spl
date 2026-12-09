@@ -1,0 +1,1 @@
+index=web | stats values(method) as methods by host | nomv methods

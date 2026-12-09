@@ -1,0 +1,79 @@
+{
+  "name": "haproxy:http",
+  "version": 2,
+  "title": "HAProxy HTTP log (option httplog, over syslog)",
+  "category": "web",
+  "description": "HAProxy's HTTP log format sent over syslog: client, frontend, backend and server, the timers, status, bytes, termination state, connection counts, queues and the request line; mapped to the Web model, with src and src_port the client, dest this proxy, http_method, url the request path as logged and uri_path and uri_query its two halves, status, bytes and duration in seconds from the total time (time_total, milliseconds, as the other timers)",
+  "docs": [
+    "https://docs.haproxy.org/2.8/configuration.html#8.2.3"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "(?P<src>[0-9A-Fa-f.:]+):(?P<src_port>\\d+) \\[(?P<accept_date>[^\\]]+)\\] (?P<frontend>\\S+) (?P<backend>[^/\\s]+)/(?P<server>\\S+) (?P<time_request>-?\\d+)/(?P<time_queue>-?\\d+)/(?P<time_connect>-?\\d+)/(?P<time_response>-?\\d+)/(?P<time_total>-?\\d+) (?P<status>\\d{3}) (?P<bytes>\\d+) \\S+ \\S+ (?P<termination_state>\\S{4}) (?P<actconn>\\d+)/(?P<feconn>\\d+)/(?P<beconn>\\d+)/(?P<srv_conn>\\d+)/\\+?(?P<retries>\\d+) (?P<srv_queue>\\d+)/(?P<backend_queue>\\d+) \\\"(?P<http_method>\\S+) (?P<uri_path>\\S+) (?P<protocol>[^\\\"]+)\\\""
+  ],
+  "numeric": [
+    "src_port",
+    "time_request",
+    "time_queue",
+    "time_connect",
+    "time_response",
+    "time_total",
+    "status",
+    "bytes",
+    "actconn",
+    "feconn",
+    "beconn",
+    "srv_conn",
+    "retries",
+    "srv_queue",
+    "backend_queue"
+  ],
+  "timestamp": {
+    "field": "accept_date",
+    "format": "%d/%b/%Y:%H:%M:%S%.f"
+  },
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "src",
+    "src_port",
+    "frontend",
+    "backend",
+    "server",
+    "time_request",
+    "time_queue",
+    "time_connect",
+    "time_response",
+    "time_total",
+    "duration",
+    "status",
+    "bytes",
+    "termination_state",
+    "actconn",
+    "feconn",
+    "beconn",
+    "srv_conn",
+    "retries",
+    "srv_queue",
+    "backend_queue",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "protocol",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "url is the request path as logged and uri_path and uri_query split it at the question mark, as the other web entries do; the total time is time_total in milliseconds and duration is it in seconds, the Web model's unit."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

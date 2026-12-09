@@ -1,0 +1,53 @@
+{
+  "name": "windows:event:json",
+  "version": 2,
+  "title": "Windows event log forwarded as flat JSON",
+  "category": "os",
+  "description": "Windows events forwarded as one flat JSON object each, with the event data's own names at the top level (as NXLog's Windows event log input writes them): event id, channel, provider, the account, the logon type and the source address and port; logons map to the Authentication model with action success (4624) or failure (4625), user the target account, src and src_port the client (a port of 0 is none), dest this host and app windows. The collector's Severity is given as severity in the syslog words (CRITICAL as crit, ERROR as err)",
+  "docs": [
+    "https://docs.nxlog.co/refman/current/im/msvistalog.html",
+    "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
+    "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "EventTime",
+    "format": "%Y-%m-%d %H:%M:%S"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "EventID",
+    "Channel",
+    "SourceName",
+    "TargetUserName",
+    "TargetDomainName",
+    "LogonType",
+    "IpAddress",
+    "IpPort",
+    "Severity",
+    "signature_id",
+    "signature",
+    "severity",
+    "user",
+    "src",
+    "src_port",
+    "dest",
+    "action",
+    "app",
+    "process"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity from the collector's Severity, in the syslog words; src_port from IpPort as a number."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

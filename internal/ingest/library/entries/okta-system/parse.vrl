@@ -1,0 +1,62 @@
+.fields.vendor_product = "Okta"
+levels = {"DEBUG": "debug", "INFO": "info", "WARN": "warning", "ERROR": "err"}
+sev = get(levels, [to_string(.fields.severity) ?? ""]) ?? null
+if sev != null { .fields.severity = sev }
+et = to_string(.fields.eventType) ?? ""
+if et != "" { .fields.signature = et }
+if is_string(.fields.displayMessage) { .fields.message = .fields.displayMessage }
+if exists(.fields.uuid) { .fields.event_id = .fields.uuid }
+if exists(.fields.transaction.id) { .fields.transaction_id = .fields.transaction.id }
+# The actor.
+if is_object(.fields.actor) {
+  if exists(.fields.actor.alternateId) { .fields.user = .fields.actor.alternateId }
+  if exists(.fields.actor.id) { .fields.user_id = .fields.actor.id }
+  if exists(.fields.actor.displayName) { .fields.user_name = .fields.actor.displayName }
+  if exists(.fields.actor.type) { .fields.user_type = .fields.actor.type }
+}
+# The client.
+if is_object(.fields.client) {
+  if exists(.fields.client.ipAddress) { .fields.src = .fields.client.ipAddress }
+  if exists(.fields.client.geographicalContext.country) { .fields.src_country = .fields.client.geographicalContext.country }
+  if exists(.fields.client.geographicalContext.city) { .fields.src_city = .fields.client.geographicalContext.city }
+  if exists(.fields.client.userAgent.rawUserAgent) { .fields.http_user_agent = .fields.client.userAgent.rawUserAgent }
+  if exists(.fields.client.userAgent.os) { .fields.client_os = .fields.client.userAgent.os }
+  if exists(.fields.client.userAgent.browser) { .fields.client_browser = .fields.client.userAgent.browser }
+}
+# The outcome.
+result = to_string(.fields.outcome.result) ?? ""
+if result != "" { .fields.vendor_action = result }
+if is_string(.fields.outcome.reason) { .fields.reason = .fields.outcome.reason }
+# The targets: the first one, and the application among them.
+targets = array(.fields.target) ?? []
+if length(targets) > 0 {
+  t0 = object(targets[0]) ?? {}
+  if exists(t0.id) { .fields.target_id = t0.id }
+  if exists(t0.displayName) { .fields.target_name = t0.displayName }
+  if exists(t0.type) { .fields.target_type = t0.type }
+  if (t0.type == "User" || t0.type == "AppUser") && exists(t0.alternateId) && t0.alternateId != "unknown" { .fields.target_user = t0.alternateId }
+  apps = filter(targets) -> |_i, t| { get!(object!(t), ["type"]) == "AppInstance" }
+  if length(apps) > 0 {
+    a0 = object(apps[0]) ?? {}
+    if exists(a0.displayName) { .fields.app = a0.displayName }
+  }
+}
+# Sign-ins are Authentication; events ending in a change verb are Change.
+results = {"SUCCESS": "success", "ALLOW": "success", "FAILURE": "failure", "DENY": "failure", "CHALLENGE": "challenged", "SKIPPED": "skipped"}
+if et == "user.session.start" || starts_with(et, "user.authentication.") {
+  a = get(results, [result]) ?? null
+  if a != null { .fields.action = a }
+  if !exists(.fields.app) { .fields.app = "Okta" }
+  .fields.dest = .fields.app
+} else if et != "" {
+  verb = replace(et, r'^.*\.', "")
+  verbs = {"create": "created", "delete": "deleted", "update": "modified", "add": "modified", "remove": "modified", "activate": "modified", "deactivate": "modified", "suspend": "modified", "unsuspend": "modified", "reset": "modified", "change": "modified", "lock": "modified", "unlock": "modified", "enroll": "modified", "revoke": "modified", "grant": "modified", "assign": "modified", "unassign": "modified", "set": "modified", "update_password": "modified", "reset_password": "modified"}
+  a = get(verbs, [verb]) ?? null
+  if a != null {
+    .fields.action = a
+    if exists(.fields.target_name) { .fields.object = .fields.target_name }
+    if exists(.fields.target_type) { .fields.object_category = .fields.target_type }
+    .fields.status = if result == "SUCCESS" { "success" } else { "failure" }
+    .fields.dest = "Okta"
+  }
+}

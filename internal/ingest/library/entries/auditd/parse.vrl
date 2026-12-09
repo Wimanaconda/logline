@@ -1,0 +1,56 @@
+# The body is key=value pairs; a user-space record carries a second set
+# inside msg='...', and an AVC record starts with the verdict.
+body = to_string(.fields.body) ?? ""
+del(.fields.body)
+# An enriched record (log_format = ENRICHED) repeats the numeric fields
+# as names after a group separator; the raw fields are kept.
+body = replace(body, r'\x1d.*$', "")
+inner = ""
+m, err = parse_regex(body, r'^(?P<outer>.*?)\s*msg=\x27(?P<inner>.*)\x27\s*$')
+if err == null {
+  body = to_string(m.outer)
+  inner = to_string(m.inner)
+}
+avc, err = parse_regex(body, r'^avc:\s+(?P<avc_result>\w+)\s+\{ (?P<avc_permission>[^}]+) \} for\s+(?P<rest>.*)$')
+if err == null {
+  .fields.avc_result = avc.avc_result
+  .fields.avc_permission = avc.avc_permission
+  body = to_string(avc.rest)
+}
+kv = parse_key_value(body) ?? {}
+if inner != "" {
+  kv = merge(kv, parse_key_value(inner) ?? {})
+}
+# '?' and '(null)' say the value is unknown; they are not values.
+kv = filter(kv) -> |_k, v| { v != "?" && v != "(null)" }
+.fields = merge(.fields, kv)
+for_each(["pid", "ppid", "uid", "gid", "auid", "euid", "suid", "fsuid", "egid", "sgid", "fsgid", "ses", "exit", "syscall", "items", "item", "argc", "inode", "id", "list"]) -> |_i, k| {
+  v = get!(.fields, [k])
+  if v != null { .fields = set!(.fields, [k], to_int(v) ?? v) }
+}
+# A value with characters special to the format is hex-encoded instead
+# of quoted; proctitle separates the arguments with NUL.
+if is_string(.fields.proctitle) && !contains(body, "proctitle=\"") {
+  d, err = decode_base16(string!(.fields.proctitle))
+  if err == null { .fields.proctitle = replace(d, r'\x00', " ") }
+}
+if is_string(.fields.cmd) && !contains(inner, "cmd=\"") {
+  d, err = decode_base16(string!(.fields.cmd))
+  if err == null { .fields.cmd = d }
+}
+if exists(.fields.node) { .host = .fields.node }
+# CIM: the host audited is the destination; the program is the app.
+.fields.dest = .host
+.fields.vendor_product = "Linux audit"
+if is_string(.fields.exe) { .fields.app = replace(string!(.fields.exe), r'^.*/', "") }
+if exists(.fields.addr) { .fields.src = .fields.addr }
+if exists(.fields.acct) {
+  .fields.user = .fields.acct
+} else if exists(.fields.id) && is_string(.fields.op) {
+  .fields.user = to_string!(.fields.id)
+}
+res = .fields.res
+if res == "success" || res == "1" || .fields.success == "yes" { .fields.action = "success" }
+if res == "failed" || res == "0" || .fields.success == "no" { .fields.action = "failure" }
+if .fields.avc_result == "denied" { .fields.action = "blocked" }
+if .fields.avc_result == "granted" { .fields.action = "allowed" }

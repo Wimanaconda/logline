@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "count",
+    "tier"
+  ],
+  "rows": [
+    {
+      "count": 107,
+      "host": "db-01",
+      "tier": "prod"
+    },
+    {
+      "count": 88,
+      "host": "web-01",
+      "tier": "prod"
+    },
+    {
+      "count": 87,
+      "host": "web-02",
+      "tier": "prod"
+    }
+  ]
+}

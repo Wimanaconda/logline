@@ -1,0 +1,49 @@
+-- query: index=os | head 10 | dedup action consecutive=true | table _time, action
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time action:string
+-- sql:
+SELECT * EXCEPT (`__dedup_pos3`, `__dedup_empty4`, `__dedup_key4`, `__dedup_start5`, `__dedup_run6`, `__dedup_rank7`)
+FROM (
+    SELECT t9.`_time` AS `_time`, if(t9.`fields`.`action` IS NULL, NULL, toString(t9.`fields`.`action`)) AS `action`, t9.`__dedup_pos3` AS `__dedup_pos3`, t9.`__dedup_empty4` AS `__dedup_empty4`, t9.`__dedup_key4` AS `__dedup_key4`, t9.`__dedup_start5` AS `__dedup_start5`, t9.`__dedup_run6` AS `__dedup_run6`, t9.`__dedup_rank7` AS `__dedup_rank7`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT *, row_number() OVER (PARTITION BY t7.`__dedup_empty4`, t7.`__dedup_run6` ORDER BY t7.`__dedup_pos3`) AS `__dedup_rank7`
+            FROM (
+                SELECT *, sum(t6.`__dedup_start5`) OVER (PARTITION BY t6.`__dedup_empty4` ORDER BY t6.`__dedup_pos3` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__dedup_run6`
+                FROM (
+                    SELECT *, toUInt8(lagInFrame(t5.`__dedup_key4`, 1, t5.`__dedup_key4`) OVER (PARTITION BY t5.`__dedup_empty4` ORDER BY t5.`__dedup_pos3` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) != t5.`__dedup_key4`) AS `__dedup_start5`
+                    FROM (
+                        SELECT *, toUInt8(not(t4.`fields`.`action` IS NOT NULL)) AS `__dedup_empty4`, tuple(toString(t4.`fields`.`action`)) AS `__dedup_key4`
+                        FROM (
+                            SELECT *, row_number() OVER (ORDER BY t3.`_time` DESC) AS `__dedup_pos3`
+                            FROM (
+                                SELECT *
+                                FROM cluster('logline', view(
+                                    SELECT *
+                                    FROM (
+                                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                        FROM `logline`.`events`
+                                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                          AND (`index` = 'os')
+                                    ) AS t1
+                                    ORDER BY t1.`_time` DESC
+                                    LIMIT 10
+                                )) AS t2
+                                ORDER BY t2.`_time` DESC
+                                LIMIT 10
+                            ) AS t3
+                        ) AS t4
+                    ) AS t5
+                ) AS t6
+            ) AS t7
+        ) AS t8
+        WHERE t8.`__dedup_empty4` = 0 AND NOT (t8.`__dedup_empty4` = 0 AND t8.`__dedup_rank7` > 1)
+        ORDER BY t8.`_time` DESC, t8.`__dedup_pos3` ASC
+    ) AS t9
+) AS t10
+ORDER BY t10.`_time` DESC, t10.`__dedup_pos3` ASC
+LIMIT 1000

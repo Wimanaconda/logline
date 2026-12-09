@@ -1,0 +1,1 @@
+index=app level=error | dedup service | table service, msg, duration_ms

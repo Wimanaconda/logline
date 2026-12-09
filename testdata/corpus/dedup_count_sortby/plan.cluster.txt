@@ -1,0 +1,31 @@
+-- query: index=app | dedup 2 service sortby +duration_ms | table service, duration_ms, msg
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: service:string duration_ms:string msg:string
+-- sql:
+SELECT *
+FROM (
+    SELECT if(t3.`fields`.`service` IS NULL, NULL, toString(t3.`fields`.`service`)) AS `service`, if(t3.`fields`.`duration_ms` IS NULL, NULL, toString(t3.`fields`.`duration_ms`)) AS `duration_ms`, if(t3.`fields`.`msg` IS NULL, NULL, toString(t3.`fields`.`msg`)) AS `msg`
+    FROM (
+        SELECT *
+        FROM cluster('logline', view(
+            SELECT *
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'app')
+            ) AS t1
+            WHERE t1.`fields`.`service` IS NOT NULL
+            ORDER BY toFloat64OrNull(toString(t1.`fields`.`duration_ms`)) ASC NULLS LAST, toString(t1.`fields`.`duration_ms`) ASC, t1.`_time` DESC
+            LIMIT 2 BY toString(t1.`fields`.`service`)
+        )) AS t2
+        WHERE t2.`fields`.`service` IS NOT NULL
+        ORDER BY toFloat64OrNull(toString(t2.`fields`.`duration_ms`)) ASC NULLS LAST, toString(t2.`fields`.`duration_ms`) ASC, t2.`_time` DESC
+        LIMIT 2 BY toString(t2.`fields`.`service`)
+    ) AS t3
+) AS t4
+ORDER BY toFloat64OrNull(t4.`duration_ms`) ASC NULLS LAST, t4.`duration_ms` ASC
+LIMIT 1000

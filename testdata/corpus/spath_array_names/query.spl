@@ -1,0 +1,1 @@
+index=app | head 1 | eval _raw="{\"tags\":[\"a\",\"b\"],\"items\":[{\"id\":1,\"kind\":\"x\"},{\"id\":2}]}" | spath | eval n=mvcount('items{}.id') | table tags{}, items{}.id, items{}.kind, n

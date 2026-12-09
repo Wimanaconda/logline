@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "team",
+    "hosts",
+    "tiers"
+  ],
+  "rows": [
+    {
+      "hosts": [
+        "db-01"
+      ],
+      "team": "data",
+      "tiers": [
+        "prod"
+      ]
+    }
+  ]
+}

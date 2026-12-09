@@ -1,0 +1,1 @@
+index=web | top limit=1 useother=true otherstr=rest showperc=false status by host

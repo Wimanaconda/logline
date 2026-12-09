@@ -1,0 +1,1 @@
+index=app | where duration_ms > 1800 AND level != "info" | stats count by service, level

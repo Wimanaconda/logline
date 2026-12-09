@@ -1,0 +1,51 @@
+{
+  "columns": [
+    "clientip",
+    "zone"
+  ],
+  "rows": [
+    {
+      "clientip": "10.0.0.12",
+      "zone": "internal"
+    },
+    {
+      "clientip": "10.0.0.5",
+      "zone": "internal"
+    },
+    {
+      "clientip": "10.0.1.7",
+      "zone": [
+        "internal",
+        "lab"
+      ]
+    },
+    {
+      "clientip": "172.16.8.9",
+      "zone": "unknown"
+    },
+    {
+      "clientip": "192.168.4.20",
+      "zone": "office"
+    },
+    {
+      "clientip": "192.168.4.21",
+      "zone": "office"
+    },
+    {
+      "clientip": "198.51.100.3",
+      "zone": "unknown"
+    },
+    {
+      "clientip": "198.51.100.77",
+      "zone": "unknown"
+    },
+    {
+      "clientip": "203.0.113.44",
+      "zone": "documentation"
+    },
+    {
+      "clientip": "203.0.113.9",
+      "zone": "documentation"
+    }
+  ]
+}

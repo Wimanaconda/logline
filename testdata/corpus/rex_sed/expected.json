@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "clientip",
+    "masked",
+    "uri"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:23:25.271Z",
+      "clientip": "192.168.4.20",
+      "host": "web_02",
+      "masked": "192.168.x.x",
+      "uri": "/api/vN/orders"
+    },
+    {
+      "_time": "2026-11-03T22:58:40.589Z",
+      "clientip": "198.51.100.3",
+      "host": "web_02",
+      "masked": "198.51.x.x",
+      "uri": "/api/vN/orders/N"
+    },
+    {
+      "_time": "2026-11-03T22:41:26.533Z",
+      "clientip": "172.16.8.9",
+      "host": "web_03",
+      "masked": "172.16.x.x",
+      "uri": "/api/vN/orders"
+    }
+  ]
+}

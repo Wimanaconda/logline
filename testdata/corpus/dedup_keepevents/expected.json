@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "_time",
+    "action",
+    "user"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:52:39.032Z",
+      "action": "failure",
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-03T23:37:12.346Z",
+      "action": "success",
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-03T23:23:34.012Z",
+      "action": null,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-03T23:18:05.845Z",
+      "action": null,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-03T23:05:11.148Z",
+      "action": null,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-03T22:57:25.654Z",
+      "action": null,
+      "user": "oracle"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "level",
+    "v",
+    "total",
+    "seen"
+  ],
+  "rows": [
+    {
+      "level": "info",
+      "seen": 1,
+      "total": 1777,
+      "v": 1777
+    },
+    {
+      "level": "warn",
+      "seen": 2,
+      "total": null,
+      "v": "n/a"
+    },
+    {
+      "level": "warn",
+      "seen": 3,
+      "total": null,
+      "v": "n/a"
+    },
+    {
+      "level": "info",
+      "seen": 4,
+      "total": null,
+      "v": 372
+    },
+    {
+      "level": "info",
+      "seen": 5,
+      "total": null,
+      "v": 440
+    },
+    {
+      "level": "info",
+      "seen": 6,
+      "total": null,
+      "v": 289
+    }
+  ]
+}

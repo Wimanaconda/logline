@@ -1,0 +1,2 @@
+go test fuzz v1
+string("0|stAts Avg(0)mAX(0)As s BY 0|foreACh '0[evAl <<FIELD>>=A(<<FIELD>>%000)%<<MATCHSTR>>%\"\"]")

@@ -1,0 +1,50 @@
+# The prefix is service(user)<pid><session>; a process without a user
+# writes its pid in the parentheses, and lmtp and lda before 2.3 wrote
+# "(pid, user)".
+arg = to_string(.fields.service_arg) ?? ""
+del(.fields.service_arg)
+if arg != "" {
+  if match(arg, r'^\d+$') {
+    .fields.pid = to_int(arg) ?? arg
+  } else if contains(arg, ", ") {
+    p = split(arg, ", ")
+    .fields.pid = to_int(p[0]) ?? p[0]
+    .fields.user = p[1]
+  } else {
+    .fields.user = arg
+  }
+}
+if exists(.fields.service_pid) {
+  sp = del(.fields.service_pid)
+  .fields.pid = to_int(sp) ?? sp
+}
+if .fields.user == "" { del(.fields.user) }
+.fields.vendor_product = "Dovecot"
+# Dovecot's own level prefix is more exact than the syslog priority.
+levels = {"Error": "err", "Warning": "warning", "Fatal": "crit", "Panic": "alert", "Debug": "debug", "Info": "info"}
+if is_string(.fields.log_level) {
+  .fields.severity = get(levels, [string!(.fields.log_level)]) ?? .fields.severity
+}
+# The mail protocol, from the service name (imap-login, imap, lmtp).
+if is_string(.fields.service) {
+  svc = replace(string!(.fields.service), r'-login$', "")
+  if includes(["imap", "pop3", "lmtp", "lda", "submission", "managesieve"], svc) { .fields.protocol = svc }
+}
+# Authentication: a Login is a success; a disconnect or abort whose
+# reason starts with "auth failed", or a passdb failure, is a failure.
+if .fields.login_event == "Login" { .fields.action = "success" }
+reason = to_string(.fields.reason) ?? ""
+if (.fields.login_event == "Disconnected" || .fields.login_event == "Aborted login") && starts_with(reason, "auth failed") {
+  .fields.action = "failure"
+}
+if exists(.fields.auth_message) { .fields.action = "failure" }
+# Email: the mailbox's user receives; the sender is logged only when
+# deliver_log_format includes it.
+if is_string(.fields.delivery_action) {
+  a = get({"saved": "delivered", "stored": "delivered", "forwarded": "forwarded", "discarded": "discarded"}, [string!(.fields.delivery_action)]) ?? null
+  if a != null { .fields.action = a }
+  if exists(.fields.user) { .fields.recipient = .fields.user }
+}
+if exists(.fields.from) { .fields.src_user = .fields.from }
+# The listening address is the destination of a login; otherwise this host.
+if !exists(.fields.dest) { .fields.dest = .host }

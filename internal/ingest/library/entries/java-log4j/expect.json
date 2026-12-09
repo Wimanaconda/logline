@@ -1,0 +1,86 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "com.example.shop.Application",
+      "message": "Started Application in 4.812 seconds (JVM running for 5.377)",
+      "severity": "info",
+      "thread": "main",
+      "timestamp": "2026-11-05 14:22:01,204"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "WARN",
+      "logger": "com.example.shop.web.OrderController",
+      "message": "Order 4211 requested by an expired session, redirecting to login",
+      "severity": "warning",
+      "thread": "http-nio-8080-exec-7",
+      "timestamp": "2026-11-05 14:22:04,017"
+    },
+    "time": "2026-11-05T14:22:04.017Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "exception": "com.example.shop.payment.PaymentDeclinedException",
+      "exception_message": "card declined by the issuer",
+      "input_id": "test",
+      "level": "ERROR",
+      "logger": "com.example.shop.payment.PaymentService",
+      "message": "Payment for order 4211 failed",
+      "severity": "err",
+      "stack_trace": "com.example.shop.payment.PaymentDeclinedException: card declined by the issuer\n\tat com.example.shop.payment.PaymentService.charge(PaymentService.java:88)\n\tat com.example.shop.payment.PaymentService.lambda$process$0(PaymentService.java:52)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\nCaused by: java.io.IOException: issuer returned 402\n\tat com.example.shop.payment.IssuerClient.post(IssuerClient.java:131)\n\t... 3 more",
+      "thread": "pool-2-thread-1",
+      "timestamp": "2026-11-05 14:22:09,880"
+    },
+    "time": "2026-11-05T14:22:09.880Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "DEBUG",
+      "logger": "org.hibernate.SQL",
+      "message": "select o1_0.id from orders o1_0 where o1_0.customer_id=?",
+      "severity": "debug",
+      "thread": "http-nio-8080-exec-2",
+      "timestamp": "2026-11-05 14:22:12,301"
+    },
+    "time": "2026-11-05T14:22:12.301Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "com.example.shop.jobs.StockSync",
+      "message": "Synced 1,204 products in 1.9 s",
+      "severity": "info",
+      "thread": "scheduler-1",
+      "timestamp": "2026-11-05 14:22:15.550"
+    },
+    "time": "2026-11-05T14:22:15.550Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "exception": "java.sql.SQLTransientConnectionException",
+      "exception_message": "HikariPool-1 - Connection is not available, request timed out after 30000ms",
+      "input_id": "test",
+      "level": "FATAL",
+      "logger": "com.example.shop.Application",
+      "message": "Datasource jdbc/shop is not reachable, shutting down",
+      "severity": "crit",
+      "stack_trace": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms\n\tat com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)\n\tat com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:181)",
+      "thread": "main",
+      "timestamp": "2026-11-05 14:23:40,415"
+    },
+    "time": "2026-11-05T14:23:40.415Z",
+    "host": "test-host"
+  }
+]

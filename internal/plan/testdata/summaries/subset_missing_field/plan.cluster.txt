@@ -1,0 +1,21 @@
+-- query: index=web | stats max(bytes) by sourcetype
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: sourcetype:string max(bytes):number
+-- sql:
+SELECT `sourcetype`, maxMerge(`__s1`) AS `max(bytes)`
+FROM cluster('logline', view(
+    SELECT t1.`sourcetype` AS `sourcetype`, maxState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`sourcetype` IS NOT NULL
+    GROUP BY `sourcetype`
+)) AS t2
+GROUP BY `sourcetype`
+ORDER BY `sourcetype`

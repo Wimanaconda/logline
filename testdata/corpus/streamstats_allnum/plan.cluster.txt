@@ -1,0 +1,40 @@
+-- query: index=app | head 6 | eval v=if(level="info", duration_ms, "n/a") | streamstats allnum=true sum(v) as total, count(v) as seen | table level, v, total, seen
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: level:string v:string total:number seen:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos4`)
+FROM (
+    SELECT if(t6.`fields`.`level` IS NULL, NULL, toString(t6.`fields`.`level`)) AS `level`, t6.`v` AS `v`, t6.`total` AS `total`, t6.`seen` AS `seen`, t6.`__streamstats_pos4` AS `__streamstats_pos4`
+    FROM (
+        SELECT *, if(countIf(t5.`v` IS NOT NULL AND toFloat64OrNull(t5.`v`) IS NULL) OVER w = 0, sum(toFloat64OrNull(t5.`v`)) OVER w, NULL) AS `total`, count(t5.`v`) OVER w AS `seen`
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t4.`_time` DESC) AS `__streamstats_pos4`
+            FROM (
+                SELECT *, if((if(t3.`fields`.`level` IS NULL, NULL, toString(t3.`fields`.`level`)) = 'info'), toString(t3.`fields`.`duration_ms`), 'n/a') AS `v`
+                FROM (
+                    SELECT *
+                    FROM cluster('logline', view(
+                        SELECT *
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'app')
+                        ) AS t1
+                        ORDER BY t1.`_time` DESC
+                        LIMIT 6
+                    )) AS t2
+                    ORDER BY t2.`_time` DESC
+                    LIMIT 6
+                ) AS t3
+            ) AS t4
+        ) AS t5
+        WINDOW w AS (ORDER BY t5.`__streamstats_pos4` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t5.`_time` DESC, t5.`__streamstats_pos4` ASC
+    ) AS t6
+) AS t7
+ORDER BY t7.`__streamstats_pos4` ASC
+LIMIT 1000

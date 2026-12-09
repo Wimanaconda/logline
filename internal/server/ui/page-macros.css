@@ -1,0 +1,34 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Macros (page-macros.js), on the settings kit (kit.css);
+   these are its own few pieces, from app.css's tokens. */
+
+.mc-page [hidden] { display: none !important; }
+.mc-msg:empty { display: none; }
+
+/* The list: each macro as a tile with its call, its text and its steps. */
+.mc-filter { max-width: 360px; margin-bottom: 12px; }
+.mc-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mc-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.mc-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.mc-name { padding: 3px 9px; border-radius: 6px; background: var(--kit-soft); color: var(--accent); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.mc-when { color: var(--muted); font-size: 12.5px; }
+.mc-desc { margin: 0; font-size: 13.5px; }
+.mc-def { margin: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font-family: var(--mono); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mc-def.is-clipped { max-height: 5.6em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.mc-item-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.mc-item-actions > :first-child:not(:only-child) { margin-right: auto; }
+
+/* Add or change, and try. */
+#mc-edit .kit-callout { margin-bottom: 4px; }
+.mc-preview code { font-size: 12px; }
+.mc-try { display: flex; flex-direction: column; gap: 12px; }
+.mc-try-row { display: flex; gap: 8px; }
+.mc-try-row .kit-input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 13px; }
+.mc-out { display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 640px) {
+  .mc-try-row { flex-direction: column; }
+  .mc-when { flex-basis: 100%; }
+}

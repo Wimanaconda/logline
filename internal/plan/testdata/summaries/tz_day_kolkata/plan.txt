@@ -1,0 +1,16 @@
+-- query: index=web | timechart span=1d count
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- time zone: Asia/Kolkata
+-- output: results
+-- schema: _time:time count:number
+-- sql:
+SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'Asia/Kolkata'), 3, 'Asia/Kolkata') AS `_time`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND (`index` = 'web')
+) AS t1
+GROUP BY `_time`
+ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791288000000, 'UTC'), INTERVAL 1 DAY, 'Asia/Kolkata'), 3, 'Asia/Kolkata') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 1 DAY

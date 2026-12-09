@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "host",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 290,
+      "host": "web-03"
+    },
+    {
+      "count": 299,
+      "host": "web-02"
+    }
+  ]
+}

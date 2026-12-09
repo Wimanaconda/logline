@@ -1,0 +1,1 @@
+index=os | transaction user, src maxpause=30m | stats count AS txns, max(eventcount) AS most, sum(eventcount) AS events, max(duration) AS longest

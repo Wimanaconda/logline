@@ -1,0 +1,33 @@
+-- query: index=web | timechart span=1d count | delta count AS change | delta count p=2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time count:number change:number delta(count):number
+-- sql:
+SELECT * EXCEPT (`__delta_pos2`, `__delta_pos4`)
+FROM (
+    SELECT *, (toNullable(toFloat64(t5.`count`)) - lagInFrame(toNullable(toFloat64(t5.`count`)), 2, NULL) OVER (PARTITION BY isNull(toNullable(toFloat64(t5.`count`))) ORDER BY t5.`__delta_pos4` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)) AS `delta(count)`
+    FROM (
+        SELECT *, row_number() OVER (ORDER BY t4.`__delta_pos2` ASC) AS `__delta_pos4`
+        FROM (
+            SELECT *, (toNullable(toFloat64(t3.`count`)) - lagInFrame(toNullable(toFloat64(t3.`count`)), 1, NULL) OVER (PARTITION BY isNull(toNullable(toFloat64(t3.`count`))) ORDER BY t3.`__delta_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)) AS `change`
+            FROM (
+                SELECT *, row_number() OVER () AS `__delta_pos2`
+                FROM (
+                    SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, count() AS `count`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    GROUP BY `_time`
+                    ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791288000000, 'UTC'), INTERVAL 1 DAY, 'UTC'), 3, 'UTC') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 1 DAY
+                ) AS t2
+            ) AS t3
+            ORDER BY t3.`__delta_pos2` ASC
+        ) AS t4
+    ) AS t5
+    ORDER BY t5.`__delta_pos2` ASC, t5.`__delta_pos4` ASC
+) AS t6
+ORDER BY t6.`__delta_pos2` ASC, t6.`__delta_pos4` ASC

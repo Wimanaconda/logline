@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "field",
+    "count",
+    "distinct_count",
+    "is_exact",
+    "max",
+    "mean",
+    "min",
+    "numeric_count",
+    "stdev",
+    "values"
+  ],
+  "rows": [
+    {
+      "count": 903,
+      "distinct_count": 3,
+      "field": "host",
+      "is_exact": 1,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "numeric_count": 0,
+      "stdev": null,
+      "values": "[{\"value\":\"web-01\",\"count\":314},{\"value\":\"web-02\",\"count\":299},{\"value\":\"web-03\",\"count\":290}]"
+    },
+    {
+      "count": 903,
+      "distinct_count": 2,
+      "field": "method",
+      "is_exact": 1,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "numeric_count": 0,
+      "stdev": null,
+      "values": "[{\"value\":\"GET\",\"count\":766},{\"value\":\"POST\",\"count\":137}]"
+    },
+    {
+      "count": 903,
+      "distinct_count": 6,
+      "field": "status",
+      "is_exact": 1,
+      "max": 503,
+      "mean": 253.913621,
+      "min": 200,
+      "numeric_count": 903,
+      "stdev": 97.227869,
+      "values": "[{\"value\":\"200\",\"count\":659},{\"value\":\"404\",\"count\":101},{\"value\":\"301\",\"count\":75}]"
+    }
+  ]
+}

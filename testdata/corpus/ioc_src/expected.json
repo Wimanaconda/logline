@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "ioc_value",
+    "ioc_type",
+    "ioc_field",
+    "ioc_threat",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 66,
+      "ioc_field": "src",
+      "ioc_threat": "Low-confidence test address",
+      "ioc_type": "ip",
+      "ioc_value": "198.51.100.77"
+    },
+    {
+      "count": 59,
+      "ioc_field": "src",
+      "ioc_threat": "Test botnet range",
+      "ioc_type": "cidr",
+      "ioc_value": "203.0.113.0/26"
+    },
+    {
+      "count": 72,
+      "ioc_field": "src",
+      "ioc_threat": "Test scanner",
+      "ioc_type": "ip",
+      "ioc_value": "45.33.32.156"
+    }
+  ]
+}

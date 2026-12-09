@@ -1,0 +1,48 @@
+# Written by `logline install`. Settings live in /etc/logline/engine.env.
+[Unit]
+Description=Logline engine (SPL search, web UI, API)
+Documentation=https://logline.cloud/docs
+After=network-online.target logline-clickhouse.service logline-helper.service
+Wants=network-online.target logline-helper.service
+
+[Service]
+Type=simple
+User=logline
+Group=logline
+EnvironmentFile=/etc/logline/engine.env
+LoadCredential=master.key:/etc/logline/master.key
+ExecStart=/usr/local/bin/logline serve
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+SupplementaryGroups=systemd-journal
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+ReadWritePaths=/var/lib/logline/engine
+MemoryHigh=30%
+CPUAccounting=true
+MemoryAccounting=true
+IOAccounting=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

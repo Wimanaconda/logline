@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "name": "github",
+  "version": "1.0.0",
+  "title": "GitHub audit log",
+  "description": "An organization's or enterprise's GitHub audit log (GitHub Enterprise Cloud): repository, team, member and settings changes, sign-ins and token use, read with the audit log REST API, parsed by the github:audit sourcetype (Change and Authentication), with a dashboard and saved searches for repository deletions and visibility changes.",
+  "publisher": "Logline",
+  "connects": ["github"],
+  "docs": [
+    "https://docs.github.com/en/enterprise-cloud@latest/rest/orgs/orgs#get-the-audit-log-for-an-organization",
+    "https://docs.github.com/en/enterprise-cloud@latest/rest/enterprise-admin/audit-log",
+    "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+  ],
+  "connectors": [
+    {
+      "name": "audit-log",
+      "title": "Audit log",
+      "description": "Polls the organization's or enterprise's audit log with a created range, oldest first, 100 records a page, following the Link header. The token needs read:audit_log (a classic token; for an enterprise, read:audit_log of an enterprise owner). The audit log API is part of GitHub Enterprise Cloud.",
+      "docs": ["https://docs.github.com/en/enterprise-cloud@latest/rest/orgs/orgs#get-the-audit-log-for-an-organization"],
+      "hosts": ["api.github.com", "api.*.ghe.com"],
+      "settings": [
+        {"name": "scope", "title": "Read the audit log of", "type": "choice", "choices": ["orgs", "enterprises"], "default": "orgs", "help": "orgs for an organization, enterprises for an enterprise account."},
+        {"name": "name", "title": "Organization or enterprise", "type": "string", "required": true, "example": "yourcompany"},
+        {"name": "api", "title": "API host", "type": "host", "default": "api.github.com", "help": "api.github.com, or api.<subdomain>.ghe.com with data residency."},
+        {"name": "token", "title": "Token", "type": "secret", "required": true}
+      ],
+      "auth": {"type": "header", "name": "Authorization", "value": "Bearer {{token}}"},
+      "request": {
+        "url": "https://{{api}}/{{scope}}/{{name}}/audit-log",
+        "query": {"phrase": "created:{{window.start}}..{{window.end}}", "include": "all", "order": "asc", "per_page": "100"},
+        "headers": {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+      },
+      "pagination": {"type": "link"},
+      "records": {"time": "@timestamp", "time_format": "unix_ms", "id": "_document_id"},
+      "window": {"start": "1h", "overlap": "5m", "delay": "2m", "max": "24h"},
+      "interval": "120s",
+      "requests_per_minute": 25,
+      "event": {"sourcetype": "github:audit", "source": "github:{{name}}", "host": "{{api}}"}
+    }
+  ],
+  "sourcetypes": ["github:audit"],
+  "dashboards": [
+    {
+      "id": "github-audit",
+      "title": "GitHub audit log",
+      "description": "The GitHub audit log: activity over time, the busiest actors and actions, repository deletions, visibility and permission changes.",
+      "tags": ["github", "change"],
+      "earliest": "-7d",
+      "latest": "now",
+      "refresh_s": 600,
+      "searches": [{"id": "gh", "query": "index=* sourcetype=github:audit"}],
+      "panels": [
+        {"id": "events", "title": "Events", "type": "single", "base": "gh", "query": "| stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "actors", "title": "Actors", "type": "single", "base": "gh", "query": "| stats dc(actor) as actors", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "repos", "title": "Repositories", "type": "single", "base": "gh", "query": "| stats dc(repo) as repositories", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "deleted", "title": "Repositories deleted", "type": "single", "base": "gh", "query": "| search signature=repo.destroy | stats count", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "over-time", "title": "Activity by area", "type": "area", "base": "gh", "query": "| timechart count by object_category", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "top-actions", "title": "Top actions", "type": "pie", "base": "gh", "query": "| stats count by signature | sort - count | head 8", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "top-actors", "title": "Busiest actors", "type": "table", "base": "gh", "query": "| stats count, dc(signature) as actions, dc(repo) as repositories by actor | sort - count | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "sensitive", "title": "Visibility, permission and deletion changes", "type": "table", "base": "gh", "query": "| search signature=repo.destroy OR signature=repo.access OR signature=repo.update_member OR signature=org.update_member OR signature=org.add_member OR signature=org.remove_member | table _time, signature, actor, object | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "github-repos-deleted",
+      "title": "GitHub: repositories deleted",
+      "description": "Repositories deleted in the last day, with who deleted them.",
+      "query": "index=* sourcetype=github:audit signature=repo.destroy | table _time, actor, repo",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "15 * * * *", "enabled": false}
+    },
+    {
+      "id": "github-visibility",
+      "title": "GitHub: repository visibility changes",
+      "description": "Repositories whose visibility changed in the last day.",
+      "query": "index=* sourcetype=github:audit signature=repo.access | table _time, actor, repo, visibility",
+      "earliest": "-24h",
+      "latest": "now"
+    }
+  ]
+}

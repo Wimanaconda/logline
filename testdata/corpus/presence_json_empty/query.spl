@@ -1,0 +1,1 @@
+index=net structured_data.policy@32473.rule="" | table _time, host, structured_data.policy@32473.rule

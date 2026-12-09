@@ -1,0 +1,1 @@
+index=web | stats count by host | append maxout=2 [| inputlookup hosts | sort host | table host, tier] | sort host, tier

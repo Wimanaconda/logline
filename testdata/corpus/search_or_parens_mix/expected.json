@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "host",
+    "status",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 4,
+      "host": "web-01",
+      "status": "500"
+    },
+    {
+      "count": 8,
+      "host": "web-01",
+      "status": "503"
+    },
+    {
+      "count": 11,
+      "host": "web-02",
+      "status": "500"
+    },
+    {
+      "count": 6,
+      "host": "web-02",
+      "status": "503"
+    }
+  ]
+}

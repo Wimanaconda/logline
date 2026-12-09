@@ -1,0 +1,1 @@
+index=os | stats count by host | join host [| inputlookup hosts | where tier="prod" | fields host, tier] | sort host

@@ -1,0 +1,1 @@
+index=web | top limit=2 useother=t status by sourcetype

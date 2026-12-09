@@ -1,0 +1,24 @@
+-- query: index=* | stats count(bytes) AS web_events, avg(duration_ms) AS avg_ms by host | fillnull
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string web_events:number avg_ms:number
+-- sql:
+SELECT * REPLACE (if(t3.`host` IS NULL, '0', t3.`host`) AS `host`, ifNull(t3.`web_events`, 0) AS `web_events`, ifNull(t3.`avg_ms`, 0) AS `avg_ms`)
+FROM (
+    SELECT `host`, countIfMerge(`__s1`) AS `web_events`, avgMerge(`__s2`) AS `avg_ms`
+    FROM cluster('logline', view(
+        SELECT t1.`host` AS `host`, countIfState(t1.`fields`.`bytes` IS NOT NULL) AS `__s1`, avgState(toFloat64OrNull(toString(t1.`fields`.`duration_ms`))) AS `__s2`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (NOT startsWith(`index`, '_'))
+        ) AS t1
+        WHERE t1.`host` IS NOT NULL
+        GROUP BY `host`
+    )) AS t2
+    GROUP BY `host`
+    ORDER BY `host`
+) AS t3

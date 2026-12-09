@@ -1,0 +1,15 @@
+<22>2026-11-05T14:22:01+00:00 mx1 postfix/smtpd[4120]: connect from mail.example.net[198.51.100.23]
+<22>2026-11-05T14:22:01+00:00 mx1 postfix/smtpd[4120]: 3F2A1C0ABC: client=mail.example.net[198.51.100.23]
+<22>2026-11-05T14:22:01+00:00 mx1 postfix/cleanup[4125]: 3F2A1C0ABC: message-id=<20261105142201.1A2B3@example.net>
+<22>2026-11-05T14:22:01+00:00 mx1 postfix/qmgr[1203]: 3F2A1C0ABC: from=<alice@example.net>, size=4821, nrcpt=1 (queue active)
+<22>2026-11-05T14:22:02+00:00 mx1 postfix/local[4131]: 3F2A1C0ABC: to=<bob@example.com>, orig_to=<postmaster@example.com>, relay=local, delay=0.3, delays=0.1/0/0/0.2, dsn=2.0.0, status=sent (delivered to mailbox)
+<22>2026-11-05T14:22:02+00:00 mx1 postfix/qmgr[1203]: 3F2A1C0ABC: removed
+<22>2026-11-05T14:22:02+00:00 mx1 postfix/smtpd[4120]: disconnect from mail.example.net[198.51.100.23] ehlo=1 mail=1 rcpt=1 data=1 quit=1 commands=5
+<22>2026-11-05T14:22:10+00:00 mx1 postfix/smtp[4130]: 5B7D3C0DEF: to=<carol@example.org>, relay=mx.example.org[203.0.113.25]:25, delay=1.2, delays=0.4/0.01/0.3/0.5, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as 9C1D2E3F)
+<22>2026-11-05T14:22:40+00:00 mx1 postfix/smtp[4132]: 7E9F4D0AAA: to=<dave@invalid.example>, relay=none, delay=30, delays=0.2/0.01/30/0, dsn=4.4.1, status=deferred (connect to invalid.example[2001:db8::25]:25: Connection timed out)
+<22>2026-11-05T14:22:45+00:00 mx1 postfix/smtp[4133]: 8C0A5E0BBB: to=<erin@example.org>, relay=mx.example.org[203.0.113.25]:25, delay=0.9, delays=0.2/0.01/0.4/0.3, dsn=5.1.1, status=bounced (host mx.example.org[203.0.113.25] said: 550 5.1.1 <erin@example.org>: Recipient address rejected: User unknown (in reply to RCPT TO command))
+<22>2026-11-05T14:23:00+00:00 mx1 postfix/smtpd[4140]: NOQUEUE: reject: RCPT from unknown[203.0.113.40]: 554 5.7.1 Service unavailable; Client host [203.0.113.40] blocked using zen.spamhaus.org; from=<spam@example.com> to=<bob@example.com> proto=ESMTP helo=<mail.example.com>
+<20>2026-11-05T14:23:05+00:00 mx1 postfix/smtpd[4141]: warning: unknown[203.0.113.41]: SASL LOGIN authentication failed: UGFzc3dvcmQ6
+<22>2026-11-05T14:23:20+00:00 mx1 postfix/submission/smtpd[4150]: 9D1B6F0CCC: client=laptop.example.net[198.51.100.77], sasl_method=PLAIN, sasl_username=alice@example.net
+<22>2026-11-05T14:23:30+00:00 mx1 postfix/smtpd[4143]: connect from unknown[IPv6:2001:db8::1]
+<22>2026-11-05T14:24:00+00:00 mx1 postfix/smtp[4134]: 3kQz5F1Zb0zRjX: to=<frank@example.net>, relay=mail.example.net[198.51.100.23]:25, delay=0.6, delays=0.1/0.02/0.2/0.3, dsn=2.0.0, status=sent (250 2.0.0 OK)

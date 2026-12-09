@@ -1,0 +1,1 @@
+(index=os OR (index=web host=web-01)) zone=lab | stats count by index, clientip, zone

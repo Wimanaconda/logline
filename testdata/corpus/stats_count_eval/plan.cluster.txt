@@ -1,0 +1,21 @@
+-- query: index=web | stats count(eval(status>=500)) AS errors, count AS total by host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string errors:number total:number
+-- sql:
+SELECT `host`, countIfMerge(`__s1`) AS `errors`, countMerge(`__s2`) AS `total`
+FROM cluster('logline', view(
+    SELECT t1.`host` AS `host`, countIfState((toFloat64OrNull(toString(t1.`fields`.`status`)) >= 500)) AS `__s1`, countState() AS `__s2`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`
+)) AS t2
+GROUP BY `host`
+ORDER BY `host`

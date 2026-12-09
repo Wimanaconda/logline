@@ -1,0 +1,19 @@
+-- query: index=web | stats count by status | rangemap field=status ok=200-299 moved=300-399 default=failed
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: status:string count:number range:string
+-- sql:
+SELECT *, multiIf(and((toFloat64OrNull(t2.`status`) >= 200), (toFloat64OrNull(t2.`status`) <= 299)), 'ok', and((toFloat64OrNull(t2.`status`) >= 300), (toFloat64OrNull(t2.`status`) <= 399)), 'moved', 1, 'failed', NULL) AS `range`
+FROM (
+    SELECT toString(t1.`fields`.`status`) AS `status`, count() AS `count`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`fields`.`status` IS NOT NULL
+    GROUP BY `status`
+    ORDER BY `status`
+) AS t2

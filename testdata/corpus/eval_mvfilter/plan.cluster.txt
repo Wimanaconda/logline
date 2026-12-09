@@ -1,0 +1,40 @@
+-- query: index=web | head 3 | eval parts=split(uri, "/"), api=mvfilter(match(parts, "^v\d")), named=mvfilter(parts != "") | eval n=mvcount(named) | table uri, parts, api, named, n
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: uri:string parts:array api:array named:array n:number
+-- sql:
+SELECT *
+FROM (
+    SELECT if(t7.`fields`.`uri` IS NULL, NULL, toString(t7.`fields`.`uri`)) AS `uri`, t7.`parts` AS `parts`, t7.`api` AS `api`, t7.`named` AS `named`, t7.`n` AS `n`
+    FROM (
+        SELECT *, length(t6.`named`) AS `n`
+        FROM (
+            SELECT *, arrayFilter(__mv -> ifNull((__mv != ''), 0), t5.`parts`) AS `named`
+            FROM (
+                SELECT *, arrayFilter(__mv -> ifNull(match(__mv, '^v\\d'), 0), t4.`parts`) AS `api`
+                FROM (
+                    SELECT *, splitByString('/', toString(t3.`fields`.`uri`)) AS `parts`
+                    FROM (
+                        SELECT *
+                        FROM cluster('logline', view(
+                            SELECT *
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                  AND (`index` = 'web')
+                            ) AS t1
+                            ORDER BY t1.`_time` DESC
+                            LIMIT 3
+                        )) AS t2
+                        ORDER BY t2.`_time` DESC
+                        LIMIT 3
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+        ) AS t6
+    ) AS t7
+) AS t8
+LIMIT 1000

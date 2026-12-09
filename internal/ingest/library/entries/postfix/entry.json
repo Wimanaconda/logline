@@ -1,0 +1,90 @@
+{
+  "name": "postfix",
+  "version": 1,
+  "title": "Postfix mail log over syslog",
+  "category": "mail",
+  "description": "Postfix's syslog lines from smtpd, cleanup, qmgr, smtp, local and the other daemons: the queue id, the sender and recipient, the relay with its address and port, the delays, the DSN and delivery status with its detail, the message id and size, the connecting client's name and address (IPv6 written as [IPv6:...]), SASL logins and failures, and NOQUEUE rejects with their SMTP code. The syslog header gives host, time, process (app, as postfix/smtpd) and severity; a header without a zone is read as UTC, one without a year as the current year. Delivery and reject lines map to the Email model: recipient and src_user, action delivered, deferred, bounced, expired or blocked, dest the relay's address or else this host; SASL lines map to the Authentication model with action success or failure",
+  "docs": [
+    "https://manpages.debian.org/trixie/postfix/smtp.8.en.html",
+    "https://manpages.debian.org/trixie/postfix/smtpd.8.en.html",
+    "https://www.rfc-editor.org/rfc/rfc3463",
+    "https://www.rfc-editor.org/rfc/rfc5321"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\]: (?P<queue_id>[0-9A-F]{6,}|[0-9A-Za-z]{12,}|NOQUEUE): ",
+    "(?:^|[\\s:])from=<(?P<from>[^>]*)>",
+    "(?:^|[\\s:])to=<(?P<to>[^>]*)>",
+    "orig_to=<(?P<orig_to>[^>]*)>",
+    "relay=(?P<relay>[^,]+),",
+    "delay=(?P<delay>[\\d.]+), delays=(?P<delays>[\\d./]+)",
+    "dsn=(?P<dsn>\\d\\.\\d+\\.\\d+)",
+    "status=(?P<status>\\w+)(?: \\((?P<status_detail>.*)\\))?$",
+    "status=\\w+ \\((?:host \\S+ said: )?(?P<status_code>\\d{3}) ",
+    "message-id=<?(?P<message_id>[^>\\s]+)>?",
+    "size=(?P<size>\\d+), nrcpt=(?P<nrcpt>\\d+)",
+    "(?:client=|connect from |disconnect from |from |warning: )(?P<client_host>[^\\[\\s,]+)\\[(?:IPv6:)?(?P<src>[^\\]]+)\\]",
+    "sasl_method=(?P<sasl_method>[^,\\s]+), sasl_username=(?P<sasl_username>\\S+)",
+    "SASL (?P<sasl_method>\\S+) authentication (?P<sasl_result>failed|aborted)",
+    ": reject: (?P<reject_command>\\w+) from \\S+: (?P<status_code>\\d{3}) (?P<dsn>\\d\\.\\d+\\.\\d+) (?P<reject_reason>[^;]+)",
+    "helo=<(?P<helo>[^>]*)>",
+    "proto=(?P<proto>\\S+)"
+  ],
+  "numeric": [
+    "delay",
+    "size",
+    "nrcpt",
+    "status_code"
+  ],
+  "cim": {
+    "models": [
+      "Email",
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "process",
+    "queue_id",
+    "from",
+    "to",
+    "orig_to",
+    "relay",
+    "relay_host",
+    "delay",
+    "delays",
+    "dsn",
+    "status",
+    "status_detail",
+    "status_code",
+    "message_id",
+    "size",
+    "nrcpt",
+    "client_host",
+    "src",
+    "sasl_method",
+    "sasl_username",
+    "sasl_result",
+    "reject_command",
+    "reject_reason",
+    "helo",
+    "proto",
+    "recipient",
+    "src_user",
+    "user",
+    "action",
+    "dest",
+    "dest_port",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

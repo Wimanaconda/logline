@@ -1,0 +1,42 @@
+-- query: index=web uri=/api/v1/orders* | head 3 | rex mode=sed "s/^(\d+)\.(\d+)\.\d+\.\d+/\1.\2.x.x/" | rex "^(?<masked>\S+)" | rex field=uri mode=sed "s/\d+/N/g" | rex field=host mode=sed "y/-/_/" | table _time, host, clientip, masked, uri
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time host:string clientip:string masked:string uri:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t7.`_time` AS `_time`, t7.`host` AS `host`, if(t7.`fields`.`clientip` IS NULL, NULL, toString(t7.`fields`.`clientip`)) AS `clientip`, t7.`masked` AS `masked`, t7.`uri` AS `uri`
+    FROM (
+        SELECT * EXCEPT (`host`), if(t6.`host` IS NULL, NULL, translateUTF8(t6.`host`, '-', '_')) AS `host`
+        FROM (
+            SELECT *, if(t5.`fields`.`uri` IS NULL, NULL, replaceRegexpAll(toString(t5.`fields`.`uri`), '\\d+', 'N')) AS `uri`
+            FROM (
+                WITH extractGroups(t4.`_raw`, '^(?P<masked>\\S+)') AS __rex
+                SELECT *, if(length(__rex) = 0, NULL, __rex[1]) AS `masked`
+                FROM (
+                    SELECT * EXCEPT (`_raw`), if(t3.`_raw` IS NULL, NULL, replaceRegexpOne(t3.`_raw`, '^(\\d+)\\.(\\d+)\\.\\d+\\.\\d+', '\\1.\\2.x.x')) AS `_raw`
+                    FROM (
+                        SELECT *
+                        FROM cluster('logline', view(
+                            SELECT *
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                  AND ((`index` = 'web') AND (toString(`fields`.`uri`) ILIKE '/api/v1/orders%'))
+                            ) AS t1
+                            ORDER BY t1.`_time` DESC
+                            LIMIT 3
+                        )) AS t2
+                        ORDER BY t2.`_time` DESC
+                        LIMIT 3
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+        ) AS t6
+    ) AS t7
+) AS t8
+ORDER BY t8.`_time` DESC
+LIMIT 1000

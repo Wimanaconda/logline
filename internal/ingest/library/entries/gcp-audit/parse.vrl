@@ -1,0 +1,49 @@
+p = object(.fields.protoPayload) ?? {}
+auth = object(p.authenticationInfo) ?? {}
+meta = object(p.requestMetadata) ?? {}
+res = object(.fields.resource) ?? {}
+labels = object(res.labels) ?? {}
+if is_string(auth.principalEmail) { .fields.user = auth.principalEmail }
+if is_string(meta.callerIp) { .fields.src = meta.callerIp }
+if is_string(p.serviceName) { .fields.app = p.serviceName }
+if is_string(p.methodName) { .fields.signature = p.methodName }
+if is_string(p.resourceName) { .fields.object = p.resourceName }
+if is_string(res.type) { .fields.object_category = res.type }
+if is_string(labels.project_id) {
+  .fields.project = labels.project_id
+  .fields.dest = labels.project_id
+}
+if is_string(.fields.logName) {
+  m, err = parse_regex(string!(.fields.logName), r'cloudaudit\.googleapis\.com%2F(?P<kind>\w+)$')
+  if err == null { .fields.audit_log = m.kind }
+}
+# Whether the call worked: a status with a non-zero code is a failure,
+# and its message (PERMISSION_DENIED) is the result.
+st = object(p.status) ?? {}
+failed = is_integer(st.code) && st.code != 0
+.fields.status = if failed { "failure" } else { "success" }
+if is_string(st.message) { .fields.result = st.message }
+# The Change model's action is what the call did to the object, read from
+# the verb the method name ends in (storage.objects.get,
+# v1.compute.instances.delete, google.iam.admin.v1.CreateServiceAccountKey):
+# created, deleted, read, or updated for every other verb.
+verb = downcase(replace(string(p.methodName) ?? "", r'^.*\.', ""))
+.fields.action = if match(verb, r'^(create|insert|add|generate|import|upload|write|copy)') {
+  "created"
+} else if match(verb, r'^(delete|remove|destroy|purge|drop)') {
+  "deleted"
+} else if match(verb, r'^(get|list|read|describe|search|query|export|download|lookup|test|check|batchget|aggregatedlist|fetch)') {
+  "read"
+} else {
+  "updated"
+}
+# The entry's severity, as the syslog words the library uses: EMERGENCY
+# is emerg, CRITICAL crit, ERROR err; DEFAULT says none was assigned.
+if is_string(.fields.severity) {
+  sev = downcase(string!(.fields.severity))
+  if sev == "default" {
+    del(.fields.severity)
+  } else {
+    .fields.severity = if sev == "emergency" { "emerg" } else if sev == "critical" { "crit" } else if sev == "error" { "err" } else { sev }
+  }
+}

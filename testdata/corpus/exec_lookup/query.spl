@@ -1,0 +1,1 @@
+index=web | chart count over host by status | lookup hosts host OUTPUT team | table host, team, 200

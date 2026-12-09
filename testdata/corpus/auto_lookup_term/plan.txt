@@ -1,0 +1,23 @@
+-- query: (index=os OR (index=web host=web-01)) zone=lab | stats count by index, clientip, zone
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time _raw:string host:string source:string sourcetype:string index:string _indextime:time clientip:string +fields
+-- sql:
+SELECT *
+FROM (
+    SELECT *, if(t1.`sourcetype` = 'linux_secure', toString(t1.`fields`.`src`), if(t1.`fields`.`clientip` IS NULL, NULL, toString(t1.`fields`.`clientip`))) AS `clientip`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'os') OR ((`index` = 'web') AND (lowerUTF8(`host`) = 'web-01')))
+    ) AS t1
+) AS t2
+ORDER BY t2.`_time` DESC
+LIMIT 1000
+-- residual:
+  lookup networks net AS clientip OUTPUT zone
+  lookup networks net AS clientip OUTPUT zone
+  search ((index=os OR (index=web AND host=web-01)) AND zone=lab)
+  stats count by index, clientip, zone

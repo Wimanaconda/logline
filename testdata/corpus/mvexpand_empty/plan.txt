@@ -1,0 +1,34 @@
+-- query: index=web | head 3 | eval parts=split(uri, "/"), api=mvfilter(match(parts, "^v\d")) | mvexpand api | table uri, api
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: uri:string api:string
+-- sql:
+SELECT * EXCEPT (`__mvexpand_pos4`)
+FROM (
+    SELECT if(t5.`fields`.`uri` IS NULL, NULL, toString(t5.`fields`.`uri`)) AS `uri`, t5.`api` AS `api`, t5.`__mvexpand_pos4` AS `__mvexpand_pos4`
+    FROM (
+        WITH if(empty(t4.`api`), [NULL], t4.`api`) AS __mv_values
+        SELECT * REPLACE (__mv.1 AS `api`), __mv.2 AS `__mvexpand_pos4`
+        FROM (
+            SELECT *, arrayFilter(__mv -> ifNull(match(__mv, '^v\\d'), 0), t3.`parts`) AS `api`
+            FROM (
+                SELECT *, splitByString('/', toString(t2.`fields`.`uri`)) AS `parts`
+                FROM (
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 3
+                ) AS t2
+            ) AS t3
+        ) AS t4
+        ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+    ) AS t5
+) AS t6
+ORDER BY t6.`__mvexpand_pos4` ASC
+LIMIT 1000

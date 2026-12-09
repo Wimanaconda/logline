@@ -1,0 +1,176 @@
+[
+  {
+    "fields": {
+      "@timestamp": "2026-11-05T14:22:01.512Z",
+      "action": "success",
+      "app": "windows",
+      "dest": "DC01.corp.example.com",
+      "event": {
+        "action": "logged-in",
+        "code": "4624",
+        "created": "2026-11-05T14:22:02.004Z",
+        "kind": "event",
+        "outcome": "success",
+        "provider": "Microsoft-Windows-Security-Auditing"
+      },
+      "host": {
+        "name": "DC01.corp.example.com"
+      },
+      "input_id": "test",
+      "log": {
+        "level": "information"
+      },
+      "message": "An account was successfully logged on.\n\nSubject:\n\tSecurity ID:\t\tS-1-0-0",
+      "severity": "info",
+      "signature": "An account was successfully logged on.",
+      "signature_id": 4624,
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "user": "jdoe",
+      "winlog": {
+        "api": "wineventlog",
+        "channel": "Security",
+        "computer_name": "DC01.corp.example.com",
+        "event_data": {
+          "AuthenticationPackageName": "Kerberos",
+          "IpAddress": "10.0.4.17",
+          "IpPort": "51722",
+          "LogonType": "3",
+          "SubjectUserSid": "S-1-0-0",
+          "TargetDomainName": "CORP",
+          "TargetUserName": "jdoe",
+          "WorkstationName": "WS-17"
+        },
+        "event_id": "4624",
+        "keywords": [
+          "Audit Success"
+        ],
+        "process": {
+          "pid": 788,
+          "thread": {
+            "id": 3412
+          }
+        },
+        "provider_guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "provider_name": "Microsoft-Windows-Security-Auditing",
+        "record_id": "983214"
+      }
+    },
+    "time": "2026-11-05T14:22:01.512Z",
+    "host": "DC01.corp.example.com"
+  },
+  {
+    "fields": {
+      "@timestamp": "2026-11-05T14:22:09.104Z",
+      "action": "failure",
+      "app": "windows",
+      "dest": "DC01.corp.example.com",
+      "event": {
+        "action": "logon-failed",
+        "code": "4625",
+        "created": "2026-11-05T14:22:09.104Z",
+        "kind": "event",
+        "outcome": "failure",
+        "provider": "Microsoft-Windows-Security-Auditing"
+      },
+      "host": {
+        "name": "DC01.corp.example.com"
+      },
+      "input_id": "test",
+      "log": {
+        "level": "information"
+      },
+      "message": "An account failed to log on.\n\nSubject:\n\tSecurity ID:\t\tS-1-0-0",
+      "severity": "info",
+      "signature": "An account failed to log on.",
+      "signature_id": 4625,
+      "src": "203.0.113.40",
+      "user": "administrator",
+      "winlog": {
+        "api": "wineventlog",
+        "channel": "Security",
+        "computer_name": "DC01.corp.example.com",
+        "event_data": {
+          "IpAddress": "203.0.113.40",
+          "IpPort": "0",
+          "LogonType": "10",
+          "Status": "0xc000006d",
+          "SubStatus": "0xc000006a",
+          "TargetDomainName": "CORP",
+          "TargetUserName": "administrator",
+          "WorkstationName": "-"
+        },
+        "event_id": "4625",
+        "keywords": [
+          "Audit Failure"
+        ],
+        "process": {
+          "pid": 788,
+          "thread": {
+            "id": 3412
+          }
+        },
+        "provider_guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "provider_name": "Microsoft-Windows-Security-Auditing",
+        "record_id": "983219"
+      }
+    },
+    "time": "2026-11-05T14:22:09.104Z",
+    "host": "DC01.corp.example.com"
+  },
+  {
+    "fields": {
+      "@timestamp": "2026-11-05T14:23:00.250Z",
+      "app": "windows",
+      "dest": "DC01.corp.example.com",
+      "event": {
+        "action": "created-process",
+        "code": "4688",
+        "created": "2026-11-05T14:23:00.250Z",
+        "kind": "event",
+        "outcome": "unknown",
+        "provider": "Microsoft-Windows-Security-Auditing"
+      },
+      "host": {
+        "name": "DC01.corp.example.com"
+      },
+      "input_id": "test",
+      "log": {
+        "level": "information"
+      },
+      "message": "A new process has been created.\n\nCreator Subject:",
+      "process": "C:\\Windows\\System32\\cmd.exe",
+      "severity": "info",
+      "signature": "A new process has been created.",
+      "signature_id": 4688,
+      "user": "jdoe",
+      "winlog": {
+        "api": "wineventlog",
+        "channel": "Security",
+        "computer_name": "DC01.corp.example.com",
+        "event_data": {
+          "NewProcessName": "C:\\Windows\\System32\\cmd.exe",
+          "ParentProcessName": "C:\\Windows\\explorer.exe",
+          "SubjectDomainName": "CORP",
+          "SubjectUserName": "jdoe",
+          "TargetUserName": "-"
+        },
+        "event_id": 4688,
+        "keywords": [
+          "Audit Failure"
+        ],
+        "process": {
+          "pid": 788,
+          "thread": {
+            "id": 3412
+          }
+        },
+        "provider_guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "provider_name": "Microsoft-Windows-Security-Auditing",
+        "record_id": "983230"
+      }
+    },
+    "time": "2026-11-05T14:23:00.250Z",
+    "host": "DC01.corp.example.com"
+  }
+]

@@ -1,0 +1,8 @@
+# The log4j levels as the syslog words the library uses for severity:
+# TRACE and DEBUG are debug, INFO info, WARN warning, ERROR err, FATAL
+# crit. An unknown (custom) level is its own word.
+if is_string(.fields.level) {
+  l = string!(.fields.level)
+  sev = get({"TRACE": "debug", "DEBUG": "debug", "INFO": "info", "WARN": "warning", "ERROR": "err", "FATAL": "crit"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { downcase(l) }
+}

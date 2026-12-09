@@ -1,0 +1,1 @@
+index=app | head 50 | table _raw | spath | stats count AS n, avg(duration_ms) AS ms by level

@@ -1,0 +1,26 @@
+-- query: index=* | eventstats count AS total | eventstats count AS per_action by action | fillnull value=none per_action | stats count by index, total, per_action
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: index:string total:number per_action:string count:number
+-- sql:
+SELECT t4.`index` AS `index`, t4.`total` AS `total`, t4.`per_action` AS `per_action`, count() AS `count`
+FROM (
+    SELECT * REPLACE (if(t3.`per_action` IS NULL, 'none', toString(t3.`per_action`)) AS `per_action`)
+    FROM (
+        SELECT *, if(t2.`fields`.`action` IS NULL, NULL, count() OVER w) AS `per_action`
+        FROM (
+            SELECT *, count() OVER () AS `total`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (NOT startsWith(`index`, '_'))
+            ) AS t1
+        ) AS t2
+        WINDOW w AS (PARTITION BY if(t2.`fields`.`action` IS NULL, NULL, toString(t2.`fields`.`action`)))
+    ) AS t3
+) AS t4
+WHERE t4.`index` IS NOT NULL AND t4.`total` IS NOT NULL AND t4.`per_action` IS NOT NULL
+GROUP BY `index`, `total`, `per_action`
+ORDER BY `index`, `total`, `per_action`

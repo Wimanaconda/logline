@@ -1,0 +1,65 @@
+{
+  "name": "iis:w3c",
+  "version": 1,
+  "title": "IIS W3C extended log",
+  "category": "web",
+  "description": "IIS access logs in the W3C extended format with the default field selection: date and time (UTC, as the format requires), s-ip, cs-method, cs-uri-stem, cs-uri-query, s-port, cs-username, c-ip, cs(User-Agent), cs(Referer) (IIS 8 and later; the line without it, the IIS 7 default, is read too), sc-status, sc-substatus, sc-win32-status and time-taken (milliseconds). The W3C names are kept with underscores (s_ip, cs_uri_stem, time_taken), a '-' column is no field, and the user agent's '+' are spaces again. The #Software, #Version, #Date and #Fields header lines parse to directive and directive_value; #Date gives its own time, the others keep the time they were received. For the Web model: src the client, dest the server address, dest_port, http_method, uri_path, uri_query, url, user, http_user_agent, http_referrer, status, and duration in seconds from time-taken. A site logging a different field selection needs a copy with its own regex",
+  "docs": [
+    "https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/sitedefaults/logfile/",
+    "https://learn.microsoft.com/en-us/iis/manage/provisioning-and-managing-iis/configure-logging-in-iis",
+    "https://www.w3.org/TR/WD-logfile.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:#(?P<directive>[A-Za-z-]+): (?P<directive_value>.*)|(?P<date>\\d{4}-\\d{2}-\\d{2}) (?P<time>\\d{2}:\\d{2}:\\d{2}) (?P<s_ip>\\S+) (?P<cs_method>\\S+) (?P<cs_uri_stem>\\S+) (?P<cs_uri_query>\\S+) (?P<s_port>\\d+) (?P<cs_username>\\S+) (?P<c_ip>\\S+) (?P<cs_user_agent>\\S+)(?: (?P<cs_referer>\\S+))? (?P<sc_status>\\d+) (?P<sc_substatus>\\d+) (?P<sc_win32_status>\\d+) (?P<time_taken>\\d+))$",
+  "numeric": [
+    "s_port",
+    "sc_status",
+    "sc_substatus",
+    "sc_win32_status",
+    "time_taken"
+  ],
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "directive",
+    "directive_value",
+    "date",
+    "time",
+    "s_ip",
+    "cs_method",
+    "cs_uri_stem",
+    "cs_uri_query",
+    "s_port",
+    "cs_username",
+    "c_ip",
+    "cs_user_agent",
+    "cs_referer",
+    "sc_status",
+    "sc_substatus",
+    "sc_win32_status",
+    "time_taken",
+    "src",
+    "dest",
+    "dest_port",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "user",
+    "http_user_agent",
+    "http_referrer",
+    "status",
+    "duration",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

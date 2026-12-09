@@ -1,0 +1,63 @@
+{
+  "columns": [
+    "n",
+    "tags",
+    "one",
+    "none",
+    "event.tag",
+    "event.user",
+    "level",
+    "items{}.id"
+  ],
+  "rows": [
+    {
+      "event.tag": null,
+      "event.user": null,
+      "items{}.id": [
+        "1",
+        "2"
+      ],
+      "level": "info",
+      "n": 1,
+      "none": null,
+      "one": "x",
+      "tags": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "event.tag": [
+        "a",
+        "c"
+      ],
+      "event.user": "u2",
+      "items{}.id": [],
+      "level": "warn",
+      "n": 2,
+      "none": null,
+      "one": null,
+      "tags": null
+    },
+    {
+      "event.tag": null,
+      "event.user": null,
+      "items{}.id": [],
+      "level": "warn",
+      "n": 3,
+      "none": null,
+      "one": "y",
+      "tags": "a"
+    },
+    {
+      "event.tag": null,
+      "event.user": null,
+      "items{}.id": [],
+      "level": "info",
+      "n": 4,
+      "none": null,
+      "one": null,
+      "tags": null
+    }
+  ]
+}

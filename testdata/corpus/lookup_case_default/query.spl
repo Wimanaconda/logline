@@ -1,0 +1,1 @@
+index=os | stats count by user | lookup people user OUTPUT dept | sort user

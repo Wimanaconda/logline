@@ -1,0 +1,1 @@
+index=app | head 6 | eval v=if(level="info", duration_ms, "n/a") | streamstats allnum=true sum(v) as total, count(v) as seen | table level, v, total, seen

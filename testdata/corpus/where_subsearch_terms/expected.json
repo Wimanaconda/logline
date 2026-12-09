@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "host",
+    "team",
+    "tier"
+  ],
+  "rows": [
+    {
+      "host": "db-01",
+      "team": "data",
+      "tier": "prod"
+    },
+    {
+      "host": "web-03",
+      "team": "platform",
+      "tier": "canary"
+    }
+  ]
+}

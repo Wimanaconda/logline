@@ -1,0 +1,1 @@
+index=web status=404 | head 3 | rex field=uri max_match=0 "/(?<seg>[^/]+)" | rex max_match=2 "(?<octet>\d+)\." | eval segs=mvcount(seg), last=mvindex(seg, -1) | table _time, uri, seg, segs, last, octet

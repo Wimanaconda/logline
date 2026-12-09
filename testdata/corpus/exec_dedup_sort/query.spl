@@ -1,0 +1,1 @@
+index=web | chart count over host by status | eval band=if('200'>220,"high","low") | dedup band sortby -200

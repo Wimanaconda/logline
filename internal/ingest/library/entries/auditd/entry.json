@@ -1,0 +1,69 @@
+{
+  "name": "auditd",
+  "version": 1,
+  "title": "Linux audit log (auditd)",
+  "category": "os",
+  "description": "the Linux audit daemon's audit.log: one record per line as 'type=... msg=audit(seconds.millis:serial): key=value ...'. The record type, the event time and serial are taken from the header; the body's key=value pairs become fields, including the second set that user-space records carry inside msg='...', and the fields of an AVC denial (avc_result, avc_permission); hex-encoded proctitle and cmd values are decoded; values given as '?' or '(null)' are dropped; an optional node= prefix (audisp-remote) names the host. The time is epoch seconds and so has no zone question. Authentication records (USER_AUTH, USER_LOGIN, CRED_*) map to the Authentication model with action from res=, user from acct=, src from addr= and app from the program's name. Enriched records (log_format = ENRICHED) parse the same; their interpreted suffix after the group separator is dropped",
+  "docs": [
+    "https://github.com/linux-audit/audit-documentation/wiki/SPEC-Writing-Good-Events",
+    "https://github.com/linux-audit/audit-documentation/wiki/SPEC-User-Login-Lifecycle-Events",
+    "https://github.com/linux-audit/audit-documentation/blob/master/specs/fields/field-dictionary.csv"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:node=(?P<node>\\S+) )?type=(?P<type>[A-Z0-9_]+) msg=audit\\((?P<audit_time>\\d+\\.\\d+):(?P<audit_serial>\\d+)\\):\\s*(?P<body>.*)$",
+  "numeric": [
+    "audit_serial"
+  ],
+  "timestamp": {
+    "field": "audit_time",
+    "format": "%s%.f"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "type",
+    "audit_time",
+    "audit_serial",
+    "node",
+    "pid",
+    "ppid",
+    "uid",
+    "auid",
+    "ses",
+    "subj",
+    "comm",
+    "exe",
+    "key",
+    "syscall",
+    "exit",
+    "cwd",
+    "name",
+    "inode",
+    "proctitle",
+    "op",
+    "acct",
+    "addr",
+    "hostname",
+    "terminal",
+    "res",
+    "cmd",
+    "unit",
+    "avc_result",
+    "avc_permission",
+    "action",
+    "app",
+    "dest",
+    "src",
+    "user",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

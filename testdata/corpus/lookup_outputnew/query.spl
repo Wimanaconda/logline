@@ -1,0 +1,1 @@
+index=web | eval team=if(host="web-01", "ops", "") | lookup hosts host OUTPUTNEW team | stats count by team

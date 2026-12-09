@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "index",
+    "clientip",
+    "zone",
+    "count"
+  ],
+  "rows": [
+    {
+      "clientip": "10.0.1.7",
+      "count": 33,
+      "index": "os",
+      "zone": [
+        "internal",
+        "lab"
+      ]
+    },
+    {
+      "clientip": "10.0.1.7",
+      "count": 28,
+      "index": "web",
+      "zone": [
+        "internal",
+        "lab"
+      ]
+    }
+  ]
+}

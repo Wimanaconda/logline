@@ -1,0 +1,14 @@
+<30>2026-11-05T14:22:01+00:00 dhcp1 dhcpd[1120]: DHCPDISCOVER from 52:54:00:ab:cd:ef via eth0
+<30>2026-11-05T14:22:01+00:00 dhcp1 dhcpd[1120]: DHCPOFFER on 10.0.4.90 to 52:54:00:ab:cd:ef (laptop-17) via eth0
+<30>2026-11-05T14:22:01+00:00 dhcp1 dhcpd[1120]: DHCPREQUEST for 10.0.4.90 (10.0.4.1) from 52:54:00:ab:cd:ef (laptop-17) via eth0
+<30>2026-11-05T14:22:01+00:00 dhcp1 dhcpd[1120]: DHCPACK on 10.0.4.90 to 52:54:00:ab:cd:ef (laptop-17) via eth0
+<30>2026-11-05T14:22:05+00:00 dhcp1 dhcpd[1120]: DHCPREQUEST for 10.0.4.91 from 52:54:00:11:22:33 (Sam's iPhone) via eth0: wrong network.
+<30>2026-11-05T14:22:05+00:00 dhcp1 dhcpd[1120]: DHCPNAK on 10.0.4.91 to 52:54:00:11:22:33 via eth0
+<30>2026-11-05T14:22:09+00:00 dhcp1 dhcpd[1120]: DHCPDISCOVER from 52:54:00:de:ad:be via 10.0.5.1: network 10.0.5.0/24: no free leases
+<30>2026-11-05T14:22:30+00:00 dhcp1 dhcpd[1120]: DHCPRELEASE of 10.0.4.90 from 52:54:00:ab:cd:ef (laptop-17) via eth0 (found)
+<30>2026-11-05T14:22:31+00:00 dhcp1 dhcpd[1120]: DHCPRELEASE of 10.0.4.77 from 52:54:00:00:00:77 via eth0 (not found)
+<30>2026-11-05T14:22:40+00:00 dhcp1 dhcpd[1120]: DHCPINFORM from 10.0.4.95 via eth0
+<30>2026-11-05T14:22:40+00:00 dhcp1 dhcpd[1120]: DHCPACK to 10.0.4.95 (52:54:00:aa:bb:cc) via eth0
+<30>2026-11-05T14:22:50+00:00 dhcp1 dhcpd[1120]: DHCPDECLINE of 10.0.4.92 from 52:54:00:44:55:66 via eth0: abandoned
+<30>2026-11-05T14:23:00+00:00 dhcp1 dhcpd[1120]: DHCPREQUEST for 10.0.4.90 from 52:54:00:ab:cd:ef via eth0: lease owned by peer
+<30>2026-11-05T14:30:00+00:00 dhcp1 dhcpd[1120]: Wrote 42 leases to leases file.

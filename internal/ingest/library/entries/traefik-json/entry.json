@@ -1,0 +1,75 @@
+{
+  "name": "traefik:json",
+  "version": 2,
+  "title": "Traefik access log (JSON)",
+  "category": "web",
+  "description": "Traefik's access log in its JSON format, one object per request with Traefik's own names kept: ClientAddr, ClientHost, ClientPort, ClientUsername, RequestMethod, RequestPath, RequestProtocol, RequestScheme, RequestHost, RequestAddr, DownstreamStatus, DownstreamContentSize, OriginStatus, OriginContentSize, Duration, OriginDuration and Overhead (nanoseconds), RetryAttempts, RequestCount, RouterName, ServiceName, ServiceAddr, ServiceURL, StartUTC, StartLocal, TLSVersion, TLSCipher, entryPointName, level and msg, plus the request_, origin_ and downstream_ header fields the log is configured to keep. The event time is StartUTC, which carries its zone. The level is given as severity in the syslog words (warn as warning, error as err, fatal and panic as crit, trace as debug). For the Web model: src and src_port from the client, dest this proxy, site the request's host, http_method, uri_path and uri_query from the request path, url, protocol, status from the downstream status, bytes the downstream content size and bytes_in the request content size, duration in seconds, user from ClientUsername when it is not '-', http_user_agent and http_referrer from request_User-Agent and request_Referer, and the router and service as router and service. The Common Log Format variant of the access log is the apache:access entry's format",
+  "docs": [
+    "https://doc.traefik.io/traefik/reference/install-configuration/observability/logs-and-accesslogs/"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "StartUTC"
+  },
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "ClientAddr",
+    "ClientHost",
+    "ClientPort",
+    "ClientUsername",
+    "RequestMethod",
+    "RequestPath",
+    "RequestProtocol",
+    "RequestScheme",
+    "RequestHost",
+    "DownstreamStatus",
+    "DownstreamContentSize",
+    "OriginStatus",
+    "Duration",
+    "OriginDuration",
+    "Overhead",
+    "RetryAttempts",
+    "RouterName",
+    "ServiceName",
+    "ServiceAddr",
+    "StartUTC",
+    "TLSVersion",
+    "entryPointName",
+    "level",
+    "severity",
+    "src",
+    "src_port",
+    "dest",
+    "site",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "protocol",
+    "status",
+    "bytes",
+    "bytes_in",
+    "duration",
+    "user",
+    "http_user_agent",
+    "http_referrer",
+    "router",
+    "service",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity in the syslog words: error as err, fatal and panic as crit, trace as debug."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

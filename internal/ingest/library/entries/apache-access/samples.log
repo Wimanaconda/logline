@@ -1,0 +1,2 @@
+198.51.100.23 - jdoe [05/Nov/2026:14:22:01 +0000] "GET /reports/q3.pdf HTTP/1.1" 200 88213 "https://intranet.example.com/" "Mozilla/5.0"
+203.0.113.40 - - [05/Nov/2026:14:22:02 +0000] "GET /wp-login.php HTTP/1.1" 404 196 "-" "python-requests/2.31"

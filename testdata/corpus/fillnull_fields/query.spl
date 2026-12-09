@@ -1,0 +1,1 @@
+index=* | fillnull value=none user | stats count by user

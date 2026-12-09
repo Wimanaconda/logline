@@ -1,0 +1,53 @@
+# The short load run of docs/BENCH.md, every night and on demand: a
+# throwaway systemd container on the runner, Logline installed from the
+# branch's binary, three minutes at 2,800 events a second with bursts,
+# then `logline bench check` judges the run. A regression in ingest,
+# the Vector configuration, the installer or the search path fails it.
+name: nightly-bench
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      rate:
+        description: events per second
+        default: "2800"
+      duration:
+        description: how long to send (a Go duration)
+        default: "3m"
+
+concurrency:
+  group: nightly-bench
+  cancel-in-progress: false
+
+# Read the code, nothing more; the report goes up as the run's artifact,
+# which needs no token permission.
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Build
+        run: GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o dist/logline-linux-amd64 ./cmd/logline
+      - name: Load, measure, check
+        env:
+          BENCH_RATE: ${{ github.event.inputs.rate || '2800' }}
+          BENCH_DURATION: ${{ github.event.inputs.duration || '3m' }}
+        run: scripts/bench-ci.sh
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-${{ github.run_number }}
+          path: bench-out/
+          if-no-files-found: ignore

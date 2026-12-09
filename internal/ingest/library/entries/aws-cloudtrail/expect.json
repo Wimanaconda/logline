@@ -1,0 +1,123 @@
+[
+  {
+    "fields": {
+      "action": "success",
+      "additionalEventData": {
+        "MFAUsed": "Yes"
+      },
+      "app": "signin.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "dest": "111122223333",
+      "eventID": "6f1e0c2a-1b7d-4c55-9a43-0d2b9e5f7a11",
+      "eventName": "ConsoleLogin",
+      "eventSource": "signin.amazonaws.com",
+      "eventTime": "2026-11-05T14:22:01Z",
+      "eventType": "AwsConsoleSignIn",
+      "eventVersion": "1.09",
+      "input_id": "test",
+      "readOnly": false,
+      "recipientAccountId": "111122223333",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "signature": "ConsoleLogin",
+      "sourceIPAddress": "198.51.100.23",
+      "src": "198.51.100.23",
+      "user": "jdoe",
+      "userAgent": "Mozilla/5.0",
+      "userIdentity": {
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/jdoe",
+        "principalId": "AIDAZQ3EXAMPLEUSER1",
+        "type": "IAMUser",
+        "userName": "jdoe"
+      },
+      "user_arn": "arn:aws:iam::111122223333:user/jdoe",
+      "user_type": "IAMUser",
+      "vendor_account": "111122223333"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "additionalEventData": {
+        "MFAUsed": "No"
+      },
+      "app": "signin.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "dest": "111122223333",
+      "errorMessage": "Failed authentication",
+      "eventID": "0d7c3b19-55e2-4f0a-8c1e-6a2f4b9d3e70",
+      "eventName": "ConsoleLogin",
+      "eventSource": "signin.amazonaws.com",
+      "eventTime": "2026-11-05T14:22:09Z",
+      "eventType": "AwsConsoleSignIn",
+      "eventVersion": "1.09",
+      "input_id": "test",
+      "readOnly": false,
+      "recipientAccountId": "111122223333",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "signature": "ConsoleLogin",
+      "sourceIPAddress": "203.0.113.40",
+      "src": "203.0.113.40",
+      "user": "HIDDEN_DUE_TO_SECURITY_REASONS",
+      "userAgent": "Mozilla/5.0",
+      "userIdentity": {
+        "accessKeyId": "",
+        "accountId": "111122223333",
+        "type": "IAMUser",
+        "userName": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "user_type": "IAMUser",
+      "vendor_account": "111122223333"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "s3.amazonaws.com",
+      "awsRegion": "eu-west-1",
+      "dest": "111122223333",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "eventID": "a3b9e1d4-2c6f-4e8a-b0d7-91c5f2e3a4b6",
+      "eventName": "DeleteBucket",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-11-05T14:23:00Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.09",
+      "input_id": "test",
+      "readOnly": false,
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "shop-backups"
+      },
+      "responseElements": null,
+      "signature": "DeleteBucket",
+      "sourceIPAddress": "198.51.100.23",
+      "src": "198.51.100.23",
+      "user": "jdoe",
+      "userAgent": "aws-cli/2.15.0",
+      "userIdentity": {
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/jdoe",
+        "principalId": "AIDAZQ3EXAMPLEUSER1",
+        "type": "IAMUser",
+        "userName": "jdoe"
+      },
+      "user_arn": "arn:aws:iam::111122223333:user/jdoe",
+      "user_type": "IAMUser",
+      "vendor_account": "111122223333"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  }
+]

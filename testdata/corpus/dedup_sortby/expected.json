@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "kb",
+    "uri"
+  ],
+  "rows": [
+    {
+      "host": "web-01",
+      "kb": 49,
+      "uri": "/login"
+    },
+    {
+      "host": "web-02",
+      "kb": 48.8,
+      "uri": "/api/v1/health"
+    },
+    {
+      "host": "web-03",
+      "kb": 48.7,
+      "uri": "/api/v1/orders/42"
+    }
+  ]
+}

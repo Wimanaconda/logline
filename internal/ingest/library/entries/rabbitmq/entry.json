@@ -1,0 +1,57 @@
+{
+  "name": "rabbitmq",
+  "version": 1,
+  "title": "RabbitMQ server log",
+  "category": "messaging",
+  "description": "the RabbitMQ server log: '2026-11-05 14:22:01.204000+00:00 [info] <0.123.0> message', the time with microseconds and its UTC offset since 3.9 (earlier releases wrote milliseconds and no zone: that form is read as UTC, or set timezone in the timestamp spec), the level a word (debug, info, notice, warning, error, critical), the Erlang process id, and the message, whose further lines (the reason a connection was closed, a refused login) the multiline pattern keeps with it as detail. A connection's '(client:port -> server:port)' gives src, src_port, dest and dest_port; 'user ... authenticated and granted access to vhost ...' and '... login refused: user ...' give user, vhost, authentication_method (the SASL mechanism) and reason, and map to the Authentication model with app rabbitmq and dest the node's address from the connection (else this host). severity is the level as one of the syslog words (error as err, critical as crit, emergency as emerg)",
+  "docs": [
+    "https://www.rabbitmq.com/docs/logging",
+    "https://www.rabbitmq.com/docs/troubleshooting-authentication",
+    "https://www.rabbitmq.com/docs/troubleshooting-networking"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+(?:[+-]\\d{2}:\\d{2})?) \\[(?P<level>[a-z]+)\\] (?P<erlang_pid><[\\d.]+>) (?P<message>[^\\n]*)(?:\\n(?P<detail>[\\s\\S]*))?$",
+  "extract": [
+    "\\((?P<src>\\S+?):(?P<src_port>\\d+) -> (?P<dest>\\S+?):(?P<dest_port>\\d+)",
+    "user \\x27(?P<user>[^\\x27]+)\\x27 authenticated and granted access to vhost \\x27(?P<vhost>[^\\x27]*)\\x27",
+    "(?P<authentication_method>[A-Z0-9-]+) login refused: user \\x27(?P<user>[^\\x27]+)\\x27(?: - (?P<reason>[^\\n]*))?",
+    "vhost: \\x27(?P<vhost>[^\\x27]*)\\x27, user: \\x27(?P<user>[^\\x27]+)\\x27"
+  ],
+  "numeric": [
+    "src_port",
+    "dest_port"
+  ],
+  "multiline": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+(?:[+-]\\d{2}:\\d{2})? \\[[a-z]+\\] ",
+  "timestamp": {
+    "field": "timestamp"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "timestamp",
+    "level",
+    "severity",
+    "erlang_pid",
+    "message",
+    "detail",
+    "src",
+    "src_port",
+    "dest",
+    "dest_port",
+    "user",
+    "vhost",
+    "authentication_method",
+    "reason",
+    "action",
+    "app"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

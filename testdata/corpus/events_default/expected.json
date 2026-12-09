@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "_time",
+    "_raw",
+    "host",
+    "source",
+    "sourcetype",
+    "index",
+    "_indextime",
+    "action",
+    "app",
+    "pid",
+    "src",
+    "src_port",
+    "user"
+  ],
+  "rows": [
+    {
+      "_indextime": "2026-11-03T23:37:14.346Z",
+      "_raw": "Nov  3 23:37:12 web-02 sshd[18453]: Accepted password for alice from 10.0.0.12 port 53829 ssh2",
+      "_time": "2026-11-03T23:37:12.346Z",
+      "action": "success",
+      "app": "sshd",
+      "host": "web-02",
+      "index": "os",
+      "pid": 18453,
+      "source": "/var/log/auth.log",
+      "sourcetype": "linux_secure",
+      "src": "10.0.0.12",
+      "src_port": 53829,
+      "user": "alice"
+    },
+    {
+      "_indextime": "2026-11-03T22:07:56.716Z",
+      "_raw": "Nov  3 22:07:54 web-01 sshd[50137]: Accepted password for carol from 10.0.0.5 port 52063 ssh2",
+      "_time": "2026-11-03T22:07:54.716Z",
+      "action": "success",
+      "app": "sshd",
+      "host": "web-01",
+      "index": "os",
+      "pid": 50137,
+      "source": "/var/log/auth.log",
+      "sourcetype": "linux_secure",
+      "src": "10.0.0.5",
+      "src_port": 52063,
+      "user": "carol"
+    }
+  ]
+}

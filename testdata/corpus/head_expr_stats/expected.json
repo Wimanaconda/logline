@@ -1,0 +1,36 @@
+{
+  "columns": [
+    "clientip",
+    "count"
+  ],
+  "rows": [
+    {
+      "clientip": "10.0.0.12",
+      "count": 77
+    },
+    {
+      "clientip": "10.0.0.5",
+      "count": 88
+    },
+    {
+      "clientip": "10.0.1.7",
+      "count": 95
+    },
+    {
+      "clientip": "172.16.8.9",
+      "count": 88
+    },
+    {
+      "clientip": "192.168.4.20",
+      "count": 90
+    },
+    {
+      "clientip": "192.168.4.21",
+      "count": 86
+    },
+    {
+      "clientip": "198.51.100.3",
+      "count": 96
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+## document at line 1
+title: Account discovery from a command shell
+level: low (severity low)
+attack: attack.discovery, attack.t1033
+mapping: product windows, category process_creation
+search: index=* sourcetype="windows:event:json" Channel="Microsoft-Windows-Sysmon/Operational" EventID=1 (Image="*\\whoami.exe" OR Image="*\\quser.exe" OR Image="*\\qwinsta.exe" OR OriginalFileName="whoami.exe" OR OriginalFileName="quser.exe") (ParentImage="*\\cmd.exe" OR ParentImage="*\\powershell.exe") NOT User="CORP\\svc-inventory*"
+fields: Image, OriginalFileName, ParentImage, User
+

@@ -1,0 +1,1 @@
+index=web | stats count, avg(bytes) AS avg_bytes, dc(clientip) AS ips, perc95(bytes), max(bytes) by status | sort -count

@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "in_prod"
+  ],
+  "rows": [
+    {
+      "host": "web-01",
+      "in_prod": "yes"
+    },
+    {
+      "host": "web-02",
+      "in_prod": "yes"
+    },
+    {
+      "host": "web-03",
+      "in_prod": "no"
+    },
+    {
+      "host": "db-01",
+      "in_prod": "yes"
+    }
+  ]
+}

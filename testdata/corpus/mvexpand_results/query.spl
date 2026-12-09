@@ -1,0 +1,1 @@
+index=web | stats values(method) AS methods by host | mvexpand methods

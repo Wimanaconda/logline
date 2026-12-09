@@ -1,0 +1,23 @@
+-- query: index=os action=failure | stats count by user | sort user | union maxout=2 [| inputlookup hosts | sort host | fields host]
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: user:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT toString(t1.`fields`.`user`) AS `user`, count() AS `count`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'os') AND (lowerUTF8(toString(`fields`.`action`)) = 'failure'))
+    ) AS t1
+    WHERE t1.`fields`.`user` IS NOT NULL
+    GROUP BY `user`
+    ORDER BY `user`
+) AS t2
+ORDER BY toFloat64OrNull(t2.`user`) ASC NULLS LAST, t2.`user` ASC
+LIMIT 10000
+-- residual:
+  union [2 rows]

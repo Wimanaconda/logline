@@ -1,0 +1,61 @@
+{
+  "name": "node:json",
+  "version": 1,
+  "title": "Node.js JSON logs (pino and winston)",
+  "category": "application",
+  "description": "a Node.js application's log as pino or winston write it, one JSON object per line, with the record kept as it is. pino: level is a number (10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal), time epoch milliseconds (or ISO 8601 with pino.stdTimeFunctions.isoTime), pid, hostname, name and msg; winston: level a word, message and timestamp (ISO 8601 from format.timestamp()). severity is the level as one of the syslog words (debug, info, warning, err, crit), message is pino's msg too, logger pino's name, and pino's hostname becomes the event's host. A serialized error (pino's err with type, message and stack, or winston's stack from format.errors({stack: true})) gives exception, exception_message and stack_trace. pino-http's req and res give the Web fields: src and src_port from the remote address, dest this host, http_method, url, uri_path and uri_query, site and http_user_agent from the headers, status from res.statusCode, and responseTime (milliseconds) as duration_ms and duration in seconds",
+  "docs": [
+    "https://getpino.io/#/docs/api?id=logger-level",
+    "https://getpino.io/#/docs/api?id=serializers-object",
+    "https://github.com/pinojs/pino-http",
+    "https://github.com/winstonjs/winston#formats",
+    "https://github.com/winstonjs/logform#timestamp"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "time"
+  },
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "level",
+    "severity",
+    "time",
+    "timestamp",
+    "pid",
+    "hostname",
+    "name",
+    "logger",
+    "msg",
+    "message",
+    "err",
+    "stack",
+    "exception",
+    "exception_message",
+    "stack_trace",
+    "req",
+    "res",
+    "responseTime",
+    "src",
+    "src_port",
+    "dest",
+    "http_method",
+    "url",
+    "uri_path",
+    "uri_query",
+    "site",
+    "http_user_agent",
+    "status",
+    "duration_ms",
+    "duration"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

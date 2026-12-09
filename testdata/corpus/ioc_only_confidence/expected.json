@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "clientip",
+    "ioc_value",
+    "ioc_confidence",
+    "count"
+  ],
+  "rows": [
+    {
+      "clientip": "203.0.113.9",
+      "count": 81,
+      "ioc_confidence": 80,
+      "ioc_value": "203.0.113.0/26"
+    }
+  ]
+}

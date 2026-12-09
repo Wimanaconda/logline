@@ -1,0 +1,39 @@
+-- query: index=os | lookup hosts host | dedup host | table host, team, tier | sort host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT t3.`host` AS `host`, t3.`team` AS `team`, t3.`tier` AS `tier`
+        FROM (
+            SELECT *
+            FROM (
+                SELECT * EXCEPT (`__m`, `__lk0`, `__o0`, `__o1`), if(`__m` = 1, `__o0`, NULL) AS `team`, if(`__m` = 1, `__o1`, NULL) AS `tier`
+                FROM (
+                    SELECT *, coalesce(t1.`host`, '') AS `__lk0`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'os')
+                    ) AS t1
+                ) AS j1
+                LEFT ANY JOIN (
+                    SELECT `host` AS `__lk0`, 1 AS `__m`, `team` AS `__o0`, `tier` AS `__o1`
+                    FROM `logline`.`lookup_hosts`
+                ) AS l1 USING (`__lk0`)
+            ) AS t2
+            WHERE t2.`host` IS NOT NULL
+            ORDER BY t2.`_time` DESC
+            LIMIT 1 BY t2.`host`
+        ) AS t3
+    ) AS t4
+    ORDER BY toFloat64OrNull(t4.`host`) ASC NULLS LAST, t4.`host` ASC
+    LIMIT 10000
+) AS t5
+ORDER BY toFloat64OrNull(t5.`host`) ASC NULLS LAST, t5.`host` ASC
+LIMIT 1000

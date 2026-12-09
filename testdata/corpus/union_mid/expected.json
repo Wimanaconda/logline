@@ -1,0 +1,59 @@
+{
+  "columns": [
+    "user",
+    "count",
+    "host"
+  ],
+  "rows": [
+    {
+      "count": 42,
+      "host": null,
+      "user": "admin"
+    },
+    {
+      "count": 34,
+      "host": null,
+      "user": "alice"
+    },
+    {
+      "count": 41,
+      "host": null,
+      "user": "bob"
+    },
+    {
+      "count": 32,
+      "host": null,
+      "user": "carol"
+    },
+    {
+      "count": 34,
+      "host": null,
+      "user": "oracle"
+    },
+    {
+      "count": 20,
+      "host": null,
+      "user": "root"
+    },
+    {
+      "count": 35,
+      "host": null,
+      "user": "test"
+    },
+    {
+      "count": 35,
+      "host": null,
+      "user": "ubuntu"
+    },
+    {
+      "count": null,
+      "host": "db-01",
+      "user": null
+    },
+    {
+      "count": null,
+      "host": "web-01",
+      "user": null
+    }
+  ]
+}

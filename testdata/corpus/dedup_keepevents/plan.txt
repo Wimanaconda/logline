@@ -1,0 +1,36 @@
+-- query: index=os | head 6 | dedup action keepevents=true | table _time, action, user
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time action:string user:string
+-- sql:
+SELECT * EXCEPT (`__dedup_pos2`, `__dedup_empty3`, `__dedup_key3`, `__dedup_rank4`)
+FROM (
+    SELECT t6.`_time` AS `_time`, t6.`action` AS `action`, if(t6.`fields`.`user` IS NULL, NULL, toString(t6.`fields`.`user`)) AS `user`, t6.`__dedup_pos2` AS `__dedup_pos2`, t6.`__dedup_empty3` AS `__dedup_empty3`, t6.`__dedup_key3` AS `__dedup_key3`, t6.`__dedup_rank4` AS `__dedup_rank4`
+    FROM (
+        SELECT *, if((t5.`__dedup_empty3` = 0 AND t5.`__dedup_rank4` > 1), NULL, if(t5.`fields`.`action` IS NULL, NULL, toString(t5.`fields`.`action`))) AS `action`
+        FROM (
+            SELECT *, row_number() OVER (PARTITION BY t4.`__dedup_empty3`, t4.`__dedup_key3` ORDER BY t4.`__dedup_pos2`) AS `__dedup_rank4`
+            FROM (
+                SELECT *, toUInt8(not(t3.`fields`.`action` IS NOT NULL)) AS `__dedup_empty3`, tuple(toString(t3.`fields`.`action`)) AS `__dedup_key3`
+                FROM (
+                    SELECT *, row_number() OVER (ORDER BY t2.`_time` DESC) AS `__dedup_pos2`
+                    FROM (
+                        SELECT *
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'os')
+                        ) AS t1
+                        ORDER BY t1.`_time` DESC
+                        LIMIT 6
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+        ) AS t5
+        ORDER BY t5.`_time` DESC, t5.`__dedup_pos2` ASC
+    ) AS t6
+) AS t7
+ORDER BY t7.`_time` DESC, t7.`__dedup_pos2` ASC
+LIMIT 1000

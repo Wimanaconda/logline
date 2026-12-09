@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "team",
+    "200"
+  ],
+  "rows": [
+    {
+      "200": 234,
+      "host": "web-01",
+      "team": "platform"
+    },
+    {
+      "200": 224,
+      "host": "web-02",
+      "team": "platform"
+    },
+    {
+      "200": 201,
+      "host": "web-03",
+      "team": "platform"
+    }
+  ]
+}

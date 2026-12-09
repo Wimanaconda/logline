@@ -1,0 +1,19 @@
+-- query: index=* | stats count(bytes) AS web_events, avg(duration_ms) AS avg_ms by host | fillnull
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string web_events:number avg_ms:number
+-- sql:
+SELECT * REPLACE (if(t2.`host` IS NULL, '0', t2.`host`) AS `host`, ifNull(t2.`web_events`, 0) AS `web_events`, ifNull(t2.`avg_ms`, 0) AS `avg_ms`)
+FROM (
+    SELECT t1.`host` AS `host`, countIf(t1.`fields`.`bytes` IS NOT NULL) AS `web_events`, avg(toFloat64OrNull(toString(t1.`fields`.`duration_ms`))) AS `avg_ms`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (NOT startsWith(`index`, '_'))
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`
+    ORDER BY `host`
+) AS t2

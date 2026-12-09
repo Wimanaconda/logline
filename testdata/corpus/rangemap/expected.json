@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "status",
+    "count",
+    "range"
+  ],
+  "rows": [
+    {
+      "count": 659,
+      "range": "ok",
+      "status": "200"
+    },
+    {
+      "count": 75,
+      "range": "moved",
+      "status": "301"
+    },
+    {
+      "count": 101,
+      "range": "failed",
+      "status": "404"
+    },
+    {
+      "count": 27,
+      "range": "failed",
+      "status": "500"
+    },
+    {
+      "count": 18,
+      "range": "failed",
+      "status": "502"
+    },
+    {
+      "count": 23,
+      "range": "failed",
+      "status": "503"
+    }
+  ]
+}

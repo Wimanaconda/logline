@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "name": "gcp-audit",
+  "version": "1.0.0",
+  "title": "Google Cloud audit logs",
+  "description": "A Google Cloud project's or organization's Cloud Audit Logs (admin activity, data access, system events, policy denials), read with the Cloud Logging API's entries.list, parsed by the gcp:audit sourcetype (Change), with a dashboard and saved searches for IAM policy changes and denied calls.",
+  "publisher": "Logline",
+  "connects": ["gcp"],
+  "docs": [
+    "https://cloud.google.com/logging/docs/reference/v2/rest/v2/entries/list",
+    "https://cloud.google.com/logging/docs/view/logging-query-language",
+    "https://cloud.google.com/logging/docs/audit",
+    "https://developers.google.com/identity/protocols/oauth2/service-account"
+  ],
+  "connectors": [
+    {
+      "name": "audit-logs",
+      "title": "Cloud Audit Logs",
+      "description": "Polls entries.list for the audit logs (logName:\"cloudaudit.googleapis.com\") of one project, folder or organization in a timestamp window, oldest first, 1000 entries a page, following nextPageToken. The service account needs the Logs Viewer role (roles/logging.viewer), and Private Logs Viewer for data access logs.",
+      "docs": ["https://cloud.google.com/logging/docs/reference/v2/rest/v2/entries/list"],
+      "hosts": ["logging.googleapis.com", "oauth2.googleapis.com"],
+      "settings": [
+        {"name": "resource", "title": "Resource", "type": "string", "required": true, "example": "projects/my-project", "help": "projects/<id>, folders/<id> or organizations/<id>."},
+        {"name": "key", "title": "Service account key", "type": "json", "required": true, "help": "The JSON key file of a service account."}
+      ],
+      "auth": {"type": "google_service_account", "key": "{{key}}", "scopes": ["https://www.googleapis.com/auth/logging.read"]},
+      "request": {
+        "method": "POST",
+        "url": "https://logging.googleapis.com/v2/entries:list",
+        "body": {
+          "resourceNames": ["{{resource}}"],
+          "filter": "logName:\"cloudaudit.googleapis.com\" AND timestamp>=\"{{window.start}}\" AND timestamp<\"{{window.end}}\"",
+          "orderBy": "timestamp asc",
+          "pageSize": 1000,
+          "pageToken": "{{cursor}}"
+        }
+      },
+      "pagination": {"type": "cursor", "next": "nextPageToken", "param": "pageToken", "in": "body"},
+      "records": {"path": "entries", "time": "timestamp", "id": "insertId"},
+      "window": {"start": "1h", "overlap": "5m", "delay": "2m", "max": "6h"},
+      "interval": "120s",
+      "requests_per_minute": 50,
+      "event": {"sourcetype": "gcp:audit", "source": "gcp:{{resource}}", "host": "{{resource}}"}
+    }
+  ],
+  "sourcetypes": ["gcp:audit"],
+  "dashboards": [
+    {
+      "id": "gcp-audit",
+      "title": "Google Cloud audit logs",
+      "description": "Cloud Audit Logs: changes over time by service, the callers, failed and denied calls, and IAM policy changes.",
+      "tags": ["gcp", "cloud", "change"],
+      "earliest": "-24h",
+      "latest": "now",
+      "refresh_s": 600,
+      "searches": [{"id": "ga", "query": "index=* sourcetype=gcp:audit"}],
+      "panels": [
+        {"id": "entries", "title": "Entries", "type": "single", "base": "ga", "query": "| stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "callers", "title": "Callers", "type": "single", "base": "ga", "query": "| stats dc(user) as callers", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "failed", "title": "Calls that failed", "type": "single", "base": "ga", "query": "| search result=failure | stats count", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "iam", "title": "IAM policy changes", "type": "single", "base": "ga", "query": "| search signature=*SetIamPolicy | stats count", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "by-service", "title": "Entries by service", "type": "area", "base": "ga", "query": "| timechart count by app", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "by-kind", "title": "By audit log", "type": "pie", "base": "ga", "query": "| stats count by audit_log", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "callers-table", "title": "Busiest callers", "type": "table", "base": "ga", "query": "| stats count, dc(signature) as methods by user | sort - count | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "changes", "title": "IAM and denied calls", "type": "table", "base": "ga", "query": "| search signature=*SetIamPolicy OR result=failure | table _time, signature, user, object, result | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "gcp-iam-changes",
+      "title": "Google Cloud: IAM policy changes",
+      "description": "SetIamPolicy calls in the last day, with the caller and the resource.",
+      "query": "index=* sourcetype=gcp:audit signature=*SetIamPolicy | table _time, user, object, project",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "45 * * * *", "enabled": false}
+    },
+    {
+      "id": "gcp-denied",
+      "title": "Google Cloud: denied calls",
+      "description": "Calls refused by policy in the last hour, by caller.",
+      "query": "index=* sourcetype=gcp:audit result=failure | stats count by user, signature",
+      "earliest": "-1h",
+      "latest": "now"
+    }
+  ]
+}

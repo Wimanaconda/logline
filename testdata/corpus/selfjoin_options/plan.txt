@@ -1,0 +1,10 @@
+-- query: | inputlookup hosts | selfjoin max=0 keepsingle=true team
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT `host`, `team`, `tier`
+FROM `logline`.`lookup_hosts`
+ORDER BY `__row`
+-- residual:
+  selfjoin max=0 keepsingle=true team

@@ -1,0 +1,32 @@
+-- query: index=web | chart count over status by sourcetype
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- summary: web_status_sourcetype (span 1h)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T11:00:00Z
+--   from the events: 2026-11-05T11:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: status:string sourcetype:string count:number
+-- sql:
+SELECT `status`, `sourcetype`, countMerge(`__s1`) AS `count`
+FROM (
+    SELECT `sm`.`status` AS `status`, if(`sm`.`sourcetype` IS NULL, 'NULL', `sm`.`sourcetype`) AS `sourcetype`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_f6_all` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793876400000, 'UTC')
+    UNION ALL
+    SELECT *
+    FROM cluster('logline', view(
+        SELECT toString(t1.`fields`.`status`) AS `status`, if(t1.`sourcetype` IS NULL, 'NULL', t1.`sourcetype`) AS `sourcetype`, countState() AS `__s1`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1793876400000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+        WHERE t1.`fields`.`status` IS NOT NULL
+        GROUP BY `status`, `sourcetype`
+    ))
+) AS t2
+GROUP BY `status`, `sourcetype`
+ORDER BY `status`, `sourcetype`
+-- residual:
+  pivot status by sourcetype: count; top 10 series by sum of count, the rest as "OTHER"; empty cells null

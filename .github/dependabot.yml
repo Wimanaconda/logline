@@ -1,0 +1,29 @@
+# Dependabot opens a pull request when a Go module or a GitHub Action the
+# workflows use has a newer version (docs/SECURITY-SCANNING.md). Minor
+# and patch updates come grouped, one pull request a week per ecosystem;
+# each goes through CI and the security workflow like any other. The
+# workflows pin each action by its full commit SHA with the tag in a
+# comment (internal/lint checks it); Dependabot moves both together.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      go-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: deps
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

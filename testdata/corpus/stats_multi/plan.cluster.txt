@@ -1,0 +1,26 @@
+-- query: index=web | stats count, avg(bytes) AS avg_bytes, dc(clientip) AS ips, perc95(bytes), max(bytes) by status | sort -count
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: status:string count:number avg_bytes:number ips:number perc95(bytes):number max(bytes):number
+-- sql:
+SELECT *
+FROM (
+    SELECT `status`, countMerge(`__s1`) AS `count`, avgMerge(`__s2`) AS `avg_bytes`, uniqExactMerge(`__s3`) AS `ips`, quantileExactMerge(0.95)(`__s4`) AS `perc95(bytes)`, maxMerge(`__s5`) AS `max(bytes)`
+    FROM cluster('logline', view(
+        SELECT toString(t1.`fields`.`status`) AS `status`, countState() AS `__s1`, avgState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s2`, uniqExactState(toString(t1.`fields`.`clientip`)) AS `__s3`, quantileExactState(0.95)(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s4`, maxState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s5`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+        WHERE t1.`fields`.`status` IS NOT NULL
+        GROUP BY `status`
+    )) AS t2
+    GROUP BY `status`
+    ORDER BY `status`
+) AS t3
+ORDER BY t3.`count` DESC, t3.`status` ASC
+LIMIT 10000

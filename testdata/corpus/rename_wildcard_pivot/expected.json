@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "_time",
+    "server01",
+    "server02",
+    "server03"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "server01": 106,
+      "server02": 93,
+      "server03": 104
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "server01": 106,
+      "server02": 108,
+      "server03": 99
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "server01": 102,
+      "server02": 98,
+      "server03": 87
+    }
+  ]
+}

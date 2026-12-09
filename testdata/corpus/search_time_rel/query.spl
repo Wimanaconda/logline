@@ -1,0 +1,1 @@
+index=app earliest=-30d@d latest=@d | stats count by level

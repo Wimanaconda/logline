@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "v",
+    "ioc_value",
+    "ioc_type",
+    "ioc_confidence"
+  ],
+  "rows": [
+    {
+      "ioc_confidence": 85,
+      "ioc_type": "domain",
+      "ioc_value": "evil.example",
+      "v": "a.evil.example"
+    },
+    {
+      "ioc_confidence": 85,
+      "ioc_type": "domain",
+      "ioc_value": "evil.example",
+      "v": "https://evil.example/login"
+    },
+    {
+      "ioc_confidence": 65,
+      "ioc_type": "email",
+      "ioc_value": "phisher@bad.example",
+      "v": "phisher@bad.example"
+    },
+    {
+      "ioc_confidence": 70,
+      "ioc_type": "domain",
+      "ioc_value": "login.bad.example",
+      "v": "someone@login.bad.example"
+    },
+    {
+      "ioc_confidence": 60,
+      "ioc_type": "md5",
+      "ioc_value": "0123456789abcdef0123456789abcdef",
+      "v": "0123456789ABCDEF0123456789ABCDEF"
+    },
+    {
+      "ioc_confidence": null,
+      "ioc_type": null,
+      "ioc_value": null,
+      "v": "203.0.113.44"
+    },
+    {
+      "ioc_confidence": null,
+      "ioc_type": null,
+      "ioc_value": null,
+      "v": "10.0.0.5"
+    }
+  ]
+}

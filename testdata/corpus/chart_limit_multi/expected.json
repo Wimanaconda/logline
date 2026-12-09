@@ -1,0 +1,31 @@
+{
+  "columns": [
+    "method",
+    "count: /admin",
+    "max_bytes: /admin",
+    "count: /api/v1/health",
+    "max_bytes: /api/v1/health",
+    "count: OTHER",
+    "max_bytes: OTHER"
+  ],
+  "rows": [
+    {
+      "count: /admin": 83,
+      "count: /api/v1/health": 85,
+      "count: OTHER": 598,
+      "max_bytes: /admin": 50099,
+      "max_bytes: /api/v1/health": 49922,
+      "max_bytes: OTHER": 394492,
+      "method": "GET"
+    },
+    {
+      "count: /admin": 20,
+      "count: /api/v1/health": 18,
+      "count: OTHER": 99,
+      "max_bytes: /admin": 48477,
+      "max_bytes: /api/v1/health": 46208,
+      "max_bytes: OTHER": 372937,
+      "method": "POST"
+    }
+  ]
+}

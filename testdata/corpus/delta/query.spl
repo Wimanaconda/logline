@@ -1,0 +1,1 @@
+index=web | timechart span=1d count | delta count AS change | delta count p=2

@@ -1,0 +1,1 @@
+index=web | stats count by host | where count > [search index=web | stats count by host | stats avg(count) AS a | return $a]

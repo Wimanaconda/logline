@@ -1,0 +1,36 @@
+-- query: index=os | stats count by user | lookup people user OUTPUT dept | sort user
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: user:string count:number dept:string
+-- sql:
+SELECT *
+FROM (
+    SELECT * EXCEPT (`__m`, `__lk0`, `__o0`), if(`__m` = 1, `__o0`, 'none') AS `dept`
+    FROM (
+        SELECT *, lower(coalesce(t3.`user`, '')) AS `__lk0`
+        FROM (
+            SELECT `user`, countMerge(`__s1`) AS `count`
+            FROM cluster('logline', view(
+                SELECT toString(t1.`fields`.`user`) AS `user`, countState() AS `__s1`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'os')
+                ) AS t1
+                WHERE t1.`fields`.`user` IS NOT NULL
+                GROUP BY `user`
+            )) AS t2
+            GROUP BY `user`
+            ORDER BY `user`
+        ) AS t3
+    ) AS j3
+    LEFT ANY JOIN (
+        SELECT lower(`user`) AS `__lk0`, 1 AS `__m`, `dept` AS `__o0`
+        FROM `logline`.`lookup_people`
+    ) AS l3 USING (`__lk0`)
+) AS t4
+ORDER BY toFloat64OrNull(t4.`user`) ASC NULLS LAST, t4.`user` ASC
+LIMIT 10000

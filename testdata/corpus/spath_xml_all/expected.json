@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "n",
+    "level",
+    "event.user",
+    "event{@kind}",
+    "tags",
+    "joined",
+    "second"
+  ],
+  "rows": [
+    {
+      "event.user": null,
+      "event{@kind}": null,
+      "joined": null,
+      "level": "info",
+      "n": 1,
+      "second": null,
+      "tags": null
+    },
+    {
+      "event.user": "u2",
+      "event{@kind}": "audit",
+      "joined": "a|b \u003cc\u003e",
+      "level": "warn",
+      "n": 2,
+      "second": "b \u003cc\u003e",
+      "tags": 2
+    },
+    {
+      "event.user": null,
+      "event{@kind}": null,
+      "joined": null,
+      "level": "warn",
+      "n": 3,
+      "second": null,
+      "tags": null
+    },
+    {
+      "event.user": "u4",
+      "event{@kind}": "audit",
+      "joined": "a|b \u003cc\u003e",
+      "level": "info",
+      "n": 4,
+      "second": "b \u003cc\u003e",
+      "tags": 2
+    }
+  ]
+}

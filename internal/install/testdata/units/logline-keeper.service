@@ -1,0 +1,39 @@
+# Written by `logline cluster join --witness`. Configuration: /etc/logline/keeper/keeper.xml
+[Unit]
+Description=Logline cluster witness (ClickHouse Keeper)
+Documentation=https://clickhouse.com/docs/guides/sre/keeper/clickhouse-keeper
+After=network.target
+
+[Service]
+Type=simple
+User=logline-clickhouse
+Group=logline-clickhouse
+ExecStart=/opt/logline/bin/clickhouse keeper --config-file=/etc/logline/keeper/keeper.xml
+Restart=always
+RestartSec=5
+TimeoutStopSec=60
+LimitNOFILE=65536
+LimitCORE=0
+ReadWritePaths=/var/lib/logline/keeper /var/log/logline/keeper
+CPUAccounting=true
+MemoryAccounting=true
+IOAccounting=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

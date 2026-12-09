@@ -1,0 +1,157 @@
+# Example correlation rules written for Logline's tests, each with the
+# rules it names in the same file. Not taken from any rule set.
+title: Failed Windows sign-in
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e01
+name: windows_failed_logon
+status: test
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: low
+---
+title: Ten failed Windows sign-ins from one address within five minutes
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e02
+status: test
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - windows_failed_logon
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 10
+level: high
+---
+title: Failed SSH password
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e03
+name: failed_ssh_login
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    action: failure
+  condition: selection
+level: low
+---
+title: SSH password guessing from one address
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e04
+correlation:
+  type: event_count
+  rules: failed_ssh_login
+  group-by: src
+  timespan: 1h
+  condition:
+    gte: 3
+level: medium
+---
+title: One address trying many accounts over SSH
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e05
+correlation:
+  type: value_count
+  rules:
+    - 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e03
+  group-by:
+    - src
+  timespan: 2h
+  condition:
+    field: user
+    gt: 1
+level: medium
+---
+title: A web page not found
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e06
+name: web_not_found
+logsource:
+  category: webserver
+detection:
+  selection:
+    sc-status: 404
+  condition: selection
+level: informational
+---
+title: An address probing the web site and guessing SSH passwords
+id: 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e07
+correlation:
+  type: temporal
+  rules:
+    - failed_ssh_login
+    - web_not_found
+  aliases:
+    source_address:
+      failed_ssh_login: src
+      web_not_found: clientip
+  group-by:
+    - source_address
+  timespan: 30m
+  generate: true
+level: high
+---
+title: Ordered steps (refused)
+correlation:
+  type: temporal_ordered
+  rules:
+    - failed_ssh_login
+    - web_not_found
+  timespan: 10m
+---
+title: A sum of bytes (refused)
+correlation:
+  type: value_sum
+  rules: web_not_found
+  timespan: 10m
+  condition:
+    field: bytes
+    gte: 1000
+---
+title: Fewer than five (refused)
+correlation:
+  type: event_count
+  rules: failed_ssh_login
+  timespan: 10m
+  condition:
+    lt: 5
+---
+title: A window of two days (refused)
+correlation:
+  type: event_count
+  rules: failed_ssh_login
+  timespan: 2d
+  condition:
+    gte: 5
+---
+title: A rule that is not here (refused)
+correlation:
+  type: event_count
+  rules:
+    - failed_ssh_login
+    - no_such_rule
+  timespan: 10m
+  condition:
+    gte: 5
+---
+title: A correlation over a correlation (refused)
+correlation:
+  type: event_count
+  rules:
+    - 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e04
+  timespan: 10m
+  condition:
+    gte: 2
+---
+title: A value count without its field (refused)
+correlation:
+  type: value_count
+  rules: failed_ssh_login
+  group-by: src
+  timespan: 10m
+  condition:
+    gte: 2

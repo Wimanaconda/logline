@@ -1,0 +1,169 @@
+{
+  "id": "logline-authentication",
+  "title": "Authentication",
+  "description": "Sign-ins over every Authentication-model sourcetype (linux_secure, postgresql, mysql:error, windows:event:json, aws:cloudtrail console sign-ins, auditd, postfix SASL, cisco:asa AAA, logline:audit): successes and failures over time, the users and sources, failures by sourcetype, and lockout-like bursts of failures from one address.",
+  "tags": [
+    "logline",
+    "authentication",
+    "security",
+    "cim"
+  ],
+  "reads": [
+    "*",
+    "_audit"
+  ],
+  "earliest": "-24h",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "auth",
+      "query": "(index=* OR index=_audit) (sourcetype IN (linux_secure, postgresql, mysql:error, windows:event:json, auditd, postfix, cisco:asa, logline:audit) OR (sourcetype=aws:cloudtrail eventName=ConsoleLogin)) (action=success OR action=failure)"
+    }
+  ],
+  "panels": [
+    {
+      "id": "successes",
+      "title": "Successes",
+      "type": "single",
+      "query": "| search action=success | stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "auth"
+    },
+    {
+      "id": "failures",
+      "title": "Failures",
+      "type": "single",
+      "query": "| search action=failure | stats count",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "auth"
+    },
+    {
+      "id": "users",
+      "title": "Users",
+      "type": "single",
+      "query": "| stats dc(user) as users",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "auth"
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "type": "single",
+      "query": "| stats dc(src) as sources",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "auth"
+    },
+    {
+      "id": "by-result",
+      "title": "Sign-ins by result",
+      "type": "area",
+      "query": "| timechart count by action",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 4
+      },
+      "base": "auth"
+    },
+    {
+      "id": "by-app",
+      "title": "By application",
+      "type": "pie",
+      "query": "| stats count by app",
+      "layout": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "base": "auth"
+    },
+    {
+      "id": "failures-by-sourcetype",
+      "title": "Failures by sourcetype",
+      "type": "bar",
+      "query": "| search action=failure | timechart count by sourcetype",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 4
+      },
+      "base": "auth"
+    },
+    {
+      "id": "bursts",
+      "title": "Lockout-like bursts: five or more failures from one address in five minutes",
+      "type": "table",
+      "query": "| search action=failure | bin _time span=5m | stats count as failures, dc(user) as users, values(user) as targets by _time, src | where failures>=5 | sort -failures | head 25 | eval when=strftime(_time, \"%Y-%m-%d %H:%M\") | table when, src, failures, users, targets",
+      "layout": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 4
+      },
+      "base": "auth"
+    },
+    {
+      "id": "top-users",
+      "title": "Top users",
+      "type": "table",
+      "query": "| stats count, count(eval(action=\"failure\")) as failures, dc(src) as sources, max(_time) as last by user | sort -count | head 20 | eval last=strftime(last, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 0,
+        "y": 10,
+        "w": 6,
+        "h": 5
+      },
+      "base": "auth"
+    },
+    {
+      "id": "top-sources",
+      "title": "Top sources",
+      "type": "table",
+      "query": "| stats count, count(eval(action=\"failure\")) as failures, dc(user) as users, max(_time) as last by src | sort -count | head 20 | eval last=strftime(last, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 6,
+        "y": 10,
+        "w": 6,
+        "h": 5
+      },
+      "base": "auth"
+    },
+    {
+      "id": "failures-by",
+      "title": "Failures by user and source",
+      "type": "table",
+      "query": "| search action=failure | stats count, max(_time) as last by user, src, sourcetype | sort -count | head 25 | eval last=strftime(last, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 4
+      },
+      "base": "auth"
+    }
+  ]
+}

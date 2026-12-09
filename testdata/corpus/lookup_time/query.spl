@@ -1,0 +1,1 @@
+index=os action=success | lookup oncall user OUTPUT role | fillnull value="-" role | stats count by user, role | sort user, role

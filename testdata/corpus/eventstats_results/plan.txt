@@ -1,0 +1,35 @@
+-- query: index=web | stats count by host, status | eventstats sum(count) AS total by host | eval pct=round(count * 100 / total, 2) | where status="500" OR status="503"
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string status:string count:number total:number pct:number
+-- sql:
+SELECT * EXCEPT (`__eventstats_pos2`)
+FROM (
+    SELECT *
+    FROM (
+        SELECT *, round(((t4.`count` * 100) / nullIf(t4.`total`, 0)), 2) AS `pct`
+        FROM (
+            SELECT *, if(t3.`host` IS NULL, NULL, sum(t3.`count`) OVER w) AS `total`
+            FROM (
+                SELECT *, row_number() OVER (ORDER BY t2.`host` ASC, t2.`status` ASC) AS `__eventstats_pos2`
+                FROM (
+                    SELECT t1.`host` AS `host`, toString(t1.`fields`.`status`) AS `status`, count() AS `count`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    WHERE t1.`host` IS NOT NULL AND t1.`fields`.`status` IS NOT NULL
+                    GROUP BY `host`, `status`
+                    ORDER BY `host`, `status`
+                ) AS t2
+            ) AS t3
+            WINDOW w AS (PARTITION BY t3.`host`)
+            ORDER BY t3.`host` ASC, t3.`status` ASC, t3.`__eventstats_pos2` ASC
+        ) AS t4
+    ) AS t5
+    WHERE or((t5.`status` = '500'), (t5.`status` = '503'))
+) AS t6
+ORDER BY t6.`host` ASC, t6.`status` ASC, t6.`__eventstats_pos2` ASC

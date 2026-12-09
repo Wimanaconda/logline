@@ -1,0 +1,24 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "pid": 1,
+      "priority": 6,
+      "process": "systemd",
+      "unit": "init.scope"
+    },
+    "time": "2026-11-05T14:22:01.000000Z",
+    "host": "test-host",
+    "raw": "Started Daily apt download activities."
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "priority": 3,
+      "process": "kernel"
+    },
+    "time": "2026-11-05T14:22:09.250000Z",
+    "host": "test-host",
+    "raw": "Out of memory: Killed process 4211 (java)"
+  }
+]

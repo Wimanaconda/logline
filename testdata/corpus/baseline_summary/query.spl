@@ -1,0 +1,1 @@
+index=os earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline count by host season=day summary=true | stats count, sum(samples) AS samples, sum(total) AS total by host, season

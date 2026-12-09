@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "kind",
+    "hits",
+    "uris"
+  ],
+  "rows": [
+    {
+      "hits": 365,
+      "kind": "api",
+      "uris": 4
+    },
+    {
+      "hits": 184,
+      "kind": "auth",
+      "uris": 2
+    },
+    {
+      "hits": 159,
+      "kind": "page",
+      "uris": 2
+    },
+    {
+      "hits": 195,
+      "kind": "static",
+      "uris": 2
+    }
+  ]
+}

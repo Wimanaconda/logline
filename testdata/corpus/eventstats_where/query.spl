@@ -1,0 +1,1 @@
+index=web | eventstats avg(bytes) AS avg_bytes by host | where bytes > avg_bytes * 1.95 | table _time, host, bytes, avg_bytes

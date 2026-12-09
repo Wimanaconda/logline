@@ -1,0 +1,60 @@
+{
+  "columns": [
+    "status",
+    "count",
+    "avg_bytes",
+    "ips",
+    "perc95(bytes)",
+    "max(bytes)"
+  ],
+  "rows": [
+    {
+      "avg_bytes": 25033.705615,
+      "count": 659,
+      "ips": 10,
+      "max(bytes)": 50161,
+      "perc95(bytes)": 47024,
+      "status": "200"
+    },
+    {
+      "avg_bytes": 25855.643564,
+      "count": 101,
+      "ips": 10,
+      "max(bytes)": 48756,
+      "perc95(bytes)": 47353,
+      "status": "404"
+    },
+    {
+      "avg_bytes": 25897.133333,
+      "count": 75,
+      "ips": 10,
+      "max(bytes)": 49843,
+      "perc95(bytes)": 48240,
+      "status": "301"
+    },
+    {
+      "avg_bytes": 29132,
+      "count": 27,
+      "ips": 9,
+      "max(bytes)": 48750,
+      "perc95(bytes)": 48458,
+      "status": "500"
+    },
+    {
+      "avg_bytes": 24122.608696,
+      "count": 23,
+      "ips": 8,
+      "max(bytes)": 48492,
+      "perc95(bytes)": 47694,
+      "status": "503"
+    },
+    {
+      "avg_bytes": 24525.5,
+      "count": 18,
+      "ips": 10,
+      "max(bytes)": 49642,
+      "perc95(bytes)": 49642,
+      "status": "502"
+    }
+  ]
+}

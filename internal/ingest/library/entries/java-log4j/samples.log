@@ -1,0 +1,16 @@
+2026-11-05 14:22:01,204 INFO  [main] com.example.shop.Application - Started Application in 4.812 seconds (JVM running for 5.377)
+2026-11-05 14:22:04,017 WARN  [http-nio-8080-exec-7] com.example.shop.web.OrderController - Order 4211 requested by an expired session, redirecting to login
+2026-11-05 14:22:09,880 ERROR [pool-2-thread-1] com.example.shop.payment.PaymentService - Payment for order 4211 failed
+com.example.shop.payment.PaymentDeclinedException: card declined by the issuer
+	at com.example.shop.payment.PaymentService.charge(PaymentService.java:88)
+	at com.example.shop.payment.PaymentService.lambda$process$0(PaymentService.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+Caused by: java.io.IOException: issuer returned 402
+	at com.example.shop.payment.IssuerClient.post(IssuerClient.java:131)
+	... 3 more
+2026-11-05 14:22:12,301 DEBUG [http-nio-8080-exec-2] org.hibernate.SQL - select o1_0.id from orders o1_0 where o1_0.customer_id=?
+2026-11-05 14:22:15.550 INFO  [scheduler-1] com.example.shop.jobs.StockSync - Synced 1,204 products in 1.9 s
+2026-11-05 14:23:40,415 FATAL [main] com.example.shop.Application - Datasource jdbc/shop is not reachable, shutting down
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:181)

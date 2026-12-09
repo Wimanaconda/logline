@@ -1,0 +1,49 @@
+[
+  {
+    "fields": {
+      "bytes": 88213,
+      "clientip": "198.51.100.23",
+      "dest": "test-host",
+      "http_method": "GET",
+      "http_referrer": "https://intranet.example.com/",
+      "http_user_agent": "Mozilla/5.0",
+      "ident": "-",
+      "input_id": "test",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "referer": "https://intranet.example.com/",
+      "src": "198.51.100.23",
+      "status": 200,
+      "timestamp": "05/Nov/2026:14:22:01 +0000",
+      "uri": "/reports/q3.pdf",
+      "uri_path": "/reports/q3.pdf",
+      "user": "jdoe",
+      "useragent": "Mozilla/5.0"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "bytes": 196,
+      "clientip": "203.0.113.40",
+      "dest": "test-host",
+      "http_method": "GET",
+      "http_referrer": "-",
+      "http_user_agent": "python-requests/2.31",
+      "ident": "-",
+      "input_id": "test",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "referer": "-",
+      "src": "203.0.113.40",
+      "status": 404,
+      "timestamp": "05/Nov/2026:14:22:02 +0000",
+      "uri": "/wp-login.php",
+      "uri_path": "/wp-login.php",
+      "useragent": "python-requests/2.31"
+    },
+    "time": "2026-11-05T14:22:02Z",
+    "host": "test-host"
+  }
+]

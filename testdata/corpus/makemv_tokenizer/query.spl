@@ -1,0 +1,1 @@
+index=web | head 2 | makemv tokenizer="(\d+)" clientip | eval octets=mvcount(clientip) | table clientip, octets

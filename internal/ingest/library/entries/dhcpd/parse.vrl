@@ -1,0 +1,11 @@
+# The lease's client is the destination of the exchange; this server is
+# the device that logged it.
+.fields.vendor_product = "ISC DHCP"
+.fields.dvc = .host
+if exists(.fields.dhcp_message) { .fields.signature = .fields.dhcp_message }
+if exists(.fields.ip) { .fields.dest_ip = .fields.ip }
+if exists(.fields.mac) { .fields.dest_mac = .fields.mac }
+if exists(.fields.hostname) { .fields.dest_nt_host = .fields.hostname }
+msg = .fields.dhcp_message
+if msg == "DHCPACK" || msg == "DHCPOFFER" { .fields.action = "success" }
+if msg == "DHCPNAK" || exists(.fields.reason) { .fields.action = "failure" }

@@ -1,0 +1,38 @@
+-- query: index=web status=404 | head 2 | rex field=uri max_match=0 "/(?<seg>[^/]+)" | mvexpand seg limit=2 | table _time, seg
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time seg:string
+-- sql:
+SELECT * EXCEPT (`__mvexpand_pos4`)
+FROM (
+    SELECT t5.`_time` AS `_time`, t5.`seg` AS `seg`, t5.`__mvexpand_pos4` AS `__mvexpand_pos4`
+    FROM (
+        WITH if(empty(arraySlice(t4.`seg`, 1, 2)), [NULL], arraySlice(t4.`seg`, 1, 2)) AS __mv_values
+        SELECT * REPLACE (__mv.1 AS `seg`), __mv.2 AS `__mvexpand_pos4`
+        FROM (
+            WITH extractAllGroupsHorizontal(toString(t3.`fields`.`uri`), '/(?P<seg>[^/]+)') AS __rex
+            SELECT *, __rex[1] AS `seg`
+            FROM (
+                SELECT *
+                FROM cluster('logline', view(
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND ((`index` = 'web') AND (lowerUTF8(toString(`fields`.`status`)) = '404'))
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 2
+                )) AS t2
+                ORDER BY t2.`_time` DESC
+                LIMIT 2
+            ) AS t3
+        ) AS t4
+        ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+    ) AS t5
+) AS t6
+ORDER BY t6.`_time` DESC, t6.`__mvexpand_pos4` ASC
+LIMIT 1000

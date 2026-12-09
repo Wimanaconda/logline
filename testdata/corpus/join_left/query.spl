@@ -1,0 +1,1 @@
+index=web | stats count by host | join type=left host [| inputlookup hosts | fields host, team] | sort host

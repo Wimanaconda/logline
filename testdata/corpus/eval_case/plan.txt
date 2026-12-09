@@ -1,0 +1,19 @@
+-- query: index=web | eval class = case(status < 300, "ok", status < 400, "redirect", status < 500, "client", true(), "server") | stats count by class
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: class:string count:number
+-- sql:
+SELECT t2.`class` AS `class`, count() AS `count`
+FROM (
+    SELECT *, multiIf((toFloat64OrNull(toString(t1.`fields`.`status`)) < 300), 'ok', (toFloat64OrNull(toString(t1.`fields`.`status`)) < 400), 'redirect', (toFloat64OrNull(toString(t1.`fields`.`status`)) < 500), 'client', 1, 'server', NULL) AS `class`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+) AS t2
+WHERE t2.`class` IS NOT NULL
+GROUP BY `class`
+ORDER BY `class`

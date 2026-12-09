@@ -1,0 +1,24 @@
+-- query: | makeresults | eval ip=split("45.33.32.156,10.0.0.5,203.0.113.9,2001:200::1,2a02:c7c::9,1.0.2.7,not-an-address", ",") | mvexpand ip | iplocation prefix=geo_ allfields=true ip | table ip geo_*
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: ip:string geo_City:string geo_Region:string geo_Country:string geo_lat:string geo_lon:string geo_Continent:string geo_CountryCode:string geo_Timezone:string geo_PostalCode:string geo_MetroCode:string
+-- sql:
+SELECT t5.`ip` AS `ip`, t5.`geo_City` AS `geo_City`, t5.`geo_Region` AS `geo_Region`, t5.`geo_Country` AS `geo_Country`, t5.`geo_lat` AS `geo_lat`, t5.`geo_lon` AS `geo_lon`, t5.`geo_Continent` AS `geo_Continent`, t5.`geo_CountryCode` AS `geo_CountryCode`, t5.`geo_Timezone` AS `geo_Timezone`, t5.`geo_PostalCode` AS `geo_PostalCode`, t5.`geo_MetroCode` AS `geo_MetroCode`
+FROM (
+    SELECT * EXCEPT (`__geo`), dictGet('logline.geoip_v1_loc', 'city', t4.`__geo`) AS `geo_City`, dictGet('logline.geoip_v1_loc', 'region', t4.`__geo`) AS `geo_Region`, dictGet('logline.geoip_v1_loc', 'country', t4.`__geo`) AS `geo_Country`, dictGet('logline.geoip_v1_loc', 'lat', t4.`__geo`) AS `geo_lat`, dictGet('logline.geoip_v1_loc', 'lon', t4.`__geo`) AS `geo_lon`, dictGet('logline.geoip_v1_loc', 'continent', t4.`__geo`) AS `geo_Continent`, dictGet('logline.geoip_v1_loc', 'country_code', t4.`__geo`) AS `geo_CountryCode`, dictGet('logline.geoip_v1_loc', 'timezone', t4.`__geo`) AS `geo_Timezone`, dictGet('logline.geoip_v1_loc', 'postal', t4.`__geo`) AS `geo_PostalCode`, dictGet('logline.geoip_v1_loc', 'metro', t4.`__geo`) AS `geo_MetroCode`
+    FROM (
+        SELECT *, dictGet('logline.geoip_v1_net', 'loc', tuple(ifNull(toIPv6OrNull(trimBoth(coalesce(t3.`ip`, ''))), toIPv6('::')))) AS `__geo`
+        FROM (
+            WITH if(empty(t2.`ip`), [NULL], t2.`ip`) AS __mv_values
+            SELECT * REPLACE (__mv.1 AS `ip`)
+            FROM (
+                SELECT *, splitByString(',', '45.33.32.156,10.0.0.5,203.0.113.9,2001:200::1,2a02:c7c::9,1.0.2.7,not-an-address') AS `ip`
+                FROM (
+                    SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`
+                    FROM (SELECT arrayJoin(range(1)) AS `__row`)
+                ) AS t1
+            ) AS t2
+            ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+        ) AS t3
+    ) AS t4
+) AS t5

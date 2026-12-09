@@ -1,0 +1,42 @@
+# This code base's own semgrep rules (.semgrep/, docs/SECURITY-SCANNING.md,
+# "semgrep"): SQL from search text, root following the engine's paths,
+# outbound HTTP outside internal/egress, shells, unbounded decompression
+# and request bodies, routes without a guard. Every Monday, by hand, and
+# on a pull request when it is given the `semgrep` label; not on every
+# push, since minutes cost money. semgrep runs from its image, pinned by
+# version and digest, with no account and no metrics.
+name: semgrep
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: semgrep-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SEMGREP_IMAGE: semgrep/semgrep:1.185.0@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d
+
+jobs:
+  semgrep:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'semgrep'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Each rule's test file: what it must find and what it must leave.
+      - name: The rules' tests
+        run: docker run --rm -v "$PWD/.semgrep:/src" -w /src "$SEMGREP_IMAGE" semgrep --test --metrics=off --disable-version-check .
+      # A finding fails the job; one read and safe carries
+      # `// nosemgrep: <rule>` with the reason on the line above.
+      - name: The rules over the code
+        run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" semgrep scan --config .semgrep --metrics=off --disable-version-check --error

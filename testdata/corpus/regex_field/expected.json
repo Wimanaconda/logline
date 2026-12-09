@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "uri",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 82,
+      "uri": "/api/v1/orders"
+    },
+    {
+      "count": 86,
+      "uri": "/api/v1/orders/42"
+    }
+  ]
+}

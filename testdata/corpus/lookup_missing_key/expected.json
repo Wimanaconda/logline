@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "host",
+    "team"
+  ],
+  "rows": [
+    {
+      "host": "web-01",
+      "team": null
+    },
+    {
+      "host": "web-02",
+      "team": null
+    },
+    {
+      "host": "web-03",
+      "team": null
+    }
+  ]
+}

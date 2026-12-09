@@ -1,0 +1,29 @@
+# BIND's own time prefix: '05-Nov-2026 14:22:01.204' (print-time yes),
+# or the iso8601 forms; without a zone it is read as UTC.
+if is_string(.fields.timestamp) {
+  ts = string!(.fields.timestamp)
+  t, err = parse_timestamp(ts, "%d-%b-%Y %H:%M:%S%.3f")
+  if err != null { t, err = parse_timestamp(ts, "%+") }
+  if err != null { t, err = parse_timestamp(ts, "%Y-%m-%dT%H:%M:%S%.3f") }
+  if err == null { ._time = t }
+}
+# BIND's severity words, as the syslog words the library uses: critical
+# is crit, error is err, "debug N" is debug; the rest are the same words.
+if is_string(.fields.severity) {
+  sev = string!(.fields.severity)
+  .fields.severity = if sev == "critical" { "crit" } else if sev == "error" { "err" } else if starts_with(sev, "debug") { "debug" } else { sev }
+}
+.fields.app = "named"
+.fields.vendor_product = "ISC BIND"
+# The flags: + or - says whether recursion was desired, T that the query
+# came over TCP; the rest (S, E(n), D, C, V, K) stay in flags.
+if is_string(.fields.flags) {
+  flags = string!(.fields.flags)
+  .fields.recursion_desired = starts_with(flags, "+")
+  .fields.transport = if contains(flags, "T") { "tcp" } else { "udp" }
+}
+if .fields.query_action == "query" { .fields.action = "allowed" }
+if .fields.verdict == "denied" { .fields.action = "blocked" }
+if .fields.verdict == "approved" { .fields.action = "allowed" }
+if exists(.fields.rpz_policy) { .fields.action = "blocked" }
+if exists(.fields.reply_code) { .fields.action = "failure" }

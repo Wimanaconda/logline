@@ -1,0 +1,20 @@
+-- query: index=web | stats values(method) as methods by host | nomv methods
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string methods:string
+-- sql:
+SELECT * EXCEPT (`methods`), arrayStringConcat(t2.`methods`, '
+') AS `methods`
+FROM (
+    SELECT t1.`host` AS `host`, arraySort(groupUniqArray(toString(t1.`fields`.`method`))) AS `methods`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`
+    ORDER BY `host`
+) AS t2

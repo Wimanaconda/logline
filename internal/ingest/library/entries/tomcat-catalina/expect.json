@@ -1,0 +1,103 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "org.apache.catalina.startup.VersionLoggerListener",
+      "message": "Server version name:   Apache Tomcat/9.0.98",
+      "method": "log",
+      "severity": "info",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:01.204"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "org.apache.coyote.AbstractProtocol",
+      "message": "Starting ProtocolHandler [\"http-nio-8080\"]",
+      "method": "start",
+      "severity": "info",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:03.410"
+    },
+    "time": "2026-11-05T14:22:03.410Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "WARNING",
+      "logger": "org.apache.catalina.startup.HostConfig",
+      "message": "Deployment of web application archive [/opt/tomcat/webapps/shop.war] is taking longer than expected",
+      "method": "deployWAR",
+      "severity": "warning",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:05.117"
+    },
+    "time": "2026-11-05T14:22:05.117Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "SEVERE",
+      "logger": "org.apache.catalina.core.StandardContext",
+      "message": "One or more listeners failed to start. Full details will be found in the appropriate container log file",
+      "method": "startInternal",
+      "severity": "err",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:07.880"
+    },
+    "time": "2026-11-05T14:22:07.880Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "exception": "org.apache.catalina.LifecycleException",
+      "exception_message": "Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/shop]]",
+      "input_id": "test",
+      "level": "SEVERE",
+      "logger": "org.apache.catalina.core.ContainerBase",
+      "message": "ContainerBase.addChild: start:",
+      "method": "addChildInternal",
+      "severity": "err",
+      "stack_trace": "org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/shop]]\n\t\tat org.apache.catalina.util.LifecycleBase.handleSubClassException(LifecycleBase.java:440)\n\t\tat org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:198)\n\t\tat org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:726)\n\tCaused by: java.lang.IllegalStateException: Datasource jdbc/shop is not bound\n\t\tat com.example.shop.boot.StartupListener.contextInitialized(StartupListener.java:41)\n\t\t... 4 more",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:07.902"
+    },
+    "time": "2026-11-05T14:22:07.902Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "FINE",
+      "logger": "org.apache.catalina.core.StandardWrapper",
+      "message": "Returning non-STM instance",
+      "method": "allocate",
+      "severity": "debug",
+      "thread": "http-nio-8080-exec-3",
+      "timestamp": "05-Nov-2026 14:22:09.002"
+    },
+    "time": "2026-11-05T14:22:09.002Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "org.apache.catalina.startup.Catalina",
+      "message": "Server startup in [8412] milliseconds",
+      "method": "start",
+      "severity": "info",
+      "thread": "main",
+      "timestamp": "05-Nov-2026 14:22:10.555"
+    },
+    "time": "2026-11-05T14:22:10.555Z",
+    "host": "test-host"
+  }
+]

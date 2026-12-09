@@ -1,0 +1,1 @@
+| inputlookup hosts | where NOT [| inputlookup hosts | where tier="none" | return host] | eval in_prod=if([| inputlookup hosts | where tier="prod" | return 10 host], "yes", "no") | table host, in_prod

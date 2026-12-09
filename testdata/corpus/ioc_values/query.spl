@@ -1,0 +1,1 @@
+| makeresults | eval v=split("a.evil.example,https://evil.example/login,phisher@bad.example,someone@login.bad.example,0123456789ABCDEF0123456789ABCDEF,203.0.113.44,10.0.0.5", ",") | mvexpand v | ioc v | table v ioc_value ioc_type ioc_confidence

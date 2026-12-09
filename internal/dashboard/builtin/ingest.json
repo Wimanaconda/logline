@@ -1,0 +1,141 @@
+{
+  "id": "logline-ingest",
+  "title": "Ingest",
+  "description": "What arrives, where it goes and how late: events per index, sourcetype, input (source) and host, and the delay between an event's time and its indexing.",
+  "tags": [
+    "logline",
+    "ingest"
+  ],
+  "reads": [
+    "*",
+    "_*"
+  ],
+  "earliest": "-24h",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "all",
+      "query": "index=* OR index=_*"
+    }
+  ],
+  "panels": [
+    {
+      "id": "events",
+      "title": "Events",
+      "type": "single",
+      "query": "| stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "all"
+    },
+    {
+      "id": "indexes",
+      "title": "Indexes",
+      "type": "single",
+      "query": "| stats dc(index) as indexes",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "all"
+    },
+    {
+      "id": "sourcetypes",
+      "title": "Sourcetypes",
+      "type": "single",
+      "query": "| stats dc(sourcetype) as sourcetypes",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "all"
+    },
+    {
+      "id": "hosts",
+      "title": "Hosts",
+      "type": "single",
+      "query": "| stats dc(host) as hosts",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "all"
+    },
+    {
+      "id": "per-index",
+      "title": "Events per index",
+      "type": "area",
+      "query": "| timechart count by index",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 12,
+        "h": 4
+      },
+      "base": "all"
+    },
+    {
+      "id": "by-sourcetype",
+      "title": "By index and sourcetype",
+      "type": "table",
+      "query": "| stats count, max(_time) as newest by index, sourcetype | sort -count | eval newest=strftime(newest, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "all"
+    },
+    {
+      "id": "by-source",
+      "title": "By input (source)",
+      "type": "table",
+      "query": "| stats count, max(_time) as newest by source, index | sort -count | head 25 | eval newest=strftime(newest, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "all"
+    },
+    {
+      "id": "lag",
+      "title": "Indexing delay, seconds",
+      "type": "line",
+      "query": "| eval lag_s=_indextime-_time | timechart avg(lag_s) as average, max(lag_s) as worst",
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "all"
+    },
+    {
+      "id": "top-hosts",
+      "title": "Busiest hosts",
+      "type": "bar",
+      "query": "| top limit=10 host",
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "all"
+    }
+  ]
+}

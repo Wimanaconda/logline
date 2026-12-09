@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "user",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 34,
+      "user": "alice"
+    },
+    {
+      "count": 41,
+      "user": "bob"
+    },
+    {
+      "count": 32,
+      "user": "carol"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+index=os action=failure | stats values(user) AS users, dc(src) AS sources, earliest(_time) AS first_seen, latest(_time) AS last_seen by host

@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "host",
+    "GET",
+    "POST",
+    "Total"
+  ],
+  "rows": [
+    {
+      "GET": 264,
+      "POST": 50,
+      "Total": 314,
+      "host": "web-01"
+    },
+    {
+      "GET": 256,
+      "POST": 43,
+      "Total": 299,
+      "host": "web-02"
+    },
+    {
+      "GET": 246,
+      "POST": 44,
+      "Total": 290,
+      "host": "web-03"
+    }
+  ]
+}

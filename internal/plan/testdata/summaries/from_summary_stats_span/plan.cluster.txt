@@ -1,0 +1,2 @@
+-- query: | from summary=web_status_1h span=1d
+-- error: from: span= rolls up a timechart summary's buckets; web_status_1h is a stats summary

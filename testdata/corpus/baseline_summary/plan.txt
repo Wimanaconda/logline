@@ -1,0 +1,40 @@
+-- query: index=os earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline count by host season=day summary=true | stats count, sum(samples) AS samples, sum(total) AS total by host, season
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- output: results
+-- schema: host:string season:string count:number samples:number total:number
+-- sql:
+SELECT t7.`host` AS `host`, t7.`season` AS `season`, count() AS `count`, sum(t7.`samples`) AS `samples`, sum(t7.`total`) AS `total`
+FROM (
+    SELECT t6.`host` AS `host`, t6.`season` AS `season`, t6.`key` AS `key`, t6.`expected` AS `expected`, t6.`mad` AS `mad`, t6.`samples` AS `samples`, t6.`first_seen` AS `first_seen`, t6.`last_seen` AS `last_seen`, t6.`total` AS `total`, t6.`entities` AS `entities`, t6.`rank` AS `rank`
+    FROM (
+        SELECT t5.`host` AS `host`, t5.`season` AS `season`, t5.`key` AS `key`, round(`__med`, 6) AS `expected`, round(`__mad`, 6) AS `mad`, length(t5.`__h`) AS `samples`, t5.`first_seen` AS `first_seen`, t5.`last_seen` AS `last_seen`, t5.`total` AS `total`, t5.`entities` AS `entities`, t5.`rank` AS `rank`, arrayReduce('quantileExactInclusive(0.5)', t5.`__h`) AS `__med`, arrayReduce('quantileExactInclusive(0.5)', arrayMap(x -> abs(x - `__med`), t5.`__h`)) AS `__mad`
+        FROM (
+            SELECT t4.`host` AS `host`, t4.`__season` AS `season`, multiIf(t4.`__season` = 'week', t4.`__kw`, t4.`__season` = 'day', t4.`__kd`, toUInt16(0)) AS `key`, groupArray(if(t4.`__partial`, NULL, t4.`__v`)) AS `__h`, any(t4.`__first`) AS `first_seen`, maxIf(t4.`_time`, t4.`__v` > 0) AS `last_seen`, sum(coalesce(t4.`__v`, 0)) AS `total`, any(t4.`__ents`) AS `entities`, any(t4.`__rank`) AS `rank`
+            FROM (
+                SELECT *, dense_rank() OVER (ORDER BY t3.`__tot` DESC, t3.`host`) AS `__rank`, 'day' AS `__season`
+                FROM (
+                    SELECT t2.`host` AS `host`, t2.`_time` AS `_time`, toFloat64(coalesce(t2.`__v`, 0)) AS `__v`, toUInt16((toDayOfWeek(t2.`_time`, 0, 'UTC') - 1) * 24 + toHour(t2.`_time`, 'UTC')) AS `__kw`, toUInt16(toHour(t2.`_time`, 'UTC')) AS `__kd`, (t2.`_time` < fromUnixTimestamp64Milli(1793491200000, 'UTC') OR t2.`_time` + INTERVAL 1 HOUR > fromUnixTimestamp64Milli(1793750400000, 'UTC')) AS `__partial`, min(t2.`_time`) OVER (PARTITION BY t2.`host`) AS `__first`, sum(toFloat64(coalesce(t2.`__v`, 0))) OVER (PARTITION BY t2.`host`) AS `__tot`, uniqExact(t2.`host`) OVER () AS `__ents`
+                    FROM (
+                        SELECT t1.`host` AS `host`, toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 HOUR, 'UTC'), 3, 'UTC') AS `_time`, count() AS `__v`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                              AND (`index` = 'os')
+                        ) AS t1
+                        WHERE t1.`host` IS NOT NULL
+                        GROUP BY `host`, `_time`
+                        ORDER BY `host`, `_time` WITH FILL TO fromUnixTimestamp64Milli(1793750400000, 'UTC') STEP INTERVAL 1 HOUR
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+            WHERE t4.`__rank` <= 2000
+            GROUP BY t4.`host`, t4.`__season`, multiIf(t4.`__season` = 'week', t4.`__kw`, t4.`__season` = 'day', t4.`__kd`, toUInt16(0))
+        ) AS t5
+        ORDER BY t5.`host`, t5.`season`, t5.`key`
+    ) AS t6
+) AS t7
+WHERE t7.`host` IS NOT NULL AND t7.`season` IS NOT NULL
+GROUP BY `host`, `season`
+ORDER BY `host`, `season`

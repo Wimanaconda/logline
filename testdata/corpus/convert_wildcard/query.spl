@@ -1,0 +1,1 @@
+index=web | stats count by host | eval c1=tostring(count), c2="x" . count | convert num(c*) none(count) | table host, count, c1, c2

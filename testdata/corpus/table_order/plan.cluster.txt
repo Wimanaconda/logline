@@ -1,0 +1,29 @@
+-- query: index=web status=503 | table _time, host, uri, status | head 4
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time host:string uri:string status:string
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM cluster('logline', view(
+        SELECT *
+        FROM (
+            SELECT t1.`_time` AS `_time`, t1.`host` AS `host`, if(t1.`fields`.`uri` IS NULL, NULL, toString(t1.`fields`.`uri`)) AS `uri`, if(t1.`fields`.`status` IS NULL, NULL, toString(t1.`fields`.`status`)) AS `status`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND ((`index` = 'web') AND (lowerUTF8(toString(`fields`.`status`)) = '503'))
+            ) AS t1
+        ) AS t2
+        ORDER BY t2.`_time` DESC
+        LIMIT 4
+    )) AS t3
+    ORDER BY t3.`_time` DESC
+    LIMIT 4
+) AS t4
+ORDER BY t4.`_time` DESC
+LIMIT 1000

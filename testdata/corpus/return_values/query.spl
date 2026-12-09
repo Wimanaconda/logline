@@ -1,0 +1,1 @@
+| inputlookup hosts | sort host | return 3 $host

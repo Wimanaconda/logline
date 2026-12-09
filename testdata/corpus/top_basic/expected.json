@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "user",
+    "count",
+    "percent"
+  ],
+  "rows": [
+    {
+      "count": 42,
+      "percent": 15.384615,
+      "user": "admin"
+    },
+    {
+      "count": 41,
+      "percent": 15.018315,
+      "user": "bob"
+    },
+    {
+      "count": 35,
+      "percent": 12.820513,
+      "user": "test"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "service",
+    "msg",
+    "duration_ms"
+  ],
+  "rows": [
+    {
+      "duration_ms": "1250",
+      "msg": "payment declined",
+      "service": "auth-svc"
+    },
+    {
+      "duration_ms": "1266",
+      "msg": "payment declined",
+      "service": "catalog"
+    },
+    {
+      "duration_ms": "1251",
+      "msg": "payment declined",
+      "service": "checkout"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "columns": [
+    "seg",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 982,
+      "seg": ""
+    },
+    {
+      "count": 86,
+      "seg": "42"
+    },
+    {
+      "count": 103,
+      "seg": "admin"
+    },
+    {
+      "count": 365,
+      "seg": "api"
+    },
+    {
+      "count": 94,
+      "seg": "app.js"
+    },
+    {
+      "count": 103,
+      "seg": "health"
+    },
+    {
+      "count": 80,
+      "seg": "index.html"
+    },
+    {
+      "count": 81,
+      "seg": "login"
+    },
+    {
+      "count": 168,
+      "seg": "orders"
+    },
+    {
+      "count": 195,
+      "seg": "static"
+    },
+    {
+      "count": 101,
+      "seg": "style.css"
+    },
+    {
+      "count": 94,
+      "seg": "users"
+    },
+    {
+      "count": 365,
+      "seg": "v1"
+    }
+  ]
+}

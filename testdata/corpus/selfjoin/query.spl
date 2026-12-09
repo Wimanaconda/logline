@@ -1,0 +1,1 @@
+index=os | stats count by user, action | eval fail=if(action="failure", count, null()), ok=if(action="success", count, null()) | fields user, fail, ok | selfjoin user | sort user

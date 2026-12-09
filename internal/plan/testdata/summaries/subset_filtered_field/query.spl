@@ -1,0 +1,1 @@
+index=web status>=500 | stats count, avg(bytes) AS mean by host

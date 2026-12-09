@@ -1,0 +1,18 @@
+-- query: index=* | chart count over index by status
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: index:string status:string count:number
+-- sql:
+SELECT t1.`index` AS `index`, if(t1.`fields`.`status` IS NULL, 'NULL', toString(t1.`fields`.`status`)) AS `status`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND (NOT startsWith(`index`, '_'))
+) AS t1
+WHERE t1.`index` IS NOT NULL
+GROUP BY `index`, `status`
+ORDER BY `index`, `status`
+-- residual:
+  pivot index by status: count; top 10 series by sum of count, the rest as "OTHER"; empty cells null

@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "host",
+    "avg_bytes",
+    "avg_label",
+    "max_bytes",
+    "max_label"
+  ],
+  "rows": [
+    {
+      "avg_bytes": 25.4,
+      "avg_label": "kb",
+      "host": "web-01",
+      "max_bytes": 49,
+      "max_label": "kb"
+    },
+    {
+      "avg_bytes": 24.6,
+      "avg_label": "kb",
+      "host": "web-02",
+      "max_bytes": 48.8,
+      "max_label": "kb"
+    },
+    {
+      "avg_bytes": 24,
+      "avg_label": "kb",
+      "host": "web-03",
+      "max_bytes": 48.7,
+      "max_label": "kb"
+    }
+  ]
+}

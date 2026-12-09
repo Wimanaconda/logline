@@ -1,0 +1,21 @@
+-- query: index=web | chart span=1d count over _time by status
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time status:string count:number
+-- sql:
+SELECT t2.`_time` AS `_time`, if(t2.`fields`.`status` IS NULL, 'NULL', toString(t2.`fields`.`status`)) AS `status`, count() AS `count`
+FROM (
+    SELECT * EXCEPT (`_time`), toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+) AS t2
+WHERE t2.`_time` IS NOT NULL
+GROUP BY `_time`, `status`
+ORDER BY `_time`, `status`
+-- residual:
+  pivot _time by status: count; top 10 series by sum of count, the rest as "OTHER"; empty cells null

@@ -1,0 +1,133 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "*",
+      "message": "Redis version=7.2.4, bits=64, commit=00000000, modified=0, pid=41822, just started",
+      "pid": 41822,
+      "role": "child",
+      "role_id": "C",
+      "severity": "notice",
+      "timestamp": "05 Nov 2026 14:22:01.204",
+      "version": "7.2.4"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "*",
+      "message": "Running mode=standalone, port=6379.",
+      "pid": 41822,
+      "role": "master",
+      "role_id": "M",
+      "severity": "notice",
+      "timestamp": "05 Nov 2026 14:22:01.210"
+    },
+    "time": "2026-11-05T14:22:01.210Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "#",
+      "message": "WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition.",
+      "pid": 41822,
+      "role": "master",
+      "role_id": "M",
+      "severity": "warning",
+      "timestamp": "05 Nov 2026 14:22:01.211"
+    },
+    "time": "2026-11-05T14:22:01.211Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "*",
+      "message": "Ready to accept connections tcp",
+      "pid": 41822,
+      "role": "master",
+      "role_id": "M",
+      "severity": "notice",
+      "timestamp": "05 Nov 2026 14:22:01.212"
+    },
+    "time": "2026-11-05T14:22:01.212Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "-",
+      "message": "Accepted 10.0.4.17:51722",
+      "pid": 41822,
+      "role": "master",
+      "role_id": "M",
+      "severity": "info",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "timestamp": "05 Nov 2026 14:22:09.880"
+    },
+    "time": "2026-11-05T14:22:09.880Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "*",
+      "message": "DB saved on disk",
+      "pid": 41830,
+      "role": "child",
+      "role_id": "C",
+      "severity": "notice",
+      "timestamp": "05 Nov 2026 14:22:30.006"
+    },
+    "time": "2026-11-05T14:22:30.006Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "dest": "10.0.9.3",
+      "dest_port": 6379,
+      "input_id": "test",
+      "level_id": "*",
+      "message": "Connecting to MASTER 10.0.9.3:6379",
+      "pid": 41822,
+      "role": "replica",
+      "role_id": "S",
+      "severity": "notice",
+      "timestamp": "05 Nov 2026 14:23:10.550"
+    },
+    "time": "2026-11-05T14:23:10.550Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": "#",
+      "message": "+sdown master mymaster 10.0.9.3 6379",
+      "pid": 41840,
+      "role": "sentinel",
+      "role_id": "X",
+      "severity": "warning",
+      "timestamp": "05 Nov 2026 14:23:40.415"
+    },
+    "time": "2026-11-05T14:23:40.415Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "level_id": ".",
+      "message": "Client closed connection id=12 addr=10.0.4.17:51722",
+      "pid": 41822,
+      "role": "master",
+      "role_id": "M",
+      "severity": "debug",
+      "timestamp": "05 Nov 2026 14:23:41.001"
+    },
+    "time": "2026-11-05T14:23:41.001Z",
+    "host": "test-host"
+  }
+]

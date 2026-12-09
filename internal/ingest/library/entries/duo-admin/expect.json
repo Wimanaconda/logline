@@ -1,0 +1,806 @@
+[
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Firefox",
+        "browser_version": "131.0",
+        "epkey": "EP18JX1A10AB102M2T01",
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "203.0.113.40",
+        "is_encryption_enabled": true,
+        "is_firewall_enabled": true,
+        "is_password_set": true,
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Linux",
+        "os_version": "6.8"
+      },
+      "action": "success",
+      "alias": "",
+      "app": "Example VPN",
+      "application": {
+        "key": "DIY231J8BR23QK4UKBY8",
+        "name": "Example VPN"
+      },
+      "auth_device": {
+        "ip": "203.0.113.40",
+        "key": "DP5BJ05HI4WRBVI4Q701",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "name": "Alice's phone (312-555-0101)"
+      },
+      "auth_device_ip": "203.0.113.40",
+      "auth_device_name": "Alice's phone (312-555-0101)",
+      "authentication_method": "duo_push",
+      "client_browser": "Firefox",
+      "client_os": "Linux",
+      "dest": "Example VPN",
+      "email": "alice@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0001",
+      "event_type": "authentication",
+      "factor": "duo_push",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:22:01.123456+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "user_approved",
+      "result": "success",
+      "signature": "authentication",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "timestamp": 1793888521,
+      "trusted_endpoint_status": "trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0001",
+      "user": "alice@example.com",
+      "user_groups": [
+        "Duo Users",
+        "Engineering"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X01",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:22:01.123456Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": null,
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "198.51.100.23",
+        "is_encryption_enabled": "unknown",
+        "is_firewall_enabled": "unknown",
+        "is_password_set": "unknown",
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "state": "North Holland"
+        },
+        "os": "Windows",
+        "os_version": "10"
+      },
+      "action": "failure",
+      "alias": "",
+      "app": "Example VPN",
+      "application": {
+        "key": "DIY231J8BR23QK4UKBY8",
+        "name": "Example VPN"
+      },
+      "auth_device": {
+        "ip": null,
+        "key": "DP5BJ05HI4WRBVI4Q703",
+        "location": {
+          "city": null,
+          "country": null,
+          "state": null
+        },
+        "name": "Carol's phone (312-555-0103)"
+      },
+      "auth_device_name": "Carol's phone (312-555-0103)",
+      "authentication_method": "duo_push",
+      "client_browser": "Chrome",
+      "client_os": "Windows",
+      "dest": "Example VPN",
+      "email": "carol@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0002",
+      "event_type": "authentication",
+      "factor": "duo_push",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:22:40.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "no_response",
+      "result": "denied",
+      "signature": "authentication",
+      "src": "198.51.100.23",
+      "src_city": "Amsterdam",
+      "src_country": "Netherlands",
+      "src_state": "North Holland",
+      "timestamp": 1793888560,
+      "trusted_endpoint_status": "not trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0002",
+      "user": "carol@example.com",
+      "user_groups": [
+        "Duo Users"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X03",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:22:40Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": null,
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "198.51.100.23",
+        "is_encryption_enabled": "unknown",
+        "is_firewall_enabled": "unknown",
+        "is_password_set": "unknown",
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "state": "North Holland"
+        },
+        "os": "Windows",
+        "os_version": "10"
+      },
+      "action": "failure",
+      "alias": "",
+      "app": "Example VPN",
+      "application": {
+        "key": "DIY231J8BR23QK4UKBY8",
+        "name": "Example VPN"
+      },
+      "auth_device": {
+        "ip": "203.0.113.43",
+        "key": "DP5BJ05HI4WRBVI4Q703",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "name": "Carol's phone (312-555-0103)"
+      },
+      "auth_device_ip": "203.0.113.43",
+      "auth_device_name": "Carol's phone (312-555-0103)",
+      "authentication_method": "duo_push",
+      "client_browser": "Chrome",
+      "client_os": "Windows",
+      "dest": "Example VPN",
+      "email": "carol@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0003",
+      "event_type": "authentication",
+      "factor": "duo_push",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:23:15.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "user_marked_fraud",
+      "result": "fraud",
+      "signature": "authentication",
+      "src": "198.51.100.23",
+      "src_city": "Amsterdam",
+      "src_country": "Netherlands",
+      "src_state": "North Holland",
+      "timestamp": 1793888595,
+      "trusted_endpoint_status": "not trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0003",
+      "user": "carol@example.com",
+      "user_groups": [
+        "Duo Users"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X03",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:23:15Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Safari",
+        "browser_version": "18.0",
+        "epkey": "EP18JX1A10AB102M2T02",
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "203.0.113.41",
+        "is_encryption_enabled": true,
+        "is_firewall_enabled": true,
+        "is_password_set": true,
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Mac OS X",
+        "os_version": "14.6"
+      },
+      "action": "success",
+      "alias": "",
+      "app": "Example SSO",
+      "application": {
+        "key": "DIABCDEFGHIJKLMNOP01",
+        "name": "Example SSO"
+      },
+      "auth_device": {
+        "ip": null,
+        "key": null,
+        "location": {
+          "city": null,
+          "country": null,
+          "state": null
+        },
+        "name": null
+      },
+      "authentication_method": "bypass_code",
+      "client_browser": "Safari",
+      "client_os": "Mac OS X",
+      "dest": "Example SSO",
+      "email": "bob@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0004",
+      "event_type": "authentication",
+      "factor": "bypass_code",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:24:00.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "bypass_user",
+      "result": "success",
+      "signature": "authentication",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "timestamp": 1793888640,
+      "trusted_endpoint_status": "trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0004",
+      "user": "bob@example.com",
+      "user_groups": [
+        "Duo Users",
+        "IT"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X02",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Firefox",
+        "browser_version": "131.0",
+        "epkey": null,
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "203.0.113.42",
+        "is_encryption_enabled": "unknown",
+        "is_firewall_enabled": "unknown",
+        "is_password_set": "unknown",
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Linux",
+        "os_version": "6.8"
+      },
+      "action": "success",
+      "alias": "",
+      "app": "Example SSO",
+      "application": {
+        "key": "DIABCDEFGHIJKLMNOP01",
+        "name": "Example SSO"
+      },
+      "auth_device": {
+        "ip": null,
+        "key": "DP5BJ05HI4WRBVI4Q704",
+        "location": {
+          "city": null,
+          "country": null,
+          "state": null
+        },
+        "name": "Dave's phone (312-555-0104)"
+      },
+      "auth_device_name": "Dave's phone (312-555-0104)",
+      "authentication_method": "not_available",
+      "client_browser": "Firefox",
+      "client_os": "Linux",
+      "dest": "Example SSO",
+      "email": "dave@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0005",
+      "event_type": "enrollment",
+      "factor": "not_available",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:25:00.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "user_approved",
+      "result": "success",
+      "signature": "enrollment",
+      "src": "203.0.113.42",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "timestamp": 1793888700,
+      "trusted_endpoint_status": "unknown",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0005",
+      "user": "dave@example.com",
+      "user_groups": [
+        "Duo Users"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X04",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": null,
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "198.51.100.77",
+        "is_encryption_enabled": "unknown",
+        "is_firewall_enabled": "unknown",
+        "is_password_set": "unknown",
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Sao Paulo",
+          "country": "Brazil",
+          "state": "Sao Paulo"
+        },
+        "os": "Windows",
+        "os_version": "11"
+      },
+      "action": "failure",
+      "alias": "",
+      "app": "Example VPN",
+      "application": {
+        "key": "DIY231J8BR23QK4UKBY8",
+        "name": "Example VPN"
+      },
+      "auth_device": {
+        "ip": null,
+        "key": null,
+        "location": {
+          "city": null,
+          "country": null,
+          "state": null
+        },
+        "name": null
+      },
+      "authentication_method": "not_available",
+      "client_browser": "Chrome",
+      "client_os": "Windows",
+      "dest": "Example VPN",
+      "email": "erin@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0006",
+      "event_type": "authentication",
+      "factor": "not_available",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:26:00.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "deny_unenrolled_user",
+      "result": "denied",
+      "signature": "authentication",
+      "src": "198.51.100.77",
+      "src_city": "Sao Paulo",
+      "src_country": "Brazil",
+      "src_state": "Sao Paulo",
+      "timestamp": 1793888760,
+      "trusted_endpoint_status": "not trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0006",
+      "user": "erin@example.com",
+      "user_groups": [],
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Firefox",
+        "browser_version": "131.0",
+        "epkey": "EP18JX1A10AB102M2T01",
+        "flash_version": "uninstalled",
+        "hostname": null,
+        "ip": "203.0.113.40",
+        "is_encryption_enabled": true,
+        "is_firewall_enabled": true,
+        "is_password_set": true,
+        "java_version": "uninstalled",
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Linux",
+        "os_version": "6.8"
+      },
+      "action": "success",
+      "alias": "",
+      "app": "Example SSO",
+      "application": {
+        "key": "DIABCDEFGHIJKLMNOP01",
+        "name": "Example SSO"
+      },
+      "auth_device": {
+        "ip": null,
+        "key": null,
+        "location": {
+          "city": null,
+          "country": null,
+          "state": null
+        },
+        "name": null
+      },
+      "authentication_method": "remembered_device",
+      "client_browser": "Firefox",
+      "client_os": "Linux",
+      "dest": "Example SSO",
+      "email": "alice@example.com",
+      "event_id": "340a23e3-23f3-23c1-87dc-1491a23d0007",
+      "event_type": "authentication",
+      "factor": "remembered_device",
+      "input_id": "test",
+      "isotimestamp": "2026-11-05T14:27:00.000000+00:00",
+      "log": "authentication",
+      "ood_software": null,
+      "reason": "remembered_device",
+      "result": "success",
+      "signature": "authentication",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "timestamp": 1793888820,
+      "trusted_endpoint_status": "trusted",
+      "txid": "340a23e3-23f3-23c1-87dc-1491a23d0007",
+      "user": "alice@example.com",
+      "user_groups": [
+        "Duo Users",
+        "Engineering"
+      ],
+      "user_id": "DU3KC77WJ06Y5HIV7X01",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": "EP123456789012345601",
+        "ip": {
+          "address": "203.0.113.10"
+        },
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Mac OS X",
+        "os_version": "14.6"
+      },
+      "action": "success",
+      "activity_id": "720b8360-078b-47c4-adc7-7968df1c0001",
+      "actor": {
+        "details": "{\"created\": \"2024-01-10T09:00:00.000000+00:00\", \"last_login\": \"2026-11-05T14:28:00.000000+00:00\", \"status\": \"Active\"}",
+        "key": "DEADMIN0000000000001",
+        "name": "admin@example.com",
+        "type": "admin"
+      },
+      "akey": "DAAR5FO0OZ4VYZA0WOB2",
+      "app": "Duo Admin Panel",
+      "application": {
+        "key": "DIADMINPANEL00000001",
+        "name": "Duo Admin Panel",
+        "type": "admin_panel"
+      },
+      "client_browser": "Chrome",
+      "client_os": "Mac OS X",
+      "dest": "Duo Admin Panel",
+      "event_id": "720b8360-078b-47c4-adc7-7968df1c0001",
+      "input_id": "test",
+      "log": "activity",
+      "old_target": null,
+      "outcome": {
+        "result": "SUCCESS"
+      },
+      "signature": "admin_login",
+      "src": "203.0.113.10",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "target": null,
+      "ts": "2026-11-05T14:28:00.591015+00:00",
+      "user": "admin@example.com",
+      "user_id": "DEADMIN0000000000001",
+      "user_type": "admin",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:28:00.591015Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": null,
+        "ip": {
+          "address": "198.51.100.23"
+        },
+        "location": {
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "state": "North Holland"
+        },
+        "os": "Windows",
+        "os_version": "10"
+      },
+      "action": "failure",
+      "activity_id": "720b8360-078b-47c4-adc7-7968df1c0002",
+      "actor": {
+        "details": null,
+        "key": null,
+        "name": "admin@example.com",
+        "type": "admin"
+      },
+      "akey": "DAAR5FO0OZ4VYZA0WOB2",
+      "app": "Duo Admin Panel",
+      "application": {
+        "key": "DIADMINPANEL00000001",
+        "name": "Duo Admin Panel",
+        "type": "admin_panel"
+      },
+      "client_browser": "Chrome",
+      "client_os": "Windows",
+      "dest": "Duo Admin Panel",
+      "event_id": "720b8360-078b-47c4-adc7-7968df1c0002",
+      "input_id": "test",
+      "log": "activity",
+      "old_target": null,
+      "outcome": {
+        "result": "FAILURE"
+      },
+      "signature": "admin_login_error",
+      "src": "198.51.100.23",
+      "src_city": "Amsterdam",
+      "src_country": "Netherlands",
+      "src_state": "North Holland",
+      "target": null,
+      "ts": "2026-11-05T14:28:30.000000+00:00",
+      "user": "admin@example.com",
+      "user_type": "admin",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:28:30Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": "EP123456789012345601",
+        "ip": {
+          "address": "203.0.113.10"
+        },
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Mac OS X",
+        "os_version": "14.6"
+      },
+      "action": "created",
+      "activity_id": "720b8360-078b-47c4-adc7-7968df1c0003",
+      "actor": {
+        "details": "{\"created\": \"2024-01-10T09:00:00.000000+00:00\", \"status\": \"Active\"}",
+        "key": "DEADMIN0000000000001",
+        "name": "admin@example.com",
+        "type": "admin"
+      },
+      "akey": "DAAR5FO0OZ4VYZA0WOB2",
+      "app": "Duo Admin Panel",
+      "application": {
+        "key": "DIADMINPANEL00000001",
+        "name": "Duo Admin Panel",
+        "type": "admin_panel"
+      },
+      "client_browser": "Chrome",
+      "client_os": "Mac OS X",
+      "dest": "Duo Admin Panel",
+      "event_id": "720b8360-078b-47c4-adc7-7968df1c0003",
+      "input_id": "test",
+      "log": "activity",
+      "object": "erin@example.com",
+      "object_category": "user",
+      "old_target": null,
+      "outcome": {
+        "result": "SUCCESS"
+      },
+      "signature": "user_create",
+      "src": "203.0.113.10",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "status": "success",
+      "target": {
+        "details": "{\"username\": \"erin@example.com\"}",
+        "key": "DU3KC77WJ06Y5HIV7X05",
+        "name": "erin@example.com",
+        "type": "user"
+      },
+      "ts": "2026-11-05T14:29:00.000000+00:00",
+      "user": "admin@example.com",
+      "user_id": "DEADMIN0000000000001",
+      "user_type": "admin",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": "EP123456789012345601",
+        "ip": {
+          "address": "203.0.113.10"
+        },
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Mac OS X",
+        "os_version": "14.6"
+      },
+      "action": "modified",
+      "activity_id": "720b8360-078b-47c4-adc7-7968df1c0004",
+      "actor": {
+        "details": "{\"created\": \"2024-01-10T09:00:00.000000+00:00\", \"status\": \"Active\"}",
+        "key": "DEADMIN0000000000001",
+        "name": "admin@example.com",
+        "type": "admin"
+      },
+      "akey": "DAAR5FO0OZ4VYZA0WOB2",
+      "app": "Duo Admin Panel",
+      "application": {
+        "key": "DIADMINPANEL00000001",
+        "name": "Duo Admin Panel",
+        "type": "admin_panel"
+      },
+      "client_browser": "Chrome",
+      "client_os": "Mac OS X",
+      "dest": "Duo Admin Panel",
+      "event_id": "720b8360-078b-47c4-adc7-7968df1c0004",
+      "input_id": "test",
+      "log": "activity",
+      "object": "Global Policy",
+      "object_category": "policy",
+      "old_target": null,
+      "outcome": {
+        "result": "SUCCESS"
+      },
+      "signature": "policy_update",
+      "src": "203.0.113.10",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "status": "success",
+      "target": {
+        "details": "{\"name\": \"Global Policy\"}",
+        "key": "POGLOBAL000000000001",
+        "name": "Global Policy",
+        "type": "policy"
+      },
+      "ts": "2026-11-05T14:30:00.000000+00:00",
+      "user": "admin@example.com",
+      "user_id": "DEADMIN0000000000001",
+      "user_type": "admin",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "access_device": {
+        "browser": "Chrome",
+        "browser_version": "130.0.6723.70",
+        "epkey": "EP123456789012345601",
+        "ip": {
+          "address": "203.0.113.10"
+        },
+        "location": {
+          "city": "Chicago",
+          "country": "United States",
+          "state": "Illinois"
+        },
+        "os": "Mac OS X",
+        "os_version": "14.6"
+      },
+      "action": "deleted",
+      "activity_id": "720b8360-078b-47c4-adc7-7968df1c0005",
+      "actor": {
+        "details": "{\"created\": \"2024-01-10T09:00:00.000000+00:00\", \"status\": \"Active\"}",
+        "key": "DEADMIN0000000000001",
+        "name": "admin@example.com",
+        "type": "admin"
+      },
+      "akey": "DAAR5FO0OZ4VYZA0WOB2",
+      "app": "Duo Admin Panel",
+      "application": {
+        "key": "DIADMINPANEL00000001",
+        "name": "Duo Admin Panel",
+        "type": "admin_panel"
+      },
+      "client_browser": "Chrome",
+      "client_os": "Mac OS X",
+      "dest": "Duo Admin Panel",
+      "event_id": "720b8360-078b-47c4-adc7-7968df1c0005",
+      "input_id": "test",
+      "log": "activity",
+      "object": "frank@example.com",
+      "object_category": "user",
+      "old_target": null,
+      "outcome": {
+        "result": "SUCCESS"
+      },
+      "signature": "user_delete",
+      "src": "203.0.113.10",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "src_state": "Illinois",
+      "status": "success",
+      "target": {
+        "details": "{\"username\": \"frank@example.com\"}",
+        "key": "DU3KC77WJ06Y5HIV7X06",
+        "name": "frank@example.com",
+        "type": "user"
+      },
+      "ts": "2026-11-05T14:31:00.000000+00:00",
+      "user": "admin@example.com",
+      "user_id": "DEADMIN0000000000001",
+      "user_type": "admin",
+      "vendor_product": "Duo"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  }
+]

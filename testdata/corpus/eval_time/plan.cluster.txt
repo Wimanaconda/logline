@@ -1,0 +1,32 @@
+-- query: index=web | eval hour = strftime(_time, "%H"), day = strftime(_time, "%Y-%m-%d") | stats count by day, hour | sort 5 -count
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: day:string hour:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT `day`, `hour`, countMerge(`__s1`) AS `count`
+    FROM cluster('logline', view(
+        SELECT t3.`day` AS `day`, t3.`hour` AS `hour`, countState() AS `__s1`
+        FROM (
+            SELECT *, formatDateTime(toDateTime64((toFloat64(toUnixTimestamp64Milli(t2.`_time`)) / 1000), 3, 'UTC'), '%Y-%m-%d', 'UTC') AS `day`
+            FROM (
+                SELECT *, formatDateTime(toDateTime64((toFloat64(toUnixTimestamp64Milli(t1.`_time`)) / 1000), 3, 'UTC'), '%H', 'UTC') AS `hour`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+            ) AS t2
+        ) AS t3
+        WHERE t3.`day` IS NOT NULL AND t3.`hour` IS NOT NULL
+        GROUP BY `day`, `hour`
+    )) AS t4
+    GROUP BY `day`, `hour`
+    ORDER BY `day`, `hour`
+) AS t5
+ORDER BY t5.`count` DESC, t5.`day` ASC, t5.`hour` ASC
+LIMIT 5

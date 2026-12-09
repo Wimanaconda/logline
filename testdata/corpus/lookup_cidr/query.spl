@@ -1,0 +1,1 @@
+index=web | stats count by clientip | lookup networks net AS clientip OUTPUT zone | table clientip, zone | sort clientip

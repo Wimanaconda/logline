@@ -1,0 +1,1 @@
+| inputlookup hosts | selfjoin max=0 keepsingle=true team

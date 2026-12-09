@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "host",
+    "method",
+    "count",
+    "percent"
+  ],
+  "rows": [
+    {
+      "count": 264,
+      "host": "web-01",
+      "method": "GET",
+      "percent": 84.076433
+    },
+    {
+      "count": 50,
+      "host": "web-01",
+      "method": "POST",
+      "percent": 15.923567
+    },
+    {
+      "count": 256,
+      "host": "web-02",
+      "method": "GET",
+      "percent": 85.618729
+    },
+    {
+      "count": 43,
+      "host": "web-02",
+      "method": "POST",
+      "percent": 14.381271
+    },
+    {
+      "count": 246,
+      "host": "web-03",
+      "method": "GET",
+      "percent": 84.827586
+    },
+    {
+      "count": 44,
+      "host": "web-03",
+      "method": "POST",
+      "percent": 15.172414
+    }
+  ]
+}

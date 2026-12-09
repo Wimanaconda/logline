@@ -1,0 +1,10 @@
+{
+  "columns": [
+    "search"
+  ],
+  "rows": [
+    {
+      "search": "(host=\"web-03\" OR (host=\"db-01\" OR host=\"web-01\" OR host=\"web-02\"))"
+    }
+  ]
+}

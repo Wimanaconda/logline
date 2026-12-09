@@ -1,0 +1,29 @@
+-- query: index=os earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline new src by user warmup=12h | table user, src, _time, count, entity_first_seen, unusual, state, reason
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- output: results
+-- schema: user:string src:string _time:time count:number entity_first_seen:time unusual:bool state:string reason:string
+-- sql:
+SELECT t5.`user` AS `user`, t5.`src` AS `src`, t5.`_time` AS `_time`, t5.`count` AS `count`, t5.`entity_first_seen` AS `entity_first_seen`, t5.`unusual` AS `unusual`, t5.`state` AS `state`, t5.`reason` AS `reason`
+FROM (
+    SELECT t4.`user` AS `user`, t4.`src` AS `src`, t4.`__first` AS `_time`, t4.`__last` AS `last_seen`, t4.`__n` AS `count`, t4.`__efirst` AS `entity_first_seen`, toUInt8(t4.`__first` >= t4.`__efirst` + toIntervalSecond(43200) AND t4.`__first` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')) AS `unusual`, if(t4.`__first` < t4.`__efirst` + toIntervalSecond(43200), 'warming up', 'ready') AS `state`, if(toUInt8(t4.`__first` >= t4.`__efirst` + toIntervalSecond(43200) AND t4.`__first` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')), format('first {} {} for {} since {}', 'src', toString(t4.`src`), toString(t4.`user`), formatDateTime(fromUnixTimestamp64Milli(1793491200000, 'UTC'), '%Y-%m-%d %H:%i', 'UTC')), '') AS `reason`
+    FROM (
+        SELECT *, dense_rank() OVER (ORDER BY t3.`__etot` DESC, t3.`user`) AS `__rank`
+        FROM (
+            SELECT *, min(t2.`__first`) OVER (PARTITION BY t2.`user`) AS `__efirst`, sum(t2.`__n`) OVER (PARTITION BY t2.`user`) AS `__etot`, count() OVER (PARTITION BY t2.`src`) AS `__vents`, uniqExact(t2.`user`) OVER () AS `__ents`
+            FROM (
+                SELECT toString(t1.`fields`.`user`) AS `user`, toString(t1.`fields`.`src`) AS `src`, min(t1.`_time`) AS `__first`, max(t1.`_time`) AS `__last`, count() AS `__n`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                      AND (`index` = 'os')
+                ) AS t1
+                WHERE t1.`fields`.`user` IS NOT NULL AND t1.`fields`.`src` IS NOT NULL
+                GROUP BY `user`, `src`
+            ) AS t2
+        ) AS t3
+    ) AS t4
+    WHERE t4.`__rank` <= 2000
+    ORDER BY t4.`user`, t4.`__first`, t4.`src`
+) AS t5

@@ -1,0 +1,1 @@
+| multisearch [search index=web host=web-02 status>=500] [search index=os host=web-02 action=failure] | head 8 | fields _time, index, host, status, user

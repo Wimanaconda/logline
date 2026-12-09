@@ -1,0 +1,108 @@
+{
+  "columns": [
+    "ip",
+    "geo_City",
+    "geo_Region",
+    "geo_Country",
+    "geo_lat",
+    "geo_lon",
+    "geo_Continent",
+    "geo_CountryCode",
+    "geo_Timezone",
+    "geo_PostalCode",
+    "geo_MetroCode"
+  ],
+  "rows": [
+    {
+      "geo_City": "Testville",
+      "geo_Continent": "North America",
+      "geo_Country": "United States",
+      "geo_CountryCode": "US",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "California",
+      "geo_Timezone": "",
+      "geo_lat": "37.5483",
+      "geo_lon": "-121.9886",
+      "ip": "45.33.32.156"
+    },
+    {
+      "geo_City": "",
+      "geo_Continent": "",
+      "geo_Country": "",
+      "geo_CountryCode": "",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "",
+      "geo_Timezone": "",
+      "geo_lat": "",
+      "geo_lon": "",
+      "ip": "10.0.0.5"
+    },
+    {
+      "geo_City": "",
+      "geo_Continent": "",
+      "geo_Country": "",
+      "geo_CountryCode": "",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "",
+      "geo_Timezone": "",
+      "geo_lat": "",
+      "geo_lon": "",
+      "ip": "203.0.113.9"
+    },
+    {
+      "geo_City": "Demoville",
+      "geo_Continent": "Asia",
+      "geo_Country": "Japan",
+      "geo_CountryCode": "JP",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "Tokyo",
+      "geo_Timezone": "",
+      "geo_lat": "35.6895",
+      "geo_lon": "139.6917",
+      "ip": "2001:200::1"
+    },
+    {
+      "geo_City": "Sampleton, Upper",
+      "geo_Continent": "Europe",
+      "geo_Country": "United Kingdom",
+      "geo_CountryCode": "GB",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "England",
+      "geo_Timezone": "",
+      "geo_lat": "51.5142",
+      "geo_lon": "-0.0931",
+      "ip": "2a02:c7c::9"
+    },
+    {
+      "geo_City": "Samplecity",
+      "geo_Continent": "Asia",
+      "geo_Country": "China",
+      "geo_CountryCode": "CN",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "Sample Province",
+      "geo_Timezone": "",
+      "geo_lat": "26.0614",
+      "geo_lon": "119.3061",
+      "ip": "1.0.2.7"
+    },
+    {
+      "geo_City": "",
+      "geo_Continent": "",
+      "geo_Country": "",
+      "geo_CountryCode": "",
+      "geo_MetroCode": "",
+      "geo_PostalCode": "",
+      "geo_Region": "",
+      "geo_Timezone": "",
+      "geo_lat": "",
+      "geo_lon": "",
+      "ip": "not-an-address"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+2026-11-05 14:22:01.204 UTC [41822] LOG:  connection received: host=10.0.4.17 port=51722
+2026-11-05 14:22:01.219 UTC [41822] LOG:  connection authorized: user=shop database=shop application_name=psql
+2026-11-05 14:22:09.880 UTC [41830] FATAL:  password authentication failed for user "report"
+2026-11-05 14:23:12.001 UTC [41822] ERROR:  duplicate key value violates unique constraint "orders_pkey"
+2026-11-05 14:23:40.415 UTC [41822] LOG:  duration: 1532.207 ms  statement: SELECT * FROM orders WHERE total > 100;

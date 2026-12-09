@@ -1,0 +1,59 @@
+{
+  "columns": [
+    "host",
+    "team",
+    "peer"
+  ],
+  "rows": [
+    {
+      "host": "db-01",
+      "peer": "db-01",
+      "team": "data"
+    },
+    {
+      "host": "web-01",
+      "peer": "web-01",
+      "team": "platform"
+    },
+    {
+      "host": "web-01",
+      "peer": "web-02",
+      "team": "platform"
+    },
+    {
+      "host": "web-01",
+      "peer": "web-03",
+      "team": "platform"
+    },
+    {
+      "host": "web-02",
+      "peer": "web-01",
+      "team": "platform"
+    },
+    {
+      "host": "web-02",
+      "peer": "web-02",
+      "team": "platform"
+    },
+    {
+      "host": "web-02",
+      "peer": "web-03",
+      "team": "platform"
+    },
+    {
+      "host": "web-03",
+      "peer": "web-01",
+      "team": "platform"
+    },
+    {
+      "host": "web-03",
+      "peer": "web-02",
+      "team": "platform"
+    },
+    {
+      "host": "web-03",
+      "peer": "web-03",
+      "team": "platform"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+index=web | timechart span=1d count by status | eval day=_time | timechart span=1d sum(200) AS ok, max(404) AS nf

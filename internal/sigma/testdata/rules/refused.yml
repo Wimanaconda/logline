@@ -1,0 +1,76 @@
+# Example documents written for Logline's tests, each refused with its
+# reason rather than converted in part.
+title: Many failed sign-ins (an old-style count)
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  timeframe: 10m
+  condition: selection | count() by IpAddress > 10
+level: medium
+---
+title: An unknown modifier
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|sounds_like: 'whoami'
+  condition: selection
+---
+title: A logsource nobody maps
+logsource:
+  product: plan9
+  service: rio
+detection:
+  selection:
+    message: hello
+  condition: selection
+---
+title: Lookbehind in a regular expression
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re: '(?<=cmd)\.exe'
+  condition: selection
+---
+title: Placeholders
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    User|expand: '%admins%'
+  condition: selection
+---
+title: A condition naming a selection that is not there
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\cmd.exe'
+  condition: selection and not filter
+---
+title: Brute force followed by a success
+correlation:
+  type: temporal
+  rules:
+    - a
+    - b
+  timespan: 5m
+---
+action: global
+logsource:
+  product: windows
+---
+logsource:
+  product: windows
+detection:
+  selection:
+    EventID: 1
+  condition: selection

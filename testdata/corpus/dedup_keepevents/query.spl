@@ -1,0 +1,1 @@
+index=os | head 6 | dedup action keepevents=true | table _time, action, user

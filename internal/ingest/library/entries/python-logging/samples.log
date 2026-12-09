@@ -1,0 +1,18 @@
+2026-11-05 14:22:01,204 - shop.app - INFO - Starting shop 2.4.1 on port 8000
+2026-11-05 14:22:04,017 - shop.cache - WARNING - Redis at 10.0.9.7:6379 unreachable, serving without cache
+2026-11-05 14:22:09,880 - shop.db - ERROR - Query failed for order 4211
+Traceback (most recent call last):
+  File "/srv/shop/db.py", line 42, in run
+    cur.execute(sql, params)
+  File "/srv/shop/vendor/pg.py", line 318, in execute
+    return self._exec(sql, params)
+psycopg2.errors.UndefinedTable: relation "orders_archive" does not exist
+2026-11-05 14:22:12,301 - shop.app - DEBUG - Session 9f3c1 refreshed for user alice
+2026-11-05 14:22:30,006 - shop.worker - ERROR - Job sync-stock crashed
+Traceback (most recent call last):
+  File "/srv/shop/worker.py", line 71, in run_job
+    job()
+  File "/srv/shop/jobs/stock.py", line 19, in sync
+    total = sold / count
+ZeroDivisionError: division by zero
+2026-11-05 14:23:40,415 - shop.app - CRITICAL - Datasource unreachable, shutting down

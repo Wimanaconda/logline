@@ -1,0 +1,1 @@
+index=web | stats count by host | append [| inputlookup hosts | where tier="canary" | table host, tier] | sort host, tier

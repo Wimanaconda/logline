@@ -1,0 +1,1 @@
+index=web status>=500 | timechart count by host

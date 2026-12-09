@@ -1,0 +1,23 @@
+-- query: index=web | chart limit=2 count, max(bytes) AS max_bytes over method by uri
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: method:string uri:string count:number max_bytes:number
+-- sql:
+SELECT `method`, `uri`, countMerge(`__s1`) AS `count`, maxMerge(`__s2`) AS `max_bytes`
+FROM cluster('logline', view(
+    SELECT toString(t1.`fields`.`method`) AS `method`, if(t1.`fields`.`uri` IS NULL, 'NULL', toString(t1.`fields`.`uri`)) AS `uri`, countState() AS `__s1`, maxState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s2`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`fields`.`method` IS NOT NULL
+    GROUP BY `method`, `uri`
+)) AS t2
+GROUP BY `method`, `uri`
+ORDER BY `method`, `uri`
+-- residual:
+  pivot method by uri: count, max_bytes; top 2 series by sum of count, the rest as "OTHER"; empty cells null

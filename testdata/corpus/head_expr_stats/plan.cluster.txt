@@ -1,0 +1,30 @@
+-- query: index=web | stats count by clientip | head 10 (count<100)
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: clientip:string count:number
+-- sql:
+SELECT * EXCEPT (`__head_stop`, `__head_stops`, `__head_pos`)
+FROM (
+    SELECT *, toUInt8(not(ifNull((t3.`count` < 100), 0))) AS `__head_stop`, sum(toUInt8(not(ifNull((t3.`count` < 100), 0)))) OVER (ORDER BY t3.`clientip` ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__head_stops`, row_number() OVER (ORDER BY t3.`clientip` ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS `__head_pos`
+    FROM (
+        SELECT `clientip`, countMerge(`__s1`) AS `count`
+        FROM cluster('logline', view(
+            SELECT toString(t1.`fields`.`clientip`) AS `clientip`, countState() AS `__s1`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+            WHERE t1.`fields`.`clientip` IS NOT NULL
+            GROUP BY `clientip`
+        )) AS t2
+        GROUP BY `clientip`
+        ORDER BY `clientip`
+    ) AS t3
+) AS t4
+WHERE t4.`__head_stops` = 0
+ORDER BY t4.`__head_pos` ASC
+LIMIT 10

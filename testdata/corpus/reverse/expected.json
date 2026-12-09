@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "_time",
+    "service",
+    "msg"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T11:15:52.513Z",
+      "msg": "upstream returned 502",
+      "service": "checkout"
+    },
+    {
+      "_time": "2026-11-03T15:03:27.018Z",
+      "msg": "payment declined",
+      "service": "checkout"
+    },
+    {
+      "_time": "2026-11-03T16:37:30.831Z",
+      "msg": "payment declined",
+      "service": "auth-svc"
+    },
+    {
+      "_time": "2026-11-03T18:41:43.523Z",
+      "msg": "payment declined",
+      "service": "catalog"
+    },
+    {
+      "_time": "2026-11-03T18:43:12.478Z",
+      "msg": "payment declined",
+      "service": "auth-svc"
+    }
+  ]
+}

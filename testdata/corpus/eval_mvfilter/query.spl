@@ -1,0 +1,1 @@
+index=web | head 3 | eval parts=split(uri, "/"), api=mvfilter(match(parts, "^v\d")), named=mvfilter(parts != "") | eval n=mvcount(named) | table uri, parts, api, named, n

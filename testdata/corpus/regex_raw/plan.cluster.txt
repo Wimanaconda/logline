@@ -1,0 +1,25 @@
+-- query: index=os | regex "Accepted password for (alice|bob)" | stats count by user
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: user:string count:number
+-- sql:
+SELECT `user`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT toString(t2.`fields`.`user`) AS `user`, countState() AS `__s1`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'os')
+        ) AS t1
+        WHERE match(t1.`_raw`, 'Accepted password for (alice|bob)')
+    ) AS t2
+    WHERE t2.`fields`.`user` IS NOT NULL
+    GROUP BY `user`
+)) AS t3
+GROUP BY `user`
+ORDER BY `user`

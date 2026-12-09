@@ -1,0 +1,151 @@
+{
+  "title": "Service drill-down",
+  "description": "Pick a service and a status; the pie sets the status input when clicked.",
+  "earliest": "-4h",
+  "latest": "now",
+  "inputs": [
+    {
+      "id": "svc",
+      "label": "Service",
+      "type": "dropdown",
+      "default": "*",
+      "search": "index=app sourcetype=json | stats count by service",
+      "value_field": "service",
+      "all": true
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "type": "text"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "type": "dropdown",
+      "default": "*",
+      "choices": [
+        {
+          "label": "Errors",
+          "value": "error"
+        },
+        {
+          "label": "Warnings",
+          "value": "warn"
+        },
+        {
+          "label": "Info",
+          "value": "info"
+        }
+      ],
+      "all": true
+    }
+  ],
+  "searches": [
+    {
+      "id": "app",
+      "query": "index=app sourcetype=json service=$svc$ status=$status$ level=$level$"
+    }
+  ],
+  "panels": [
+    {
+      "id": "count",
+      "title": "Events",
+      "type": "single",
+      "base": "app",
+      "query": "| timechart span=5m count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "options": {
+        "label": "per 5 minutes"
+      }
+    },
+    {
+      "id": "p95",
+      "title": "Latency p95",
+      "type": "gauge",
+      "base": "app",
+      "query": "| stats perc95(duration_ms) as p95",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "options": {
+        "bad": 2500,
+        "decimals": 0,
+        "max": 3000,
+        "unit": "ms",
+        "warn": 1500
+      }
+    },
+    {
+      "id": "status-pie",
+      "title": "Status (click to set the Status input)",
+      "type": "pie",
+      "base": "app",
+      "query": "| stats count by status",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "options": {
+        "drilldown": "token",
+        "drilldown_token": "status"
+      }
+    },
+    {
+      "id": "by-service",
+      "title": "Events by service",
+      "type": "bar",
+      "base": "app",
+      "query": "| chart count over service by level",
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 5
+      },
+      "options": {
+        "drilldown": "token",
+        "drilldown_token": "svc",
+        "stacked": true
+      }
+    },
+    {
+      "id": "trend",
+      "title": "Latency by service",
+      "type": "line",
+      "base": "app",
+      "query": "| timechart span=10m perc95(duration_ms) by service",
+      "layout": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 5
+      }
+    },
+    {
+      "id": "recent",
+      "title": "Recent events",
+      "type": "table",
+      "base": "app",
+      "query": "| table _time, service, level, status, duration_ms, msg | head 30",
+      "layout": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 3
+      },
+      "options": {
+        "rows": 30
+      }
+    }
+  ]
+}

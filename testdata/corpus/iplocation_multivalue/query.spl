@@ -1,0 +1,1 @@
+| makeresults | eval ips=split("2001:200::5,10.0.0.1", ","), City="kept only when iplocation does not set it" | iplocation ips | table City Region Country lat lon

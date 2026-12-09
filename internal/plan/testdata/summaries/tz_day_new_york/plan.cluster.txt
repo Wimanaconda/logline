@@ -1,0 +1,30 @@
+-- query: index=web | timechart span=1d count
+-- range: 2026-10-06T11:00:00Z to 2026-11-05T12:00:00Z
+-- time zone: America/New_York
+-- cluster: logline
+-- summary: web_total_1h (span 1h)
+--   from the summary: 2026-10-06T11:00:00Z to 2026-11-02T00:00:00Z, 2026-11-03T00:00:00Z to 2026-11-04T00:00:00Z
+--   from the events: 2026-11-02T00:00:00Z to 2026-11-03T00:00:00Z, 2026-11-04T00:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time count:number
+-- sql:
+SELECT `_time`, countMerge(`__s1`) AS `count`
+FROM (
+    SELECT toDateTime64(toStartOfInterval(`sm`.`_time`, INTERVAL 1 DAY, 'America/New_York'), 3, 'America/New_York') AS `_time`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_e5_all` AS `sm`
+    WHERE ((`sm`.`_time` >= fromUnixTimestamp64Milli(1791284400000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793577600000, 'UTC')) OR (`sm`.`_time` >= fromUnixTimestamp64Milli(1793664000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')))
+    UNION ALL
+    SELECT *
+    FROM cluster('logline', view(
+        SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'America/New_York'), 3, 'America/New_York') AS `_time`, countState() AS `__s1`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE ((`_time` >= fromUnixTimestamp64Milli(1793577600000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793664000000, 'UTC')) OR (`_time` >= fromUnixTimestamp64Milli(1793750400000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')))
+              AND (`index` = 'web')
+        ) AS t1
+        GROUP BY `_time`
+    ))
+) AS t2
+GROUP BY `_time`
+ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791284400000, 'UTC'), INTERVAL 1 DAY, 'America/New_York'), 3, 'America/New_York') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 1 DAY

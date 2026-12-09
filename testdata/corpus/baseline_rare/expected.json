@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "unusual",
+    "state",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 32,
+      "state": "ready",
+      "unusual": 0
+    }
+  ]
+}

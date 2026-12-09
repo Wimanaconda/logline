@@ -1,0 +1,14 @@
+05-Nov-2026 14:22:01.204 queries: info: client @0x7f3e5c0a1b20 198.51.100.23#51722 (www.example.com): query: www.example.com IN A +E(0)K (192.0.2.53)
+05-Nov-2026 14:22:01.310 queries: info: client @0x7f3e5c0a1b20 2001:db8::23#53411 (mail.example.com): query: mail.example.com IN AAAA -E(0)TDK (2001:db8:1::53)
+05-Nov-2026 14:22:02.000 queries: info: client @0x7f3e5c0b2c30 10.0.4.17#40112 (intranet.corp.example): view internal: query: intranet.corp.example IN A +E(0) (10.0.4.53)
+05-Nov-2026 14:22:02.515 queries: info: client @0x7f3e5c0a1b20 198.51.100.23#51722 (example.org): query: example.org IN MX +E(0)K [ECS 198.51.100.0/24/0] (192.0.2.53)
+05-Nov-2026 14:22:03.001 security: info: client @0x7f3e5c0c3d40 203.0.113.40#40112 (example.com): query (cache) 'example.com/A/IN' denied
+05-Nov-2026 14:22:04.120 rpz: info: client @0x7f3e5c0a1b20 198.51.100.23#51722 (www.malware.example): rpz QNAME NXDOMAIN rewrite www.malware.example/A/IN via www.malware.example.rpz.local
+05-Nov-2026 14:22:05.777 query-errors: info: client @0x7f3e5c0d4e50 198.51.100.23#51722 (broken.example.net): query failed (SERVFAIL) for broken.example.net/IN/A at query.c:7382
+05-Nov-2026 14:22:06.000 lame-servers: info: lame server resolving 'example.net' (in 'example.net'?): 203.0.113.60#53
+05-Nov-2026 14:22:06.500 lame-servers: info: network unreachable resolving 'slow.example.org/AAAA/IN': 2001:db8:ffff::53#53
+05-Nov-2026 14:22:10.000 general: notice: zone example.com/IN: loaded serial 2026110501
+05-Nov-2026 14:22:10.050 notify: info: zone example.com/IN: sending notifies (serial 2026110501)
+05-Nov-2026 14:22:11.000 xfer-in: info: transfer of 'example.net/IN' from 192.0.2.53#53: Transfer completed: 1 messages, 42 records, 1208 bytes, 0.012 secs (100666 bytes/sec) (serial 2026110502)
+05-Nov-2026 14:22:12.000 update: info: client @0x7f3e5c0e5f60 10.0.4.1#51722/key dhcpupdate: updating zone 'corp.example/IN': adding an RR at 'laptop-17.corp.example' A 10.0.4.90
+2026-11-05T14:22:13.000Z general: warning: dns_rdata_fromtext: db.example.com:12: near 'www': bad name (check-names)

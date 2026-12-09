@@ -1,0 +1,1 @@
+index=web status>=500 | transaction host maxspan=1h | head 3 | fields _time, host, status, eventcount, duration

@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 30,
+      "host": "db-01"
+    },
+    {
+      "count": 25,
+      "host": "web-01"
+    },
+    {
+      "count": 25,
+      "host": "web-02"
+    },
+    {
+      "count": 27,
+      "host": "web-03"
+    }
+  ]
+}

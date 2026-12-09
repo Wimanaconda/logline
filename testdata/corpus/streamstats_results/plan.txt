@@ -1,0 +1,32 @@
+-- query: index=web | stats count by host, status | streamstats sum(count) AS cumulative by host | where status="200" OR status="503"
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string status:string count:number cumulative:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos2`)
+FROM (
+    SELECT *
+    FROM (
+        SELECT *, if(t3.`host` IS NULL, NULL, sum(t3.`count`) OVER w) AS `cumulative`
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t2.`host` ASC, t2.`status` ASC) AS `__streamstats_pos2`
+            FROM (
+                SELECT t1.`host` AS `host`, toString(t1.`fields`.`status`) AS `status`, count() AS `count`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+                WHERE t1.`host` IS NOT NULL AND t1.`fields`.`status` IS NOT NULL
+                GROUP BY `host`, `status`
+                ORDER BY `host`, `status`
+            ) AS t2
+        ) AS t3
+        WINDOW w AS (PARTITION BY t3.`host` ORDER BY t3.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t3.`host` ASC, t3.`status` ASC, t3.`__streamstats_pos2` ASC
+    ) AS t4
+    WHERE or((t4.`status` = '200'), (t4.`status` = '503'))
+) AS t5
+ORDER BY t5.`host` ASC, t5.`status` ASC, t5.`__streamstats_pos2` ASC

@@ -1,0 +1,18 @@
+<22>2026-11-05T14:22:01+00:00 mail1 dovecot: imap-login: Login: user=<alice>, method=PLAIN, rip=198.51.100.23, lip=10.0.4.17, mpid=4821, TLS, session=<Ab12Cd34Ef56Gh78>
+<22>2026-11-05T14:22:02+00:00 mail1 dovecot: pop3-login: Login: user=<bob>, method=PLAIN, rip=198.51.100.24, lip=10.0.4.17, mpid=4822, TLS, session=<Pq90Rs12Tu34Vw56>
+<22>2026-11-05T14:22:05+00:00 mail1 dovecot: imap-login: Disconnected (auth failed, 3 attempts in 12 secs): user=<alice>, method=PLAIN, rip=203.0.113.40, lip=10.0.4.17, TLS, session=<Xy78Za90Bc12De34>
+<22>2026-11-05T14:22:06+00:00 mail1 dovecot: pop3-login: Aborted login (auth failed, 1 attempts in 2 secs): user=<carol>, method=PLAIN, rip=203.0.113.41, lip=10.0.4.17, session=<Fg56Hi78Jk90Lm12>
+<22>2026-11-05T14:22:07+00:00 mail1 dovecot: imap-login: Disconnected (no auth attempts in 0 secs): user=<>, rip=203.0.113.42, lip=10.0.4.17, TLS handshaking: SSL_accept() failed: error:0A000412:SSL routines::ssl/tls alert bad certificate, session=<No34Pq56Rs78Tu90>
+<22>2026-11-05T14:22:15+00:00 mail1 dovecot: auth-worker(4810): pam(alice,203.0.113.40,<Xy78Za90Bc12De34>): pam_authenticate() failed: Authentication failure (password mismatch?)
+<22>2026-11-05T14:22:16+00:00 mail1 dovecot: auth: passwd-file(carol,203.0.113.41,<Fg56Hi78Jk90Lm12>): unknown user
+<20>2026-11-05T14:22:20+00:00 mail1 dovecot: auth: Warning: auth client 0 disconnected with 1 pending requests: Connection reset by peer
+<22>2026-11-05T14:22:30+00:00 mail1 dovecot: imap(alice)<4821><Ab12Cd34Ef56Gh78>: Logged out in=1204 out=48213 deleted=0 expunged=2 trashed=0 hdr_count=12 hdr_bytes=4096 body_count=1 body_bytes=20480
+<22>2026-11-05T14:22:31+00:00 mail1 dovecot: pop3(bob)<4822><Pq90Rs12Tu34Vw56>: Disconnected: Logged out top=0/0, retr=3/14821, del=1/4096, size=28460
+<22>2026-11-05T14:52:01+00:00 mail1 dovecot: imap(dave)<4830><Zz12Yy34Xx56Ww78>: Connection closed (IDLE running for 0.001 + waiting input for 1800.000 secs, 2 B in + 10 B out, state=wait-input) in=2 out=10 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+<19>2026-11-05T14:22:25+00:00 mail1 dovecot: imap(erin)<4835><Qq12Ww34Ee56Rr78>: Error: Mailbox INBOX: Failed to open mailbox: Permission denied
+<22>2026-11-05T14:22:10+00:00 mail1 dovecot: lmtp(4900): Connect from local
+<22>2026-11-05T14:22:10+00:00 mail1 dovecot: lmtp(alice)<4900><Lm90Tp12Qr34St56>: msgid=<20261105142209.1A2B3@example.net>: saved mail to INBOX
+<22>2026-11-05T14:22:11+00:00 mail1 dovecot: lmtp(bob)<4900><Lm90Tp12Qr34St57>: sieve: msgid=<20261105142210.9C8D7@example.org>: fileinto action: stored mail into mailbox 'Lists/debian'
+<22>2026-11-05T14:22:12+00:00 mail1 dovecot: lmtp(4900, carol): msgid=<20261105142211.5E6F7@example.com>, from=<sender@example.org>, size=8192: saved mail to INBOX
+<22>2026-11-05T14:22:13+00:00 mail1 dovecot: lda(dave)<4910><Ld12Aa34Bb56Cc78>: sieve: msgid=<20261105142212.7G8H9@example.net>: discarded
+<20>2026-11-05T14:22:40+00:00 mail1 dovecot: master: Warning: service(imap): process_limit (1024) reached, client connections are being dropped

@@ -1,0 +1,44 @@
+{
+  "columns": [
+    "host",
+    "action",
+    "count"
+  ],
+  "rows": [
+    {
+      "action": "failure",
+      "count": 77,
+      "host": "db-01"
+    },
+    {
+      "action": "failure",
+      "count": 63,
+      "host": "web-01"
+    },
+    {
+      "action": "success",
+      "count": 25,
+      "host": "web-01"
+    },
+    {
+      "action": "failure",
+      "count": 62,
+      "host": "web-02"
+    },
+    {
+      "action": "success",
+      "count": 25,
+      "host": "web-02"
+    },
+    {
+      "action": "failure",
+      "count": 71,
+      "host": "web-03"
+    },
+    {
+      "action": "success",
+      "count": 27,
+      "host": "web-03"
+    }
+  ]
+}

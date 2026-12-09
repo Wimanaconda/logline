@@ -1,0 +1,1 @@
+index=os | head 8 | streamstats window=2 global=false count AS c, dc(user) AS users by host | table _time, host, user, c, users

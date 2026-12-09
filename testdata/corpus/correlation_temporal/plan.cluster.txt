@@ -1,0 +1,64 @@
+-- query: earliest=11/02/2026:09:30:00 latest=11/02/2026:11:00:00 (index=* sourcetype="linux_secure" app="sshd" action="failure") OR (index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") status=404) | eval sigma_rule_1=if((lower(sourcetype)=="linux_secure" AND lower(app)=="sshd" AND lower(action)=="failure"), 1, null()), sigma_rule_2=if(((lower(sourcetype)=="nginx:access" OR lower(sourcetype)=="apache:access" OR lower(sourcetype)=="iis:w3c" OR lower(sourcetype)=="haproxy:http" OR lower(sourcetype)=="caddy:json" OR lower(sourcetype)=="traefik:json" OR lower(sourcetype)=="envoy:access" OR lower(sourcetype)=="node:json") AND status==404), 1, null()) | where isnotnull(sigma_rule_1) OR isnotnull(sigma_rule_2) | eval source_address=coalesce(if(isnotnull(sigma_rule_1), src, null()), if(isnotnull(sigma_rule_2), clientip, null())) | sort 0 _time | streamstats time_window=1800s count(sigma_rule_1) AS seen_1, count(sigma_rule_2) AS seen_2 by source_address | eval rules_seen=if(seen_1>0, 1, 0) + if(seen_2>0, 1, 0) | addinfo | where _time>=info_max_time-3600 AND rules_seen>=2 | stats min(_time) AS first_end, max(_time) AS window_end, max(rules_seen) AS rules_seen by source_address | eval window_start=first_end-1800 | table source_address, rules_seen, window_start, window_end
+-- range: 2026-11-02T09:30:00Z to 2026-11-02T11:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: source_address:string rules_seen:number window_start:number window_end:number
+-- sql:
+SELECT t15.`source_address` AS `source_address`, t15.`rules_seen` AS `rules_seen`, t15.`window_start` AS `window_start`, t15.`window_end` AS `window_end`
+FROM (
+    SELECT *, (t14.`first_end` - 1800) AS `window_start`
+    FROM (
+        SELECT t13.`source_address` AS `source_address`, min((toFloat64(toUnixTimestamp64Milli(t13.`_time`)) / 1000)) AS `first_end`, max((toFloat64(toUnixTimestamp64Milli(t13.`_time`)) / 1000)) AS `window_end`, max(t13.`rules_seen`) AS `rules_seen`
+        FROM (
+            SELECT *
+            FROM (
+                SELECT *, 1793880000.000 AS `info_search_time`
+                FROM (
+                    SELECT *, 1793617200.000 AS `info_max_time`
+                    FROM (
+                        SELECT *, 1793611800.000 AS `info_min_time`
+                        FROM (
+                            SELECT *, (if((t8.`seen_1` > 0), 1, 0) + if((t8.`seen_2` > 0), 1, 0)) AS `rules_seen`
+                            FROM (
+                                SELECT *, if(t7.`source_address` IS NULL, NULL, count(t7.`sigma_rule_1`) OVER w) AS `seen_1`, if(t7.`source_address` IS NULL, NULL, count(t7.`sigma_rule_2`) OVER w) AS `seen_2`
+                                FROM (
+                                    SELECT *, row_number() OVER (ORDER BY t6.`_time` ASC) AS `__streamstats_pos6`
+                                    FROM (
+                                        SELECT *
+                                        FROM cluster('logline', view(
+                                            SELECT *, coalesce(if(isNotNull(t4.`sigma_rule_1`), toString(t4.`fields`.`src`), NULL), if(isNotNull(t4.`sigma_rule_2`), toString(t4.`fields`.`clientip`), NULL)) AS `source_address`
+                                            FROM (
+                                                SELECT *
+                                                FROM (
+                                                    SELECT *, if(and(or(or(or(or(or(or(or((lowerUTF8(t2.`sourcetype`) = 'nginx:access'), (lowerUTF8(t2.`sourcetype`) = 'apache:access')), (lowerUTF8(t2.`sourcetype`) = 'iis:w3c')), (lowerUTF8(t2.`sourcetype`) = 'haproxy:http')), (lowerUTF8(t2.`sourcetype`) = 'caddy:json')), (lowerUTF8(t2.`sourcetype`) = 'traefik:json')), (lowerUTF8(t2.`sourcetype`) = 'envoy:access')), (lowerUTF8(t2.`sourcetype`) = 'node:json')), (toFloat64OrNull(toString(t2.`fields`.`status`)) = 404)), toString(1), NULL) AS `sigma_rule_2`
+                                                    FROM (
+                                                        SELECT *, if(and(and((lowerUTF8(t1.`sourcetype`) = 'linux_secure'), (lowerUTF8(toString(t1.`fields`.`app`)) = 'sshd')), (lowerUTF8(toString(t1.`fields`.`action`)) = 'failure')), toString(1), NULL) AS `sigma_rule_1`
+                                                        FROM (
+                                                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                                            FROM `logline`.`events`
+                                                            WHERE `_time` >= fromUnixTimestamp64Milli(1793611800000, 'UTC')
+                                                              AND `_time` < fromUnixTimestamp64Milli(1793617200000, 'UTC')
+                                                              AND (((NOT startsWith(`index`, '_')) AND (lowerUTF8(`sourcetype`) = 'linux_secure') AND (lowerUTF8(toString(`fields`.`app`)) = 'sshd') AND (lowerUTF8(toString(`fields`.`action`)) = 'failure')) OR ((NOT startsWith(`index`, '_')) AND ((lowerUTF8(`sourcetype`) = 'nginx:access') OR (lowerUTF8(`sourcetype`) = 'apache:access') OR (lowerUTF8(`sourcetype`) = 'iis:w3c') OR (lowerUTF8(`sourcetype`) = 'haproxy:http') OR (lowerUTF8(`sourcetype`) = 'caddy:json') OR (lowerUTF8(`sourcetype`) = 'traefik:json') OR (lowerUTF8(`sourcetype`) = 'envoy:access') OR (lowerUTF8(`sourcetype`) = 'node:json')) AND (lowerUTF8(toString(`fields`.`status`)) = '404')))
+                                                        ) AS t1
+                                                    ) AS t2
+                                                ) AS t3
+                                                WHERE or(isNotNull(t3.`sigma_rule_1`), isNotNull(t3.`sigma_rule_2`))
+                                            ) AS t4
+                                        )) AS t5
+                                        ORDER BY t5.`_time` ASC
+                                    ) AS t6
+                                ) AS t7
+                                WINDOW w AS (PARTITION BY t7.`source_address` ORDER BY toUnixTimestamp64Milli(t7.`_time`) RANGE BETWEEN 1800000 PRECEDING AND CURRENT ROW)
+                                ORDER BY t7.`_time` ASC, t7.`__streamstats_pos6` ASC
+                            ) AS t8
+                        ) AS t9
+                    ) AS t10
+                ) AS t11
+            ) AS t12
+            WHERE and(((toFloat64(toUnixTimestamp64Milli(t12.`_time`)) / 1000) >= (t12.`info_max_time` - 3600)), (t12.`rules_seen` >= 2))
+        ) AS t13
+        WHERE t13.`source_address` IS NOT NULL
+        GROUP BY `source_address`
+        ORDER BY `source_address`
+    ) AS t14
+) AS t15

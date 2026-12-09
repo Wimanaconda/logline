@@ -1,0 +1,121 @@
+[
+  {
+    "fields": {
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "kafka.utils.Log4jControllerRegistration$",
+      "message": "Registered kafka:type=kafka.Log4jController MBean",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:01,204"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "broker_id": 1,
+      "component": "KafkaServer",
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "kafka.server.KafkaServer",
+      "message": "[KafkaServer id=1] started",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:03,410"
+    },
+    "time": "2026-11-05T14:22:03.410Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "broker_id": 1,
+      "component": "Controller",
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "kafka.controller.KafkaController",
+      "message": "[Controller id=1] Registered broker 2 at 10.0.9.12:9092",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:05,117"
+    },
+    "time": "2026-11-05T14:22:05.117Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "component": "ReplicaFetcher",
+      "exception": "java.io.IOException",
+      "exception_message": "Connection to 2 was disconnected before the response was read",
+      "input_id": "test",
+      "level": "WARN",
+      "logger": "kafka.server.ReplicaFetcherThread",
+      "message": "[ReplicaFetcher replicaId=1, leaderId=2, fetcherId=0] Error in response for fetch request (type=FetchRequest, replicaId=1, maxWait=500, minBytes=1, maxBytes=10485760)",
+      "severity": "warning",
+      "stack_trace": "java.io.IOException: Connection to 2 was disconnected before the response was read\n\tat org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:100)\n\tat kafka.server.ReplicaFetcherBlockingSend.sendRequest(ReplicaFetcherBlockingSend.scala:110)",
+      "timestamp": "2026-11-05 14:22:09,880"
+    },
+    "time": "2026-11-05T14:22:09.880Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "broker_id": 1,
+      "component": "Partition",
+      "input_id": "test",
+      "level": "INFO",
+      "logger": "kafka.cluster.Partition",
+      "message": "[Partition orders-3 broker=1] Log loaded for partition orders-3 with initial high watermark 184022",
+      "partition": 3,
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:12,301",
+      "topic": "orders"
+    },
+    "time": "2026-11-05T14:22:12.301Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "broker_id": 1,
+      "component": "ReplicaManager",
+      "exception": "org.apache.kafka.common.errors.RecordTooLargeException",
+      "exception_message": "The request included a message larger than the max message size the server will accept.",
+      "input_id": "test",
+      "level": "ERROR",
+      "logger": "kafka.server.ReplicaManager",
+      "message": "[ReplicaManager broker=1] Error processing append operation on partition orders-3",
+      "severity": "err",
+      "stack_trace": "org.apache.kafka.common.errors.RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+      "timestamp": "2026-11-05 14:22:30,006"
+    },
+    "time": "2026-11-05T14:22:30.006Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "component": "SocketServer",
+      "input_id": "test",
+      "level": "DEBUG",
+      "logger": "kafka.network.Processor",
+      "message": "[SocketServer listenerType=BROKER, nodeId=1] Processor 2 closing connection from 10.0.4.17:51722",
+      "severity": "debug",
+      "timestamp": "2026-11-05 14:23:40,415"
+    },
+    "time": "2026-11-05T14:23:40.415Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "broker_id": 1,
+      "component": "KafkaServer",
+      "exception": "kafka.common.InconsistentClusterIdException",
+      "exception_message": "The Cluster ID q7Z9s1kQTGiq0bwWwqU7Xw doesn't match stored clusterId Some(Hn3mC4wlRm3xdkW0bQ1gQA) in meta.properties. The broker is trying to join the wrong cluster.",
+      "input_id": "test",
+      "level": "FATAL",
+      "logger": "kafka.server.KafkaServer",
+      "message": "[KafkaServer id=1] Fatal error during KafkaServer startup. Prepare to shutdown",
+      "severity": "crit",
+      "stack_trace": "kafka.common.InconsistentClusterIdException: The Cluster ID q7Z9s1kQTGiq0bwWwqU7Xw doesn't match stored clusterId Some(Hn3mC4wlRm3xdkW0bQ1gQA) in meta.properties. The broker is trying to join the wrong cluster.\n\tat kafka.server.KafkaServer.startup(KafkaServer.scala:235)\n\tat kafka.Kafka$.main(Kafka.scala:109)",
+      "timestamp": "2026-11-05 14:23:41,001"
+    },
+    "time": "2026-11-05T14:23:41.001Z",
+    "host": "test-host"
+  }
+]

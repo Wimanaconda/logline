@@ -1,0 +1,70 @@
+{
+  "name": "google:workspace",
+  "version": 1,
+  "title": "Google Workspace audit activities",
+  "category": "security",
+  "description": "Google Workspace activity records as the Admin SDK Reports API returns them (activities.list), one JSON object per line: id (time, uniqueQualifier, applicationName, customerId), actor (email, profileId, callerType, key), ipAddress and events, each with a type, a name and parameters. The object is kept whole and read into flat fields: application from id.applicationName (login, admin, drive, token and the rest), event_id and customer_id from the id, user, user_id and caller_type from the actor, src from ipAddress, signature and event_type from the first event's name and type, and every parameter of that event as a field of its own under its name in lower case (login_type, is_suspicious, user_email, doc_title, visibility, app_name and so on). A login event maps to the Authentication model: login_success is success, login_failure is failure, login_challenge and login_verification are challenged, with app and dest Google Workspace; an account warning (suspicious_login, account_disabled_*) is severity warning. An admin, drive or token event maps to the Change model: the name's verb says whether the object was created (CREATE_*, ADD_*, create, upload, copy, authorize, USER_INVITE), deleted (DELETE_*, REMOVE_*, delete, trash, revoke), read (view, preview, download, print) or modified (the rest, GRANT_ADMIN_PRIVILEGE and CHANGE_PASSWORD among them); the object is the user, group, setting, document or application the event names and object_category is the event type (USER_SETTINGS, access, acl_change, auth). The event time is id.time",
+  "docs": [
+    "https://developers.google.com/workspace/admin/reports/reference/rest/v1/activities/list",
+    "https://developers.google.com/workspace/admin/reports/reference/rest/v1/activities",
+    "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/login",
+    "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/admin-user-settings",
+    "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/drive"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "kind",
+    "id",
+    "etag",
+    "actor",
+    "ipAddress",
+    "events",
+    "application",
+    "event_id",
+    "customer_id",
+    "user",
+    "user_id",
+    "caller_type",
+    "src",
+    "signature",
+    "event_type",
+    "login_type",
+    "login_challenge_method",
+    "login_failure_type",
+    "is_suspicious",
+    "affected_email_address",
+    "user_email",
+    "group_email",
+    "doc_id",
+    "doc_title",
+    "doc_type",
+    "owner",
+    "visibility",
+    "target_user",
+    "new_value",
+    "old_value",
+    "client_id",
+    "app_name",
+    "scope",
+    "action",
+    "app",
+    "dest",
+    "object",
+    "object_category",
+    "status",
+    "severity",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

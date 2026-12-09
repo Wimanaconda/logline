@@ -1,0 +1,1 @@
+index=web status=404 | head 2 | rex field=uri max_match=0 "/(?<seg>[^/]+)" | mvexpand seg limit=2 | table _time, seg

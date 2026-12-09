@@ -1,0 +1,139 @@
+[
+  {
+    "fields": {
+      "erlang_pid": "\u003c0.229.0\u003e",
+      "input_id": "test",
+      "level": "info",
+      "message": "Server startup complete; 4 plugins started.",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:01.204000+00:00"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "erlang_pid": "\u003c0.229.0\u003e",
+      "input_id": "test",
+      "level": "info",
+      "message": " * rabbitmq_management",
+      "severity": "info",
+      "timestamp": "2026-11-05 14:22:01.204512+00:00"
+    },
+    "time": "2026-11-05T14:22:01.204512Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "dest": "10.0.9.3",
+      "dest_port": 5672,
+      "erlang_pid": "\u003c0.1042.0\u003e",
+      "input_id": "test",
+      "level": "info",
+      "message": "accepting AMQP connection \u003c0.1042.0\u003e (10.0.4.17:51722 -\u003e 10.0.9.3:5672)",
+      "severity": "info",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "timestamp": "2026-11-05 14:22:09.880127+00:00"
+    },
+    "time": "2026-11-05T14:22:09.880127Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "rabbitmq",
+      "dest": "10.0.9.3",
+      "dest_port": 5672,
+      "erlang_pid": "\u003c0.1042.0\u003e",
+      "input_id": "test",
+      "level": "info",
+      "message": "connection \u003c0.1042.0\u003e (10.0.4.17:51722 -\u003e 10.0.9.3:5672): user 'shop' authenticated and granted access to vhost '/'",
+      "severity": "info",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "timestamp": "2026-11-05 14:22:09.902331+00:00",
+      "user": "shop",
+      "vhost": "/"
+    },
+    "time": "2026-11-05T14:22:09.902331Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "rabbitmq",
+      "authentication_method": "PLAIN",
+      "dest": "10.0.9.3",
+      "dest_port": 5672,
+      "detail": "PLAIN login refused: user 'report' - invalid credentials",
+      "erlang_pid": "\u003c0.1050.0\u003e",
+      "input_id": "test",
+      "level": "error",
+      "message": "Error on AMQP connection \u003c0.1050.0\u003e (10.0.4.18:51730 -\u003e 10.0.9.3:5672, state: starting):",
+      "reason": "invalid credentials",
+      "severity": "err",
+      "src": "10.0.4.18",
+      "src_port": 51730,
+      "timestamp": "2026-11-05 14:22:12.301004+00:00",
+      "user": "report"
+    },
+    "time": "2026-11-05T14:22:12.301004Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "dest": "10.0.9.3",
+      "dest_port": 5672,
+      "detail": "client unexpectedly closed TCP connection",
+      "erlang_pid": "\u003c0.1042.0\u003e",
+      "input_id": "test",
+      "level": "warning",
+      "message": "closing AMQP connection \u003c0.1042.0\u003e (10.0.4.17:51722 -\u003e 10.0.9.3:5672, vhost: '/', user: 'shop'):",
+      "severity": "warning",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "timestamp": "2026-11-05 14:22:30.006220+00:00",
+      "user": "shop",
+      "vhost": "/"
+    },
+    "time": "2026-11-05T14:22:30.006220Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "erlang_pid": "\u003c0.345.0\u003e",
+      "input_id": "test",
+      "level": "warning",
+      "message": "memory resource limit alarm set on node rabbit@mq-01.",
+      "severity": "warning",
+      "timestamp": "2026-11-05 14:23:10.550"
+    },
+    "time": "2026-11-05T14:23:10.550Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "erlang_pid": "\u003c0.44.0\u003e",
+      "input_id": "test",
+      "level": "notice",
+      "message": "Application rabbitmq_management exited with reason: stopped",
+      "severity": "notice",
+      "timestamp": "2026-11-05 14:23:40.415819+01:00"
+    },
+    "time": "2026-11-05T13:23:40.415819Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "erlang_pid": "\u003c0.1042.0\u003e",
+      "input_id": "test",
+      "level": "debug",
+      "message": "Closing all channels from connection '10.0.4.17:51722 -\u003e 10.0.9.3:5672' because it has been closed",
+      "severity": "debug",
+      "timestamp": "2026-11-05 14:23:41.001000+00:00"
+    },
+    "time": "2026-11-05T14:23:41.001Z",
+    "host": "test-host"
+  }
+]

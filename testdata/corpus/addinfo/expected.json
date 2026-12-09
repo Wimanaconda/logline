@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "info_min_time",
+    "info_max_time",
+    "info_search_time"
+  ],
+  "rows": [
+    {
+      "info_max_time": 1793880000,
+      "info_min_time": 1791288000,
+      "info_search_time": 1793880000
+    }
+  ]
+}

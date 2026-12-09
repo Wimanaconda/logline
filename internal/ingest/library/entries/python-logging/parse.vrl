@@ -1,0 +1,8 @@
+# The levels as the syslog words the library uses for severity: DEBUG
+# is debug, INFO info, WARNING warning, ERROR err, CRITICAL crit. An
+# unknown (custom) level is its own word.
+if is_string(.fields.level) {
+  l = string!(.fields.level)
+  sev = get({"DEBUG": "debug", "INFO": "info", "WARNING": "warning", "ERROR": "err", "CRITICAL": "crit"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { downcase(l) }
+}

@@ -1,0 +1,37 @@
+-- query: index=os earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline rare user by host entities=2 warmup=1d | stats count by unusual, state
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: unusual:bool state:string count:number
+-- sql:
+SELECT t6.`unusual` AS `unusual`, t6.`state` AS `state`, count() AS `count`
+FROM (
+    SELECT t5.`host` AS `host`, t5.`user` AS `user`, t5.`__first` AS `_time`, t5.`__last` AS `last_seen`, t5.`__n` AS `count`, t5.`__vents` AS `entities`, toUInt8(1 AND t5.`__vents` < 2 AND t5.`__last` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')) AS `unusual`, 'ready' AS `state`, if(toUInt8(1 AND t5.`__vents` < 2 AND t5.`__last` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')), format('{} {} seen by {} of {} entities, {} among them', 'user', toString(t5.`user`), toString(t5.`__vents`), toString(t5.`__ents`), toString(t5.`host`)), '') AS `reason`
+    FROM (
+        SELECT *, dense_rank() OVER (ORDER BY t4.`__etot` DESC, t4.`host`) AS `__rank`
+        FROM (
+            SELECT *, min(t3.`__first`) OVER (PARTITION BY t3.`host`) AS `__efirst`, sum(t3.`__n`) OVER (PARTITION BY t3.`host`) AS `__etot`, count() OVER (PARTITION BY t3.`user`) AS `__vents`, uniqExact(t3.`host`) OVER () AS `__ents`
+            FROM (
+                SELECT `host`, `user`, minMerge(`__s1`) AS `__first`, maxMerge(`__s2`) AS `__last`, countMerge(`__s3`) AS `__n`
+                FROM cluster('logline', view(
+                    SELECT t1.`host` AS `host`, toString(t1.`fields`.`user`) AS `user`, minState(t1.`_time`) AS `__s1`, maxState(t1.`_time`) AS `__s2`, countState() AS `__s3`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                          AND (`index` = 'os')
+                    ) AS t1
+                    WHERE t1.`host` IS NOT NULL AND t1.`fields`.`user` IS NOT NULL
+                    GROUP BY `host`, `user`
+                )) AS t2
+                GROUP BY `host`, `user`
+            ) AS t3
+        ) AS t4
+    ) AS t5
+    WHERE t5.`__rank` <= 2000
+    ORDER BY t5.`host`, t5.`__first`, t5.`user`
+) AS t6
+WHERE t6.`unusual` IS NOT NULL AND t6.`state` IS NOT NULL
+GROUP BY `unusual`, `state`
+ORDER BY `unusual`, `state`

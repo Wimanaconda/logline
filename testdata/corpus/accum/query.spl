@@ -1,0 +1,1 @@
+index=web | timechart span=1d count | accum count AS total | accum count

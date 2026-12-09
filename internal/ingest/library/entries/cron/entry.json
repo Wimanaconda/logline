@@ -1,0 +1,55 @@
+{
+  "name": "cron",
+  "version": 2,
+  "title": "cron and crontab over syslog",
+  "category": "os",
+  "description": "the cron daemon's syslog lines (Vixie cron's CRON, cronie's crond, anacron and the crontab command): the '(user) CMD (command)' job starts, the LIST, REPLACE, DELETE and RELOAD crontab changes, the daemon's own INFO and error lines, and pam_unix's session opened and closed lines. The syslog header gives host, time, process and severity (as the syslog entry does; a header without a zone is read as UTC, one without a year as the current year), so forward the lines with an ISO 8601 timestamp where you can. action is started for a job, updated or deleted for a crontab change and read for a listing (the Change model's words, with the crontab as object), success or failure for a session line, and the job's user is user; no CIM model fits a scheduler, so none is declared",
+  "docs": [
+    "https://manpages.debian.org/bookworm/cron/cron.8.en.html",
+    "https://man7.org/linux/man-pages/man8/cron.8.html",
+    "https://man7.org/linux/man-pages/man1/crontab.1.html",
+    "https://man7.org/linux/man-pages/man8/pam_unix.8.html",
+    "https://man7.org/linux/man-pages/man8/anacron.8.html"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\]: \\((?P<user>[^)]*)\\) (?P<cron_action>CMD|RELOAD|LIST|REPLACE|DELETE|BEGIN EDIT|END EDIT|CMDOUT|INFO|info|error|ERROR) \\((?P<detail>.*)\\)$",
+    "pam_unix\\((?P<pam_service>[^:)]+):(?P<pam_type>[^)]+)\\): session (?P<session_action>opened|closed) for user (?P<user>[^\\s(]+)",
+    "\\]: Job \\x27(?P<job>[^\\x27]+)\\x27 (?P<job_action>started|terminated)(?: \\(exit status: (?P<exit_status>\\d+)\\))?",
+    "\\((?P<user>[^)]+)\\) (?P<cron_action>FAILED) to (?P<detail>.*)$"
+  ],
+  "numeric": [
+    "exit_status"
+  ],
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "user",
+    "cron_action",
+    "command",
+    "object",
+    "detail",
+    "pam_service",
+    "pam_type",
+    "session_action",
+    "job",
+    "job_action",
+    "exit_status",
+    "action",
+    "dest",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "A crontab change is updated or deleted, as the Change model says, rather than modified."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

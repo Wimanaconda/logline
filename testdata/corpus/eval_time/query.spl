@@ -1,0 +1,1 @@
+index=web | eval hour = strftime(_time, "%H"), day = strftime(_time, "%Y-%m-%d") | stats count by day, hour | sort 5 -count

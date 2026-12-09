@@ -1,0 +1,81 @@
+{
+  "name": "zeek:json",
+  "version": 1,
+  "title": "Zeek logs as JSON",
+  "category": "security",
+  "description": "Zeek's logs written as JSON (LogAscii::use_json, or the json-logs policy): conn, dns, http, ssl, notice, weird and the others, one record per line. The record's own names are kept, except the connection four-tuple, whose dotted id.orig_h, id.orig_p, id.resp_h and id.resp_p become src, src_port, dest and dest_port. ts is epoch seconds (a float, so no zone question) or, when a timestamp format is configured, an ISO 8601 string with its offset. The log a record belongs to is zeek_log: the _path field when the record carries one (the json-streaming plugin adds it), else inferred from the fields (conn_state for conn, qtype_name for dns, method or status_code for http, server_name or cipher for ssl, note for notice). conn records map to the Network Traffic model: transport from proto, app from service, bytes_in and packets_in what the originator sent and bytes_out and packets_out what the responder sent, action allowed since a conn record is observed traffic; dns records give query, query_type, reply_code and answer; http records map to the Web model with http_method, uri_path, uri_query, url, site, status, http_user_agent and http_referrer; a notice's note is its signature",
+  "docs": [
+    "https://docs.zeek.org/en/master/log-formats.html",
+    "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+    "https://docs.zeek.org/en/master/scripts/base/protocols/dns/main.zeek.html",
+    "https://docs.zeek.org/en/master/scripts/base/protocols/http/main.zeek.html"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Network_Traffic",
+      "Web"
+    ]
+  },
+  "fields": [
+    "ts",
+    "uid",
+    "src",
+    "src_port",
+    "dest",
+    "dest_port",
+    "zeek_log",
+    "proto",
+    "service",
+    "duration",
+    "orig_bytes",
+    "resp_bytes",
+    "conn_state",
+    "history",
+    "orig_pkts",
+    "resp_pkts",
+    "transport",
+    "app",
+    "action",
+    "bytes",
+    "bytes_in",
+    "bytes_out",
+    "packets",
+    "packets_in",
+    "packets_out",
+    "trans_id",
+    "qtype_name",
+    "rcode_name",
+    "answers",
+    "query",
+    "query_type",
+    "reply_code",
+    "answer",
+    "method",
+    "host",
+    "uri",
+    "user_agent",
+    "status_code",
+    "http_method",
+    "uri_path",
+    "uri_query",
+    "url",
+    "site",
+    "status",
+    "http_user_agent",
+    "http_referrer",
+    "server_name",
+    "cipher",
+    "note",
+    "msg",
+    "signature",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

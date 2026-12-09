@@ -1,0 +1,51 @@
+# Findings gitleaks reports that were read and are not secrets: the
+# configuration history's own secret-scanner tests, test keys of fake
+# endpoints, golden-file tokens and the log-format library's synthetic
+# sample logs (docs/SECURITY-SCANNING.md). One fingerprint per finding,
+# commit:file:rule:line, so anything new is still reported.
+401a4b022da55b2049b3063720f7b18b2f63e74c:internal/agentbuilds/winstall_windows_test.go:generic-api-key:36
+42fbb86b7c87540328e986864e7a6e3760912fde:internal/destinations/destinations_test.go:generic-api-key:23
+42fbb86b7c87540328e986864e7a6e3760912fde:internal/server/destinations_test.go:generic-api-key:142
+597df342aa7642ab2f46895265816b4a93f5bb09:internal/server/destinations_integration_test.go:generic-api-key:89
+88076e4ace3ac0834ad05cf19cf516bad1976384:internal/confgit/confgit_test.go:aws-access-token:109
+88076e4ace3ac0834ad05cf19cf516bad1976384:internal/confgit/confgit_test.go:generic-api-key:111
+88076e4ace3ac0834ad05cf19cf516bad1976384:internal/confgit/confgit_test.go:generic-api-key:112
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/expect.json:generic-api-key:151
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/expect.json:generic-api-key:193
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/expect.json:generic-api-key:574
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/expect.json:generic-api-key:618
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/samples.log:generic-api-key:3
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/cloudflare-audit/samples.log:generic-api-key:9
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:100
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:105
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:171
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:176
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:243
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:27
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:314
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:319
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:32
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:385
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:452
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:523
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:580
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:636
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:663
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:701
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:766
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/expect.json:generic-api-key:793
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:1
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:10
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:11
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:12
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:2
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:3
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:4
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:5
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:6
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:7
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:8
+97aa3ab7fd5ac4e3649b6cb22e4840c51c4790cf:internal/ingest/library/entries/duo-admin/samples.log:generic-api-key:9
+ab4ecb4e83310ac2caafd8e0e04db99d6238e6d9:internal/ingest/firewall_test.go:generic-api-key:142
+ae6b335e8f40cad44d156117ba711f0a25185646:internal/ingest/render_test.go:generic-api-key:17
+dd271734a6c9d5c5cabfe8c2c213947629060cc8:internal/ingest/firewall_test.go:generic-api-key:142

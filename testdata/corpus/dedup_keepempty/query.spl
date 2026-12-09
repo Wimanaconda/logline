@@ -1,0 +1,1 @@
+index=* host=web-01 | dedup user keepempty=true | stats count(user) as with_user, count as all

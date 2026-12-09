@@ -1,0 +1,16 @@
+<78>2026-11-05T14:22:01+00:00 web-03 CRON[811]: (root) CMD (/usr/local/bin/rotate-logs)
+<78>2026-11-05T14:22:01+00:00 web-03 CRON[812]: (www-data) CMD (php /var/www/cron.php --quiet "weekly report" > /dev/null 2>&1)
+<86>2026-11-05T14:22:01+00:00 web-03 CRON[810]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+<86>2026-11-05T14:22:02+00:00 web-03 CRON[810]: pam_unix(cron:session): session closed for user root
+<78>2026-11-05T14:25:00+00:00 db-01 CROND[2048]: (postgres) CMD (/usr/local/bin/pg-backup --full)
+<78>2026-11-05T14:25:00+00:00 db-01 crond[2048]: (postgres) RELOAD (/var/spool/cron/postgres)
+<78>2026-11-05T14:26:11+00:00 web-03 crontab[1234]: (deploy) LIST (deploy)
+<78>2026-11-05T14:26:30+00:00 web-03 crontab[1240]: (deploy) REPLACE (deploy)
+<78>2026-11-05T14:26:30+00:00 web-03 crontab[1240]: (root) BEGIN EDIT (root)
+<78>2026-11-05T14:22:00+00:00 web-03 cron[811]: (CRON) INFO (Running @reboot jobs)
+<78>2026-11-05T14:22:00+00:00 web-03 CRON[811]: (CRON) info (No MTA installed, discarding output)
+<75>2026-11-05T14:23:00+00:00 web-03 CRON[821]: (CRON) error (grandchild #822 failed with exit status 1)
+<75>2026-11-05T14:23:01+00:00 db-01 crond[2050]: (backup) FAILED to open PAM security session (Permission denied)
+<78>2026-11-05T14:30:00+00:00 web-03 anacron[1500]: Job 'cron.daily' started
+<78>2026-11-05T14:31:12+00:00 web-03 anacron[1500]: Job 'cron.daily' terminated (exit status: 1)
+<78>2026-11-05T14:27:00+00:00 web-03 crontab[1250]: (deploy) DELETE (deploy)

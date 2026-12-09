@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "team",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 1,
+      "team": "data"
+    },
+    {
+      "count": 2,
+      "team": "platform"
+    }
+  ]
+}

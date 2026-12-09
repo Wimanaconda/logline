@@ -1,0 +1,1 @@
+index=web | head 3 | eval seg=split(uri, "/") | mvexpand seg | table _time, uri, seg

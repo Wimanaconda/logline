@@ -1,0 +1,15 @@
+[2026-11-05 14:22:01,204] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+[2026-11-05 14:22:03,410] INFO [KafkaServer id=1] started (kafka.server.KafkaServer)
+[2026-11-05 14:22:05,117] INFO [Controller id=1] Registered broker 2 at 10.0.9.12:9092 (kafka.controller.KafkaController)
+[2026-11-05 14:22:09,880] WARN [ReplicaFetcher replicaId=1, leaderId=2, fetcherId=0] Error in response for fetch request (type=FetchRequest, replicaId=1, maxWait=500, minBytes=1, maxBytes=10485760) (kafka.server.ReplicaFetcherThread)
+java.io.IOException: Connection to 2 was disconnected before the response was read
+	at org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:100)
+	at kafka.server.ReplicaFetcherBlockingSend.sendRequest(ReplicaFetcherBlockingSend.scala:110)
+[2026-11-05 14:22:12,301] INFO [Partition orders-3 broker=1] Log loaded for partition orders-3 with initial high watermark 184022 (kafka.cluster.Partition)
+[2026-11-05 14:22:30,006] ERROR [ReplicaManager broker=1] Error processing append operation on partition orders-3 (kafka.server.ReplicaManager)
+org.apache.kafka.common.errors.RecordTooLargeException: The request included a message larger than the max message size the server will accept.
+[2026-11-05 14:23:40,415] DEBUG [SocketServer listenerType=BROKER, nodeId=1] Processor 2 closing connection from 10.0.4.17:51722 (kafka.network.Processor)
+[2026-11-05 14:23:41,001] FATAL [KafkaServer id=1] Fatal error during KafkaServer startup. Prepare to shutdown (kafka.server.KafkaServer)
+kafka.common.InconsistentClusterIdException: The Cluster ID q7Z9s1kQTGiq0bwWwqU7Xw doesn't match stored clusterId Some(Hn3mC4wlRm3xdkW0bQ1gQA) in meta.properties. The broker is trying to join the wrong cluster.
+	at kafka.server.KafkaServer.startup(KafkaServer.scala:235)
+	at kafka.Kafka$.main(Kafka.scala:109)

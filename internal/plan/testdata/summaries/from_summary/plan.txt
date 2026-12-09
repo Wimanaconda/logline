@@ -1,0 +1,17 @@
+-- query: | from summary=web_errors_5m span=1h
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_errors_5m (span 5m, read with from)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time host:string count:number avg(bytes):number
+-- sql:
+SELECT `_time`, `host`, countMerge(`__s1`) AS `count`, avgMerge(`__s2`) AS `avg(bytes)`
+FROM (
+    SELECT toDateTime64(toStartOfInterval(`sm`.`_time`, INTERVAL 1 HOUR, 'UTC'), 3, 'UTC') AS `_time`, `sm`.`host` AS `host`, `sm`.`__s1` AS `__s1`, `sm`.`__s2` AS `__s2`
+    FROM `logline`.`summary_a1` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+) AS t2
+GROUP BY `_time`, `host`
+ORDER BY `_time`, `host`
+-- residual:
+  pivot _time by host: count, avg(bytes); top 10 series by sum of count, the rest as "OTHER"; empty cells 0 for count, null otherwise

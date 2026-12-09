@@ -1,0 +1,285 @@
+[
+  {
+    "fields": {
+      "action": "started",
+      "app": "CRON",
+      "command": "/usr/local/bin/rotate-logs",
+      "cron_action": "CMD",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(root) CMD (/usr/local/bin/rotate-logs)",
+      "pid": 811,
+      "severity": "info",
+      "user": "root",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "started",
+      "app": "CRON",
+      "command": "php /var/www/cron.php --quiet \"weekly report\" \u003e /dev/null 2\u003e\u00261",
+      "cron_action": "CMD",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(www-data) CMD (php /var/www/cron.php --quiet \"weekly report\" \u003e /dev/null 2\u003e\u00261)",
+      "pid": 812,
+      "severity": "info",
+      "user": "www-data",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "CRON",
+      "dest": "web-03",
+      "facility": "authpriv",
+      "input_id": "test",
+      "message": "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+      "pam_service": "cron",
+      "pam_type": "session",
+      "pid": 810,
+      "session_action": "opened",
+      "severity": "info",
+      "user": "root",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "CRON",
+      "dest": "web-03",
+      "facility": "authpriv",
+      "input_id": "test",
+      "message": "pam_unix(cron:session): session closed for user root",
+      "pam_service": "cron",
+      "pam_type": "session",
+      "pid": 810,
+      "session_action": "closed",
+      "severity": "info",
+      "user": "root",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:02Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "started",
+      "app": "CROND",
+      "command": "/usr/local/bin/pg-backup --full",
+      "cron_action": "CMD",
+      "dest": "db-01",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(postgres) CMD (/usr/local/bin/pg-backup --full)",
+      "pid": 2048,
+      "severity": "info",
+      "user": "postgres",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "db-01"
+  },
+  {
+    "fields": {
+      "action": "updated",
+      "app": "crond",
+      "cron_action": "RELOAD",
+      "dest": "db-01",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(postgres) RELOAD (/var/spool/cron/postgres)",
+      "object": "/var/spool/cron/postgres",
+      "pid": 2048,
+      "severity": "info",
+      "user": "postgres",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "db-01"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "app": "crontab",
+      "cron_action": "LIST",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(deploy) LIST (deploy)",
+      "object": "deploy",
+      "pid": 1234,
+      "severity": "info",
+      "user": "deploy",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:26:11Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "updated",
+      "app": "crontab",
+      "cron_action": "REPLACE",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(deploy) REPLACE (deploy)",
+      "object": "deploy",
+      "pid": 1240,
+      "severity": "info",
+      "user": "deploy",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:26:30Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "updated",
+      "app": "crontab",
+      "cron_action": "BEGIN EDIT",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(root) BEGIN EDIT (root)",
+      "object": "root",
+      "pid": 1240,
+      "severity": "info",
+      "user": "root",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:26:30Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "app": "cron",
+      "cron_action": "INFO",
+      "dest": "web-03",
+      "detail": "Running @reboot jobs",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(CRON) INFO (Running @reboot jobs)",
+      "pid": 811,
+      "severity": "info",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:00Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "app": "CRON",
+      "cron_action": "info",
+      "dest": "web-03",
+      "detail": "No MTA installed, discarding output",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(CRON) info (No MTA installed, discarding output)",
+      "pid": 811,
+      "severity": "info",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:22:00Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "app": "CRON",
+      "cron_action": "error",
+      "dest": "web-03",
+      "detail": "grandchild #822 failed with exit status 1",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(CRON) error (grandchild #822 failed with exit status 1)",
+      "pid": 821,
+      "severity": "err",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "crond",
+      "cron_action": "FAILED",
+      "dest": "db-01",
+      "detail": "open PAM security session (Permission denied)",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(backup) FAILED to open PAM security session (Permission denied)",
+      "pid": 2050,
+      "severity": "err",
+      "user": "backup",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:23:01Z",
+    "host": "db-01"
+  },
+  {
+    "fields": {
+      "action": "started",
+      "app": "anacron",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "job": "cron.daily",
+      "job_action": "started",
+      "message": "Job 'cron.daily' started",
+      "pid": 1500,
+      "severity": "info",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "anacron",
+      "dest": "web-03",
+      "exit_status": 1,
+      "facility": "cron",
+      "input_id": "test",
+      "job": "cron.daily",
+      "job_action": "terminated",
+      "message": "Job 'cron.daily' terminated (exit status: 1)",
+      "pid": 1500,
+      "severity": "info",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:31:12Z",
+    "host": "web-03"
+  },
+  {
+    "fields": {
+      "action": "deleted",
+      "app": "crontab",
+      "cron_action": "DELETE",
+      "dest": "web-03",
+      "facility": "cron",
+      "input_id": "test",
+      "message": "(deploy) DELETE (deploy)",
+      "object": "deploy",
+      "pid": 1250,
+      "severity": "info",
+      "user": "deploy",
+      "vendor_product": "cron"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "web-03"
+  }
+]

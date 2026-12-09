@@ -1,0 +1,1 @@
+index=app | head 3 | eval dur=tostring(duration_ms * 60, "duration"), big=tostring(duration_ms * 1000.5, "commas"), hx=tostring(duration_ms, "hex"), back=tonumber(substr(hx, 3), 16) | table duration_ms, dur, big, hx, back

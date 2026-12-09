@@ -1,0 +1,31 @@
+-- query: index=web | stats count by host | eval c1=tostring(count), c2="x" . count | convert num(c*) none(count) | table host, count, c1, c2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string count:number c1:number c2:number
+-- sql:
+SELECT t6.`host` AS `host`, t6.`count` AS `count`, t6.`c1` AS `c1`, t6.`c2` AS `c2`
+FROM (
+    SELECT * EXCEPT (`c2`), toFloat64OrNull(t5.`c2`) AS `c2`
+    FROM (
+        SELECT * EXCEPT (`c1`), toFloat64OrNull(t4.`c1`) AS `c1`
+        FROM (
+            SELECT *, concat(ifNull('x', ''), ifNull(toString(t3.`count`), '')) AS `c2`
+            FROM (
+                SELECT *, toString(t2.`count`) AS `c1`
+                FROM (
+                    SELECT t1.`host` AS `host`, count() AS `count`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    WHERE t1.`host` IS NOT NULL
+                    GROUP BY `host`
+                    ORDER BY `host`
+                ) AS t2
+            ) AS t3
+        ) AS t4
+    ) AS t5
+) AS t6

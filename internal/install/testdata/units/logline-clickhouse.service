@@ -1,0 +1,46 @@
+# Written by `logline install`. Configuration: /etc/logline/clickhouse/config.xml
+[Unit]
+Description=Logline storage (ClickHouse)
+Documentation=https://clickhouse.com/docs
+After=network.target
+
+[Service]
+Type=simple
+User=logline-clickhouse
+Group=logline-clickhouse
+ExecStart=/opt/logline/bin/clickhouse server --config-file=/etc/logline/clickhouse/config.xml
+Restart=always
+RestartSec=5
+TimeoutStopSec=120
+LimitNOFILE=500000
+LimitNPROC=65536
+LimitCORE=0
+OOMScoreAdjust=-200
+AmbientCapabilities=CAP_SYS_NICE CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_SYS_NICE CAP_IPC_LOCK
+ReadWritePaths=/var/lib/logline/clickhouse /var/log/logline/clickhouse /var/lib/logline/clickhouse-backups
+CPUAccounting=true
+MemoryAccounting=true
+IOAccounting=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

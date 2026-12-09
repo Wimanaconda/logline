@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "uri",
+    "total"
+  ],
+  "rows": [
+    {
+      "total": 2710308,
+      "uri": "/admin"
+    },
+    {
+      "total": 2677052,
+      "uri": "/api/v1/health"
+    },
+    {
+      "total": 2511831,
+      "uri": "/api/v1/users"
+    }
+  ]
+}

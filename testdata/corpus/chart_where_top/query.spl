@@ -1,0 +1,1 @@
+index=web | chart count over host by status where max in top2

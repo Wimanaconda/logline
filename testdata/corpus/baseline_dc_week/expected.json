@@ -1,0 +1,374 @@
+{
+  "columns": [
+    "host",
+    "method",
+    "_time",
+    "clients",
+    "expected",
+    "unusual",
+    "state",
+    "samples"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 10,
+      "expected": null,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-01",
+      "method": "GET",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 8,
+      "expected": null,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 6,
+      "expected": 8,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 5,
+      "expected": 7,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 5,
+      "expected": 6,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 6,
+      "expected": 5.5,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 5,
+      "expected": 6,
+      "host": "web-01",
+      "method": "POST",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 10,
+      "expected": null,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 9,
+      "expected": 10,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-02",
+      "method": "GET",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 5,
+      "expected": null,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 6,
+      "expected": 5,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 7,
+      "expected": 5.5,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 4,
+      "expected": 6,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 6,
+      "expected": 5.5,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 5,
+      "expected": 6,
+      "host": "web-02",
+      "method": "POST",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 10,
+      "expected": null,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 9,
+      "expected": 10,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 10,
+      "expected": 9.5,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 10,
+      "expected": 10,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 9,
+      "expected": 10,
+      "host": "web-03",
+      "method": "GET",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "clients": 5,
+      "expected": null,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 0,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-01T12:00:00.000Z",
+      "clients": 5,
+      "expected": 5,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 1,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "clients": 8,
+      "expected": 5,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 2,
+      "state": "warming up",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-02T12:00:00.000Z",
+      "clients": 6,
+      "expected": 5,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 3,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "clients": 5,
+      "expected": 5.5,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 4,
+      "state": "ready",
+      "unusual": 0
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "clients": 4,
+      "expected": 5,
+      "host": "web-03",
+      "method": "POST",
+      "samples": 5,
+      "state": "ready",
+      "unusual": 0
+    }
+  ]
+}

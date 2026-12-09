@@ -1,0 +1,1 @@
+index=os action=success | stats min(_time) AS _time by user | join type=left usetime=true earlier=true user [search index=os action=failure | stats min(_time) AS _time, count AS failures by user] | table user, failures | sort user

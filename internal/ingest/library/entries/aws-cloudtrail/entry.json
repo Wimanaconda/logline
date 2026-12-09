@@ -1,0 +1,42 @@
+{
+  "name": "aws:cloudtrail",
+  "version": 1,
+  "title": "AWS CloudTrail records",
+  "category": "cloud",
+  "description": "one CloudTrail record per event (as EventBridge or a CloudWatch Logs subscription delivers them, or a delivered file split by its Records): the call, the service, the region, the caller and its address, and whether it failed; console sign-ins map to the Authentication model",
+  "docs": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "eventTime"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "eventName",
+    "eventSource",
+    "awsRegion",
+    "sourceIPAddress",
+    "errorCode",
+    "user",
+    "user_arn",
+    "user_type",
+    "src",
+    "app",
+    "signature",
+    "action",
+    "dest",
+    "vendor_account"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

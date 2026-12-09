@@ -1,0 +1,27 @@
+-- query: index=web | eval inside = if(cidrmatch("10.0.0.0/8", clientip), "private", "other"), host_inside = if(cidrmatch("10.0.0.0/8", host), "yes", "no") | stats count by inside, host_inside
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: inside:string host_inside:string count:number
+-- sql:
+SELECT `inside`, `host_inside`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t3.`inside` AS `inside`, t3.`host_inside` AS `host_inside`, countState() AS `__s1`
+    FROM (
+        SELECT *, if((isNotNull(toIPv6OrNull(t2.`host`)) AND isIPAddressInRange(if(isNotNull(toIPv6OrNull(t2.`host`)), CAST(t2.`host` AS String), '::'), '10.0.0.0/8')), 'yes', 'no') AS `host_inside`
+        FROM (
+            SELECT *, if((isNotNull(toIPv6OrNull(toString(t1.`fields`.`clientip`))) AND isIPAddressInRange(if(isNotNull(toIPv6OrNull(toString(t1.`fields`.`clientip`))), CAST(toString(t1.`fields`.`clientip`) AS String), '::'), '10.0.0.0/8')), 'private', 'other') AS `inside`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+        ) AS t2
+    ) AS t3
+    WHERE t3.`inside` IS NOT NULL AND t3.`host_inside` IS NOT NULL
+    GROUP BY `inside`, `host_inside`
+)) AS t4
+GROUP BY `inside`, `host_inside`
+ORDER BY `inside`, `host_inside`

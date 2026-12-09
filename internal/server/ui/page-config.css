@@ -1,0 +1,82 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Configuration (page-config.js): the timeline's rows that
+   open in place (the "how it works" tiles and the days are the kit's),
+   the diff and the mirror. The colours are app.css's tokens, so the light theme follows. */
+
+/* The tools above the list. */
+.cfg-tools { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 420px); gap: 12px 16px; align-items: start; }
+.cfg-count { margin: 12px 0 6px; }
+.cfg-result:empty { display: none; }
+.cfg-result { margin-bottom: 14px; }
+.cfg-more { display: flex; justify-content: center; margin-top: 6px; }
+
+/* A change in the timeline (the kit's, a day at a time). */
+.cfg-item { --c: var(--kit-info); position: relative; display: flex; gap: 12px; padding: 0 0 12px; }
+.cfg-item.is-ok { --c: var(--kit-ok); }
+.cfg-item.is-error { --c: var(--kit-bad); }
+.cfg-item:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--border); }
+.cfg-dot { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; margin-top: 8px; border-radius: 50%; background: color-mix(in srgb, var(--c) 16%, var(--panel)); color: var(--c); }
+.cfg-dot .sv-ic { width: 15px; height: 15px; }
+.cfg-body { flex: 1; min-width: 0; padding: 10px 14px 12px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); transition: border-color .15s var(--kit-ease); }
+.cfg-item:hover .cfg-body, .cfg-item.is-open .cfg-body { border-color: var(--kit-line-strong); }
+.cfg-item.is-open .cfg-body { background: var(--panel); box-shadow: var(--shadow-sm); }
+.cfg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.cfg-title { font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.cfg-time { margin-left: auto; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.cfg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 3px; color: var(--text); font-size: 12.5px; min-width: 0; }
+.cfg-meta > * { min-width: 0; overflow-wrap: anywhere; }
+.cfg-sep { color: var(--muted); }
+.cfg-objs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+.cfg-objs li { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.cfg-objs .kit-chip { height: 20px; font-size: 11px; }
+.cfg-row-actions { display: flex; margin-top: 8px; }
+.cfg-open .sv-ic { transition: transform .2s var(--kit-ease); }
+.cfg-open[aria-expanded="true"] .sv-ic { transform: rotate(90deg); }
+
+/* A change, opened. */
+.cfg-detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.cfg-k { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.cfg-note { margin: 10px 0 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--kit-field); font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cfg-files { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cfg-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--kit-field); }
+.cfg-file-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.cfg-file-obj { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
+.cfg-file-name .kit-mono { color: var(--muted); font-size: 11.5px; }
+.cfg-file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cfg-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.cfg-compare .kit-seg { flex: 1 1 360px; max-width: 560px; }
+.cfg-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; font-family: var(--mono); font-size: 12px; }
+.cfg-legend .add { color: var(--ok); }
+.cfg-legend .del { color: var(--bad); }
+pre.cfg-diff { margin: 0; max-height: 420px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cfg-para { margin: 0 0 10px; max-width: 78ch; }
+.cfg-plan:empty { display: none; }
+.cfg-plan { margin-top: 12px; }
+.cfg-plan-panel { padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--border)); border-left: 4px solid var(--bad); border-radius: var(--kit-radius); background: var(--panel); }
+.cfg-plan-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.cfg-plan-title .sv-ic { color: var(--accent); flex: none; }
+.cfg-plan-panel .cfg-files { margin-bottom: 10px; }
+
+/* Secrets a restore makes, shown once. */
+.cfg-secret { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--kit-warn) 45%, var(--border)); border-radius: var(--kit-radius); background: var(--panel); font-size: 13.5px; }
+.cfg-secret-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cfg-secret-value { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--kit-field); font-size: 14px; user-select: all; overflow-wrap: anywhere; }
+
+/* The mirror. */
+.cfg-how-mini { margin: 0 0 6px; padding-left: 20px; font-size: 13.5px; line-height: 1.6; }
+.cfg-key { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; }
+.cfg-key-value { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--kit-field); font-size: 12px; overflow-wrap: anywhere; }
+.cfg-hostkeys { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .cfg-tools { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .cfg-item { gap: 8px; }
+  .cfg-item:not(:last-child)::before { left: 11px; }
+  .cfg-dot { width: 24px; height: 24px; }
+  .cfg-body { padding: 10px 11px; }
+  .cfg-time { margin-left: 0; }
+}

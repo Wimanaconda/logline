@@ -1,0 +1,49 @@
+{
+  "name": "mysql:error",
+  "version": 2,
+  "title": "MySQL 8 error log (default format)",
+  "category": "database",
+  "description": "the MySQL 8 error log: time, thread, priority, error code, subsystem and message; refused logins map to the Authentication model. The priority is kept as level and given as severity in the syslog words: ERROR as err, Warning as warning, Note as info and System as notice",
+  "docs": [
+    "https://dev.mysql.com/doc/refman/8.0/en/error-log-format.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\S+) (?P<thread>\\d+) \\[(?P<level>[^\\]]+)\\] \\[(?P<error_code>MY-\\d+)\\] \\[(?P<subsystem>[^\\]]+)\\] (?P<message>.*)$",
+  "extract": [
+    "Access denied for user \\x27(?P<user>[^\\x27]*)\\x27@\\x27(?P<src>[^\\x27]*)\\x27"
+  ],
+  "numeric": [
+    "thread"
+  ],
+  "timestamp": {
+    "field": "timestamp"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "thread",
+    "level",
+    "severity",
+    "error_code",
+    "subsystem",
+    "message",
+    "user",
+    "src",
+    "action",
+    "app",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity from the priority, in the syslog words."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

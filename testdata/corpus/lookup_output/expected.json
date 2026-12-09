@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "team",
+    "tier",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 290,
+      "team": "platform",
+      "tier": "canary"
+    },
+    {
+      "count": 613,
+      "team": "platform",
+      "tier": "prod"
+    }
+  ]
+}

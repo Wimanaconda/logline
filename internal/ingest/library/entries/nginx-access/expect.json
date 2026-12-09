@@ -1,0 +1,70 @@
+[
+  {
+    "fields": {
+      "bytes": 5120,
+      "clientip": "198.51.100.23",
+      "dest": "test-host",
+      "http_method": "GET",
+      "http_referrer": "https://shop.example.com/",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64)",
+      "ident": "-",
+      "input_id": "test",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "referer": "https://shop.example.com/",
+      "src": "198.51.100.23",
+      "status": 200,
+      "timestamp": "05/Nov/2026:14:22:01 +0000",
+      "uri": "/cart",
+      "uri_path": "/cart",
+      "url": "/cart",
+      "useragent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "bytes": 217,
+      "clientip": "203.0.113.40",
+      "dest": "test-host",
+      "http_method": "POST",
+      "http_referrer": "-",
+      "http_user_agent": "curl/8.5.0",
+      "ident": "-",
+      "input_id": "test",
+      "method": "POST",
+      "protocol": "HTTP/2.0",
+      "referer": "-",
+      "src": "203.0.113.40",
+      "status": 503,
+      "timestamp": "05/Nov/2026:14:22:02 +0100",
+      "uri": "/api/orders",
+      "uri_path": "/api/orders",
+      "url": "/api/orders",
+      "useragent": "curl/8.5.0"
+    },
+    "time": "2026-11-05T13:22:02Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "bytes": 0,
+      "clientip": "192.0.2.7",
+      "dest": "test-host",
+      "http_method": "HEAD",
+      "ident": "-",
+      "input_id": "test",
+      "method": "HEAD",
+      "protocol": "HTTP/1.0",
+      "src": "192.0.2.7",
+      "status": 301,
+      "timestamp": "05/Nov/2026:14:22:05 +0000",
+      "uri": "/",
+      "uri_path": "/",
+      "url": "/"
+    },
+    "time": "2026-11-05T14:22:05Z",
+    "host": "test-host"
+  }
+]

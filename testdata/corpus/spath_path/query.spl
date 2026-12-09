@@ -1,0 +1,1 @@
+index=app | head 3 | spath output=when path=ts | spath output=dur path=duration_ms | spath nosuch | table _time, when, dur, nosuch

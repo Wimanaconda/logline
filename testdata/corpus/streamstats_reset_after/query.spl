@@ -1,0 +1,1 @@
+index=web | head 8 | streamstats reset_after="(bytes>40000)" count AS n, sum(bytes) AS b | table _time, bytes, n, b

@@ -1,0 +1,32 @@
+-- query: index=web | ioc only=true min_confidence=50 clientip | stats count by clientip, ioc_value, ioc_confidence
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: clientip:string ioc_value:string ioc_confidence:number count:number
+-- sql:
+SELECT toString(t6.`fields`.`clientip`) AS `clientip`, t6.`ioc_value` AS `ioc_value`, t6.`ioc_confidence` AS `ioc_confidence`, count() AS `count`
+FROM (
+    SELECT * EXCEPT (`__ioc`, `__iocf`), if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'value', t5.`__ioc`)) AS `ioc_value`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'type', t5.`__ioc`)) AS `ioc_type`, nullIf(t5.`__iocf`, '') AS `ioc_field`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'feeds', t5.`__ioc`)) AS `ioc_feeds`, if(t5.`__ioc` = 0, NULL, toFloat64(dictGet('logline.intel_v1_ind', 'confidence', t5.`__ioc`))) AS `ioc_confidence`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'threat', t5.`__ioc`)) AS `ioc_threat`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'tags', t5.`__ioc`)) AS `ioc_tags`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'first_seen', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'first_seen', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_first_seen`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'last_seen', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'last_seen', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_last_seen`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'expires', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'expires', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ioc_expires`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'ref', t5.`__ioc`)) AS `ioc_ref`
+    FROM (
+        SELECT * EXCEPT (`__iocm0`), multiIf(t4.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) > now()) AND dictGet('logline.intel_v1_ind', 'confidence', t4.`__iocm0`) >= 50, t4.`__iocm0`, toUInt64(0)) AS `__ioc`, multiIf(t4.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) > now()) AND dictGet('logline.intel_v1_ind', 'confidence', t4.`__iocm0`) >= 50, 'clientip', '') AS `__iocf`
+        FROM (
+            SELECT * EXCEPT (`__iock0`, `__ioch0`), multiIf(t3.`__iock0` = '', toUInt64(0), (isIPv4String(t3.`__iock0`) OR isIPv6String(t3.`__iock0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t3.`__iock0`)), toUInt64(0)), dictHas('logline.intel_v1_val', tuple(t3.`__iock0`)), dictGet('logline.intel_v1_val', 'id', tuple(t3.`__iock0`)), (isIPv4String(t3.`__ioch0`) OR isIPv6String(t3.`__ioch0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t3.`__ioch0`)), toUInt64(0)), dictGetOrDefault('logline.intel_v1_val', 'id', tuple(arrayFirst(x -> dictHas('logline.intel_v1_val', tuple(x)), arrayMap(i -> arrayStringConcat(arraySlice(splitByChar('.', t3.`__ioch0`), i), '.'), range(1, length(splitByChar('.', t3.`__ioch0`)))))), toUInt64(0))) AS `__iocm0`
+            FROM (
+                SELECT *, multiIf(position(t2.`__iock0`, '://') > 0, domain(t2.`__iock0`), position(t2.`__iock0`, '@') > 0, splitByChar('@', t2.`__iock0`)[-1], t2.`__iock0`) AS `__ioch0`
+                FROM (
+                    SELECT *, lowerUTF8(trimBoth(coalesce(toString(t1.`fields`.`clientip`), ''))) AS `__iock0`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                ) AS t2
+            ) AS t3
+        ) AS t4
+    ) AS t5
+    WHERE t5.`__ioc` != 0
+) AS t6
+WHERE t6.`fields`.`clientip` IS NOT NULL AND t6.`ioc_value` IS NOT NULL AND t6.`ioc_confidence` IS NOT NULL
+GROUP BY `clientip`, `ioc_value`, `ioc_confidence`
+ORDER BY `clientip`, `ioc_value`, `ioc_confidence`

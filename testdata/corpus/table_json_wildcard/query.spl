@@ -1,0 +1,1 @@
+index=net sourcetype=syslog | table _time, host, structured_data.*

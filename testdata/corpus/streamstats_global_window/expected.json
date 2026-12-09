@@ -1,0 +1,67 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "user",
+    "prior",
+    "prev_user"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:52:39.032Z",
+      "host": "web-01",
+      "prev_user": null,
+      "prior": null,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-03T23:37:12.346Z",
+      "host": "web-02",
+      "prev_user": null,
+      "prior": null,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-03T23:23:34.012Z",
+      "host": "web-01",
+      "prev_user": "bob",
+      "prior": 1,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-03T23:18:05.845Z",
+      "host": "web-01",
+      "prev_user": "carol",
+      "prior": 1,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-03T23:05:11.148Z",
+      "host": "web-03",
+      "prev_user": null,
+      "prior": null,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-03T22:57:25.654Z",
+      "host": "web-01",
+      "prev_user": "oracle",
+      "prior": 1,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-03T22:43:12.174Z",
+      "host": "db-01",
+      "prev_user": null,
+      "prior": null,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-03T22:36:23.396Z",
+      "host": "db-01",
+      "prev_user": "bob",
+      "prior": 1,
+      "user": "ubuntu"
+    }
+  ]
+}

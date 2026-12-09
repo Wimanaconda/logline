@@ -1,0 +1,145 @@
+{
+  "id": "logline-audit",
+  "title": "Audit",
+  "description": "Who signed in and who changed what, from the audit log: sign-ins and failures, account, token and password changes, service control, and every kind of event.",
+  "tags": [
+    "logline",
+    "audit",
+    "security"
+  ],
+  "reads": [
+    "_audit"
+  ],
+  "earliest": "-7d",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "audit",
+      "query": "index=_audit"
+    },
+    {
+      "id": "logins",
+      "query": "index=_audit event=login"
+    }
+  ],
+  "panels": [
+    {
+      "id": "logins",
+      "title": "Sign-ins",
+      "type": "single",
+      "query": "| search ok=true | stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "logins"
+    },
+    {
+      "id": "failed",
+      "title": "Failed sign-ins",
+      "type": "single",
+      "query": "| search ok=false | stats count",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "logins"
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "type": "single",
+      "query": "| search event=user.* OR event=token.* OR event=password.* | stats count",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "audit"
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts",
+      "type": "single",
+      "query": "| stats dc(actor) as accounts",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "audit"
+    },
+    {
+      "id": "logins-time",
+      "title": "Sign-ins by result",
+      "type": "bar",
+      "query": "| eval result=if(ok=\"true\", \"success\", \"failure\") | timechart count by result",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      },
+      "base": "logins"
+    },
+    {
+      "id": "failed-by",
+      "title": "Failed sign-ins by account and address",
+      "type": "table",
+      "query": "| search ok=false | stats count, max(_time) as last by actor, ip | sort -count | eval last=strftime(last, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      },
+      "base": "logins"
+    },
+    {
+      "id": "account-changes",
+      "title": "Account, token and password changes",
+      "type": "table",
+      "query": "| search event=user.* OR event=token.* OR event=password.* | table _time, actor, event, target, ok, ip | head 50",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 5
+      },
+      "base": "audit"
+    },
+    {
+      "id": "services",
+      "title": "Service control",
+      "type": "table",
+      "query": "| search event=service.* | table _time, actor, event, target, ok | head 25",
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "audit"
+    },
+    {
+      "id": "by-event",
+      "title": "Events by kind",
+      "type": "pie",
+      "query": "| stats count by event",
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "audit"
+    }
+  ]
+}

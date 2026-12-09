@@ -1,0 +1,29 @@
+-- query: index=web | eval seg=split(uri, "/") | mvexpand seg | stats count by seg
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: seg:string count:number
+-- sql:
+SELECT `seg`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t3.`seg` AS `seg`, countState() AS `__s1`
+    FROM (
+        WITH if(empty(t2.`seg`), [NULL], t2.`seg`) AS __mv_values
+        SELECT * REPLACE (__mv.1 AS `seg`), __mv.2 AS `__mvexpand_pos2`
+        FROM (
+            SELECT *, splitByString('/', toString(t1.`fields`.`uri`)) AS `seg`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+        ) AS t2
+        ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+    ) AS t3
+    WHERE t3.`seg` IS NOT NULL
+    GROUP BY `seg`
+)) AS t4
+GROUP BY `seg`
+ORDER BY `seg`

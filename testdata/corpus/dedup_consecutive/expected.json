@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "_time",
+    "action"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:52:39.032Z",
+      "action": "failure"
+    },
+    {
+      "_time": "2026-11-03T23:37:12.346Z",
+      "action": "success"
+    },
+    {
+      "_time": "2026-11-03T23:23:34.012Z",
+      "action": "failure"
+    },
+    {
+      "_time": "2026-11-03T22:07:54.716Z",
+      "action": "success"
+    },
+    {
+      "_time": "2026-11-03T22:00:58.966Z",
+      "action": "failure"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+-- query: index=os | rex field=_raw "for (?:invalid user )?(?<who>\S+) from (?<ip>\d+\.\d+\.\d+\.\d+)" | stats count by who, ip | sort -count | head 5
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: who:string ip:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT t2.`who` AS `who`, t2.`ip` AS `ip`, count() AS `count`
+        FROM (
+            WITH extractGroups(t1.`_raw`, 'for (?:invalid user )?(?P<who>\\S+) from (?P<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)') AS __rex
+            SELECT *, if(length(__rex) = 0, NULL, __rex[1]) AS `who`, if(length(__rex) = 0, NULL, __rex[2]) AS `ip`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'os')
+            ) AS t1
+        ) AS t2
+        WHERE t2.`who` IS NOT NULL AND t2.`ip` IS NOT NULL
+        GROUP BY `who`, `ip`
+        ORDER BY `who`, `ip`
+    ) AS t3
+    ORDER BY t3.`count` DESC, t3.`who` ASC, t3.`ip` ASC
+    LIMIT 10000
+) AS t4
+ORDER BY t4.`count` DESC, t4.`who` ASC, t4.`ip` ASC
+LIMIT 5

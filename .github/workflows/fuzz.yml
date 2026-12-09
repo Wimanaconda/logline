@@ -1,0 +1,57 @@
+# Fuzzing (docs/SECURITY-SCANNING.md, "Fuzzing"): every Fuzz* target in
+# the module, found afresh each run, each for an equal share of about
+# twenty minutes (at most a minute each). Every Sunday, by hand, and on a
+# pull request when it is given the `fuzz` label; not on every push,
+# since minutes cost money. A crasher fails the run and is kept as an
+# artifact, at the path to commit it under once fixed.
+name: fuzz
+
+on:
+  schedule:
+    - cron: "23 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: seconds for all the targets together
+        default: "1200"
+      only:
+        description: a regular expression of target names (empty for all)
+        default: ""
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'fuzz'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The toolchain go.mod names, as security.yml installs it.
+      - id: go
+        run: echo "version=$(sed -n 's/^toolchain go//p' go.mod)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.go.outputs.version }}
+      - name: Fuzz every target
+        env:
+          FUZZ_BUDGET: ${{ github.event.inputs.budget || '1200' }}
+          FUZZ_ONLY: ${{ github.event.inputs.only || '' }}
+        run: scripts/fuzz-ci.sh
+      - name: Keep the crashers
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashers-${{ github.run_number }}
+          path: fuzz-out/
+          if-no-files-found: ignore
+          retention-days: 30

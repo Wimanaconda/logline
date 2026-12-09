@@ -1,0 +1,1 @@
+index=net | where 'structured_data.policy@32473.rule'!="allow-https" | table _time, host, structured_data.policy@32473.rule

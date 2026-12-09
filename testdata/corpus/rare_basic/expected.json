@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "uri",
+    "count",
+    "percent"
+  ],
+  "rows": [
+    {
+      "count": 79,
+      "percent": 8.748616,
+      "uri": "/"
+    },
+    {
+      "count": 80,
+      "percent": 8.859358,
+      "uri": "/index.html"
+    },
+    {
+      "count": 81,
+      "percent": 8.9701,
+      "uri": "/login"
+    }
+  ]
+}

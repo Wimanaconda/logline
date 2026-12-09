@@ -1,0 +1,20 @@
+# PostgreSQL's message levels, as the syslog words the library uses for
+# severity, mapped as PostgreSQL itself maps them when it logs to syslog
+# (runtime-config-logging, the message severity levels table): an ERROR
+# aborts the client's statement, which is a warning for the server; a
+# FATAL ends one session; a PANIC ends the server.
+if is_string(.fields.level) {
+  lvl = string!(.fields.level)
+  if starts_with(lvl, "DEBUG") { .fields.severity = "debug" }
+  if lvl == "INFO" || lvl == "LOG" { .fields.severity = "info" }
+  if lvl == "NOTICE" || lvl == "WARNING" { .fields.severity = "notice" }
+  if lvl == "ERROR" { .fields.severity = "warning" }
+  if lvl == "FATAL" { .fields.severity = "err" }
+  if lvl == "PANIC" { .fields.severity = "crit" }
+}
+# Authentication lines, for the Authentication model.
+if exists(.fields.user) {
+  .fields.app = "postgresql"
+  .fields.dest = .host
+  .fields.action = if .fields.level == "FATAL" { "failure" } else { "success" }
+}

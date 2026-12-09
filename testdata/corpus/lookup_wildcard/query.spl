@@ -1,0 +1,1 @@
+index=web | stats count by uri | lookup uri_kinds uri OUTPUT kind | stats sum(count) AS hits, dc(uri) AS uris by kind | sort kind

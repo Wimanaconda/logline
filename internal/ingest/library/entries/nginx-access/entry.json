@@ -1,0 +1,33 @@
+{
+  "name": "nginx:access",
+  "builtin": true,
+  "version": 1,
+  "title": "nginx access log (combined format)",
+  "category": "web",
+  "docs": [
+    "https://nginx.org/en/docs/http/ngx_http_log_module.html#log_format"
+  ],
+  "fields": [
+    "clientip",
+    "method",
+    "uri",
+    "protocol",
+    "status",
+    "bytes",
+    "referer",
+    "useragent",
+    "src",
+    "http_method",
+    "uri_path",
+    "http_user_agent",
+    "http_referrer",
+    "dest",
+    "url"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "Samples and tests for the built-in nginx:access sourcetype."
+    }
+  ]
+}

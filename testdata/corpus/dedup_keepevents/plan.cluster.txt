@@ -1,0 +1,42 @@
+-- query: index=os | head 6 | dedup action keepevents=true | table _time, action, user
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time action:string user:string
+-- sql:
+SELECT * EXCEPT (`__dedup_pos3`, `__dedup_empty4`, `__dedup_key4`, `__dedup_rank5`)
+FROM (
+    SELECT t7.`_time` AS `_time`, t7.`action` AS `action`, if(t7.`fields`.`user` IS NULL, NULL, toString(t7.`fields`.`user`)) AS `user`, t7.`__dedup_pos3` AS `__dedup_pos3`, t7.`__dedup_empty4` AS `__dedup_empty4`, t7.`__dedup_key4` AS `__dedup_key4`, t7.`__dedup_rank5` AS `__dedup_rank5`
+    FROM (
+        SELECT *, if((t6.`__dedup_empty4` = 0 AND t6.`__dedup_rank5` > 1), NULL, if(t6.`fields`.`action` IS NULL, NULL, toString(t6.`fields`.`action`))) AS `action`
+        FROM (
+            SELECT *, row_number() OVER (PARTITION BY t5.`__dedup_empty4`, t5.`__dedup_key4` ORDER BY t5.`__dedup_pos3`) AS `__dedup_rank5`
+            FROM (
+                SELECT *, toUInt8(not(t4.`fields`.`action` IS NOT NULL)) AS `__dedup_empty4`, tuple(toString(t4.`fields`.`action`)) AS `__dedup_key4`
+                FROM (
+                    SELECT *, row_number() OVER (ORDER BY t3.`_time` DESC) AS `__dedup_pos3`
+                    FROM (
+                        SELECT *
+                        FROM cluster('logline', view(
+                            SELECT *
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                  AND (`index` = 'os')
+                            ) AS t1
+                            ORDER BY t1.`_time` DESC
+                            LIMIT 6
+                        )) AS t2
+                        ORDER BY t2.`_time` DESC
+                        LIMIT 6
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+        ) AS t6
+        ORDER BY t6.`_time` DESC, t6.`__dedup_pos3` ASC
+    ) AS t7
+) AS t8
+ORDER BY t8.`_time` DESC, t8.`__dedup_pos3` ASC
+LIMIT 1000

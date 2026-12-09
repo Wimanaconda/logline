@@ -1,0 +1,33 @@
+-- query: index=web | stats avg(bytes) as avg_bytes, max(bytes) as max_bytes by host | foreach *_bytes [eval <<FIELD>>=round(<<FIELD>>/1024, 1), <<MATCHSTR>>_label="kb"]
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string avg_bytes:number max_bytes:number avg_label:string max_label:string
+-- sql:
+SELECT *, 'kb' AS `max_label`
+FROM (
+    SELECT * EXCEPT (`max_bytes`), round((t5.`max_bytes` / nullIf(1024, 0)), 1) AS `max_bytes`
+    FROM (
+        SELECT *, 'kb' AS `avg_label`
+        FROM (
+            SELECT * EXCEPT (`avg_bytes`), round((t3.`avg_bytes` / nullIf(1024, 0)), 1) AS `avg_bytes`
+            FROM (
+                SELECT `host`, avgMerge(`__s1`) AS `avg_bytes`, maxMerge(`__s2`) AS `max_bytes`
+                FROM cluster('logline', view(
+                    SELECT t1.`host` AS `host`, avgState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s1`, maxState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s2`
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    WHERE t1.`host` IS NOT NULL
+                    GROUP BY `host`
+                )) AS t2
+                GROUP BY `host`
+                ORDER BY `host`
+            ) AS t3
+        ) AS t4
+    ) AS t5
+) AS t6

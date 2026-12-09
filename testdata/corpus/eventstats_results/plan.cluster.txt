@@ -1,0 +1,40 @@
+-- query: index=web | stats count by host, status | eventstats sum(count) AS total by host | eval pct=round(count * 100 / total, 2) | where status="500" OR status="503"
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string status:string count:number total:number pct:number
+-- sql:
+SELECT * EXCEPT (`__eventstats_pos3`)
+FROM (
+    SELECT *
+    FROM (
+        SELECT *, round(((t5.`count` * 100) / nullIf(t5.`total`, 0)), 2) AS `pct`
+        FROM (
+            SELECT *, if(t4.`host` IS NULL, NULL, sum(t4.`count`) OVER w) AS `total`
+            FROM (
+                SELECT *, row_number() OVER (ORDER BY t3.`host` ASC, t3.`status` ASC) AS `__eventstats_pos3`
+                FROM (
+                    SELECT `host`, `status`, countMerge(`__s1`) AS `count`
+                    FROM cluster('logline', view(
+                        SELECT t1.`host` AS `host`, toString(t1.`fields`.`status`) AS `status`, countState() AS `__s1`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'web')
+                        ) AS t1
+                        WHERE t1.`host` IS NOT NULL AND t1.`fields`.`status` IS NOT NULL
+                        GROUP BY `host`, `status`
+                    )) AS t2
+                    GROUP BY `host`, `status`
+                    ORDER BY `host`, `status`
+                ) AS t3
+            ) AS t4
+            WINDOW w AS (PARTITION BY t4.`host`)
+            ORDER BY t4.`host` ASC, t4.`status` ASC, t4.`__eventstats_pos3` ASC
+        ) AS t5
+    ) AS t6
+    WHERE or((t6.`status` = '500'), (t6.`status` = '503'))
+) AS t7
+ORDER BY t7.`host` ASC, t7.`status` ASC, t7.`__eventstats_pos3` ASC

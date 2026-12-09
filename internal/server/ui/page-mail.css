@@ -1,0 +1,18 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Email (page-mail.js), on the settings kit (kit.css); these
+   are its own few pieces, from app.css's tokens. */
+
+.ml-page [hidden] { display: none !important; }
+/* The services: smaller tiles than the kit's, so the seven fit a row or two. */
+#ml-provider .kit-seg { grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); }
+#ml-provider .kit-seg-face { padding: 10px 12px; }
+.ml-region { max-width: 360px; margin-top: 14px; }
+.ml-region:has(> [hidden]) { margin-top: 0; }
+#ml-provider .kit-callout { margin-top: 14px; }
+.ml-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.ml-port { max-width: 200px; }
+.ml-port .kit-input { width: 100%; }
+.ml-test { display: flex; flex-direction: column; gap: 4px; max-width: 480px; }
+.ml-test .kit-actions { margin-top: 8px; }

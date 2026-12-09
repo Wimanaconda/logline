@@ -1,0 +1,1 @@
+index=web | chart bins=10 count over bytes

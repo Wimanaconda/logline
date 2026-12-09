@@ -1,0 +1,55 @@
+{
+  "name": "github:audit",
+  "version": 1,
+  "title": "GitHub audit log",
+  "category": "security",
+  "description": "GitHub's audit log as the streaming integrations and the export deliver it, one JSON object per line, for an organization or enterprise on github.com or a GitHub Enterprise Server instance: @timestamp and created_at in epoch milliseconds, action ('repo.create', 'org.add_member', 'user.login'), actor with actor_id, actor_ip and actor_location, org, repo, business, user (the account the action was done to), operation_type, _document_id and the action's own fields. The record is kept whole, except that GitHub's action moves to signature so the normalized action can take its name: operation_type create, modify, remove, access, authentication, transfer and restore become created, modified, deleted, read, success or failure, modified and created, and without an operation_type the action's last word decides (create, add, destroy, delete, remove, update, access, login, failed_login). The event maps to the Change model, with the action's category (the part before the first dot) as object_category, the repository, team, organization or named user as object, success as status, user from actor, src from actor_ip, src_country from actor_location, target_user from GitHub's user, and dest the repository, else the organization, else the enterprise; the sign-in actions of a Server instance (user.login, user.failed_login) map to the Authentication model with action success or failure, app GitHub and dest the instance. The event time is @timestamp",
+  "docs": [
+    "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise",
+    "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization",
+    "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise",
+    "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/exporting-audit-log-activity-for-your-organization"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Change",
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "@timestamp",
+    "created_at",
+    "actor",
+    "actor_id",
+    "actor_ip",
+    "actor_location",
+    "org",
+    "org_id",
+    "repo",
+    "repo_id",
+    "user",
+    "user_id",
+    "business",
+    "operation_type",
+    "_document_id",
+    "signature",
+    "event_id",
+    "action",
+    "object",
+    "object_category",
+    "status",
+    "dest",
+    "src",
+    "src_country",
+    "target_user",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

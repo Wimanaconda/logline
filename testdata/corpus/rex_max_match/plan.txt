@@ -1,0 +1,37 @@
+-- query: index=web status=404 | head 3 | rex field=uri max_match=0 "/(?<seg>[^/]+)" | rex max_match=2 "(?<octet>\d+)\." | eval segs=mvcount(seg), last=mvindex(seg, -1) | table _time, uri, seg, segs, last, octet
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time uri:string seg:array segs:number last:string octet:array
+-- sql:
+SELECT *
+FROM (
+    SELECT t6.`_time` AS `_time`, if(t6.`fields`.`uri` IS NULL, NULL, toString(t6.`fields`.`uri`)) AS `uri`, t6.`seg` AS `seg`, t6.`segs` AS `segs`, t6.`last` AS `last`, t6.`octet` AS `octet`
+    FROM (
+        SELECT *, arrayElement(t5.`seg`, toInt64(if((-(1)) < 0, length(t5.`seg`) + (-(1)) + 1, (-(1)) + 1))) AS `last`
+        FROM (
+            SELECT *, length(t4.`seg`) AS `segs`
+            FROM (
+                WITH extractAllGroupsHorizontal(t3.`_raw`, '(?P<octet>\\d+)\\.') AS __rex
+                SELECT *, arraySlice(__rex[1], 1, 2) AS `octet`
+                FROM (
+                    WITH extractAllGroupsHorizontal(toString(t2.`fields`.`uri`), '/(?P<seg>[^/]+)') AS __rex
+                    SELECT *, __rex[1] AS `seg`
+                    FROM (
+                        SELECT *
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND ((`index` = 'web') AND (lowerUTF8(toString(`fields`.`status`)) = '404'))
+                        ) AS t1
+                        ORDER BY t1.`_time` DESC
+                        LIMIT 3
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+        ) AS t5
+    ) AS t6
+) AS t7
+ORDER BY t7.`_time` DESC
+LIMIT 1000

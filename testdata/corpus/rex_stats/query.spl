@@ -1,0 +1,1 @@
+index=os | rex field=_raw "for (?:invalid user )?(?<who>\S+) from (?<ip>\d+\.\d+\.\d+\.\d+)" | stats count by who, ip | sort -count | head 5

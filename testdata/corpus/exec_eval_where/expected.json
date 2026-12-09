@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "_time",
+    "errors",
+    "ratio",
+    "tag"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "errors": 16,
+      "ratio": 0.073,
+      "tag": "bad"
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "errors": 18,
+      "ratio": 0.078,
+      "tag": "bad"
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "errors": 16,
+      "ratio": 0.077,
+      "tag": "bad"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+index=os | transaction user endswith=eval(action=="success") maxpause=6h | eval tries=eventcount-1 | stats count AS logins, avg(tries) AS avg_tries, max(tries) AS max_tries

@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "kind",
+    "num"
+  ],
+  "rows": [
+    {
+      "host": "node-01",
+      "kind": "web",
+      "num": "01"
+    },
+    {
+      "host": "node-02",
+      "kind": "web",
+      "num": "02"
+    },
+    {
+      "host": "node-03",
+      "kind": "web",
+      "num": "03"
+    }
+  ]
+}

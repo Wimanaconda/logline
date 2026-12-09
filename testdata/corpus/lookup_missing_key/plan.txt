@@ -1,0 +1,27 @@
+-- query: index=web | stats count by host | lookup hosts host AS missing OUTPUT team | table host, team | sort host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t3.`host` AS `host`, t3.`team` AS `team`
+    FROM (
+        SELECT *, CAST(NULL, 'Nullable(String)') AS `team`
+        FROM (
+            SELECT t1.`host` AS `host`, count() AS `count`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+            WHERE t1.`host` IS NOT NULL
+            GROUP BY `host`
+            ORDER BY `host`
+        ) AS t2
+    ) AS t3
+) AS t4
+ORDER BY toFloat64OrNull(t4.`host`) ASC NULLS LAST, t4.`host` ASC
+LIMIT 10000

@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "index",
+    "with_ts",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 217,
+      "index": "app",
+      "with_ts": 217
+    },
+    {
+      "count": 6,
+      "index": "net",
+      "with_ts": 0
+    },
+    {
+      "count": 380,
+      "index": "os",
+      "with_ts": 0
+    },
+    {
+      "count": 903,
+      "index": "web",
+      "with_ts": 0
+    }
+  ]
+}

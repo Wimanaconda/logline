@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "user",
+    "count",
+    "percent"
+  ],
+  "rows": [
+    {
+      "count": 20,
+      "percent": 5.263158,
+      "user": "root"
+    },
+    {
+      "count": 34,
+      "percent": 8.947368,
+      "user": "oracle"
+    },
+    {
+      "count": 35,
+      "percent": 9.210526,
+      "user": "test"
+    },
+    {
+      "count": 35,
+      "percent": 9.210526,
+      "user": "ubuntu"
+    },
+    {
+      "count": 42,
+      "percent": 11.052632,
+      "user": "admin"
+    },
+    {
+      "count": 66,
+      "percent": 17.368421,
+      "user": "carol"
+    },
+    {
+      "count": 73,
+      "percent": 19.210526,
+      "user": "alice"
+    },
+    {
+      "count": 75,
+      "percent": 19.736842,
+      "user": "bob"
+    }
+  ]
+}

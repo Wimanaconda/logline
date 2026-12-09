@@ -1,0 +1,24 @@
+-- query: index=* | chart count over host by index | fillnull value=0
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string index:string count:number
+-- sql:
+SELECT `host`, `index`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t1.`host` AS `host`, if(t1.`index` IS NULL, 'NULL', t1.`index`) AS `index`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (NOT startsWith(`index`, '_'))
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL
+    GROUP BY `host`, `index`
+)) AS t2
+GROUP BY `host`, `index`
+ORDER BY `host`, `index`
+-- residual:
+  pivot host by index: count; top 10 series by sum of count, the rest as "OTHER"; empty cells null
+  fillnull value="0"

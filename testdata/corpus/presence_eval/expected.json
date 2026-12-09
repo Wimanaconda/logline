@@ -1,0 +1,67 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "ne",
+    "empty",
+    "not_allowed",
+    "like_any",
+    "present"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-04T00:05:00.000Z",
+      "empty": "no",
+      "host": "fw-02",
+      "like_any": "no",
+      "ne": "no",
+      "not_allowed": "no",
+      "present": "no"
+    },
+    {
+      "_time": "2026-11-04T00:04:00.000Z",
+      "empty": "yes",
+      "host": "fw-01",
+      "like_any": "yes",
+      "ne": "yes",
+      "not_allowed": "yes",
+      "present": "yes"
+    },
+    {
+      "_time": "2026-11-04T00:03:00.000Z",
+      "empty": "no",
+      "host": "fw-02",
+      "like_any": "yes",
+      "ne": "no",
+      "not_allowed": "no",
+      "present": "yes"
+    },
+    {
+      "_time": "2026-11-04T00:02:00.000Z",
+      "empty": "no",
+      "host": "fw-01",
+      "like_any": "no",
+      "ne": "no",
+      "not_allowed": "no",
+      "present": "no"
+    },
+    {
+      "_time": "2026-11-04T00:01:00.000Z",
+      "empty": "yes",
+      "host": "fw-02",
+      "like_any": "yes",
+      "ne": "yes",
+      "not_allowed": "yes",
+      "present": "yes"
+    },
+    {
+      "_time": "2026-11-04T00:00:00.000Z",
+      "empty": "no",
+      "host": "fw-01",
+      "like_any": "yes",
+      "ne": "no",
+      "not_allowed": "no",
+      "present": "yes"
+    }
+  ]
+}

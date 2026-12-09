@@ -1,0 +1,1 @@
+index=os | regex user!="^(root|admin)$" | stats count by user

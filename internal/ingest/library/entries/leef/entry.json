@@ -1,0 +1,37 @@
+{
+  "name": "leef",
+  "version": 1,
+  "title": "LEEF (Log Event Extended Format) 1.0 and 2.0",
+  "category": "security",
+  "description": "IBM's Log Event Extended Format, as many security products send it, alone or after a syslog header: the header's version, vendor, product, product version and event id, then the event's attributes, tab-separated in LEEF 1.0 and in 2.0 by the character the header names (one character, or its code as x5E or 0x5E; a tab when it names none). Every attribute is kept under its own name, and the common ones are read into the shared names: src and dst become src and dest, srcPort and dstPort src_port and dest_port, usrName user (a - is none), proto transport in lower case, and identSrc, when there is no src, src; vendor and product together are vendor_product and the event id signature_id. The event time is devTime in LEEF's default form (Nov 05 2026 14:22:01) or as epoch milliseconds; a devTime with its own devTimeFormat is kept as it is. The host is the syslog header's, when there is one, and so is the time when the event has no devTime",
+  "docs": [
+    "https://www.ibm.com/docs/en/dsm?topic=leef-overview",
+    "https://www.ibm.com/docs/en/dsm?topic=overview-leef-event-components",
+    "https://www.ibm.com/docs/en/dsm?topic=overview-predefined-leef-event-attributes"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:<\\d{1,3}>)?(?:(?P<syslog_time>[A-Z][a-z]{2} {1,2}\\d{1,2} \\d{2}:\\d{2}:\\d{2}|\\d{4}-\\d{2}-\\d{2}T\\S+) (?P<syslog_host>\\S+) )?.*?LEEF:(?P<leef_version>\\d\\.\\d)\\|(?P<vendor>(?:[^|\\\\]|\\\\.)*)\\|(?P<product>(?:[^|\\\\]|\\\\.)*)\\|(?P<product_version>(?:[^|\\\\]|\\\\.)*)\\|(?P<event_id>(?:[^|\\\\]|\\\\.)*)\\|(?P<attributes>.*)$",
+  "fields": [
+    "leef_version",
+    "vendor",
+    "product",
+    "product_version",
+    "event_id",
+    "vendor_product",
+    "signature_id",
+    "src",
+    "dest",
+    "src_port",
+    "dest_port",
+    "user",
+    "transport",
+    "sev",
+    "cat"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

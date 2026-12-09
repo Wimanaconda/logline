@@ -1,0 +1,29 @@
+-- query: index=web | eval team=if(host="web-01", "ops", "") | lookup hosts host OUTPUTNEW team | stats count by team
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: team:string count:number
+-- sql:
+SELECT t3.`team` AS `team`, count() AS `count`
+FROM (
+    SELECT * EXCEPT (`__m`, `__lk0`, `__o0`, `team`), if(`__m` = 1 AND ifNull(j2.`team`, '') = '', `__o0`, j2.`team`) AS `team`
+    FROM (
+        SELECT *, coalesce(t2.`host`, '') AS `__lk0`
+        FROM (
+            SELECT *, if((t1.`host` = 'web-01'), 'ops', '') AS `team`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+        ) AS t2
+    ) AS j2
+    LEFT ANY JOIN (
+        SELECT `host` AS `__lk0`, 1 AS `__m`, `team` AS `__o0`
+        FROM `logline`.`lookup_hosts`
+    ) AS l2 USING (`__lk0`)
+) AS t3
+WHERE t3.`team` IS NOT NULL
+GROUP BY `team`
+ORDER BY `team`

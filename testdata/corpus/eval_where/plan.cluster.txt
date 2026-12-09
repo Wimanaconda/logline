@@ -1,0 +1,31 @@
+-- query: index=web | eval kb = round(bytes/1024, 2), slow = if(status>=500, "yes", "no") | where kb > 20 | stats count by slow
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: slow:string count:number
+-- sql:
+SELECT `slow`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t4.`slow` AS `slow`, countState() AS `__s1`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT *, if((toFloat64OrNull(toString(t2.`fields`.`status`)) >= 500), 'yes', 'no') AS `slow`
+            FROM (
+                SELECT *, round((toFloat64OrNull(toString(t1.`fields`.`bytes`)) / nullIf(1024, 0)), 2) AS `kb`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+            ) AS t2
+        ) AS t3
+        WHERE (t3.`kb` > 20)
+    ) AS t4
+    WHERE t4.`slow` IS NOT NULL
+    GROUP BY `slow`
+)) AS t5
+GROUP BY `slow`
+ORDER BY `slow`

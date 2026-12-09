@@ -1,0 +1,1 @@
+index=os sourcetype=linux_secure | stats count by src | iplocation src | table src count City Region Country lat lon

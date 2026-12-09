@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "service",
+    "duration_ms",
+    "msg"
+  ],
+  "rows": [
+    {
+      "duration_ms": "3",
+      "msg": "slow upstream response",
+      "service": "auth-svc"
+    },
+    {
+      "duration_ms": "9",
+      "msg": "job finished",
+      "service": "catalog"
+    },
+    {
+      "duration_ms": "29",
+      "msg": "request completed",
+      "service": "catalog"
+    },
+    {
+      "duration_ms": "38",
+      "msg": "request completed",
+      "service": "checkout"
+    },
+    {
+      "duration_ms": "75",
+      "msg": "job finished",
+      "service": "auth-svc"
+    },
+    {
+      "duration_ms": "97",
+      "msg": "queue depth high",
+      "service": "checkout"
+    }
+  ]
+}

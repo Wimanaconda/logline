@@ -1,0 +1,30 @@
+# The daemon is the last part of the syslog tag (postfix/submission/smtpd).
+if is_string(.fields.app) {
+  .fields.process = replace(string!(.fields.app), r'^.*/', "")
+}
+.fields.vendor_product = "Postfix"
+# relay=host[address]:port, or local, none, a transport name.
+if is_string(.fields.relay) {
+  r, err = parse_regex(string!(.fields.relay), r'^(?P<relay_host>[^\[]+)\[(?:IPv6:)?(?P<dest>[^\]]+)\](?::(?P<dest_port>\d+))?$')
+  if err == null {
+    .fields.relay_host = r.relay_host
+    .fields.dest = r.dest
+    if r.dest_port != null { .fields.dest_port = to_int(r.dest_port) ?? r.dest_port }
+  }
+}
+if !exists(.fields.dest) { .fields.dest = .host }
+# Email model names.
+if exists(.fields.to) { .fields.recipient = .fields.to }
+if exists(.fields.from) { .fields.src_user = .fields.from }
+status = .fields.status
+if status == "sent" { .fields.action = "delivered" }
+if status == "deferred" { .fields.action = "deferred" }
+if status == "bounced" { .fields.action = "bounced" }
+if status == "expired" { .fields.action = "expired" }
+if exists(.fields.reject_command) { .fields.action = "blocked" }
+# SASL logins, for the Authentication model.
+if exists(.fields.sasl_username) {
+  .fields.user = .fields.sasl_username
+  .fields.action = "success"
+}
+if exists(.fields.sasl_result) { .fields.action = "failure" }

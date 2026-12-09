@@ -1,0 +1,29 @@
+# The collector's own fields describe the forwarding, not the event.
+if is_string(.fields.Hostname) { .host = .fields.Hostname }
+del(.fields.EventReceivedTime)
+del(.fields.SourceModuleName)
+del(.fields.SourceModuleType)
+if exists(.fields.EventID) {
+  .fields.signature_id = .fields.EventID
+}
+if is_string(.fields.Message) {
+  .fields.signature = .fields.Message
+}
+# The collector's Severity word, as the syslog words the library uses for
+# severity: CRITICAL is crit, ERROR is err, VERBOSE is debug.
+if is_string(.fields.Severity) {
+  sev = downcase(string!(.fields.Severity))
+  .fields.severity = if sev == "critical" { "crit" } else if sev == "error" { "err" } else if sev == "verbose" { "debug" } else { sev }
+}
+.fields.dest = .host
+.fields.app = "windows"
+if exists(.fields.TargetUserName) { .fields.user = .fields.TargetUserName }
+if exists(.fields.SubjectUserName) && !exists(.fields.user) { .fields.user = .fields.SubjectUserName }
+if is_string(.fields.IpAddress) && .fields.IpAddress != "-" { .fields.src = .fields.IpAddress }
+# The client's port of a network logon; 0 and - say there is none.
+if is_string(.fields.IpPort) && .fields.IpPort != "-" && .fields.IpPort != "0" {
+  .fields.src_port = to_int(.fields.IpPort) ?? .fields.IpPort
+}
+if .fields.EventID == 4624 { .fields.action = "success" }
+if .fields.EventID == 4625 { .fields.action = "failure" }
+if exists(.fields.NewProcessName) { .fields.process = .fields.NewProcessName }

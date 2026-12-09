@@ -1,0 +1,435 @@
+[
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 5120,
+      "bytes_in": 0,
+      "bytes_read": 0,
+      "dest": "test-host",
+      "duration": 0.014213,
+      "http_content_type": "text/html; charset=utf-8",
+      "http_method": "GET",
+      "http_referrer": "https://shop.example.com/",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64)",
+      "input_id": "test",
+      "level": "info",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/2.0",
+      "request": {
+        "client_ip": "198.51.100.23",
+        "headers": {
+          "Accept": [
+            "text/html"
+          ],
+          "Referer": [
+            "https://shop.example.com/"
+          ],
+          "User-Agent": [
+            "Mozilla/5.0 (X11; Linux x86_64)"
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "GET",
+        "proto": "HTTP/2.0",
+        "remote_ip": "198.51.100.23",
+        "remote_port": "51722",
+        "tls": {
+          "cipher_suite": 4865,
+          "proto": "h2",
+          "resumed": false,
+          "server_name": "shop.example.com",
+          "version": 772
+        },
+        "uri": "/cart?item=42"
+      },
+      "resp_headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ],
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "info",
+      "site": "shop.example.com",
+      "size": 5120,
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "status": 200,
+      "tls_server_name": "shop.example.com",
+      "tls_version": 772,
+      "ts": 1793888521.204512,
+      "uri_path": "/cart",
+      "uri_query": "item=42",
+      "url": "/cart?item=42",
+      "user_id": "",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:01.204512Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 48,
+      "bytes_in": 217,
+      "bytes_read": 217,
+      "dest": "test-host",
+      "duration": 1.5021,
+      "http_content_type": "application/json",
+      "http_method": "POST",
+      "http_user_agent": "curl/8.5.0",
+      "input_id": "test",
+      "level": "error",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/1.1",
+      "request": {
+        "client_ip": "203.0.113.40",
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ],
+          "User-Agent": [
+            "curl/8.5.0"
+          ],
+          "X-Forwarded-For": [
+            "203.0.113.40"
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "POST",
+        "proto": "HTTP/1.1",
+        "remote_ip": "10.0.4.1",
+        "remote_port": "40112",
+        "uri": "/api/orders"
+      },
+      "resp_headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "err",
+      "site": "shop.example.com",
+      "size": 48,
+      "src": "203.0.113.40",
+      "src_port": 40112,
+      "status": 502,
+      "ts": 1793888522.5,
+      "uri_path": "/api/orders",
+      "url": "/api/orders",
+      "user_id": "",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:02.500Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 10900,
+      "bytes_in": 0,
+      "bytes_read": 0,
+      "dest": "test-host",
+      "duration": 0.000929,
+      "http_content_type": "text/html; charset=utf-8",
+      "http_method": "GET",
+      "http_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) \"Safari\"",
+      "input_id": "test",
+      "level": "info",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/3.0",
+      "request": {
+        "client_ip": "2001:db8::23",
+        "headers": {
+          "User-Agent": [
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) \"Safari\""
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "GET",
+        "proto": "HTTP/3.0",
+        "remote_ip": "2001:db8::23",
+        "remote_port": "53411",
+        "tls": {
+          "cipher_suite": 4865,
+          "proto": "h3",
+          "resumed": true,
+          "server_name": "shop.example.com",
+          "version": 772
+        },
+        "uri": "/"
+      },
+      "resp_headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ],
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "info",
+      "site": "shop.example.com",
+      "size": 10900,
+      "src": "2001:db8::23",
+      "src_port": 53411,
+      "status": 200,
+      "tls_server_name": "shop.example.com",
+      "tls_version": 772,
+      "ts": 1793888523,
+      "uri_path": "/",
+      "url": "/",
+      "user_id": "",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:03Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 1048576,
+      "bytes_in": 0,
+      "bytes_read": 0,
+      "dest": "test-host",
+      "duration": 0.2341,
+      "http_content_type": "application/pdf",
+      "http_method": "GET",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)",
+      "input_id": "test",
+      "level": "info",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/2.0",
+      "request": {
+        "client_ip": "198.51.100.77",
+        "headers": {
+          "Authorization": [
+            "REDACTED"
+          ],
+          "User-Agent": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)"
+          ]
+        },
+        "host": "files.example.com",
+        "method": "GET",
+        "proto": "HTTP/2.0",
+        "remote_ip": "198.51.100.77",
+        "remote_port": "51800",
+        "uri": "/reports/2026-11.pdf"
+      },
+      "resp_headers": {
+        "Content-Type": [
+          "application/pdf"
+        ],
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "info",
+      "site": "files.example.com",
+      "size": 1048576,
+      "src": "198.51.100.77",
+      "src_port": 51800,
+      "status": 200,
+      "ts": 1793888524.25,
+      "uri_path": "/reports/2026-11.pdf",
+      "url": "/reports/2026-11.pdf",
+      "user": "alice",
+      "user_id": "alice",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:04.250Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 0,
+      "bytes_in": 0,
+      "bytes_read": 0,
+      "dest": "test-host",
+      "duration": 0.000211,
+      "http_method": "GET",
+      "http_user_agent": "python-requests/2.32",
+      "input_id": "test",
+      "level": "warn",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/1.1",
+      "request": {
+        "client_ip": "203.0.113.41",
+        "headers": {
+          "User-Agent": [
+            "python-requests/2.32"
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "GET",
+        "proto": "HTTP/1.1",
+        "remote_ip": "203.0.113.41",
+        "remote_port": "60000",
+        "uri": "/admin/config.php"
+      },
+      "resp_headers": {
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "warning",
+      "site": "shop.example.com",
+      "size": 0,
+      "src": "203.0.113.41",
+      "src_port": 60000,
+      "status": 404,
+      "ts": 1793888525,
+      "uri_path": "/admin/config.php",
+      "url": "/admin/config.php",
+      "user_id": "",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:05Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "bytes": 0,
+      "bytes_in": 0,
+      "bytes_read": 0,
+      "dest": "test-host",
+      "duration": 0.000102,
+      "http_method": "HEAD",
+      "http_user_agent": "kube-probe/1.31",
+      "input_id": "test",
+      "level": "info",
+      "logger": "http.log.access.log0",
+      "msg": "handled request",
+      "protocol": "HTTP/1.0",
+      "request": {
+        "client_ip": "192.0.2.7",
+        "headers": {
+          "User-Agent": [
+            "kube-probe/1.31"
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "HEAD",
+        "proto": "HTTP/1.0",
+        "remote_ip": "192.0.2.7",
+        "remote_port": "33001",
+        "uri": "/healthz"
+      },
+      "resp_headers": {
+        "Server": [
+          "Caddy"
+        ]
+      },
+      "severity": "info",
+      "site": "shop.example.com",
+      "size": 0,
+      "src": "192.0.2.7",
+      "src_port": 33001,
+      "status": 200,
+      "ts": "2026-11-05T14:22:26.000Z",
+      "uri_path": "/healthz",
+      "url": "/healthz",
+      "user_id": "",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:26Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "dest": "test-host",
+      "identifier": "shop.example.com",
+      "input_id": "test",
+      "issuer": "acme-v02.api.letsencrypt.org-directory",
+      "level": "info",
+      "logger": "tls.obtain",
+      "msg": "certificate obtained successfully",
+      "severity": "info",
+      "ts": 1793888527,
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:07Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "address": "localhost:2019",
+      "app": "caddy",
+      "dest": "test-host",
+      "enforce_origin": false,
+      "input_id": "test",
+      "level": "info",
+      "logger": "admin",
+      "msg": "admin endpoint started",
+      "origins": [
+        "//localhost:2019",
+        "//[::1]:2019",
+        "//127.0.0.1:2019"
+      ],
+      "severity": "info",
+      "ts": 1793888528,
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:08Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "caddy",
+      "dest": "test-host",
+      "duration": 0.0121,
+      "headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ]
+      },
+      "http_method": "GET",
+      "input_id": "test",
+      "level": "debug",
+      "logger": "http.handlers.reverse_proxy",
+      "msg": "upstream roundtrip",
+      "protocol": "HTTP/2.0",
+      "request": {
+        "client_ip": "198.51.100.23",
+        "headers": {
+          "X-Forwarded-For": [
+            "198.51.100.23"
+          ],
+          "X-Forwarded-Proto": [
+            "https"
+          ]
+        },
+        "host": "shop.example.com",
+        "method": "GET",
+        "proto": "HTTP/2.0",
+        "remote_ip": "198.51.100.23",
+        "remote_port": "51722",
+        "uri": "/cart?item=42\u0026coupon=%22spring%22"
+      },
+      "severity": "debug",
+      "site": "shop.example.com",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "status": 200,
+      "ts": 1793888529,
+      "upstream": "10.0.4.17:8080",
+      "uri_path": "/cart",
+      "uri_query": "item=42\u0026coupon=%22spring%22",
+      "url": "/cart?item=42\u0026coupon=%22spring%22",
+      "vendor_product": "Caddy"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  }
+]

@@ -1,0 +1,1 @@
+index=* | spath | where isnotnull(ts) AND duration_ms > 1900 | stats count by service

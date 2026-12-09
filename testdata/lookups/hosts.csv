@@ -1,0 +1,5 @@
+host,team,tier
+web-01,platform,prod
+web-02,platform,prod
+web-03,platform,canary
+db-01,data,prod

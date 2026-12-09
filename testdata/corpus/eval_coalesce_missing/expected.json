@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "index",
+    "what",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 69,
+      "index": "app",
+      "what": "auth-svc"
+    },
+    {
+      "count": 71,
+      "index": "app",
+      "what": "catalog"
+    },
+    {
+      "count": 77,
+      "index": "app",
+      "what": "checkout"
+    },
+    {
+      "count": 766,
+      "index": "web",
+      "what": "GET"
+    },
+    {
+      "count": 137,
+      "index": "web",
+      "what": "POST"
+    }
+  ]
+}

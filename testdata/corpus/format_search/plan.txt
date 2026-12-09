@@ -1,0 +1,14 @@
+-- query: | inputlookup hosts | where team="data" | format
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT *
+FROM (
+    SELECT `host`, `team`, `tier`
+    FROM `logline`.`lookup_hosts`
+    ORDER BY `__row`
+) AS t1
+WHERE (t1.`team` = 'data')
+-- residual:
+  format

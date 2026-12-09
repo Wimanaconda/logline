@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "action",
+    "count"
+  ],
+  "rows": [
+    {
+      "action": "failure",
+      "count": 273
+    },
+    {
+      "action": "success",
+      "count": 107
+    },
+    {
+      "action": "Total",
+      "count": 380
+    }
+  ]
+}

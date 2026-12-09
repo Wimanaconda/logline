@@ -1,0 +1,24 @@
+-- query: (index=web OR index=app) | eval what = coalesce(service, method) | stats count by index, what
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: index:string what:string count:number
+-- sql:
+SELECT `index`, `what`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t2.`index` AS `index`, t2.`what` AS `what`, countState() AS `__s1`
+    FROM (
+        SELECT *, coalesce(if(t1.`fields`.`service` IS NULL, NULL, toString(t1.`fields`.`service`)), if(t1.`fields`.`method` IS NULL, NULL, toString(t1.`fields`.`method`))) AS `what`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND ((`index` = 'web') OR (`index` = 'app'))
+        ) AS t1
+    ) AS t2
+    WHERE t2.`index` IS NOT NULL AND t2.`what` IS NOT NULL
+    GROUP BY `index`, `what`
+)) AS t3
+GROUP BY `index`, `what`
+ORDER BY `index`, `what`

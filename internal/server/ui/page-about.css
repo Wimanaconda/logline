@@ -1,0 +1,90 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, About (page-about.js): the guides, the way to the
+   maintainers and the cases. The colours are app.css's tokens, so the
+   light theme follows. */
+.ab-para { margin: 10px 0 0; max-width: 78ch; font-size: 13.5px; line-height: 1.55; }
+.kit-hint.ab-para { font-size: 12.5px; }
+.ab-caps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ab-caps code { display: inline-block; padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--kit-field); font-size: 12px; }
+
+/* The guides as tiles. */
+.ab-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+a.ab-guide { display: flex; align-items: flex-start; gap: 12px; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); color: var(--text); text-decoration: none; transition: border-color .15s var(--kit-ease), transform .15s var(--kit-ease); }
+a.ab-guide:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ab-guide-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: var(--kit-soft); color: var(--accent); }
+.ab-guide-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ab-guide-text strong { font-size: 13.5px; }
+.ab-guide-text span { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.ab-guide-ext { width: 14px; height: 14px; flex: none; color: var(--muted); }
+
+/* Reaching the maintainers. */
+.ab-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: ab; }
+.ab-steps li { position: relative; padding: 12px 14px 12px 46px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); font-size: 13px; line-height: 1.5; counter-increment: ab; }
+.ab-steps li::before { content: counter(ab); position: absolute; left: 14px; top: 12px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--kit-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+.ab-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.ab-label { margin-bottom: 8px; }
+.ab-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 4px 16px; }
+.ab-manifest:empty { display: none; }
+.ab-manifest-panel { display: flex; flex-direction: column; gap: 10px; }
+.ab-tablewrap { box-shadow: none; max-height: 340px; overflow: auto; }
+.ab-table td { padding: 8px 12px; }
+.ab-table td.num, .ab-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ab-file { padding: 0; border: 0; background: none; color: var(--accent); font-family: var(--mono); font-size: 12.5px; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.ab-file:hover { text-decoration: underline; }
+.ab-missing { font-size: 13px; }
+.ab-missing ul { margin: 4px 0 0 18px; padding: 0; }
+.ab-drawer { border: 1px solid var(--kit-line-strong); border-radius: var(--kit-radius); background: var(--panel); overflow: hidden; }
+.ab-drawer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13px; overflow-wrap: anywhere; }
+.ab-drawer pre { margin: 0; padding: 10px 12px; max-height: 360px; overflow: auto; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ab-subject { overflow-wrap: anywhere; }
+
+/* The upload's bar: a value, then moving while logline.cloud takes it in. */
+.ab-upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ab-bar { position: relative; display: block; width: min(320px, 100%); height: 8px; border-radius: 999px; background: var(--kit-line-strong); overflow: hidden; }
+.ab-bar-fill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .2s var(--kit-ease); }
+.ab-bar.is-busy .ab-bar-fill { width: 35% !important; animation: ab-slide 1.1s ease-in-out infinite; }
+@keyframes ab-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .ab-bar.is-busy .ab-bar-fill { width: 100% !important; animation: none; opacity: .6; } }
+
+/* What a send did: the case and where replies arrive. */
+.ab-outcome:empty { display: none; }
+.ab-outcome { margin-top: 16px; }
+.ab-sent { --c: var(--kit-ok); display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--border)); border-left: 4px solid var(--c); border-radius: var(--kit-radius); background: color-mix(in srgb, var(--c) 7%, var(--panel)); }
+.ab-sent.is-warn { --c: var(--kit-warn); }
+.ab-sent-head { display: flex; align-items: flex-start; gap: 12px; }
+.ab-sent-icon { display: flex; color: var(--c); }
+.ab-sent-icon .sv-ic { width: 26px; height: 26px; }
+.ab-sent-title { font-size: 16px; font-weight: 650; }
+.ab-case-id { font-family: var(--mono); font-size: 17px; }
+.ab-sent .ab-para { margin: 0; }
+.ab-sent .kit-actions { margin-top: 2px; }
+.ab-claim { padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--kit-field); user-select: all; }
+
+/* The cases table: a row opens its conversation. */
+.ab-case-row { cursor: pointer; }
+.ab-case-row:hover td, .ab-case-row:focus-visible td { background: var(--hover); }
+.ab-case-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+a.ab-case-id, code.ab-case-id { font-family: var(--mono); font-size: 12.5px; }
+.ab-sync-note { margin-left: 8px; }
+
+/* A case's conversation (#settings/about/case/<id>). */
+.ab-crumbs { color: var(--muted); font-size: 13px; }
+.ab-conv-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ab-conv-title { min-width: 0; }
+.ab-conv-title h2 { margin: 0 0 6px; font-size: 19px; overflow-wrap: anywhere; }
+.ab-conv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; }
+.ab-thread { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; max-width: 860px; }
+.ab-msg { max-width: min(640px, 88%); padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--kit-field); }
+.ab-msg.is-staff { align-self: flex-start; border-bottom-left-radius: 4px; border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: var(--kit-soft); }
+.ab-msg.is-mine { align-self: flex-end; border-bottom-right-radius: 4px; }
+.ab-msg.is-opened { opacity: 0.85; }
+.ab-msg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; margin-bottom: 4px; font-size: 12.5px; }
+.ab-msg-when { margin-left: auto; padding-left: 12px; font-size: 12px; }
+.ab-msg-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.5; }
+.ab-thread-empty { align-self: center; padding: 8px; font-size: 13px; }
+.ab-reply { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+.ab-reply-box { width: 100%; box-sizing: border-box; min-height: 96px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); resize: vertical; }
+.ab-reply-box:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+@media (max-width: 600px) { .ab-msg { max-width: 100%; } }

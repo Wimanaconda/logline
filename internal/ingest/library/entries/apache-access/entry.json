@@ -1,0 +1,33 @@
+{
+  "name": "apache:access",
+  "builtin": true,
+  "version": 1,
+  "title": "Apache HTTP Server access log (combined format)",
+  "category": "web",
+  "docs": [
+    "https://httpd.apache.org/docs/2.4/logs.html#combined"
+  ],
+  "fields": [
+    "clientip",
+    "user",
+    "method",
+    "uri",
+    "protocol",
+    "status",
+    "bytes",
+    "referer",
+    "useragent",
+    "src",
+    "http_method",
+    "uri_path",
+    "http_user_agent",
+    "http_referrer",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "Samples and tests for the built-in apache:access sourcetype."
+    }
+  ]
+}

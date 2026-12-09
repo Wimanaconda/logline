@@ -1,0 +1,40 @@
+{
+  "name": "tomcat:catalina",
+  "version": 1,
+  "title": "Apache Tomcat server log (catalina.out, JULI one-line format)",
+  "category": "application",
+  "description": "Tomcat 8.5 and later's own log (catalina.out, catalina.yyyy-mm-dd.log, localhost.yyyy-mm-dd.log) as JULI's OneLineFormatter writes it: time, java.util.logging level, thread, the logging class and method, and the message, with the stack trace of a logged exception on the lines below, each indented with a tab. The multiline pattern keeps a trace with the line that logged it; the first line of the trace gives exception and exception_message. severity is the level as one of the syslog words: SEVERE err, WARNING warning, INFO and CONFIG info, FINE, FINER and FINEST debug. The time is the JVM's local time with no zone, read as UTC; set timezone in the timestamp spec for a server in another zone",
+  "docs": [
+    "https://tomcat.apache.org/tomcat-9.0-doc/logging.html",
+    "https://tomcat.apache.org/tomcat-9.0-doc/api/org/apache/juli/OneLineFormatter.html",
+    "https://docs.oracle.com/en/java/javase/17/docs/api/java.logging/java/util/logging/Level.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{2}-[A-Z][a-z]{2}-\\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) (?P<level>[A-Z]+) \\[(?P<thread>[^\\]]*)\\] (?P<logger>\\S+)\\.(?P<method>[^\\s.]+) (?P<message>[^\\n]*)(?:\\n[\\t ]?(?P<stack_trace>[\\s\\S]*))?$",
+  "extract": [
+    "\\n[\\t ]?(?P<exception>[A-Za-z_$][\\w$.]*(?:Exception|Error|Throwable))(?:: (?P<exception_message>[^\\n]*))?"
+  ],
+  "multiline": "^\\d{2}-[A-Z][a-z]{2}-\\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d{3} ",
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%d-%b-%Y %H:%M:%S%.f"
+  },
+  "fields": [
+    "timestamp",
+    "level",
+    "severity",
+    "thread",
+    "logger",
+    "method",
+    "message",
+    "stack_trace",
+    "exception",
+    "exception_message"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

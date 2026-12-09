@@ -1,0 +1,1 @@
+index=web | head 3 | strcat host "-" method key | strcat allrequired=t host nosuchfield key2 | table host, method, key, key2

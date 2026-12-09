@@ -1,0 +1,25 @@
+-- query: | from summary=web_status_1h | sort -count | head 3
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_status_1h (span 1h, read with from)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: status:string count:number sum(bytes):number dc(clientip):number perc95(duration_ms):number
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT `status`, countMerge(`__s1`) AS `count`, sumMerge(`__s2`) AS `sum(bytes)`, uniqExactMerge(`__s3`) AS `dc(clientip)`, quantileExactMerge(0.95)(`__s4`) AS `perc95(duration_ms)`
+        FROM (
+            SELECT `sm`.`status` AS `status`, `sm`.`__s1` AS `__s1`, `sm`.`__s2` AS `__s2`, `sm`.`__s3` AS `__s3`, `sm`.`__s4` AS `__s4`
+            FROM `logline`.`summary_b2` AS `sm`
+            WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+        ) AS t2
+        GROUP BY `status`
+        ORDER BY `status`
+    ) AS t3
+    ORDER BY t3.`count` DESC, t3.`status` ASC
+    LIMIT 10000
+) AS t4
+ORDER BY t4.`count` DESC, t4.`status` ASC
+LIMIT 3

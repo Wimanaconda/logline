@@ -1,0 +1,1 @@
+index=os | fillnull | regex user!="^(root|admin)$" | tail 3 | table _time, user

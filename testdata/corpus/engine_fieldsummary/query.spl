@@ -1,0 +1,1 @@
+index=web | head 6 | fillnull | fieldsummary maxvals=2 status bytes method

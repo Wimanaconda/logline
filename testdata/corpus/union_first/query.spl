@@ -1,0 +1,1 @@
+| union [search index=web status>=500 | stats count AS errors by host] [| inputlookup hosts | fields host, team] | stats values(team) AS team, sum(errors) AS errors by host

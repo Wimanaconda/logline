@@ -1,0 +1,29 @@
+## document at line 1
+title: Root account used in the cloud console
+level: high (severity high)
+attack: attack.privilege-escalation, attack.t1078.004
+mapping: product aws, service cloudtrail
+search: index=* sourcetype="aws:cloudtrail" userIdentity.type="Root" eventName="ConsoleLogin" NOT errorCode=*
+fields: errorCode, eventName, userIdentity.type
+
+## document at line 21
+title: Okta user signed in from a new device and then changed their factor
+level: medium (severity medium)
+mapping: product okta, service okta
+search: index=* sourcetype="okta:system" (eventType="user.mfa.factor.deactivate" OR eventType="user.mfa.factor.reset_all") displayMessage="*factor*"
+fields: displayMessage, eventType
+
+## document at line 34
+title: Path traversal in a web request
+level: medium (severity medium)
+mapping: category webserver
+search: index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") (url="*../../*" OR url="*..%2f..%2f*") status=200 http_user_agent=*
+fields: http_user_agent, status, url
+
+## document at line 48
+title: GitHub repository deleted
+level: low (severity low)
+mapping: product github, service audit
+search: index=* sourcetype="github:audit" signature="repo.destroy"
+fields: signature
+

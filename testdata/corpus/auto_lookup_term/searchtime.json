@@ -1,0 +1,1 @@
+{"nginx:access": {"lookups": ["networks net AS clientip OUTPUT zone"]}, "linux_secure": {"aliases": {"clientip": "src"}, "lookups": ["networks net AS clientip OUTPUT zone"]}}

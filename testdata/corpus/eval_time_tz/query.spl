@@ -1,0 +1,1 @@
+index=web earliest=11/03/2026:23:00:00 latest=11/04/2026:00:00:00 | head 2 | eval local=strftime(_time, "%Y-%m-%d %H:%M:%S"), day=relative_time(_time, "@d") | table _time, local, day

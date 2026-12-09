@@ -1,0 +1,1 @@
+index=* earliest=11/03/2026:23:30:00 latest=11/04/2026:00:00:00 | table _time, index, user, status | fillnull value=n/a

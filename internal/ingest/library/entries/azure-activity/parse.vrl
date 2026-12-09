@@ -1,0 +1,77 @@
+.fields.vendor_product = "Microsoft Azure"
+# The level: a word on the activity log, a number (4 = Informational) on
+# the sign-in logs.
+levels = {"Critical": "crit", "Error": "err", "Warning": "warning", "Informational": "info", "Information": "info", "Verbose": "debug", "1": "crit", "2": "err", "3": "warning", "4": "info", "5": "debug"}
+lv = to_string(.fields.level) ?? ""
+if lv == "" { lv = to_string(.fields.Level) ?? "" }
+sev = get(levels, [lv]) ?? null
+if sev != null { .fields.severity = sev }
+if exists(.fields.callerIpAddress) { .fields.src = .fields.callerIpAddress }
+cat = to_string(.fields.category) ?? ""
+rt = to_string(.fields.resultType) ?? ""
+if ends_with(cat, "SignInLogs") {
+  # Entra sign-ins: 0 is success, anything else an error code.
+  .fields.action = if rt == "0" || rt == "" { "success" } else { "failure" }
+  if rt != "0" && rt != "" { .fields.reason_id = rt }
+  p = object(.fields.properties) ?? {}
+  if exists(p.userPrincipalName) {
+    .fields.user = p.userPrincipalName
+  } else if exists(p.servicePrincipalName) {
+    .fields.user = p.servicePrincipalName
+    .fields.user_type = "application"
+  } else if is_string(.fields.identity) {
+    .fields.user = .fields.identity
+  }
+  if exists(p.appDisplayName) { .fields.app = p.appDisplayName }
+  if !exists(.fields.src) && exists(p.ipAddress) { .fields.src = p.ipAddress }
+  if exists(p.resourceDisplayName) { .fields.dest = p.resourceDisplayName }
+  if exists(p.status.failureReason) { .fields.reason = p.status.failureReason }
+  if exists(p.userAgent) { .fields.user_agent = p.userAgent }
+  if exists(p.clientAppUsed) { .fields.client_app = p.clientAppUsed }
+  if exists(p.location.countryOrRegion) { .fields.src_country = p.location.countryOrRegion }
+} else {
+  # The activity log: the operation's type and verb.
+  op = to_string(.fields.operationName) ?? ""
+  if op != "" {
+    .fields.operation = op
+    m, err = parse_regex(op, r'(?i)^(?P<type>.+)/(?P<verb>[^/]+)/action$')
+    if err != null { m, err = parse_regex(op, r'(?i)^(?P<type>.+)/(?P<verb>[^/]+)$') }
+    if err == null {
+      .fields.object_category = m.type
+      verb = downcase(string!(m.verb))
+      code = to_string(.fields.properties.statusCode) ?? ""
+      verbs = {"delete": "deleted", "read": "read", "start": "started", "restart": "restarted", "reboot": "restarted", "stop": "stopped", "deallocate": "stopped", "poweroff": "stopped"}
+      a = get(verbs, [verb]) ?? null
+      if verb == "write" { a = if code == "Created" { "created" } else { "modified" } }
+      if a == null && (starts_with(verb, "list") || starts_with(verb, "get")) { a = "read" }
+      .fields.action = if a != null { a } else { verb }
+    }
+  }
+  statuses = {"Success": "success", "Succeeded": "success", "Failure": "failure", "Failed": "failure", "Start": "pending", "Started": "pending", "Accept": "pending", "Accepted": "pending"}
+  st = get(statuses, [rt]) ?? null
+  if st != null { .fields.status = st }
+  rid = to_string(.fields.resourceId) ?? ""
+  if rid != "" {
+    .fields.object_path = rid
+    r, err = parse_regex(rid, r'(?i)^/subscriptions/(?P<sub>[^/]+)(?:/resourcegroups/(?P<rg>[^/]+))?(?:/.*)?/(?P<name>[^/]+)$')
+    if err == null {
+      .fields.object = r.name
+      .fields.dest = r.sub
+      if r.rg != null { .fields.resource_group = r.rg }
+    }
+  }
+  if is_object(.fields.identity) {
+    claims = object(.fields.identity.claims) ?? {}
+    upn = get(claims, ["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"]) ?? null
+    if upn != null {
+      .fields.user = upn
+    } else if exists(claims.name) {
+      .fields.user = claims.name
+    } else if exists(claims.appid) {
+      .fields.user = claims.appid
+      .fields.user_type = "application"
+    }
+    if exists(.fields.identity.authorization.scope) { .fields.scope = .fields.identity.authorization.scope }
+    if exists(.fields.identity.authorization.evidence.role) { .fields.role = .fields.identity.authorization.evidence.role }
+  }
+}

@@ -1,0 +1,57 @@
+# Outbound HTTP only through internal/egress (docs/OUTBOUND.md,
+# docs/SECURITY.md). Tests: outbound.go.
+rules:
+  - id: logline-http-outside-egress
+    message: >-
+      An HTTP client that does not come from internal/egress. Every outbound
+      call takes its transport from egress (egress.Client(purpose),
+      egress.Transport..., or egress.Direct() for this host's own services),
+      so the administrator's proxy, trusted CAs, allow-list and the
+      outbound address policy apply and the call shows on the Outbound
+      page. http.DefaultClient, http.Get and a client or transport made
+      here skip all of that.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include:
+        - "/internal/"
+        - "/cmd/"
+        - "/outbound.go"
+      exclude:
+        - "/internal/egress/"
+        # The agent has its own proxy setting and pins the engine's
+        # certificate (docs/AGENT.md); it does not link egress.
+        - "/internal/agentd/"
+        - "/cmd/logline-agent/"
+    pattern-either:
+      - pattern: http.DefaultClient
+      - pattern: http.DefaultTransport
+      - pattern: http.Get(...)
+      - pattern: http.Head(...)
+      - pattern: http.Post(...)
+      - pattern: http.PostForm(...)
+      - pattern: "&http.Transport{...}"
+      - patterns:
+          - pattern: "http.Transport{...}"
+          - pattern-not-inside: "&http.Transport{...}"
+      - patterns:
+          - pattern-either:
+              - pattern: "&http.Client{...}"
+              - patterns:
+                  - pattern: "http.Client{...}"
+                  - pattern-not-inside: "&http.Client{...}"
+          - pattern-not: "&http.Client{..., Transport: egress.$F(...), ...}"
+          - pattern-not: "http.Client{..., Transport: egress.$F(...), ...}"
+          # A transport taken from egress a line or two before.
+          - pattern-not-inside: |
+              $TR := egress.$F(...)
+              ...
+          - pattern-not-inside: |
+              $TR = egress.$F(...)
+              ...
+          - pattern-not-inside: |
+              $TR, $ERR := egress.$F(...)
+              ...
+          - pattern-not-inside: |
+              $TR := egress.$F(...).Clone()
+              ...

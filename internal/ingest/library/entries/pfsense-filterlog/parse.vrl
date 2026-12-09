@@ -1,0 +1,67 @@
+# The message is one CSV record; which fields follow the ninth depends
+# on the IP version, and which follow the addresses on the protocol.
+msg = to_string(.fields.message) ?? ""
+f = parse_csv(msg) ?? []
+if length(f) >= 9 {
+  o = {
+    "rule": f[0], "subrule": f[1], "anchor": f[2], "tracker": f[3], "interface": f[4],
+    "reason": f[5], "filter_action": f[6], "direction": f[7], "ip_version": f[8]
+  }
+  n = 9
+  if f[8] == "4" {
+    o = merge(o, {"tos": f[9], "ecn": f[10], "ttl": f[11], "id": f[12], "offset": f[13], "flags": f[14], "protocol_id": f[15], "protocol": f[16]})
+    n = 17
+  } else if f[8] == "6" {
+    o = merge(o, {"class": f[9], "flow_label": f[10], "hop_limit": f[11], "protocol": f[12], "protocol_id": f[13]})
+    n = 14
+  }
+  o = merge(o, {"length": get(f, [n]) ?? null, "src": get(f, [n + 1]) ?? null, "dest": get(f, [n + 2]) ?? null})
+  n = n + 3
+  proto = if is_string(o.protocol) { downcase(string!(o.protocol)) } else { "" }
+  if proto == "tcp" || proto == "udp" {
+    o = merge(o, {"src_port": get(f, [n]) ?? null, "dest_port": get(f, [n + 1]) ?? null, "data_length": get(f, [n + 2]) ?? null})
+    n = n + 3
+  }
+  if proto == "tcp" {
+    o = merge(o, {
+      "tcp_flags": get(f, [n]) ?? null, "seq": get(f, [n + 1]) ?? null, "ack": get(f, [n + 2]) ?? null,
+      "window": get(f, [n + 3]) ?? null, "urg": get(f, [n + 4]) ?? null, "tcp_options": get(f, [n + 5]) ?? null
+    })
+  }
+  if proto == "icmp" {
+    kind = get(f, [n]) ?? null
+    o.icmp_type = kind
+    if kind == "request" || kind == "reply" || kind == "tstamp" {
+      o = merge(o, {"icmp_id": get(f, [n + 1]) ?? null, "icmp_seq": get(f, [n + 2]) ?? null})
+    } else if kind == "tstampreply" {
+      o = merge(o, {"icmp_id": get(f, [n + 1]) ?? null, "icmp_seq": get(f, [n + 2]) ?? null, "icmp_otime": get(f, [n + 3]) ?? null, "icmp_rtime": get(f, [n + 4]) ?? null, "icmp_ttime": get(f, [n + 5]) ?? null})
+    } else if kind == "unreachproto" {
+      o = merge(o, {"icmp_dest": get(f, [n + 1]) ?? null, "icmp_protocol": get(f, [n + 2]) ?? null})
+    } else if kind == "unreachport" {
+      o = merge(o, {"icmp_dest": get(f, [n + 1]) ?? null, "icmp_protocol": get(f, [n + 2]) ?? null, "icmp_port": get(f, [n + 3]) ?? null})
+    } else if kind == "needfrag" {
+      o = merge(o, {"icmp_dest": get(f, [n + 1]) ?? null, "icmp_mtu": get(f, [n + 2]) ?? null})
+    } else {
+      o.icmp_description = get(f, [n + 1]) ?? null
+    }
+  }
+  if proto == "carp" {
+    o = merge(o, {
+      "carp_type": get(f, [n]) ?? null, "carp_ttl": get(f, [n + 1]) ?? null, "carp_vhid": get(f, [n + 2]) ?? null,
+      "carp_version": get(f, [n + 3]) ?? null, "carp_advbase": get(f, [n + 4]) ?? null, "carp_advskew": get(f, [n + 5]) ?? null
+    })
+  }
+  # An empty column is no field.
+  o = filter(o) -> |_k, v| { v != null && v != "" }
+  for_each(["rule", "subrule", "tracker", "ip_version", "ttl", "id", "offset", "protocol_id", "hop_limit", "length", "src_port", "dest_port", "data_length", "seq", "ack", "window", "urg", "icmp_id", "icmp_seq", "icmp_port", "icmp_mtu", "carp_ttl", "carp_vhid", "carp_version", "carp_advbase", "carp_advskew"]) -> |_i, k| {
+    v = get!(o, [k])
+    if v != null { o = set!(o, [k], to_int(v) ?? v) }
+  }
+  .fields = merge(.fields, o)
+  if proto != "" { .fields.transport = proto }
+  if exists(.fields.length) { .fields.bytes = .fields.length }
+  if .fields.filter_action == "pass" { .fields.action = "allowed" }
+  if .fields.filter_action == "block" || .fields.filter_action == "reject" { .fields.action = "blocked" }
+}
+.fields.dvc = .host
+.fields.vendor_product = "pfSense"

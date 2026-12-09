@@ -1,0 +1,39 @@
+-- query: index=web earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | baseline dc(clientip) AS clients by host, method span=12h season=none warmup=0 threshold=1.5 min_volume=0 | table host, method, _time, clients, expected, unusual, state, samples
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- output: results
+-- schema: host:string method:string _time:time clients:number expected:number unusual:bool state:string samples:number
+-- sql:
+SELECT t8.`host` AS `host`, t8.`method` AS `method`, t8.`_time` AS `_time`, t8.`clients` AS `clients`, t8.`expected` AS `expected`, t8.`unusual` AS `unusual`, t8.`state` AS `state`, t8.`samples` AS `samples`
+FROM (
+    SELECT t7.`host` AS `host`, t7.`method` AS `method`, t7.`_time` AS `_time`, t7.`__v` AS `clients`, if(t7.`__n` > 0, round(t7.`__med`, 4), NULL) AS `expected`, if(t7.`__n` > 0, round(t7.`__sig`, 4), NULL) AS `spread`, if(t7.`__n` > 0, round(greatest(t7.`__med` - 1.5 * t7.`__sig`, 0), 4), NULL) AS `lower`, if(t7.`__n` > 0, round(t7.`__med` + 1.5 * t7.`__sig`, 4), NULL) AS `upper`, round(t7.`__score`, 3) AS `score`, multiIf(t7.`__score` > 0, 'spike', t7.`__score` < 0, 'drop', '') AS `direction`, toUInt8(coalesce(t7.`__state` = 'ready' AND t7.`__score` IS NOT NULL AND abs(t7.`__score`) >= 1.5, 0)) AS `unusual`, t7.`__state` AS `state`, t7.`__n` AS `samples`, t7.`__first` AS `first_seen`, if(toUInt8(coalesce(t7.`__state` = 'ready' AND t7.`__score` IS NOT NULL AND abs(t7.`__score`) >= 1.5, 0)), format('{} {} {} against an expected {} (usual {} to {})', arrayStringConcat([concat('host=', toString(t7.`host`)), concat('method=', toString(t7.`method`))], ' '), 'clients', toString(round(t7.`__v`, 2)), toString(round(t7.`__med`, 2)), toString(round(greatest(t7.`__med` - 1.5 * t7.`__sig`, 0), 2)), toString(round(t7.`__med` + 1.5 * t7.`__sig`, 2))), '') AS `reason`
+    FROM (
+        SELECT *, greatest(1.4826 * t6.`__mad`, sqrt(greatest(t6.`__med`, 1))) AS `__sig`, if(t6.`__n` = 0 OR t6.`__v` IS NULL, NULL, (t6.`__v` - t6.`__med`) / greatest(1.4826 * t6.`__mad`, sqrt(greatest(t6.`__med`, 1)))) AS `__score`, multiIf(t6.`__partial`, 'partial', t6.`__n` < 3 OR t6.`_time` < t6.`__first` + toIntervalSecond(0), 'warming up', 'ready') AS `__state`
+        FROM (
+            SELECT * EXCEPT (`__hn`), t5.`__hn` AS `__h`, length(`__h`) AS `__n`, arrayReduce('quantileExactInclusive(0.5)', `__h`) AS `__med`, arrayReduce('quantileExactInclusive(0.5)', arrayMap(x -> abs(x - `__med`), `__h`)) AS `__mad`
+            FROM (
+                SELECT *, groupArray(if(t4.`__partial`, NULL, t4.`__v`)) OVER (PARTITION BY t4.`host`, t4.`method` ORDER BY t4.`_time` ROWS BETWEEN 56 PRECEDING AND 1 PRECEDING) AS `__hn`
+                FROM (
+                    SELECT *, dense_rank() OVER (ORDER BY t3.`__tot` DESC, t3.`host`, t3.`method`) AS `__rank`, 'none' AS `__season`
+                    FROM (
+                        SELECT t2.`host` AS `host`, t2.`method` AS `method`, t2.`_time` AS `_time`, toFloat64(coalesce(t2.`__v`, 0)) AS `__v`, toUInt16((toDayOfWeek(t2.`_time`, 0, 'UTC') - 1) * 24 + toHour(t2.`_time`, 'UTC')) AS `__kw`, toUInt16(toHour(t2.`_time`, 'UTC')) AS `__kd`, (t2.`_time` < fromUnixTimestamp64Milli(1793491200000, 'UTC') OR t2.`_time` + INTERVAL 12 HOUR > fromUnixTimestamp64Milli(1793750400000, 'UTC')) AS `__partial`, min(t2.`_time`) OVER (PARTITION BY t2.`host`, t2.`method`) AS `__first`, sum(toFloat64(coalesce(t2.`__v`, 0))) OVER (PARTITION BY t2.`host`, t2.`method`) AS `__tot`, uniqExact(t2.`host`, t2.`method`) OVER () AS `__ents`
+                        FROM (
+                            SELECT t1.`host` AS `host`, toString(t1.`fields`.`method`) AS `method`, toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 12 HOUR, 'UTC'), 3, 'UTC') AS `_time`, uniqExact(toString(t1.`fields`.`clientip`)) AS `__v`
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                                  AND (`index` = 'web')
+                            ) AS t1
+                            WHERE t1.`host` IS NOT NULL AND t1.`fields`.`method` IS NOT NULL
+                            GROUP BY `host`, `method`, `_time`
+                            ORDER BY `host`, `method`, `_time` WITH FILL TO fromUnixTimestamp64Milli(1793750400000, 'UTC') STEP INTERVAL 12 HOUR
+                        ) AS t2
+                    ) AS t3
+                ) AS t4
+                WHERE t4.`__rank` <= 2000
+            ) AS t5
+        ) AS t6
+    ) AS t7
+    ORDER BY t7.`host`, t7.`method`, t7.`_time`
+) AS t8

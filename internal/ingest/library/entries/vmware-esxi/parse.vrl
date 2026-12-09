@@ -1,0 +1,31 @@
+.fields.vendor_product = "VMware ESXi"
+.fields.dvc = .host
+# The daemon's own level is finer than the syslog priority.
+levels = {"verbose": "debug", "trivia": "debug", "debug": "debug", "info": "info", "warning": "warning", "error": "err", "panic": "crit"}
+if is_string(.fields.log_level) {
+  lv = get(levels, [string!(.fields.log_level)]) ?? null
+  if lv != null { .fields.severity = lv }
+}
+if is_string(.fields.process) {
+  .fields.app = .fields.process
+} else if is_string(.fields.app) {
+  .fields.app = downcase(string!(.fields.app))
+}
+# Authentication: sessions and passwords in hostd, and sshd.
+if .fields.session_event == "in" || .fields.auth_result == "Accepted" || .fields.ssh_result == "Accepted" { .fields.action = "success" }
+if .fields.auth_result == "Rejected" || .fields.ssh_result == "Failed" { .fields.action = "failure" }
+if contains(to_string(.fields.event) ?? "", "Cannot login") { .fields.action = "failure" }
+# Change: what happened to a virtual machine.
+if exists(.fields.vm) {
+  key = to_string(.fields.power_state) ?? ""
+  if key == "" { key = to_string(.fields.vm_op) ?? "" }
+  actions = {"powered on": "started", "powered off": "stopped", "suspended": "stopped", "reset": "restarted", "Reconfigured": "modified", "Created virtual machine": "created", "Removed": "deleted", "Cloned": "created", "Renamed": "modified"}
+  a = get(actions, [key]) ?? null
+  if exists(.fields.dest_host) { a = "modified" }
+  if a != null { .fields.action = a }
+  .fields.object = .fields.vm
+  .fields.object_category = "virtual machine"
+  .fields.status = "success"
+  if exists(.fields.op_user) && !exists(.fields.user) { .fields.user = .fields.op_user }
+}
+if exists(.fields.user) { .fields.dest = .host }

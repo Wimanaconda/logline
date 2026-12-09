@@ -1,0 +1,1 @@
+index=web status IN (500, 502, 503) | stats count by status

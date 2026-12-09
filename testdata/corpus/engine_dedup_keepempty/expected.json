@@ -1,0 +1,12 @@
+{
+  "columns": [
+    "with_user",
+    "all"
+  ],
+  "rows": [
+    {
+      "all": 407,
+      "with_user": 8
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+| makeresults count=4 | streamstats count AS n | eval kind=if(n<3, "a", "b"), size=case(n=1, "10", n=2, "20", n=3, "x"), tags=split("p,q", ",") | fields - _time | fieldsummary maxvals=2

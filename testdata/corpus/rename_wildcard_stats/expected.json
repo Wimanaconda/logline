@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "src_ip",
+    "count",
+    "bytes_avg",
+    "bytes_max"
+  ],
+  "rows": [
+    {
+      "bytes_avg": 23607.303922,
+      "bytes_max": 50161,
+      "count": 102,
+      "src_ip": "198.51.100.77"
+    },
+    {
+      "bytes_avg": 24084.99,
+      "bytes_max": 49536,
+      "count": 100,
+      "src_ip": "203.0.113.44"
+    },
+    {
+      "bytes_avg": 25570.46875,
+      "bytes_max": 49922,
+      "count": 96,
+      "src_ip": "198.51.100.3"
+    }
+  ]
+}

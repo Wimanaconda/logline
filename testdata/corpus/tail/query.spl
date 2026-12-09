@@ -1,0 +1,1 @@
+index=web | tail 3 | table _time, host, status

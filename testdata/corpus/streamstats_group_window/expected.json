@@ -1,0 +1,67 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "user",
+    "c",
+    "users"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:52:39.032Z",
+      "c": 1,
+      "host": "web-01",
+      "user": "bob",
+      "users": 1
+    },
+    {
+      "_time": "2026-11-03T23:37:12.346Z",
+      "c": 1,
+      "host": "web-02",
+      "user": "alice",
+      "users": 1
+    },
+    {
+      "_time": "2026-11-03T23:23:34.012Z",
+      "c": 2,
+      "host": "web-01",
+      "user": "carol",
+      "users": 2
+    },
+    {
+      "_time": "2026-11-03T23:18:05.845Z",
+      "c": 2,
+      "host": "web-01",
+      "user": "oracle",
+      "users": 2
+    },
+    {
+      "_time": "2026-11-03T23:05:11.148Z",
+      "c": 1,
+      "host": "web-03",
+      "user": "root",
+      "users": 1
+    },
+    {
+      "_time": "2026-11-03T22:57:25.654Z",
+      "c": 2,
+      "host": "web-01",
+      "user": "oracle",
+      "users": 1
+    },
+    {
+      "_time": "2026-11-03T22:43:12.174Z",
+      "c": 1,
+      "host": "db-01",
+      "user": "bob",
+      "users": 1
+    },
+    {
+      "_time": "2026-11-03T22:36:23.396Z",
+      "c": 2,
+      "host": "db-01",
+      "user": "ubuntu",
+      "users": 2
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "src",
+    "event_count",
+    "window_start",
+    "window_end"
+  ],
+  "rows": [
+    {
+      "event_count": 4,
+      "src": "198.51.100.77",
+      "window_end": 1793641599.314,
+      "window_start": 1793579135.581
+    },
+    {
+      "event_count": 4,
+      "src": "203.0.113.44",
+      "window_end": 1793648495.961,
+      "window_start": 1793583034.991
+    },
+    {
+      "event_count": 3,
+      "src": "203.0.113.9",
+      "window_end": 1793612497.755,
+      "window_start": 1793581323.478
+    },
+    {
+      "event_count": 4,
+      "src": "45.33.32.156",
+      "window_end": 1793636871.594,
+      "window_start": 1793585924.015
+    }
+  ]
+}

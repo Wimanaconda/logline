@@ -1,0 +1,31 @@
+-- query: index=app | head 3 | convert auto(dur*) | table service, duration_ms
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: service:string duration_ms:string
+-- sql:
+SELECT *
+FROM (
+    SELECT if(t4.`fields`.`service` IS NULL, NULL, toString(t4.`fields`.`service`)) AS `service`, t4.`duration_ms` AS `duration_ms`
+    FROM (
+        SELECT *, coalesce(toString(toFloat64OrNull(toString(t3.`fields`.`duration_ms`))), if(t3.`fields`.`duration_ms` IS NULL, NULL, toString(t3.`fields`.`duration_ms`))) AS `duration_ms`
+        FROM (
+            SELECT *
+            FROM cluster('logline', view(
+                SELECT *
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'app')
+                ) AS t1
+                ORDER BY t1.`_time` DESC
+                LIMIT 3
+            )) AS t2
+            ORDER BY t2.`_time` DESC
+            LIMIT 3
+        ) AS t3
+    ) AS t4
+) AS t5
+LIMIT 1000

@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "lo",
+    "hi",
+    "first_host",
+    "last_host"
+  ],
+  "rows": [
+    {
+      "first_host": "web-01",
+      "hi": "50161",
+      "last_host": "web-03",
+      "lo": "276"
+    }
+  ]
+}

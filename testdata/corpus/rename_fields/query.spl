@@ -1,0 +1,1 @@
+index=app | rename duration_ms AS ms | fields service, ms | head 3

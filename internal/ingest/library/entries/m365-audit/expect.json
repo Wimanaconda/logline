@@ -1,0 +1,821 @@
+[
+  {
+    "fields": {
+      "Actor": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250001",
+          "Type": 0
+        },
+        {
+          "ID": "alice@example.com",
+          "Type": 5
+        }
+      ],
+      "ActorContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "ActorIpAddress": "203.0.113.40",
+      "ApplicationId": "00000003-0000-0ff1-ce00-000000000000",
+      "AzureActiveDirectoryEventType": 1,
+      "ClientIP": "203.0.113.40",
+      "CreationTime": "2026-11-05T14:22:01",
+      "DeviceProperties": [
+        {
+          "Name": "OS",
+          "Value": "Linux"
+        },
+        {
+          "Name": "BrowserType",
+          "Value": "Firefox"
+        }
+      ],
+      "ErrorNumber": "0",
+      "ExtendedProperties": [
+        {
+          "Name": "ResultStatusDetail",
+          "Value": "Success"
+        },
+        {
+          "Name": "UserAgent",
+          "Value": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        {
+          "Name": "RequestType",
+          "Value": "OAuth2:Authorize"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440001",
+      "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5280001",
+      "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca40001",
+      "ModifiedProperties": [],
+      "ObjectId": "00000003-0000-0ff1-ce00-000000000000",
+      "Operation": "UserLoggedIn",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 15,
+      "ResultStatus": "Success",
+      "SupportTicketId": "",
+      "Target": [
+        {
+          "ID": "00000003-0000-0ff1-ce00-000000000000",
+          "Type": 0
+        }
+      ],
+      "TargetContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "UserId": "alice@example.com",
+      "UserKey": "10032001A1B2C3D4@example.onmicrosoft.com",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "AzureActiveDirectory",
+      "action": "success",
+      "app": "AzureActiveDirectory",
+      "dest": "AzureActiveDirectory",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440001",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "object": "00000003-0000-0ff1-ce00-000000000000",
+      "record_type": "AzureActiveDirectoryStsLogon",
+      "result": "Success",
+      "signature": "UserLoggedIn",
+      "src": "203.0.113.40",
+      "user": "alice@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:22:01Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Actor": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250003",
+          "Type": 0
+        },
+        {
+          "ID": "carol@example.com",
+          "Type": 5
+        }
+      ],
+      "ActorContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "ActorIpAddress": "198.51.100.23",
+      "ApplicationId": "00000002-0000-0ff1-ce00-000000000000",
+      "AzureActiveDirectoryEventType": 1,
+      "ClientIP": "198.51.100.23",
+      "CreationTime": "2026-11-05T14:22:09",
+      "DeviceProperties": [
+        {
+          "Name": "OS",
+          "Value": "Windows 10"
+        },
+        {
+          "Name": "BrowserType",
+          "Value": "Chrome"
+        }
+      ],
+      "ErrorNumber": "50126",
+      "ExtendedProperties": [
+        {
+          "Name": "ResultStatusDetail",
+          "Value": "UserError"
+        },
+        {
+          "Name": "UserAgent",
+          "Value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
+        },
+        {
+          "Name": "RequestType",
+          "Value": "Login:login"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440002",
+      "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5280002",
+      "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca40002",
+      "LogonError": "InvalidUserNameOrPassword",
+      "ModifiedProperties": [],
+      "ObjectId": "00000002-0000-0ff1-ce00-000000000000",
+      "Operation": "UserLoginFailed",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 15,
+      "ResultStatus": "Failed",
+      "SupportTicketId": "",
+      "Target": [
+        {
+          "ID": "00000002-0000-0ff1-ce00-000000000000",
+          "Type": 0
+        }
+      ],
+      "TargetContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "UserId": "carol@example.com",
+      "UserKey": "10032001A1B2C3D5@example.onmicrosoft.com",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "AzureActiveDirectory",
+      "action": "failure",
+      "app": "AzureActiveDirectory",
+      "dest": "AzureActiveDirectory",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440002",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "input_id": "test",
+      "object": "00000002-0000-0ff1-ce00-000000000000",
+      "reason": "InvalidUserNameOrPassword",
+      "record_type": "AzureActiveDirectoryStsLogon",
+      "result": "Failed",
+      "signature": "UserLoginFailed",
+      "src": "198.51.100.23",
+      "user": "carol@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Actor": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250000",
+          "Type": 0
+        },
+        {
+          "ID": "admin@example.com",
+          "Type": 5
+        },
+        {
+          "ID": "User",
+          "Type": 2
+        }
+      ],
+      "ActorContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "AzureActiveDirectoryEventType": 1,
+      "CreationTime": "2026-11-05T14:23:00",
+      "ExtendedProperties": [
+        {
+          "Name": "additionalDetails",
+          "Value": "{}"
+        },
+        {
+          "Name": "extendedAuditEventCategory",
+          "Value": "Role"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440003",
+      "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5280003",
+      "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca40003",
+      "ModifiedProperties": [
+        {
+          "Name": "Role.ObjectID",
+          "NewValue": "62e90394-69f5-4237-9190-012177145e10",
+          "OldValue": ""
+        },
+        {
+          "Name": "Role.DisplayName",
+          "NewValue": "Global Administrator",
+          "OldValue": ""
+        },
+        {
+          "Name": "Role.TemplateId",
+          "NewValue": "62e90394-69f5-4237-9190-012177145e10",
+          "OldValue": ""
+        }
+      ],
+      "ObjectId": "bob@example.com",
+      "Operation": "Add member to role.",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 8,
+      "ResultStatus": "Success",
+      "SupportTicketId": "",
+      "Target": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250002",
+          "Type": 0
+        },
+        {
+          "ID": "bob@example.com",
+          "Type": 5
+        },
+        {
+          "ID": "User",
+          "Type": 2
+        }
+      ],
+      "TargetContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "UserId": "admin@example.com",
+      "UserKey": "10032001A1B2C3D0@example.onmicrosoft.com",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "AzureActiveDirectory",
+      "action": "modified",
+      "app": "AzureActiveDirectory",
+      "dest": "AzureActiveDirectory",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440003",
+      "input_id": "test",
+      "object": "bob@example.com",
+      "object_category": "AzureActiveDirectory",
+      "record_type": "AzureActiveDirectory",
+      "result": "Success",
+      "signature": "Add member to role.",
+      "status": "success",
+      "target_user": "bob@example.com",
+      "user": "admin@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Actor": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250000",
+          "Type": 0
+        },
+        {
+          "ID": "admin@example.com",
+          "Type": 5
+        }
+      ],
+      "ActorContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "AzureActiveDirectoryEventType": 1,
+      "CreationTime": "2026-11-05T14:24:00",
+      "ExtendedProperties": [
+        {
+          "Name": "extendedAuditEventCategory",
+          "Value": "User"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440004",
+      "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5280004",
+      "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca40004",
+      "ModifiedProperties": [
+        {
+          "Name": "AccountEnabled",
+          "NewValue": "[\r\n  true\r\n]",
+          "OldValue": "[]"
+        },
+        {
+          "Name": "UserPrincipalName",
+          "NewValue": "[\r\n  \"erin@example.com\"\r\n]",
+          "OldValue": "[]"
+        }
+      ],
+      "ObjectId": "erin@example.com",
+      "Operation": "Add user.",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 8,
+      "ResultStatus": "Success",
+      "SupportTicketId": "",
+      "Target": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250005",
+          "Type": 0
+        },
+        {
+          "ID": "erin@example.com",
+          "Type": 5
+        }
+      ],
+      "TargetContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "UserId": "admin@example.com",
+      "UserKey": "10032001A1B2C3D0@example.onmicrosoft.com",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "AzureActiveDirectory",
+      "action": "created",
+      "app": "AzureActiveDirectory",
+      "dest": "AzureActiveDirectory",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440004",
+      "input_id": "test",
+      "object": "erin@example.com",
+      "object_category": "AzureActiveDirectory",
+      "record_type": "AzureActiveDirectory",
+      "result": "Success",
+      "signature": "Add user.",
+      "status": "success",
+      "target_user": "erin@example.com",
+      "user": "admin@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Actor": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250000",
+          "Type": 0
+        },
+        {
+          "ID": "admin@example.com",
+          "Type": 5
+        }
+      ],
+      "ActorContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "AzureActiveDirectoryEventType": 1,
+      "CreationTime": "2026-11-05T14:25:00",
+      "ExtendedProperties": [
+        {
+          "Name": "extendedAuditEventCategory",
+          "Value": "User"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440005",
+      "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5280005",
+      "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca40005",
+      "ModifiedProperties": [
+        {
+          "Name": "StrongAuthenticationRequirement",
+          "NewValue": "[\r\n  {\r\n    \"RelyingParty\": \"*\",\r\n    \"State\": 1\r\n  }\r\n]",
+          "OldValue": "[]"
+        }
+      ],
+      "ObjectId": "dave@example.com",
+      "Operation": "Update user.",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 8,
+      "ResultStatus": "Success",
+      "SupportTicketId": "",
+      "Target": [
+        {
+          "ID": "4e655d3f-35fa-42e0-b050-264b2d250004",
+          "Type": 0
+        },
+        {
+          "ID": "dave@example.com",
+          "Type": 5
+        }
+      ],
+      "TargetContextId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "UserId": "admin@example.com",
+      "UserKey": "10032001A1B2C3D0@example.onmicrosoft.com",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "AzureActiveDirectory",
+      "action": "modified",
+      "app": "AzureActiveDirectory",
+      "dest": "AzureActiveDirectory",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440005",
+      "input_id": "test",
+      "object": "dave@example.com",
+      "object_category": "AzureActiveDirectory",
+      "record_type": "AzureActiveDirectory",
+      "result": "Success",
+      "signature": "Update user.",
+      "status": "success",
+      "target_user": "dave@example.com",
+      "user": "admin@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "ClientIP": "203.0.113.40",
+      "CorrelationId": "3f2a8c9e-70b1-4d3a-9e5f-1b2c3d4e0006",
+      "CreationTime": "2026-11-05T14:26:00",
+      "EventSource": "SharePoint",
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440006",
+      "ItemType": "File",
+      "ListId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+      "ListItemUniqueId": "7c8d9e0f-1a2b-4c3d-9e4f-5a6b7c8d9e0f",
+      "ObjectId": "https://example.sharepoint.com/sites/finance/Shared Documents/Q4 budget.xlsx",
+      "Operation": "FileAccessed",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 6,
+      "Site": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      "SiteUrl": "https://example.sharepoint.com/sites/finance/",
+      "SourceFileExtension": "xlsx",
+      "SourceFileName": "Q4 budget.xlsx",
+      "SourceRelativeUrl": "Shared Documents",
+      "UserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "UserId": "alice@example.com",
+      "UserKey": "i:0h.f|membership|10032001a1b2c3d4@live.com",
+      "UserType": 0,
+      "Version": 1,
+      "WebId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "Workload": "SharePoint",
+      "action": "read",
+      "app": "SharePoint",
+      "dest": "SharePoint",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440006",
+      "file_name": "Q4 budget.xlsx",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "object": "https://example.sharepoint.com/sites/finance/Shared Documents/Q4 budget.xlsx",
+      "object_category": "SharePointFileOperation",
+      "record_type": "SharePointFileOperation",
+      "signature": "FileAccessed",
+      "site": "https://example.sharepoint.com/sites/finance/",
+      "src": "203.0.113.40",
+      "status": "success",
+      "user": "alice@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "ClientIP": "198.51.100.77",
+      "CorrelationId": "3f2a8c9e-70b1-4d3a-9e5f-1b2c3d4e0007",
+      "CreationTime": "2026-11-05T14:27:00",
+      "EventSource": "SharePoint",
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440007",
+      "ItemType": "File",
+      "ListId": "6b7c8d9e-0f1a-4b2c-8d3e-4f5a6b7c8d9e",
+      "ListItemUniqueId": "8d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a",
+      "ObjectId": "https://example-my.sharepoint.com/personal/carol_example_com/Documents/customer-list.csv",
+      "Operation": "FileDownloaded",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 6,
+      "Site": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "SiteUrl": "https://example-my.sharepoint.com/personal/carol_example_com/",
+      "SourceFileExtension": "csv",
+      "SourceFileName": "customer-list.csv",
+      "SourceRelativeUrl": "Documents",
+      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "UserId": "carol@example.com",
+      "UserKey": "i:0h.f|membership|10032001a1b2c3d5@live.com",
+      "UserType": 0,
+      "Version": 1,
+      "WebId": "3d4e5f6a-7b8c-4d9e-9f0a-1b2c3d4e5f6a",
+      "Workload": "OneDrive",
+      "action": "read",
+      "app": "OneDrive",
+      "dest": "OneDrive",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440007",
+      "file_name": "customer-list.csv",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "input_id": "test",
+      "object": "https://example-my.sharepoint.com/personal/carol_example_com/Documents/customer-list.csv",
+      "object_category": "SharePointFileOperation",
+      "record_type": "SharePointFileOperation",
+      "signature": "FileDownloaded",
+      "site": "https://example-my.sharepoint.com/personal/carol_example_com/",
+      "src": "198.51.100.77",
+      "status": "success",
+      "user": "carol@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "ClientIP": "203.0.113.41",
+      "CorrelationId": "3f2a8c9e-70b1-4d3a-9e5f-1b2c3d4e0008",
+      "CreationTime": "2026-11-05T14:28:00",
+      "EventData": "\u003cPermissionLevel\u003eEdit\u003c/PermissionLevel\u003e",
+      "EventSource": "SharePoint",
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440008",
+      "ItemType": "File",
+      "ListId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+      "ListItemUniqueId": "9e0f1a2b-3c4d-4e5f-9a6b-7c8d9e0f1a2b",
+      "ObjectId": "https://example.sharepoint.com/sites/finance/Shared Documents/Vendor contract draft.docx",
+      "Operation": "SharingSet",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 14,
+      "Site": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      "SiteUrl": "https://example.sharepoint.com/sites/finance/",
+      "SourceFileExtension": "docx",
+      "SourceFileName": "Vendor contract draft.docx",
+      "SourceRelativeUrl": "Shared Documents",
+      "TargetUserOrGroupName": "partner@example.net",
+      "TargetUserOrGroupType": "Guest",
+      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "UserId": "bob@example.com",
+      "UserKey": "i:0h.f|membership|10032001a1b2c3d6@live.com",
+      "UserType": 0,
+      "Version": 1,
+      "WebId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "Workload": "SharePoint",
+      "action": "created",
+      "app": "SharePoint",
+      "dest": "SharePoint",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440008",
+      "file_name": "Vendor contract draft.docx",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "input_id": "test",
+      "object": "https://example.sharepoint.com/sites/finance/Shared Documents/Vendor contract draft.docx",
+      "object_category": "SharePointSharingOperation",
+      "record_type": "SharePointSharingOperation",
+      "signature": "SharingSet",
+      "site": "https://example.sharepoint.com/sites/finance/",
+      "src": "203.0.113.41",
+      "status": "success",
+      "target_user": "partner@example.net",
+      "user": "bob@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:28:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "AppId": "",
+      "ClientAppId": "",
+      "ClientIP": "203.0.113.10",
+      "CreationTime": "2026-11-05T14:29:00",
+      "ExternalAccess": false,
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440009",
+      "ObjectId": "carol",
+      "Operation": "Set-Mailbox",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "OrganizationName": "example.onmicrosoft.com",
+      "OriginatingServer": "AM0PR01MB0001 (15.20.8000.000)",
+      "Parameters": [
+        {
+          "Name": "Identity",
+          "Value": "carol"
+        },
+        {
+          "Name": "ForwardingSmtpAddress",
+          "Value": "smtp:carol.forward@example.net"
+        },
+        {
+          "Name": "DeliverToMailboxAndForward",
+          "Value": "True"
+        }
+      ],
+      "RecordType": 1,
+      "ResultStatus": "True",
+      "UserId": "admin@example.com",
+      "UserKey": "NT AUTHORITY\\SYSTEM (Microsoft.Exchange.ServiceHost)",
+      "UserType": 3,
+      "Version": 1,
+      "Workload": "Exchange",
+      "action": "modified",
+      "app": "Exchange",
+      "dest": "Exchange",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440009",
+      "input_id": "test",
+      "object": "carol",
+      "object_category": "ExchangeAdmin",
+      "record_type": "ExchangeAdmin",
+      "result": "True",
+      "signature": "Set-Mailbox",
+      "src": "203.0.113.10",
+      "status": "success",
+      "user": "admin@example.com",
+      "user_type": "DcAdmin",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "AppId": "",
+      "ClientAppId": "",
+      "ClientIP": "198.51.100.23",
+      "CreationTime": "2026-11-05T14:30:00",
+      "ExternalAccess": false,
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440010",
+      "ObjectId": "example.onmicrosoft.com/Users/carol\\Move invoices",
+      "Operation": "New-InboxRule",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "OrganizationName": "example.onmicrosoft.com",
+      "OriginatingServer": "AM0PR01MB0001 (15.20.8000.000)",
+      "Parameters": [
+        {
+          "Name": "Name",
+          "Value": "Move invoices"
+        },
+        {
+          "Name": "SubjectContainsWords",
+          "Value": "invoice;payment"
+        },
+        {
+          "Name": "MoveToFolder",
+          "Value": "RSS Feeds"
+        },
+        {
+          "Name": "MarkAsRead",
+          "Value": "True"
+        }
+      ],
+      "RecordType": 1,
+      "ResultStatus": "True",
+      "SessionId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+      "UserId": "carol@example.com",
+      "UserKey": "10032001A1B2C3D5",
+      "UserType": 2,
+      "Version": 1,
+      "Workload": "Exchange",
+      "action": "created",
+      "app": "Exchange",
+      "dest": "Exchange",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440010",
+      "input_id": "test",
+      "object": "example.onmicrosoft.com/Users/carol\\Move invoices",
+      "object_category": "ExchangeAdmin",
+      "record_type": "ExchangeAdmin",
+      "result": "True",
+      "signature": "New-InboxRule",
+      "src": "198.51.100.23",
+      "status": "success",
+      "user": "carol@example.com",
+      "user_type": "Admin",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "AppId": "00000002-0000-0ff1-ce00-000000000000",
+      "ClientAppId": "",
+      "ClientIPAddress": "203.0.113.40",
+      "ClientInfoString": "Client=OWA;Action=ViaProxy",
+      "CreationTime": "2026-11-05T14:31:00",
+      "ExternalAccess": false,
+      "Folders": [
+        {
+          "FolderItems": [
+            {
+              "InternetMessageId": "\u003c0001@example.com\u003e"
+            }
+          ],
+          "Id": "LgAAAAC2",
+          "Path": "\\Inbox"
+        }
+      ],
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440011",
+      "InternalLogonType": 0,
+      "LogonType": 0,
+      "LogonUserSid": "S-1-5-21-0000000001-0000000002-0000000003-1001",
+      "MailboxGuid": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "MailboxOwnerSid": "S-1-5-21-0000000001-0000000002-0000000003-1001",
+      "MailboxOwnerUPN": "alice@example.com",
+      "Operation": "MailItemsAccessed",
+      "OperationCount": 12,
+      "OperationProperties": [
+        {
+          "Name": "MailAccessType",
+          "Value": "Bind"
+        },
+        {
+          "Name": "IsThrottled",
+          "Value": "False"
+        }
+      ],
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "OrganizationName": "example.onmicrosoft.com",
+      "OriginatingServer": "AM0PR01MB0001 (15.20.8000.000)",
+      "RecordType": 50,
+      "ResultStatus": "Succeeded",
+      "SessionId": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+      "UserId": "alice@example.com",
+      "UserKey": "10032001A1B2C3D4",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "Exchange",
+      "action": "read",
+      "app": "Exchange",
+      "dest": "Exchange",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440011",
+      "input_id": "test",
+      "object_category": "ExchangeItemAggregated",
+      "record_type": "ExchangeItemAggregated",
+      "result": "Succeeded",
+      "signature": "MailItemsAccessed",
+      "status": "success",
+      "user": "alice@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "ClientIP": "203.0.113.10",
+      "CommunicationType": "Team",
+      "CreationTime": "2026-11-05T14:32:00",
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440012",
+      "ItemName": "Finance",
+      "Members": [
+        {
+          "DisplayName": "Erin Example",
+          "Role": 1,
+          "UPN": "erin@example.com"
+        }
+      ],
+      "Operation": "MemberAdded",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "RecordType": 25,
+      "TeamGuid": "19:7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e@thread.tacv2",
+      "TeamName": "Finance",
+      "UserId": "admin@example.com",
+      "UserKey": "10032001A1B2C3D0",
+      "UserType": 0,
+      "Version": 1,
+      "Workload": "MicrosoftTeams",
+      "action": "created",
+      "app": "MicrosoftTeams",
+      "dest": "MicrosoftTeams",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440012",
+      "input_id": "test",
+      "object_category": "MicrosoftTeams",
+      "record_type": "MicrosoftTeams",
+      "signature": "MemberAdded",
+      "src": "203.0.113.10",
+      "status": "success",
+      "user": "admin@example.com",
+      "user_type": "Regular",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:32:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "AlertEntityId": "carol@example.com",
+      "AlertId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+      "AlertType": "System",
+      "Category": "ThreatManagement",
+      "Comments": "New alert",
+      "CreationTime": "2026-11-05T14:33:00",
+      "Data": "{\"f3u\":\"carol@example.com\",\"op\":\"New-InboxRule\",\"rid\":\"80c76bd2-9d81-4c57-a97a-accfc3440010\"}",
+      "EntityType": "User",
+      "Id": "80c76bd2-9d81-4c57-a97a-accfc3440013",
+      "Name": "Creation of forwarding/redirect rule",
+      "ObjectId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+      "Operation": "AlertTriggered",
+      "OrganizationId": "41463f53-8812-40f4-890f-865bf6e35190",
+      "PolicyId": "0a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+      "RecordType": 40,
+      "ResultStatus": "Succeeded",
+      "Severity": "Medium",
+      "Source": "Office 365 Security \u0026 Compliance",
+      "Status": "Active",
+      "UserId": "SecurityComplianceAlerts",
+      "UserKey": "SecurityComplianceAlerts",
+      "UserType": 4,
+      "Version": 1,
+      "Workload": "SecurityComplianceCenter",
+      "action": "modified",
+      "app": "SecurityComplianceCenter",
+      "dest": "SecurityComplianceCenter",
+      "event_id": "80c76bd2-9d81-4c57-a97a-accfc3440013",
+      "input_id": "test",
+      "object": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+      "object_category": "SecurityComplianceAlerts",
+      "record_type": "SecurityComplianceAlerts",
+      "result": "Succeeded",
+      "severity": "warning",
+      "signature": "AlertTriggered",
+      "status": "success",
+      "user": "SecurityComplianceAlerts",
+      "user_type": "System",
+      "vendor_product": "Microsoft 365"
+    },
+    "time": "2026-11-05T14:33:00Z",
+    "host": "test-host"
+  }
+]

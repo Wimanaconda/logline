@@ -1,0 +1,13 @@
+type=SYSCALL msg=audit(1793888521.204:4411): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=7ffd1c4a2b10 a2=0 a3=0 items=1 ppid=2231 pid=2240 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=12 comm="cat" exe="/usr/bin/cat" subj=unconfined key="passwd-access"
+type=EXECVE msg=audit(1793888521.204:4411): argc=2 a0="cat" a1="/etc/passwd"
+type=CWD msg=audit(1793888521.204:4411): cwd="/home/deploy"
+type=PATH msg=audit(1793888521.204:4411): item=0 name="/etc/passwd" inode=131 dev=fd:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fr=0 cap_frootid=0
+type=PROCTITLE msg=audit(1793888521.204:4411): proctitle=636174002F6574632F706173737764
+type=USER_AUTH msg=audit(1793888524.871:4412): pid=2250 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:sshd_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=? acct="admin" exe="/usr/sbin/sshd" hostname=203.0.113.40 addr=203.0.113.40 terminal=ssh res=failed'
+type=USER_AUTH msg=audit(1793888527.500:4413): pid=2254 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='op=PAM:authentication grantors=pam_unix acct="deploy" exe="/usr/sbin/sshd" hostname=2001:db8::23 addr=2001:db8::23 terminal=ssh res=success'
+type=LOGIN msg=audit(1793888529.990:4414): pid=2231 uid=0 subj=unconfined old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=12 res=1
+type=USER_LOGIN msg=audit(1793888530.015:4415): pid=2231 uid=0 auid=1000 ses=12 subj=unconfined msg='op=login id=1000 exe="/usr/sbin/sshd" hostname=198.51.100.23 addr=198.51.100.23 terminal=/dev/pts/0 res=success'
+type=USER_CMD msg=audit(1793888550.402:4416): pid=2301 uid=1000 auid=1000 ses=12 subj=unconfined msg='cwd="/home/deploy" cmd=73797374656D63746C2072657374617274206E67696E78 exe="/usr/bin/sudo" terminal=pts/0 res=success'
+type=AVC msg=audit(1793888560.118:4417): avc:  denied  { read } for  pid=1337 comm="httpd" name="index.html" dev="dm-0" ino=262401 scontext=system_u:system_r:httpd_t:s0 tcontext=unconfined_u:object_r:user_home_t:s0 tclass=file permissive=0
+node=web-03 type=SERVICE_START msg=audit(1793888570.000:4418): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nginx comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+type=CONFIG_CHANGE msg=audit(1793888580.333:4419): auid=1000 ses=12 subj=unconfined op=add_rule key=(null) list=4 res=1

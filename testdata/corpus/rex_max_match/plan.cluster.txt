@@ -1,0 +1,43 @@
+-- query: index=web status=404 | head 3 | rex field=uri max_match=0 "/(?<seg>[^/]+)" | rex max_match=2 "(?<octet>\d+)\." | eval segs=mvcount(seg), last=mvindex(seg, -1) | table _time, uri, seg, segs, last, octet
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time uri:string seg:array segs:number last:string octet:array
+-- sql:
+SELECT *
+FROM (
+    SELECT t7.`_time` AS `_time`, if(t7.`fields`.`uri` IS NULL, NULL, toString(t7.`fields`.`uri`)) AS `uri`, t7.`seg` AS `seg`, t7.`segs` AS `segs`, t7.`last` AS `last`, t7.`octet` AS `octet`
+    FROM (
+        SELECT *, arrayElement(t6.`seg`, toInt64(if((-(1)) < 0, length(t6.`seg`) + (-(1)) + 1, (-(1)) + 1))) AS `last`
+        FROM (
+            SELECT *, length(t5.`seg`) AS `segs`
+            FROM (
+                WITH extractAllGroupsHorizontal(t4.`_raw`, '(?P<octet>\\d+)\\.') AS __rex
+                SELECT *, arraySlice(__rex[1], 1, 2) AS `octet`
+                FROM (
+                    WITH extractAllGroupsHorizontal(toString(t3.`fields`.`uri`), '/(?P<seg>[^/]+)') AS __rex
+                    SELECT *, __rex[1] AS `seg`
+                    FROM (
+                        SELECT *
+                        FROM cluster('logline', view(
+                            SELECT *
+                            FROM (
+                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                FROM `logline`.`events`
+                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                  AND ((`index` = 'web') AND (lowerUTF8(toString(`fields`.`status`)) = '404'))
+                            ) AS t1
+                            ORDER BY t1.`_time` DESC
+                            LIMIT 3
+                        )) AS t2
+                        ORDER BY t2.`_time` DESC
+                        LIMIT 3
+                    ) AS t3
+                ) AS t4
+            ) AS t5
+        ) AS t6
+    ) AS t7
+) AS t8
+ORDER BY t8.`_time` DESC
+LIMIT 1000

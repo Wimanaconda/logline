@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "host",
+    "errors",
+    "total"
+  ],
+  "rows": [
+    {
+      "errors": 20,
+      "host": "web-01",
+      "total": 314
+    },
+    {
+      "errors": 22,
+      "host": "web-02",
+      "total": 299
+    },
+    {
+      "errors": 26,
+      "host": "web-03",
+      "total": 290
+    }
+  ]
+}

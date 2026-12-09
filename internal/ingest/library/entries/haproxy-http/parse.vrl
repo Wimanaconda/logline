@@ -1,0 +1,14 @@
+# The proxy is the server the request reached, for the Web model.
+.fields.dest = .host
+# The timers are milliseconds; the Web model's duration is seconds.
+if exists(.fields.time_total) { .fields.duration = (to_float(.fields.time_total) ?? 0.0) / 1000.0 }
+# The request line's path carries the query string: url keeps it whole,
+# uri_path and uri_query split it, as the other web entries do.
+if is_string(.fields.uri_path) {
+  .fields.url = .fields.uri_path
+  u, err = parse_regex(string!(.fields.uri_path), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+}

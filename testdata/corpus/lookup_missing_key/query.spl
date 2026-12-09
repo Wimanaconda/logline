@@ -1,0 +1,1 @@
+index=web | stats count by host | lookup hosts host AS missing OUTPUT team | table host, team | sort host

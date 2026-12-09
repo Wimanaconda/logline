@@ -1,0 +1,59 @@
+{
+  "name": "vault:audit",
+  "version": 1,
+  "title": "HashiCorp Vault audit log",
+  "category": "security",
+  "description": "the audit device log of HashiCorp Vault (the file and socket devices, JSON, one entry per line): time, type (request or response), auth, request, response, error and forwarded_from, with the request's id, client_id, operation, path, mount_point, mount_type, namespace, remote_address and remote_port, the token's display_name, metadata, entity_id, policies and token_type, and the response's auth, secret and data; the sensitive values arrive HMACed as Vault writes them. The entry is kept whole and read into flat fields: event from type, operation, path, mount_type, mount_point, namespace, request_id, client_id, src and src_port, user (the auth metadata's username, else the login path's last segment, else the display name), user_id from the entity, token_type, policies, lease_id and reason from error. A login (a path under auth/.../login) maps to the Authentication model: the request's action is pending, the response's success or failure (an error), with the auth method's mount_type as app and this host as dest. Any other path maps to the Change model: the operation create, update and patch become created and modified, delete deleted, read and list read, with the path as object, the mount_type as object_category, status pending for a request and success or failure for a response, and this host as dest. The event time is time",
+  "docs": [
+    "https://developer.hashicorp.com/vault/docs/audit/schema",
+    "https://developer.hashicorp.com/vault/docs/audit",
+    "https://developer.hashicorp.com/vault/docs/audit/file"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "time"
+  },
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "time",
+    "type",
+    "auth",
+    "request",
+    "response",
+    "error",
+    "event",
+    "operation",
+    "path",
+    "mount_type",
+    "mount_point",
+    "namespace",
+    "request_id",
+    "client_id",
+    "src",
+    "src_port",
+    "user",
+    "user_id",
+    "token_type",
+    "policies",
+    "lease_id",
+    "reason",
+    "action",
+    "app",
+    "dest",
+    "object",
+    "object_category",
+    "status",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

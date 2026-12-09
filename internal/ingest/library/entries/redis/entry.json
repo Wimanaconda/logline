@@ -1,0 +1,47 @@
+{
+  "name": "redis",
+  "version": 1,
+  "title": "Redis server log",
+  "category": "database",
+  "description": "the Redis server log (Redis 3.0 and later): 'pid:role dd Mon yyyy hh:mm:ss.mmm level message', with the role a letter (M master, S replica, X sentinel, C a child process saving the RDB or rewriting the AOF, and the startup lines before the server knows its role) and the level a symbol ('.' debug, '-' verbose, '*' notice, '#' warning), given as the role word and as the syslog words for severity (debug, info, notice, warning; the symbol stays in level_id); the time is the server's local time with no zone, read as UTC (set timezone in the timestamp spec for a server in another zone). Accepted connections give src and src_port, a replica's master dest and dest_port, and the startup banner version",
+  "docs": [
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/config-file/",
+    "https://github.com/redis/redis/blob/unstable/src/server.c"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<pid>\\d+):(?P<role_id>[MSXC]) (?P<timestamp>\\d{2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) (?P<level_id>[.*#-]) (?P<message>.*)$",
+  "extract": [
+    "Accepted (?P<src>\\S+):(?P<src_port>\\d+)",
+    "Connecting to MASTER (?P<dest>\\S+):(?P<dest_port>\\d+)",
+    "Redis version=(?P<version>[\\d.]+)"
+  ],
+  "numeric": [
+    "pid",
+    "src_port",
+    "dest_port"
+  ],
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%d %b %Y %H:%M:%S%.f"
+  },
+  "fields": [
+    "pid",
+    "role_id",
+    "role",
+    "timestamp",
+    "level_id",
+    "severity",
+    "message",
+    "src",
+    "src_port",
+    "dest",
+    "dest_port",
+    "version"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

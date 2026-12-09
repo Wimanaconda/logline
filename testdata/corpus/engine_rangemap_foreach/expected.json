@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "status",
+    "range",
+    "bytes",
+    "bytes_kb"
+  ],
+  "rows": [
+    {
+      "bytes": 45082,
+      "bytes_kb": 44,
+      "range": "ok",
+      "status": 200
+    },
+    {
+      "bytes": 35467,
+      "bytes_kb": 35,
+      "range": "ok",
+      "status": 200
+    },
+    {
+      "bytes": 49171,
+      "bytes_kb": 48,
+      "range": "ok",
+      "status": 200
+    },
+    {
+      "bytes": 21094,
+      "bytes_kb": 21,
+      "range": "ok",
+      "status": 200
+    }
+  ]
+}

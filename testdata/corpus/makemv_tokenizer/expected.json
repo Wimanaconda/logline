@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "clientip",
+    "octets"
+  ],
+  "rows": [
+    {
+      "clientip": [
+        "203",
+        "0",
+        "113",
+        "9"
+      ],
+      "octets": 4
+    },
+    {
+      "clientip": [
+        "198",
+        "51",
+        "100",
+        "3"
+      ],
+      "octets": 4
+    }
+  ]
+}

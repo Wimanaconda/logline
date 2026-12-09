@@ -1,0 +1,1 @@
+index=net fw_rule!=allow-https | table _time, host, fw_rule

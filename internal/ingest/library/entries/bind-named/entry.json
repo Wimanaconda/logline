@@ -1,0 +1,76 @@
+{
+  "name": "bind:named",
+  "version": 2,
+  "title": "BIND 9 named log (query log and messages)",
+  "category": "network",
+  "description": "BIND 9's log as a file channel writes it, with the optional print-time, print-category and print-severity prefixes: the query log's client address and port, query name, class, type and flags (with transport and recursion_desired read from them) and the server address the query reached; the security category's denied queries; RPZ rewrites; lame-server, resolver and zone messages. BIND's severity words become severity in the syslog words (critical as crit, error as err, debug N as debug). The time is BIND's own '05-Nov-2026 14:22:01.204' (local time with no zone, read as UTC; set timezone in the timestamp spec for a server in another zone) or its iso8601 and iso8601-utc forms. For named lines carried over syslog, import a copy and change the decoder to syslog: the extractions are unanchored and apply as they are. action is allowed for an answered query and blocked for a denied or rewritten one; no CIM model in the engine covers DNS, so none is declared",
+  "docs": [
+    "https://bind9.readthedocs.io/en/latest/reference.html#namedconf-statement-logging",
+    "https://bind9.readthedocs.io/en/latest/reference.html#namedconf-statement-querylog",
+    "https://bind9.readthedocs.io/en/latest/reference.html#namedconf-statement-response-policy"
+  ],
+  "decoder": "regex",
+  "regex": "^(?:(?P<timestamp>\\d{2}-[A-Za-z]{3}-\\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}|\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?:Z|[+-]\\d{2}:\\d{2})?) )?(?:(?P<category>[a-z-]+): )?(?:(?P<severity>critical|error|warning|notice|info|debug(?: \\d+)?|dynamic): )?(?P<message>.*)$",
+  "extract": [
+    "client (?:@0x[0-9a-f]+ )?(?P<src>[0-9A-Fa-f.:]+)#(?P<src_port>\\d+)(?:/key (?P<key>[^\\s:]+))?(?: \\((?P<query_name>[^)]*)\\))?:(?: view (?P<view>[^:]+):)? (?P<query_action>query \\(cache\\)|query failed|query|updating zone|update|rpz)",
+    ": query: (?P<query>\\S+) (?P<query_class>\\S+) (?P<query_type>\\S+) (?P<flags>\\S+)(?: \\[ECS [^\\]]+\\])? \\((?P<dest>[0-9A-Fa-f.:]+)\\)",
+    "\\[ECS (?P<client_subnet>[^\\]]+)\\]",
+    "query \\(cache\\) \\x27(?P<query>[^/]+)/(?P<query_type>[^/]+)/(?P<query_class>[^\\x27]+)\\x27 (?P<verdict>denied|approved)",
+    "rpz (?P<rpz_trigger>\\S+) (?P<rpz_policy>\\S+) rewrite (?P<query>[^/\\s]+)(?:/(?P<query_type>[^/\\s]+)/(?P<query_class>\\S+))? via (?P<rpz_rule>\\S+)",
+    "query failed \\((?P<reply_code>[A-Z]+)\\) for (?P<query>[^/]+)/(?P<query_class>[^/]+)/(?P<query_type>\\S+)",
+    "lame server resolving \\x27(?P<query>[^\\x27]+)\\x27 \\(in \\x27(?P<zone>[^\\x27]+)\\x27\\?\\): (?P<dest>[0-9A-Fa-f.:]+)#(?P<dest_port>\\d+)",
+    "resolving \\x27(?P<query>[^\\x27/]+)/(?P<query_type>[^/\\x27]+)/(?P<query_class>[^\\x27]+)\\x27: (?P<dest>[0-9A-Fa-f.:]+)#(?P<dest_port>\\d+)",
+    "zone (?P<zone>\\S+)/(?P<query_class>[A-Z]+): (?P<zone_event>loaded serial|sending notifies|transferred serial|zone serial|refresh|expired|loading from master file)(?: \\(?(?P<serial>\\d+))?",
+    "transfer of \\x27(?P<zone>[^/\\x27]+)/(?P<query_class>[^\\x27]+)\\x27 from (?P<src>[0-9A-Fa-f.:]+)#(?P<src_port>\\d+): (?P<transfer_result>Transfer (?:completed|status: [^:]+))",
+    "updating zone \\x27(?P<zone>[^/\\x27]+)/(?P<query_class>[^\\x27]+)\\x27: (?P<update_action>adding|deleting) an RR at \\x27(?P<query>[^\\x27]+)\\x27 (?P<query_type>\\S+)"
+  ],
+  "numeric": [
+    "src_port",
+    "dest_port",
+    "serial"
+  ],
+  "fields": [
+    "timestamp",
+    "category",
+    "severity",
+    "message",
+    "src",
+    "src_port",
+    "key",
+    "query_name",
+    "view",
+    "query_action",
+    "query",
+    "query_class",
+    "query_type",
+    "flags",
+    "dest",
+    "dest_port",
+    "client_subnet",
+    "verdict",
+    "rpz_trigger",
+    "rpz_policy",
+    "rpz_rule",
+    "reply_code",
+    "zone",
+    "zone_event",
+    "serial",
+    "transfer_result",
+    "update_action",
+    "transport",
+    "recursion_desired",
+    "action",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity in the syslog words: critical as crit, error as err, debug N as debug."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

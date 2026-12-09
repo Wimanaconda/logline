@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "_time",
+    "_raw",
+    "host",
+    "source",
+    "sourcetype",
+    "index",
+    "_indextime",
+    "bytes",
+    "method",
+    "src_ip",
+    "status",
+    "uri",
+    "user_agent"
+  ],
+  "rows": [
+    {
+      "_indextime": "2026-11-03T23:23:27.271Z",
+      "_raw": "192.168.4.20 - - [03/Nov/2026:23:23:25 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 9264 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/131.0\"",
+      "_time": "2026-11-03T23:23:25.271Z",
+      "bytes": 9264,
+      "host": "web-02",
+      "index": "web",
+      "method": "GET",
+      "source": "/var/log/nginx/access.log",
+      "sourcetype": "nginx:access",
+      "src_ip": "192.168.4.20",
+      "status": 404,
+      "uri": "/api/v1/orders",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/131.0"
+    },
+    {
+      "_indextime": "2026-11-03T23:19:42.442Z",
+      "_raw": "203.0.113.44 - - [03/Nov/2026:23:19:40 +0000] \"GET /api/v1/users HTTP/1.1\" 404 42979 \"-\" \"curl/8.9.1\"",
+      "_time": "2026-11-03T23:19:40.442Z",
+      "bytes": 42979,
+      "host": "web-01",
+      "index": "web",
+      "method": "GET",
+      "source": "/var/log/nginx/access.log",
+      "sourcetype": "nginx:access",
+      "src_ip": "203.0.113.44",
+      "status": 404,
+      "uri": "/api/v1/users",
+      "user_agent": "curl/8.9.1"
+    }
+  ]
+}

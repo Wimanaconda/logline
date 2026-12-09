@@ -1,0 +1,53 @@
+# Root following a path the engine controls (docs/SECURITY.md, "Rules
+# contributors keep"). Tests: root-paths.go.
+rules:
+  - id: logline-root-follows-engine-path
+    message: >-
+      Code that runs as root (the installer, the root helper's actions, the
+      support bundle, ops jobs, backups) opens, reads, creates or chowns a
+      path inside a directory another account writes: the engine's data
+      directory, Vector's configuration, the audit log, ClickHouse's data.
+      os.ReadFile, os.Open, os.Chown, os.Chmod and os.MkdirAll follow a
+      symbolic link planted there, so the engine's user could have root
+      read or hand over any file on the host. Go through an os.Root or the
+      helpers in internal/install/system_inside.go (DirInside, ReadInside,
+      ...), which never leave the directory.
+    severity: ERROR
+    languages: [go]
+    mode: taint
+    paths:
+      include:
+        - "/internal/install/"
+        - "/internal/support/"
+        - "/internal/ops/"
+        - "/internal/backup/"
+        - "/root-paths.go"
+      exclude:
+        - "/internal/install/system_inside.go"
+    pattern-sources:
+      # The directories the engine's user (or ClickHouse's, or Vector's)
+      # can write, and anything joined below them.
+      - pattern: $P.EngineData()
+      - pattern: $P.VectorConfig()
+      - pattern: $P.ACME()
+      - pattern: $P.AuditFile()
+      - pattern: $P.AuditDir()
+      - pattern: $P.VectorData()
+      - pattern: $P.ClickHouseData()
+      - pattern: $P.ClickHouseBackups()
+      - pattern: confgit.StatusPath(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: os.ReadFile($PATH)
+              - pattern: os.Open($PATH)
+              - pattern: os.OpenFile($PATH, ...)
+              - pattern: os.Create($PATH)
+              - pattern: os.WriteFile($PATH, ...)
+              - pattern: os.Chown($PATH, ...)
+              - pattern: os.Chmod($PATH, ...)
+              - pattern: os.Mkdir($PATH, ...)
+              - pattern: os.MkdirAll($PATH, ...)
+              - pattern: os.Truncate($PATH, ...)
+              - pattern: os.ReadDir($PATH)
+          - focus-metavariable: $PATH

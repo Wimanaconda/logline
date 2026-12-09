@@ -1,0 +1,35 @@
+# Example rule written for Logline's tests: a process that lists who is
+# signed in, started from a shell. Not taken from any rule set.
+title: Account discovery from a command shell
+id: 0f4a6a52-3b1e-4c1e-9d55-6a1b2c3d4e01
+status: test
+description: |
+  A shell starts a program that prints the current account or the
+  accounts signed in to the host, which an intruder does early on.
+author: Logline maintainers
+date: 2026-11-17
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_program:
+    - Image|endswith:
+        - '\whoami.exe'
+        - '\quser.exe'
+        - '\qwinsta.exe'
+    - OriginalFileName:
+        - 'whoami.exe'
+        - 'quser.exe'
+  selection_parent:
+    ParentImage|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+  filter_admin_tools:
+    User|startswith: 'CORP\svc-inventory'
+  condition: all of selection_* and not 1 of filter_*
+falsepositives:
+  - Help desk staff checking a session
+level: low

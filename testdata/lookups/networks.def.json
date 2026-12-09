@@ -1,0 +1,1 @@
+{"match_type": {"net": "CIDR"}, "max_matches": 2, "min_matches": 1, "default_match": "unknown"}

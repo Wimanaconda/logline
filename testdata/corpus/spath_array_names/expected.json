@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "tags{}",
+    "items{}.id",
+    "items{}.kind",
+    "n"
+  ],
+  "rows": [
+    {
+      "items{}.id": [
+        "1",
+        "2"
+      ],
+      "items{}.kind": [
+        "x"
+      ],
+      "n": 2,
+      "tags{}": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

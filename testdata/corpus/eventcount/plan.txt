@@ -1,0 +1,11 @@
+-- query: | eventcount
+-- range: 1970-01-01T00:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: count:number
+-- sql:
+SELECT count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE NOT startsWith(`index`, '_')
+) AS t1

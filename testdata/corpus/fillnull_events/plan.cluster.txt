@@ -1,0 +1,24 @@
+-- query: index=* earliest=11/03/2026:23:30:00 latest=11/04/2026:00:00:00 | fillnull value=- | table _time, index, host, status, user, level
+-- range: 2026-11-03T23:30:00Z to 2026-11-04T00:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time _raw:string host:string source:string sourcetype:string index:string _indextime:time +fields
+-- sql:
+SELECT *
+FROM cluster('logline', view(
+    SELECT *
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1793748600000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+          AND (NOT startsWith(`index`, '_'))
+    ) AS t1
+    ORDER BY t1.`_time` DESC
+    LIMIT 1000
+)) AS t2
+ORDER BY t2.`_time` DESC
+LIMIT 1000
+-- residual:
+  fillnull value="-"
+  table _time, index, host, status, user, level

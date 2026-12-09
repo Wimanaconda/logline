@@ -1,0 +1,36 @@
+-- query: index=os sourcetype=linux_secure | ioc type=cidr prefix=ti_ src | stats count by ti_value, ti_type
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: ti_value:string ti_type:string count:number
+-- sql:
+SELECT `ti_value`, `ti_type`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t6.`ti_value` AS `ti_value`, t6.`ti_type` AS `ti_type`, countState() AS `__s1`
+    FROM (
+        SELECT * EXCEPT (`__ioc`, `__iocf`), if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'value', t5.`__ioc`)) AS `ti_value`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'type', t5.`__ioc`)) AS `ti_type`, nullIf(t5.`__iocf`, '') AS `ti_field`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'feeds', t5.`__ioc`)) AS `ti_feeds`, if(t5.`__ioc` = 0, NULL, toFloat64(dictGet('logline.intel_v1_ind', 'confidence', t5.`__ioc`))) AS `ti_confidence`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'threat', t5.`__ioc`)) AS `ti_threat`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'tags', t5.`__ioc`)) AS `ti_tags`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'first_seen', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'first_seen', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ti_first_seen`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'last_seen', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'last_seen', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ti_last_seen`, if(t5.`__ioc` = 0 OR dictGet('logline.intel_v1_ind', 'expires', t5.`__ioc`) = toDateTime(0), NULL, formatDateTime(dictGet('logline.intel_v1_ind', 'expires', t5.`__ioc`), '%Y-%m-%dT%H:%i:%SZ', 'UTC')) AS `ti_expires`, if(t5.`__ioc` = 0, NULL, dictGet('logline.intel_v1_ind', 'ref', t5.`__ioc`)) AS `ti_ref`
+        FROM (
+            SELECT * EXCEPT (`__iocm0`), multiIf(t4.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) > now()) AND dictGet('logline.intel_v1_ind', 'type', t4.`__iocm0`) IN ('cidr'), t4.`__iocm0`, toUInt64(0)) AS `__ioc`, multiIf(t4.`__iocm0` != 0 AND (dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) = toDateTime(0) OR dictGet('logline.intel_v1_ind', 'expires', t4.`__iocm0`) > now()) AND dictGet('logline.intel_v1_ind', 'type', t4.`__iocm0`) IN ('cidr'), 'src', '') AS `__iocf`
+            FROM (
+                SELECT * EXCEPT (`__iock0`, `__ioch0`), multiIf(t3.`__iock0` = '', toUInt64(0), (isIPv4String(t3.`__iock0`) OR isIPv6String(t3.`__iock0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t3.`__iock0`)), toUInt64(0)), dictHas('logline.intel_v1_val', tuple(t3.`__iock0`)), dictGet('logline.intel_v1_val', 'id', tuple(t3.`__iock0`)), (isIPv4String(t3.`__ioch0`) OR isIPv6String(t3.`__ioch0`)), dictGetOrDefault('logline.intel_v1_net', 'id', tuple(toIPv6(t3.`__ioch0`)), toUInt64(0)), dictGetOrDefault('logline.intel_v1_val', 'id', tuple(arrayFirst(x -> dictHas('logline.intel_v1_val', tuple(x)), arrayMap(i -> arrayStringConcat(arraySlice(splitByChar('.', t3.`__ioch0`), i), '.'), range(1, length(splitByChar('.', t3.`__ioch0`)))))), toUInt64(0))) AS `__iocm0`
+                FROM (
+                    SELECT *, multiIf(position(t2.`__iock0`, '://') > 0, domain(t2.`__iock0`), position(t2.`__iock0`, '@') > 0, splitByChar('@', t2.`__iock0`)[-1], t2.`__iock0`) AS `__ioch0`
+                    FROM (
+                        SELECT *, lowerUTF8(trimBoth(coalesce(toString(t1.`fields`.`src`), ''))) AS `__iock0`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND ((`index` = 'os') AND (lowerUTF8(`sourcetype`) = 'linux_secure'))
+                        ) AS t1
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+        ) AS t5
+    ) AS t6
+    WHERE t6.`ti_value` IS NOT NULL AND t6.`ti_type` IS NOT NULL
+    GROUP BY `ti_value`, `ti_type`
+)) AS t7
+GROUP BY `ti_value`, `ti_type`
+ORDER BY `ti_value`, `ti_type`

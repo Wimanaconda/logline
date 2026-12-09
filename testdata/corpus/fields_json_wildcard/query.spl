@@ -1,0 +1,1 @@
+index=net | fields host, structured_data.origin@32473.* | stats count by host, structured_data.origin@32473.software | sort host

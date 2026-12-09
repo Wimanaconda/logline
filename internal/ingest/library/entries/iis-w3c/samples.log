@@ -1,0 +1,10 @@
+#Date: 2026-11-05 14:22:01
+2026-11-05 14:22:01 198.51.100.5 GET /cart item=42 443 - 198.51.100.23 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36 https://shop.example.com/ 200 0 0 15
+2026-11-05 14:22:02 198.51.100.5 POST /api/orders - 443 CORP\jdoe 203.0.113.40 curl/8.5.0 - 401 2 5 3
+2026-11-05 14:22:03 198.51.100.5 GET /images/logo.png - 80 - 192.0.2.7 Mozilla/5.0+(X11;+Linux+x86_64) - 304 0 0 1
+2026-11-05 14:22:04 198.51.100.5 GET /admin/config.php - 443 - 203.0.113.41 python-requests/2.32 - 404 0 2 2
+2026-11-05 14:22:05 2001:db8:1::5 GET /cart - 443 - 2001:db8::23 Mozilla/5.0+(iPhone;+CPU+iPhone+OS+17_0+like+Mac+OS+X) https://www.example.com/search?q=%22shop%22 200 0 0 120
+2026-11-05 14:22:06 198.51.100.5 GET /download/report.pdf id=7&format=pdf 443 alice@example.com 198.51.100.77 Mozilla/5.0+(Macintosh;+Intel+Mac+OS+X+14_0) - 500 19 5 4210
+2026-11-05 14:22:07 198.51.100.5 HEAD / - 80 - 192.0.2.8 - - 301 0 0 0
+2026-11-05 14:22:08 198.51.100.5 GET /cart item=42 443 - 198.51.100.23 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64) 200 0 0 12
+2026-11-05 14:22:09 198.51.100.5 PUT /api/orders/4211 - 443 CORP\svc-shop 10.0.4.17 ShopClient/2.1 - 204 0 0 8

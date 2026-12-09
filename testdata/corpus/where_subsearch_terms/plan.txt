@@ -1,0 +1,17 @@
+-- query: | inputlookup hosts | where [| inputlookup hosts | where tier="canary" OR team="data" | return 5 host] | sort host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT `host`, `team`, `tier`
+        FROM `logline`.`lookup_hosts`
+        ORDER BY `__row`
+    ) AS t1
+    WHERE or((t1.`host` = 'web-03'), (t1.`host` = 'db-01'))
+) AS t2
+ORDER BY toFloat64OrNull(t2.`host`) ASC NULLS LAST, t2.`host` ASC
+LIMIT 10000

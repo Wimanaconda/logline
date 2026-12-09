@@ -1,0 +1,22 @@
+{
+  "columns": [
+    "src",
+    "value_count",
+    "window_start",
+    "window_end"
+  ],
+  "rows": [
+    {
+      "src": "198.51.100.77",
+      "value_count": 2,
+      "window_end": 1793620500.28,
+      "window_start": 1793613300.28
+    },
+    {
+      "src": "203.0.113.44",
+      "value_count": 2,
+      "window_end": 1793617845.123,
+      "window_start": 1793610645.123
+    }
+  ]
+}

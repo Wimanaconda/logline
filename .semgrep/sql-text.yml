@@ -1,0 +1,119 @@
+# SQL built from what a search wrote (docs/SECURITY.md, "Rules
+# contributors keep"). Tests: sql-text.go.
+rules:
+  - id: logline-sql-raw-text
+    message: >-
+      Text the search wrote reaches generated text without quoting. A
+      string literal's value, a number's written text or any other string
+      from the parsed search goes into SQL only through q() (identifiers),
+      lit() (strings), numberSQL() (numbers) or strconv; anything else can
+      let a search end the expression and read outside its indexes. If the
+      value was checked against a fixed set just above, say so in a
+      `// nosemgrep: logline-sql-raw-text -- why` comment.
+    severity: ERROR
+    languages: [go]
+    mode: taint
+    options:
+      # A call's result is clean unless the call is listed below: the
+      # builders' own helpers (b.column, strOf, ...) quote what they take.
+      taint_assume_safe_functions: true
+      taint_assume_safe_indexes: true
+    paths:
+      include:
+        - "/internal/chsql/"
+        - "/internal/plan/"
+        - "/internal/summary/"
+        - "/internal/lookup/"
+        - "/internal/geoip/"
+        - "/internal/intel/"
+        - "/internal/baseline/"
+        - "/sql-text.go"
+    pattern-sources:
+      # The raw value of a literal argument (the U1 round() injection).
+      - pattern: constString(...)
+      # Any field of a parsed search node: a literal's value, a number's
+      # text, a field or option the search named.
+      - patterns:
+          - pattern-either:
+              - pattern: "($X : *spl.$T).$F"
+              - pattern: "($X : spl.$T).$F"
+          # A method's result (cmd.Name()) is the code's, not the search's.
+          - pattern-not-inside: "($X : *spl.$T).$F(...)"
+          - pattern-not-inside: "($X : spl.$T).$F(...)"
+          # Counts and sizes: a number the parser read cannot carry text.
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(?!(N|P|Weekday|Count|Limit|MaxMatch|MaxVals|Max[A-Z].*|Min[A-Z].*|Weeks|Days|LookbackDays|Entities|Window|Bins|Depth|Pos|Line|Col|Places|Timeout)$).*
+    pattern-sanitizers:
+      - pattern: q(...)
+      - pattern: lit(...)
+      - pattern: lits(...)
+      - pattern: numberSQL(...)
+      - pattern: likeEscape(...)
+      - pattern: strconv.$FN(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: '"..." + $B'
+              - pattern: '$A + "..."'
+              - pattern: $SB.WriteString($B)
+              - pattern: strings.Join($B, $SEP)
+              # A format with only %d and the like cannot carry text.
+              - patterns:
+                  - pattern-either:
+                      - pattern: fmt.Sprintf($F, ...)
+                      - pattern: fmt.Fprintf($W, $F, ...)
+                  - metavariable-regex:
+                      metavariable: $F
+                      regex: (?s).*%[-+# 0-9.]*[sqvx].*
+          # A pattern being put together for likePattern, which escapes
+          # and quotes it, is not SQL yet.
+          - pattern-not-inside: likePattern(...)
+
+  - id: logline-sql-hand-quoted
+    message: >-
+      A value is quoted by hand. In the SQL builders a string literal is
+      lit(s) and an identifier is q(name), which escape the backslash and
+      the quote; '%s', `%s` or "'" + s + "'" escape nothing. If the value
+      cannot hold a quote (a constant, a checked name), say why in a
+      `// nosemgrep: logline-sql-hand-quoted -- why` comment.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include:
+        - "/internal/chsql/"
+        - "/internal/plan/"
+        - "/internal/summary/"
+        - "/internal/lookup/"
+        - "/internal/geoip/"
+        - "/internal/intel/"
+        - "/internal/baseline/"
+        - "/sql-text.go"
+    patterns:
+      # The quoting helpers themselves.
+      - pattern-not-inside: |
+          func q(...) string { ... }
+      - pattern-not-inside: |
+          func lit(...) string { ... }
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: fmt.Sprintf($F, ...)
+                  - pattern: fmt.Fprintf($W, $F, ...)
+              - metavariable-regex:
+                  metavariable: $F
+                  # A %s or %v after an odd number of single quotes (inside a
+                  # literal), or between backticks.
+                  regex: (?s)^(([^']*'[^']*')*[^']*'[^']*%[sv]|.*`%[sv]`)
+          - pattern: |
+              "'" + $X + "'"
+          - pattern: |
+              "`" + $X + "`"
+          - patterns:
+              - pattern: $A + $X + $B
+              - metavariable-regex:
+                  metavariable: $A
+                  regex: (?s)^".*'"$
+              - metavariable-regex:
+                  metavariable: $B
+                  regex: (?s)^"'.*"$

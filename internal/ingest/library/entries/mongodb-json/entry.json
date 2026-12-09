@@ -1,0 +1,50 @@
+{
+  "name": "mongodb:json",
+  "version": 1,
+  "title": "MongoDB structured log (4.4 and later)",
+  "category": "database",
+  "description": "MongoDB's structured log, one JSON object per line as mongod and mongos write it since 4.4, with the record kept: t (the time as $date, ISO 8601 with its offset, which becomes timestamp), s (the severity letter: F fatal, E error, W warning, I informational, D1 to D5 debug, given as one of the syslog words in severity (crit, err, warning, info, debug) and kept in severity_id), c (the component, also component), id, ctx (also context), msg (also message), attr, tags, truncated and size. From attr: a connection's remote as src and src_port, the connection id as connection_id, an authentication's principalName as user, its mechanism as authentication_method and its authenticationDatabase as auth_database, a slow query's ns as namespace and its durationMillis as duration_ms and duration in seconds, and a string error as reason. 'Authentication succeeded' and 'Authentication failed' map to the Authentication model with app mongodb and dest this host",
+  "docs": [
+    "https://www.mongodb.com/docs/manual/reference/log-messages/"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "timestamp",
+    "s",
+    "severity_id",
+    "severity",
+    "c",
+    "component",
+    "id",
+    "ctx",
+    "context",
+    "msg",
+    "message",
+    "attr",
+    "tags",
+    "src",
+    "src_port",
+    "connection_id",
+    "user",
+    "authentication_method",
+    "auth_database",
+    "namespace",
+    "duration_ms",
+    "duration",
+    "reason",
+    "action",
+    "app",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

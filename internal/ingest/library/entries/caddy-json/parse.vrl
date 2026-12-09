@@ -1,0 +1,53 @@
+# ts is epoch seconds as a float, or an ISO 8601 string when time_format
+# says so.
+ts = .fields.ts
+if is_float(ts) || is_integer(ts) {
+  ._time = from_unix_timestamp!(to_int!(round(to_float!(ts) * 1000000.0)), unit: "microseconds")
+} else if is_string(ts) {
+  t, err = parse_timestamp(string!(ts), "%+")
+  if err == null { ._time = t }
+}
+.fields.app = "caddy"
+.fields.vendor_product = "Caddy"
+.fields.dest = .host
+# The zap level words, as the syslog words the library uses for severity:
+# warn is warning, error is err, fatal and panic are crit.
+if is_string(.fields.level) {
+  lvl = downcase(string!(.fields.level))
+  .fields.severity = if lvl == "warn" { "warning" } else if lvl == "error" { "err" } else if lvl == "fatal" || lvl == "panic" || lvl == "dpanic" { "crit" } else { lvl }
+}
+# The access log's request object, for the Web model.
+req = object(.fields.request) ?? {}
+if req != {} {
+  if is_string(req.client_ip) && req.client_ip != "" {
+    .fields.src = req.client_ip
+  } else if exists(req.remote_ip) {
+    .fields.src = req.remote_ip
+  }
+  if exists(req.remote_port) { .fields.src_port = to_int(req.remote_port) ?? req.remote_port }
+  if exists(req.host) { .fields.site = req.host }
+  if exists(req.method) { .fields.http_method = req.method }
+  if exists(req.proto) { .fields.protocol = req.proto }
+  if is_string(req.uri) {
+    .fields.url = req.uri
+    u, err = parse_regex(string!(req.uri), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+    if err == null {
+      .fields.uri_path = u.uri_path
+      if u.uri_query != null { .fields.uri_query = u.uri_query }
+    }
+  }
+  headers = object(req.headers) ?? {}
+  ua = get(headers, ["User-Agent", 0]) ?? null
+  if ua != null { .fields.http_user_agent = ua }
+  referer = get(headers, ["Referer", 0]) ?? null
+  if referer != null { .fields.http_referrer = referer }
+  tls = object(req.tls) ?? {}
+  if exists(tls.server_name) { .fields.tls_server_name = tls.server_name }
+  if exists(tls.version) { .fields.tls_version = tls.version }
+}
+resp = object(.fields.resp_headers) ?? {}
+ct = get(resp, ["Content-Type", 0]) ?? null
+if ct != null { .fields.http_content_type = ct }
+if exists(.fields.size) { .fields.bytes = .fields.size }
+if exists(.fields.bytes_read) { .fields.bytes_in = .fields.bytes_read }
+if is_string(.fields.user_id) && .fields.user_id != "" { .fields.user = .fields.user_id }

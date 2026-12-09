@@ -1,0 +1,7 @@
+{"level":30,"time":1793888521204,"pid":4182,"hostname":"api-01","name":"shop","msg":"server listening","port":3000}
+{"level":30,"time":1793888524017,"pid":4182,"hostname":"api-01","name":"shop","req":{"id":7,"method":"GET","url":"/api/orders?customer=42","headers":{"host":"shop.example.com","user-agent":"curl/8.5.0"},"remoteAddress":"10.0.4.17","remotePort":51722},"res":{"statusCode":200},"responseTime":12,"msg":"request completed"}
+{"level":50,"time":1793888529880,"pid":4182,"hostname":"api-01","name":"shop","err":{"type":"Error","message":"card declined by the issuer","stack":"Error: card declined by the issuer\n    at charge (/srv/shop/payment.js:88:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"},"order":4211,"msg":"payment failed"}
+{"level":40,"time":"2026-11-05T14:22:12.301Z","pid":4182,"hostname":"api-01","msg":"cache miss rate above 50%"}
+{"level":"error","message":"job sync-stock crashed","stack":"TypeError: Cannot read properties of undefined (reading 'count')\n    at sync (/srv/shop/jobs/stock.js:19:22)","timestamp":"2026-11-05T14:22:30.006Z","service":"shop-worker"}
+{"level":"warn","message":"retrying upstream call","attempt":2,"timestamp":"2026-11-05T14:23:10.550Z","service":"shop-worker"}
+{"level":60,"time":1793888620415,"pid":4182,"hostname":"api-01","msg":"datasource unreachable, exiting"}

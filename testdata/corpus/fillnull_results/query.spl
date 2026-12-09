@@ -1,0 +1,1 @@
+index=* | stats count(bytes) AS web_events, avg(duration_ms) AS avg_ms by host | fillnull

@@ -1,0 +1,1 @@
+{"linux_secure": {"extract": ["sshd\\[\\d+\\]: (?<ssh_outcome>Accepted|Failed) (?<ssh_method>\\w+) for (?:invalid user )?(?<ssh_user>[\\w.-]+) from (?<ssh_src>\\d{1,3}(?:\\.\\d{1,3}){3}) port (?<ssh_port>\\d+)"], "calculated": {"src_port": "coalesce(ssh_port, src_port)"}}}

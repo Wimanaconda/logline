@@ -1,0 +1,17 @@
+# The container's own line is the event; the driver's wrapper is not.
+if is_string(.fields.log) {
+  line = strip_whitespace(string!(.fields.log))
+  ._raw = line
+  inner, err = parse_json(line)
+  if err == null && is_object(inner) {
+    .fields = merge(.fields, object!(inner))
+  }
+}
+del(.fields.log)
+del(.fields.time)
+# The file input names the event after its file:
+# /var/lib/docker/containers/<id>/<id>-json.log
+if is_string(.source) {
+  m, err = parse_regex(string!(.source), r'/containers/(?P<id>[0-9a-f]{12,64})/')
+  if err == null { .fields.container_id = m.id }
+}

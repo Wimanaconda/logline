@@ -1,0 +1,36 @@
+-- query: index=app level=error | head 5 | reverse | table _time, service, msg
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time service:string msg:string
+-- sql:
+SELECT * EXCEPT (`__reverse_pos3`)
+FROM (
+    SELECT t5.`_time` AS `_time`, if(t5.`fields`.`service` IS NULL, NULL, toString(t5.`fields`.`service`)) AS `service`, if(t5.`fields`.`msg` IS NULL, NULL, toString(t5.`fields`.`msg`)) AS `msg`, t5.`__reverse_pos3` AS `__reverse_pos3`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t3.`_time` DESC) AS `__reverse_pos3`
+            FROM (
+                SELECT *
+                FROM cluster('logline', view(
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND ((`index` = 'app') AND (lowerUTF8(toString(`fields`.`level`)) = 'error'))
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 5
+                )) AS t2
+                ORDER BY t2.`_time` DESC
+                LIMIT 5
+            ) AS t3
+        ) AS t4
+        ORDER BY t4.`__reverse_pos3` DESC
+    ) AS t5
+) AS t6
+ORDER BY t6.`__reverse_pos3` DESC
+LIMIT 1000

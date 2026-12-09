@@ -1,0 +1,1 @@
+index=* | timechart span=1d usenull=f count by status

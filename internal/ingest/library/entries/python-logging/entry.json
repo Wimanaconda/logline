@@ -1,0 +1,46 @@
+{
+  "name": "python:logging",
+  "version": 1,
+  "title": "Python logging module (asctime - name - levelname - message)",
+  "category": "application",
+  "description": "a Python application's log in the format the logging HOWTO configures, '%(asctime)s - %(name)s - %(levelname)s - %(message)s', with asctime in its default form '2026-11-05 14:22:01,204': time, logger, level and message, and the traceback a logging.exception() or exc_info=True call appends on the lines below. The multiline pattern keeps 'Traceback (most recent call last):', the indented File and source lines and the exception line with the record that logged them; the traceback's last line gives exception and exception_message, its innermost File line file_path, line and function. severity is the level as one of the syslog words: DEBUG debug, INFO info, WARNING warning, ERROR err, CRITICAL crit. asctime is local time with no zone (logging.Formatter.converter is time.localtime by default), read as UTC; set timezone in the timestamp spec for a host in another zone",
+  "docs": [
+    "https://docs.python.org/3/howto/logging.html",
+    "https://docs.python.org/3/library/logging.html#logrecord-attributes",
+    "https://docs.python.org/3/library/logging.html#logging.Formatter.formatTime",
+    "https://docs.python.org/3/library/traceback.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3}) - (?P<logger>\\S+) - (?P<level>[A-Z]+) - (?P<message>[^\\n]*)(?:\\n(?P<traceback>[\\s\\S]*))?$",
+  "extract": [
+    "\\n(?P<exception>[A-Za-z_][\\w.]*)(?:: (?P<exception_message>[^\\n]*))?$",
+    "[\\s\\S]*\\n  File \"(?P<file_path>[^\"]+)\", line (?P<line>\\d+), in (?P<function>[^\\n]+)"
+  ],
+  "numeric": [
+    "line"
+  ],
+  "multiline": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3} - ",
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%Y-%m-%d %H:%M:%S,%3f"
+  },
+  "fields": [
+    "timestamp",
+    "logger",
+    "level",
+    "severity",
+    "message",
+    "traceback",
+    "exception",
+    "exception_message",
+    "file_path",
+    "line",
+    "function"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

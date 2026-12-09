@@ -1,0 +1,18 @@
+-- query: index=web earliest=11/02/2026:00:00:00 latest=11/03/2026:00:00:00 | stats count
+-- range: 2026-11-02T05:00:00Z to 2026-11-03T05:00:00Z
+-- time zone: America/New_York
+-- cluster: logline
+-- output: results
+-- schema: count:number
+-- sql:
+SELECT countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1793595600000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793682000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+)) AS t2

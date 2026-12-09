@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "service",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 5,
+      "service": "auth-svc"
+    },
+    {
+      "count": 4,
+      "service": "catalog"
+    },
+    {
+      "count": 4,
+      "service": "checkout"
+    }
+  ]
+}

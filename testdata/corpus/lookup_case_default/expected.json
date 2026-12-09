@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "user",
+    "count",
+    "dept"
+  ],
+  "rows": [
+    {
+      "count": 42,
+      "dept": "none",
+      "user": "admin"
+    },
+    {
+      "count": 73,
+      "dept": "eng",
+      "user": "alice"
+    },
+    {
+      "count": 75,
+      "dept": "sales",
+      "user": "bob"
+    },
+    {
+      "count": 66,
+      "dept": "eng",
+      "user": "carol"
+    },
+    {
+      "count": 34,
+      "dept": "none",
+      "user": "oracle"
+    },
+    {
+      "count": 20,
+      "dept": "none",
+      "user": "root"
+    },
+    {
+      "count": 35,
+      "dept": "none",
+      "user": "test"
+    },
+    {
+      "count": 35,
+      "dept": "none",
+      "user": "ubuntu"
+    }
+  ]
+}

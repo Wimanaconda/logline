@@ -1,0 +1,38 @@
+-- query: index=web | timechart span=1d count | delta count AS change | delta count p=2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: _time:time count:number change:number delta(count):number
+-- sql:
+SELECT * EXCEPT (`__delta_pos3`, `__delta_pos5`)
+FROM (
+    SELECT *, (toNullable(toFloat64(t6.`count`)) - lagInFrame(toNullable(toFloat64(t6.`count`)), 2, NULL) OVER (PARTITION BY isNull(toNullable(toFloat64(t6.`count`))) ORDER BY t6.`__delta_pos5` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)) AS `delta(count)`
+    FROM (
+        SELECT *, row_number() OVER (ORDER BY t5.`__delta_pos3` ASC) AS `__delta_pos5`
+        FROM (
+            SELECT *, (toNullable(toFloat64(t4.`count`)) - lagInFrame(toNullable(toFloat64(t4.`count`)), 1, NULL) OVER (PARTITION BY isNull(toNullable(toFloat64(t4.`count`))) ORDER BY t4.`__delta_pos3` ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)) AS `change`
+            FROM (
+                SELECT *, row_number() OVER () AS `__delta_pos3`
+                FROM (
+                    SELECT `_time`, countMerge(`__s1`) AS `count`
+                    FROM cluster('logline', view(
+                        SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, countState() AS `__s1`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'web')
+                        ) AS t1
+                        GROUP BY `_time`
+                    )) AS t2
+                    GROUP BY `_time`
+                    ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791288000000, 'UTC'), INTERVAL 1 DAY, 'UTC'), 3, 'UTC') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 1 DAY
+                ) AS t3
+            ) AS t4
+            ORDER BY t4.`__delta_pos3` ASC
+        ) AS t5
+    ) AS t6
+    ORDER BY t6.`__delta_pos3` ASC, t6.`__delta_pos5` ASC
+) AS t7
+ORDER BY t7.`__delta_pos3` ASC, t7.`__delta_pos5` ASC

@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "bytes",
+    "count"
+  ],
+  "rows": [
+    {
+      "bytes": 0,
+      "count": 171
+    },
+    {
+      "bytes": 10000,
+      "count": 187
+    },
+    {
+      "bytes": 20000,
+      "count": 174
+    },
+    {
+      "bytes": 30000,
+      "count": 186
+    },
+    {
+      "bytes": 40000,
+      "count": 183
+    },
+    {
+      "bytes": 50000,
+      "count": 2
+    }
+  ]
+}

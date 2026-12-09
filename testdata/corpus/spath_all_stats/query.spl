@@ -1,0 +1,1 @@
+index=* | spath | stats count(ts) AS with_ts, count by index

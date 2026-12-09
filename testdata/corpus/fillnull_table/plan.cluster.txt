@@ -1,0 +1,27 @@
+-- query: index=* earliest=11/03/2026:23:30:00 latest=11/04/2026:00:00:00 | table _time, index, user, status | fillnull value=n/a
+-- range: 2026-11-03T23:30:00Z to 2026-11-04T00:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time index:string user:string status:string
+-- sql:
+SELECT *
+FROM cluster('logline', view(
+    SELECT *
+    FROM (
+        SELECT * REPLACE (if(t2.`index` IS NULL, 'n/a', t2.`index`) AS `index`, if(t2.`user` IS NULL, 'n/a', t2.`user`) AS `user`, if(t2.`status` IS NULL, 'n/a', t2.`status`) AS `status`)
+        FROM (
+            SELECT t1.`_time` AS `_time`, t1.`index` AS `index`, if(t1.`fields`.`user` IS NULL, NULL, toString(t1.`fields`.`user`)) AS `user`, if(t1.`fields`.`status` IS NULL, NULL, toString(t1.`fields`.`status`)) AS `status`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1793748600000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+                  AND (NOT startsWith(`index`, '_'))
+            ) AS t1
+        ) AS t2
+    ) AS t3
+    ORDER BY t3.`_time` DESC
+    LIMIT 1000
+)) AS t4
+ORDER BY t4.`_time` DESC
+LIMIT 1000

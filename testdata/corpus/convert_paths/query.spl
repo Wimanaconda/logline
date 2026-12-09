@@ -1,0 +1,1 @@
+index=app | head 3 | convert auto(dur*) | table service, duration_ms

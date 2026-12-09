@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "index",
+    "kind",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 273,
+      "index": "os",
+      "kind": "auth"
+    },
+    {
+      "count": 68,
+      "index": "web",
+      "kind": "web"
+    }
+  ]
+}

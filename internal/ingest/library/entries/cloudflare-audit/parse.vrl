@@ -1,0 +1,61 @@
+.fields.vendor_product = "Cloudflare"
+# The event time is nested, so it is read here.
+if is_string(.fields.action.time) {
+  t, err = parse_timestamp(.fields.action.time, "%+")
+  if err == null { ._time = t }
+}
+if exists(.fields.id) { .fields.event_id = .fields.id }
+# The action: what was done, to what effect.
+act = object(.fields.action) ?? {}
+atype = to_string(act.type) ?? ""
+if atype != "" { .fields.vendor_action = atype }
+if is_string(act.description) {
+  .fields.message = act.description
+  .fields.signature = act.description
+}
+result = to_string(act.result) ?? ""
+if result != "" { .fields.result = result }
+# The actor: a user at the dashboard, a token, Cloudflare itself.
+actor = object(.fields.actor) ?? {}
+if is_string(actor.email) && actor.email != "" { .fields.user = actor.email }
+if is_string(actor.id) { .fields.user_id = actor.id }
+if is_string(actor.type) { .fields.user_type = actor.type }
+if is_string(actor.context) { .fields.actor_context = actor.context }
+if is_string(actor.ip_address) && actor.ip_address != "" { .fields.src = actor.ip_address }
+if is_string(actor.token_id) && actor.token_id != "" { .fields.token_id = actor.token_id }
+if is_string(actor.token_name) && actor.token_name != "" { .fields.token_name = actor.token_name }
+# The request that carried the change.
+raw = object(.fields.raw) ?? {}
+if is_string(raw.method) && raw.method != "" { .fields.http_method = raw.method }
+if is_string(raw.uri) && raw.uri != "" { .fields.uri_path = raw.uri }
+if is_integer(raw.status_code) { .fields.status_code = raw.status_code }
+if is_string(raw.user_agent) && raw.user_agent != "" { .fields.http_user_agent = raw.user_agent }
+if is_string(raw.cf_ray_id) && raw.cf_ray_id != "" { .fields.ray_id = raw.cf_ray_id }
+# The resource, the account and the zone.
+res = object(.fields.resource) ?? {}
+if is_string(res.id) && res.id != "" { .fields.object = res.id }
+if is_string(res.type) && res.type != "" { .fields.object_category = res.type }
+if is_string(res.product) && res.product != "" { .fields.product = res.product }
+if is_string(res.scope) && res.scope != "" { .fields.scope = res.scope }
+acct = object(.fields.account) ?? {}
+if is_string(acct.id) { .fields.account_id = acct.id }
+if is_string(acct.name) { .fields.account_name = acct.name }
+zone = object(.fields.zone) ?? {}
+if is_string(zone.id) && zone.id != "" { .fields.zone_id = zone.id }
+if is_string(zone.name) && zone.name != "" { .fields.zone_name = zone.name }
+if exists(.fields.zone_name) {
+  .fields.dest = .fields.zone_name
+} else if exists(.fields.account_name) {
+  .fields.dest = .fields.account_name
+}
+status = if result == "failure" || result == "false" { "failure" } else { "success" }
+if atype == "login" {
+  .fields.action = status
+  .fields.app = "Cloudflare"
+  if !exists(.fields.dest) { .fields.dest = "Cloudflare" }
+} else if atype != "" {
+  kinds = {"create": "created", "delete": "deleted", "view": "read", "update": "modified"}
+  .fields.action = get(kinds, [atype]) ?? "modified"
+  .fields.status = status
+  if !exists(.fields.object) && exists(.fields.object_category) { .fields.object = .fields.object_category }
+}

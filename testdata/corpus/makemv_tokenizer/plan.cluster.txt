@@ -1,0 +1,34 @@
+-- query: index=web | head 2 | makemv tokenizer="(\d+)" clientip | eval octets=mvcount(clientip) | table clientip, octets
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: clientip:array octets:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t5.`clientip` AS `clientip`, t5.`octets` AS `octets`
+    FROM (
+        SELECT *, length(t4.`clientip`) AS `octets`
+        FROM (
+            SELECT *, if(if(t3.`fields`.`clientip` IS NULL, NULL, toString(t3.`fields`.`clientip`)) IS NULL, [], arrayFilter(__v -> __v != '', extractAll(ifNull(if(t3.`fields`.`clientip` IS NULL, NULL, toString(t3.`fields`.`clientip`)), ''), '(\\d+)'))) AS `clientip`
+            FROM (
+                SELECT *
+                FROM cluster('logline', view(
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 2
+                )) AS t2
+                ORDER BY t2.`_time` DESC
+                LIMIT 2
+            ) AS t3
+        ) AS t4
+    ) AS t5
+) AS t6
+LIMIT 1000

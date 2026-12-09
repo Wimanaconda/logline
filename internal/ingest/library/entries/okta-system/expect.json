@@ -1,0 +1,1650 @@
+[
+  {
+    "fields": {
+      "action": "success",
+      "actor": {
+        "alternateId": "alice@example.com",
+        "detailEntry": null,
+        "displayName": "Alice Example",
+        "id": "00u1abcd2efgh3ijk4l5",
+        "type": "User"
+      },
+      "app": "Okta",
+      "authenticationContext": {
+        "authenticationProvider": "OKTA_AUTHENTICATION_PROVIDER",
+        "authenticationStep": 0,
+        "credentialProvider": "OKTA_CREDENTIAL_PROVIDER",
+        "credentialType": "PASSWORD",
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRsT",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.40",
+        "userAgent": {
+          "browser": "FIREFOX",
+          "os": "Linux",
+          "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "FIREFOX",
+      "client_os": "Linux",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAx",
+          "requestUri": "/api/v1/authn",
+          "threatSuspected": "false",
+          "url": "/api/v1/authn?"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "User login to Okta",
+      "eventType": "user.session.start",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000001",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "legacyEventType": "core.user_auth.login_success",
+      "message": "User login to Okta",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:22:01.123Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.40",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.session.start",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "target": null,
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAx",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAx",
+      "user": "alice@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l5",
+      "user_name": "Alice Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000001",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:22:01.123Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "actor": {
+        "alternateId": "carol@example.com",
+        "detailEntry": null,
+        "displayName": "Carol Example",
+        "id": "00u1abcd2efgh3ijk4l6",
+        "type": "User"
+      },
+      "app": "Okta",
+      "authenticationContext": {
+        "authenticationProvider": "OKTA_AUTHENTICATION_PROVIDER",
+        "authenticationStep": 0,
+        "credentialProvider": "OKTA_CREDENTIAL_PROVIDER",
+        "credentialType": "PASSWORD",
+        "externalSessionId": "unknown",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "geolocation": {
+            "lat": 52.37,
+            "lon": 4.9
+          },
+          "postalCode": "1012",
+          "state": "North Holland"
+        },
+        "id": null,
+        "ipAddress": "198.51.100.23",
+        "userAgent": {
+          "browser": "CHROME",
+          "os": "Windows",
+          "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "CHROME",
+      "client_os": "Windows",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAy",
+          "requestUri": "/api/v1/authn",
+          "threatSuspected": "false",
+          "url": "/api/v1/authn?"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "User login to Okta",
+      "eventType": "user.session.start",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000002",
+      "http_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "input_id": "test",
+      "legacyEventType": "core.user_auth.login_failed",
+      "message": "User login to Okta",
+      "outcome": {
+        "reason": "INVALID_CREDENTIALS",
+        "result": "FAILURE"
+      },
+      "published": "2026-11-05T14:22:09.000Z",
+      "reason": "INVALID_CREDENTIALS",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Amsterdam",
+              "country": "Netherlands",
+              "geolocation": {
+                "lat": 52.37,
+                "lon": 4.9
+              },
+              "postalCode": "1012",
+              "state": "North Holland"
+            },
+            "ip": "198.51.100.23",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64500,
+        "asOrg": "example hosting",
+        "domain": "example.org",
+        "isProxy": false,
+        "isp": "example hosting"
+      },
+      "severity": "warning",
+      "signature": "user.session.start",
+      "src": "198.51.100.23",
+      "src_city": "Amsterdam",
+      "src_country": "Netherlands",
+      "target": null,
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAy",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAy",
+      "user": "carol@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l6",
+      "user_name": "Carol Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000002",
+      "vendor_action": "FAILURE",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "actor": {
+        "alternateId": "alice@example.com",
+        "detailEntry": null,
+        "displayName": "Alice Example",
+        "id": "00u1abcd2efgh3ijk4l5",
+        "type": "User"
+      },
+      "app": "Okta",
+      "authenticationContext": {
+        "authenticationProvider": "FACTOR_PROVIDER",
+        "authenticationStep": 0,
+        "credentialProvider": "OKTA_CREDENTIAL_PROVIDER",
+        "credentialType": "OTP",
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRsT",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.40",
+        "userAgent": {
+          "browser": "FIREFOX",
+          "os": "Linux",
+          "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "FIREFOX",
+      "client_os": "Linux",
+      "debugContext": {
+        "debugData": {
+          "factor": "OKTA_VERIFY_PUSH",
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAz",
+          "requestUri": "/api/v1/authn/factors/opf1abcd2efgh3ijk4l5/verify",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Authentication of user via MFA",
+      "eventType": "user.authentication.auth_via_mfa",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000003",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "legacyEventType": "core.user.factor.attempt_success",
+      "message": "Authentication of user via MFA",
+      "outcome": {
+        "reason": "Verification succeeded",
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:22:20.000Z",
+      "reason": "Verification succeeded",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.40",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.authentication.auth_via_mfa",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "target": [
+        {
+          "alternateId": "alice@example.com",
+          "detailEntry": null,
+          "displayName": "Alice Example",
+          "id": "00u1abcd2efgh3ijk4l5",
+          "type": "User"
+        }
+      ],
+      "target_id": "00u1abcd2efgh3ijk4l5",
+      "target_name": "Alice Example",
+      "target_type": "User",
+      "target_user": "alice@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAz",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDAz",
+      "user": "alice@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l5",
+      "user_name": "Alice Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000003",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:22:20Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "actor": {
+        "alternateId": "alice@example.com",
+        "detailEntry": null,
+        "displayName": "Alice Example",
+        "id": "00u1abcd2efgh3ijk4l5",
+        "type": "User"
+      },
+      "app": "Example CRM",
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRsT",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.40",
+        "userAgent": {
+          "browser": "FIREFOX",
+          "os": "Linux",
+          "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "FIREFOX",
+      "client_os": "Linux",
+      "debugContext": {
+        "debugData": {
+          "initiationType": "IDP_INITIATED",
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA0",
+          "requestUri": "/app/examplecrm/exk1abcd2efgh3ijk4l5/sso/saml",
+          "signOnMode": "SAML 2.0",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Example CRM",
+      "device": null,
+      "displayMessage": "User single sign on to app",
+      "eventType": "user.authentication.sso",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000004",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "legacyEventType": "app.auth.sso",
+      "message": "User single sign on to app",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:23:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.40",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.authentication.sso",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "target": [
+        {
+          "alternateId": "Example CRM",
+          "detailEntry": {
+            "signOnModeType": "SAML_2_0"
+          },
+          "displayName": "Example CRM",
+          "id": "0oa1abcd2efgh3ijk4l5",
+          "type": "AppInstance"
+        },
+        {
+          "alternateId": "alice@example.com",
+          "detailEntry": null,
+          "displayName": "Alice Example",
+          "id": "0ua1abcd2efgh3ijk4l5",
+          "type": "AppUser"
+        }
+      ],
+      "target_id": "0oa1abcd2efgh3ijk4l5",
+      "target_name": "Example CRM",
+      "target_type": "AppInstance",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA0",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA0",
+      "user": "alice@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l5",
+      "user_name": "Alice Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000004",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "actor": {
+        "alternateId": "alice@example.com",
+        "detailEntry": null,
+        "displayName": "Alice Example",
+        "id": "00u1abcd2efgh3ijk4l5",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRsT",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.40",
+        "userAgent": {
+          "browser": "FIREFOX",
+          "os": "Linux",
+          "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "FIREFOX",
+      "client_os": "Linux",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA1",
+          "requestUri": "/login/signout",
+          "threatSuspected": "false"
+        }
+      },
+      "device": null,
+      "displayMessage": "User logout from Okta",
+      "eventType": "user.session.end",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000005",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "legacyEventType": "core.user_auth.logout_success",
+      "message": "User logout from Okta",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:24:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.40",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.session.end",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "target": null,
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA1",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA1",
+      "user": "alice@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l5",
+      "user_name": "Alice Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000005",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA2",
+          "requestUri": "/api/v1/users",
+          "threatSuspected": "false",
+          "url": "/api/v1/users?activate=true"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Create okta user",
+      "eventType": "user.lifecycle.create",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000006",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": "core.user.config.user_creation.success",
+      "message": "Create okta user",
+      "object": "Dave Example",
+      "object_category": "User",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:25:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.lifecycle.create",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "dave@example.com",
+          "detailEntry": null,
+          "displayName": "Dave Example",
+          "id": "00u1abcd2efgh3ijk4l9",
+          "type": "User"
+        }
+      ],
+      "target_id": "00u1abcd2efgh3ijk4l9",
+      "target_name": "Dave Example",
+      "target_type": "User",
+      "target_user": "dave@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA2",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA2",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000006",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA3",
+          "requestUri": "/api/v1/users/00u1abcd2efgh3ijk4l6/lifecycle/deactivate",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Deactivate Okta user",
+      "eventType": "user.lifecycle.deactivate",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000007",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": "core.user.config.user_status.deactivated",
+      "message": "Deactivate Okta user",
+      "object": "Carol Example",
+      "object_category": "User",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:26:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.lifecycle.deactivate",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "carol@example.com",
+          "detailEntry": null,
+          "displayName": "Carol Example",
+          "id": "00u1abcd2efgh3ijk4l6",
+          "type": "User"
+        }
+      ],
+      "target_id": "00u1abcd2efgh3ijk4l6",
+      "target_name": "Carol Example",
+      "target_type": "User",
+      "target_user": "carol@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA3",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA3",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000007",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA4",
+          "requestUri": "/api/v1/groups/00g1abcd2efgh3ijk4l5/users/00u1abcd2efgh3ijk4l9",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Add user to group membership",
+      "eventType": "group.user_membership.add",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000008",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": "core.user_group_member.user_add",
+      "message": "Add user to group membership",
+      "object": "Dave Example",
+      "object_category": "User",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:27:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "group.user_membership.add",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "dave@example.com",
+          "detailEntry": null,
+          "displayName": "Dave Example",
+          "id": "00u1abcd2efgh3ijk4l9",
+          "type": "User"
+        },
+        {
+          "alternateId": "unknown",
+          "detailEntry": null,
+          "displayName": "Engineering",
+          "id": "00g1abcd2efgh3ijk4l5",
+          "type": "UserGroup"
+        }
+      ],
+      "target_id": "00u1abcd2efgh3ijk4l9",
+      "target_name": "Dave Example",
+      "target_type": "User",
+      "target_user": "dave@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA4",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA4",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000008",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA5",
+          "requestUri": "/api/v1/policies/00p1abcd2efgh3ijk4l5/rules/0pr1abcd2efgh3ijk4l5",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Update rule of a policy",
+      "eventType": "policy.rule.update",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000009",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": null,
+      "message": "Update rule of a policy",
+      "object": "Require MFA off network",
+      "object_category": "Rule",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:28:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "policy.rule.update",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "unknown",
+          "detailEntry": {
+            "policyType": "OKTA_SIGN_ON"
+          },
+          "displayName": "Require MFA off network",
+          "id": "0pr1abcd2efgh3ijk4l5",
+          "type": "Rule"
+        },
+        {
+          "alternateId": "unknown",
+          "detailEntry": {
+            "policyType": "OKTA_SIGN_ON"
+          },
+          "displayName": "Default Policy",
+          "id": "00p1abcd2efgh3ijk4l5",
+          "type": "PolicyEntity"
+        }
+      ],
+      "target_id": "0pr1abcd2efgh3ijk4l5",
+      "target_name": "Require MFA off network",
+      "target_type": "Rule",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA5",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDA5",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000009",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:28:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEw",
+          "requestUri": "/api/internal/tokens",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Create API token",
+      "eventType": "system.api_token.create",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000010",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": "api.token.create",
+      "message": "Create API token",
+      "object": "ci-sync",
+      "object_category": "Token",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:29:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "system.api_token.create",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "unknown",
+          "detailEntry": null,
+          "displayName": "ci-sync",
+          "id": "00T1abcd2efgh3ijk4l5",
+          "type": "Token"
+        }
+      ],
+      "target_id": "00T1abcd2efgh3ijk4l5",
+      "target_name": "ci-sync",
+      "target_type": "Token",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEw",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEw",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000010",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "alternateId": "alice@example.com",
+        "detailEntry": null,
+        "displayName": "Alice Example",
+        "id": "00u1abcd2efgh3ijk4l5",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRsT",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.40",
+        "userAgent": {
+          "browser": "FIREFOX",
+          "os": "Linux",
+          "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"
+        },
+        "zone": "null"
+      },
+      "client_browser": "FIREFOX",
+      "client_os": "Linux",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEx",
+          "requestUri": "/api/v1/users/00u1abcd2efgh3ijk4l5/credentials/change_password",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "User update password for Okta",
+      "eventType": "user.account.update_password",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000011",
+      "http_user_agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0",
+      "input_id": "test",
+      "legacyEventType": "core.user.config.password_update.success",
+      "message": "User update password for Okta",
+      "object": "Alice Example",
+      "object_category": "User",
+      "outcome": {
+        "reason": null,
+        "result": "SUCCESS"
+      },
+      "published": "2026-11-05T14:30:00.000Z",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.40",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "user.account.update_password",
+      "src": "203.0.113.40",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "success",
+      "target": [
+        {
+          "alternateId": "alice@example.com",
+          "detailEntry": null,
+          "displayName": "Alice Example",
+          "id": "00u1abcd2efgh3ijk4l5",
+          "type": "User"
+        }
+      ],
+      "target_id": "00u1abcd2efgh3ijk4l5",
+      "target_name": "Alice Example",
+      "target_type": "User",
+      "target_user": "alice@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEx",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEx",
+      "user": "alice@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l5",
+      "user_name": "Alice Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000011",
+      "vendor_action": "SUCCESS",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "alternateId": "admin@example.com",
+        "detailEntry": null,
+        "displayName": "Admin Example",
+        "id": "00u1abcd2efgh3ijk4l0",
+        "type": "User"
+      },
+      "app": "Example CRM",
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "102Ab3cD4eFgHiJkLmNoPqRs0",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Computer",
+        "geographicalContext": {
+          "city": "Chicago",
+          "country": "United States",
+          "geolocation": {
+            "lat": 41.88,
+            "lon": -87.63
+          },
+          "postalCode": "60606",
+          "state": "Illinois"
+        },
+        "id": null,
+        "ipAddress": "203.0.113.41",
+        "userAgent": {
+          "browser": "SAFARI",
+          "os": "Mac OS X",
+          "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
+        },
+        "zone": "null"
+      },
+      "client_browser": "SAFARI",
+      "client_os": "Mac OS X",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEy",
+          "requestUri": "/api/v1/apps/0oa1abcd2efgh3ijk4l5/users/00u1abcd2efgh3ijk4l6",
+          "threatSuspected": "false"
+        }
+      },
+      "dest": "Okta",
+      "device": null,
+      "displayMessage": "Remove user's application membership",
+      "eventType": "application.user_membership.remove",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000012",
+      "http_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
+      "input_id": "test",
+      "legacyEventType": "app.generic.unauth.unassign",
+      "message": "Remove user's application membership",
+      "object": "Carol Example",
+      "object_category": "AppUser",
+      "outcome": {
+        "reason": "Not found",
+        "result": "FAILURE"
+      },
+      "published": "2026-11-05T14:31:00.000Z",
+      "reason": "Not found",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Chicago",
+              "country": "United States",
+              "geolocation": {
+                "lat": 41.88,
+                "lon": -87.63
+              },
+              "postalCode": "60606",
+              "state": "Illinois"
+            },
+            "ip": "203.0.113.41",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64496,
+        "asOrg": "example isp",
+        "domain": "example.net",
+        "isProxy": false,
+        "isp": "example isp"
+      },
+      "severity": "info",
+      "signature": "application.user_membership.remove",
+      "src": "203.0.113.41",
+      "src_city": "Chicago",
+      "src_country": "United States",
+      "status": "failure",
+      "target": [
+        {
+          "alternateId": "carol@example.com",
+          "detailEntry": null,
+          "displayName": "Carol Example",
+          "id": "0ua1abcd2efgh3ijk4l6",
+          "type": "AppUser"
+        },
+        {
+          "alternateId": "carol@example.com",
+          "detailEntry": null,
+          "displayName": "Carol Example",
+          "id": "00u1abcd2efgh3ijk4l6",
+          "type": "User"
+        },
+        {
+          "alternateId": "Example CRM",
+          "detailEntry": null,
+          "displayName": "Example CRM",
+          "id": "0oa1abcd2efgh3ijk4l5",
+          "type": "AppInstance"
+        }
+      ],
+      "target_id": "0ua1abcd2efgh3ijk4l6",
+      "target_name": "Carol Example",
+      "target_type": "AppUser",
+      "target_user": "carol@example.com",
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEy",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEy",
+      "user": "admin@example.com",
+      "user_id": "00u1abcd2efgh3ijk4l0",
+      "user_name": "Admin Example",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000012",
+      "vendor_action": "FAILURE",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "actor": {
+        "alternateId": "unknown",
+        "detailEntry": null,
+        "displayName": "unknown",
+        "id": "unknown",
+        "type": "User"
+      },
+      "authenticationContext": {
+        "authenticationProvider": null,
+        "authenticationStep": 0,
+        "credentialProvider": null,
+        "credentialType": null,
+        "externalSessionId": "unknown",
+        "interface": null,
+        "issuer": null
+      },
+      "client": {
+        "device": "Unknown",
+        "geographicalContext": {
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "geolocation": {
+            "lat": 52.37,
+            "lon": 4.9
+          },
+          "postalCode": "1012",
+          "state": "North Holland"
+        },
+        "id": null,
+        "ipAddress": "198.51.100.77",
+        "userAgent": {
+          "browser": "UNKNOWN",
+          "os": "Unknown",
+          "rawUserAgent": "python-requests/2.32"
+        },
+        "zone": "null"
+      },
+      "client_browser": "UNKNOWN",
+      "client_os": "Unknown",
+      "debugContext": {
+        "debugData": {
+          "requestId": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEz",
+          "requestUri": "/api/v1/authn",
+          "threatDetections": "[{\"detectionName\":\"Login failures with high unknown users count\",\"detectionReason\":\"Login requests from this IP exceed the threshold\"}]",
+          "threatSuspected": "true"
+        }
+      },
+      "device": null,
+      "displayMessage": "Request from suspicious actor",
+      "eventType": "security.threat.detected",
+      "event_id": "a1b2c3d4-0001-4e5f-8a9b-000000000013",
+      "http_user_agent": "python-requests/2.32",
+      "input_id": "test",
+      "legacyEventType": null,
+      "message": "Request from suspicious actor",
+      "outcome": {
+        "reason": "Login requests from this IP exceed the threshold",
+        "result": "DENY"
+      },
+      "published": "2026-11-05T14:32:00.000Z",
+      "reason": "Login requests from this IP exceed the threshold",
+      "request": {
+        "ipChain": [
+          {
+            "geographicalContext": {
+              "city": "Amsterdam",
+              "country": "Netherlands",
+              "geolocation": {
+                "lat": 52.37,
+                "lon": 4.9
+              },
+              "postalCode": "1012",
+              "state": "North Holland"
+            },
+            "ip": "198.51.100.77",
+            "source": null,
+            "version": "V4"
+          }
+        ]
+      },
+      "securityContext": {
+        "asNumber": 64500,
+        "asOrg": "example hosting",
+        "domain": "example.org",
+        "isProxy": true,
+        "isp": "example hosting"
+      },
+      "severity": "err",
+      "signature": "security.threat.detected",
+      "src": "198.51.100.77",
+      "src_city": "Amsterdam",
+      "src_country": "Netherlands",
+      "target": null,
+      "transaction": {
+        "detail": {},
+        "id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEz",
+        "type": "WEB"
+      },
+      "transaction_id": "Y2ZkNTBlMDUtMmQ1Yi00MzA5LWFjMDEtMDAwMDAwMDAwMDEz",
+      "user": "unknown",
+      "user_id": "unknown",
+      "user_name": "unknown",
+      "user_type": "User",
+      "uuid": "a1b2c3d4-0001-4e5f-8a9b-000000000013",
+      "vendor_action": "DENY",
+      "vendor_product": "Okta",
+      "version": "0"
+    },
+    "time": "2026-11-05T14:32:00Z",
+    "host": "test-host"
+  }
+]

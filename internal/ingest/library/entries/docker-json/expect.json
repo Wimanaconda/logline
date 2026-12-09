@@ -1,0 +1,36 @@
+[
+  {
+    "fields": {
+      "container_id": "4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a",
+      "input_id": "test",
+      "stream": "stdout"
+    },
+    "time": "2026-11-05T14:22:01.123456789Z",
+    "host": "test-host",
+    "raw": "GET /healthz 200 1.2ms",
+    "source": "/var/lib/docker/containers/4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a/4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a-json.log"
+  },
+  {
+    "fields": {
+      "container_id": "4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a",
+      "input_id": "test",
+      "level": "error",
+      "msg": "payment declined",
+      "order": 4211,
+      "stream": "stderr"
+    },
+    "time": "2026-11-05T14:22:02.500Z",
+    "host": "test-host",
+    "raw": "{\"level\":\"error\",\"msg\":\"payment declined\",\"order\":4211}",
+    "source": "/var/lib/docker/containers/4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a/4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a-json.log"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "stream": "stderr"
+    },
+    "time": "2026-11-05T14:22:03Z",
+    "host": "test-host",
+    "raw": "panic: runtime error: index out of range [3] with length 3"
+  }
+]

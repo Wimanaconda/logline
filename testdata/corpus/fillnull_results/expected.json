@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "host",
+    "web_events",
+    "avg_ms"
+  ],
+  "rows": [
+    {
+      "avg_ms": 0,
+      "host": "db-01",
+      "web_events": 0
+    },
+    {
+      "avg_ms": 0,
+      "host": "fw-01",
+      "web_events": 0
+    },
+    {
+      "avg_ms": 0,
+      "host": "fw-02",
+      "web_events": 0
+    },
+    {
+      "avg_ms": 1034.411765,
+      "host": "web-01",
+      "web_events": 314
+    },
+    {
+      "avg_ms": 963.210526,
+      "host": "web-02",
+      "web_events": 299
+    },
+    {
+      "avg_ms": 945.693333,
+      "host": "web-03",
+      "web_events": 290
+    }
+  ]
+}

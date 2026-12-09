@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "service",
+    "level",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 4,
+      "level": "warn",
+      "service": "auth-svc"
+    },
+    {
+      "count": 1,
+      "level": "warn",
+      "service": "catalog"
+    },
+    {
+      "count": 2,
+      "level": "error",
+      "service": "checkout"
+    },
+    {
+      "count": 1,
+      "level": "warn",
+      "service": "checkout"
+    }
+  ]
+}

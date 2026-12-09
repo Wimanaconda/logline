@@ -1,0 +1,18 @@
+-- query: | inputlookup hosts | stats values(host) AS hosts, values(tier) AS tiers by team | search (hosts=web-0* tiers!=canary) OR team=data
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: team:string hosts:array tiers:array
+-- sql:
+SELECT *
+FROM (
+    SELECT t1.`team` AS `team`, arraySort(groupUniqArray(t1.`host`)) AS `hosts`, arraySort(groupUniqArray(t1.`tier`)) AS `tiers`
+    FROM (
+        SELECT `host`, `team`, `tier`
+        FROM `logline`.`lookup_hosts`
+        ORDER BY `__row`
+    ) AS t1
+    WHERE t1.`team` IS NOT NULL
+    GROUP BY `team`
+    ORDER BY `team`
+) AS t2
+WHERE ((arrayExists(`__v` -> (`__v` ILIKE 'web-0%'), t2.`hosts`) AND (notEmpty(t2.`tiers`) AND NOT arrayExists(`__v` -> (lowerUTF8(`__v`) = 'canary'), t2.`tiers`))) OR (t2.`team` IS NOT NULL AND (lowerUTF8(t2.`team`) = 'data')))

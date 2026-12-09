@@ -1,0 +1,6 @@
+uri,kind
+/api/*,api
+/static/*,static
+/login,auth
+/admin,auth
+*,page

@@ -1,0 +1,1 @@
+index=web | eval kb = round(bytes/1024, 2), slow = if(status>=500, "yes", "no") | where kb > 20 | stats count by slow

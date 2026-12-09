@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "_time",
+    "_raw",
+    "_indextime",
+    "service",
+    "ms"
+  ],
+  "rows": [
+    {
+      "_indextime": "2026-11-03T23:33:34.888Z",
+      "_raw": "{\"duration_ms\":1777,\"level\":\"info\",\"msg\":\"request completed\",\"service\":\"auth-svc\",\"trace_id\":\"fb48f5b4864d1211\",\"ts\":\"2026-11-03T23:33:32.888Z\"}",
+      "_time": "2026-11-03T23:33:32.888Z",
+      "ms": "1777",
+      "service": "auth-svc"
+    },
+    {
+      "_indextime": "2026-11-03T23:28:36.616Z",
+      "_raw": "{\"duration_ms\":1714,\"level\":\"warn\",\"msg\":\"retrying request\",\"service\":\"auth-svc\",\"trace_id\":\"6f21240a7aee0c6d\",\"ts\":\"2026-11-03T23:28:34.616Z\"}",
+      "_time": "2026-11-03T23:28:34.616Z",
+      "ms": "1714",
+      "service": "auth-svc"
+    },
+    {
+      "_indextime": "2026-11-03T23:03:46.574Z",
+      "_raw": "{\"duration_ms\":128,\"level\":\"warn\",\"msg\":\"retrying request\",\"service\":\"checkout\",\"trace_id\":\"7fefc5eecd3321ce\",\"ts\":\"2026-11-03T23:03:44.574Z\"}",
+      "_time": "2026-11-03T23:03:44.574Z",
+      "ms": "128",
+      "service": "checkout"
+    }
+  ]
+}

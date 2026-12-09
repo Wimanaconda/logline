@@ -1,0 +1,75 @@
+{
+  "columns": [
+    "host",
+    "users",
+    "sources",
+    "first_seen",
+    "last_seen"
+  ],
+  "rows": [
+    {
+      "first_seen": 1793496428.254,
+      "host": "db-01",
+      "last_seen": 1793745792.174,
+      "sources": 4,
+      "users": [
+        "admin",
+        "alice",
+        "bob",
+        "carol",
+        "oracle",
+        "root",
+        "test",
+        "ubuntu"
+      ]
+    },
+    {
+      "first_seen": 1793495570.988,
+      "host": "web-01",
+      "last_seen": 1793749959.032,
+      "sources": 4,
+      "users": [
+        "admin",
+        "alice",
+        "bob",
+        "carol",
+        "oracle",
+        "root",
+        "test",
+        "ubuntu"
+      ]
+    },
+    {
+      "first_seen": 1793492959.931,
+      "host": "web-02",
+      "last_seen": 1793743258.966,
+      "sources": 4,
+      "users": [
+        "admin",
+        "alice",
+        "bob",
+        "carol",
+        "oracle",
+        "root",
+        "test",
+        "ubuntu"
+      ]
+    },
+    {
+      "first_seen": 1793491431.013,
+      "host": "web-03",
+      "last_seen": 1793747111.148,
+      "sources": 4,
+      "users": [
+        "admin",
+        "alice",
+        "bob",
+        "carol",
+        "oracle",
+        "root",
+        "test",
+        "ubuntu"
+      ]
+    }
+  ]
+}

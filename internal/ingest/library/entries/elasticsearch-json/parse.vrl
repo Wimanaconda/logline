@@ -1,0 +1,42 @@
+# The dotted ECS keys are kept with underscores (log.level as
+# log_level); @timestamp becomes timestamp, the 7.x name.
+.fields = map_keys(object!(.fields)) -> |key| { replace(replace(key, ".", "_"), "@", "") }
+# 8.x writes ISO 8601 with its zone; 7.x a comma before the milliseconds
+# and the zone as Z or +0100.
+if is_string(.fields.timestamp) {
+  ts = string!(.fields.timestamp)
+  t, err = parse_timestamp(ts, "%+")
+  if err != null { t, err = parse_timestamp(ts, "%Y-%m-%dT%H:%M:%S,%3f%#z") }
+  if err == null { ._time = t }
+}
+# The common names from whichever shape the line has.
+if exists(.fields.log_level) { .fields.level = .fields.log_level }
+if exists(.fields.log_logger) { .fields.logger = .fields.log_logger }
+if exists(.fields.component) { .fields.logger = .fields.component }
+if exists(.fields.process_thread_name) { .fields.thread = .fields.process_thread_name }
+if exists(.fields.elasticsearch_cluster_name) { .fields.cluster_name = .fields.elasticsearch_cluster_name }
+if exists(.fields.elasticsearch_node_name) { .fields.node_name = .fields.elasticsearch_node_name }
+if exists(.fields.error_type) { .fields.exception = .fields.error_type }
+if exists(.fields.error_message) { .fields.exception_message = .fields.error_message }
+if exists(.fields.error_stack_trace) { .fields.stack_trace = .fields.error_stack_trace }
+# 7.x gives the trace as a list of lines; its first line names the
+# exception.
+if is_array(.fields.stacktrace) {
+  trace, err = join(array!(.fields.stacktrace), "\n")
+  if err == null {
+    .fields.stack_trace = trace
+    m, err = parse_regex(trace, r'^(?P<exception>[A-Za-z_$][\w$.]*)(?:: (?P<exception_message>[^\n]*))?')
+    if err == null {
+      .fields.exception = m.exception
+      if m.exception_message != null { .fields.exception_message = m.exception_message }
+    }
+  }
+}
+# The level as the syslog words the library uses for severity: TRACE and
+# DEBUG are debug, INFO info, WARN and DEPRECATION warning, ERROR err,
+# FATAL and CRITICAL crit. An unknown level is its own word.
+if is_string(.fields.level) {
+  l = string!(.fields.level)
+  sev = get({"TRACE": "debug", "DEBUG": "debug", "INFO": "info", "WARN": "warning", "DEPRECATION": "warning", "ERROR": "err", "FATAL": "crit", "CRITICAL": "crit"}, [l]) ?? null
+  .fields.severity = if sev != null { sev } else { downcase(l) }
+}

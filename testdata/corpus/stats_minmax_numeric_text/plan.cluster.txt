@@ -1,0 +1,20 @@
+-- query: index=web | eval n=tostring(bytes) | stats min(n) AS lo, max(n) AS hi, min(host) AS first_host, max(host) AS last_host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: lo:string hi:string first_host:string last_host:string
+-- sql:
+SELECT if(countIfMerge(`__s1`) = 0, toString(minMerge(`__s2`)), minMerge(`__s3`)) AS `lo`, if(countIfMerge(`__s4`) = 0, toString(maxMerge(`__s5`)), maxMerge(`__s6`)) AS `hi`, if(countIfMerge(`__s7`) = 0, toString(minMerge(`__s8`)), minMerge(`__s9`)) AS `first_host`, if(countIfMerge(`__s10`) = 0, toString(maxMerge(`__s11`)), maxMerge(`__s12`)) AS `last_host`
+FROM cluster('logline', view(
+    SELECT countIfState(t2.`n` IS NOT NULL AND toFloat64OrNull(t2.`n`) IS NULL) AS `__s1`, minState(toFloat64OrNull(t2.`n`)) AS `__s2`, minState(t2.`n`) AS `__s3`, countIfState(t2.`n` IS NOT NULL AND toFloat64OrNull(t2.`n`) IS NULL) AS `__s4`, maxState(toFloat64OrNull(t2.`n`)) AS `__s5`, maxState(t2.`n`) AS `__s6`, countIfState(t2.`host` IS NOT NULL AND toFloat64OrNull(t2.`host`) IS NULL) AS `__s7`, minState(toFloat64OrNull(t2.`host`)) AS `__s8`, minState(t2.`host`) AS `__s9`, countIfState(t2.`host` IS NOT NULL AND toFloat64OrNull(t2.`host`) IS NULL) AS `__s10`, maxState(toFloat64OrNull(t2.`host`)) AS `__s11`, maxState(t2.`host`) AS `__s12`
+    FROM (
+        SELECT *, toString(t1.`fields`.`bytes`) AS `n`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+    ) AS t2
+)) AS t3

@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "_time",
+    "count_2days_before",
+    "count_1day_before",
+    "count_latest_day"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "count_1day_before": 86,
+      "count_2days_before": 76,
+      "count_latest_day": 78
+    },
+    {
+      "_time": "2026-11-03T06:00:00.000Z",
+      "count_1day_before": 84,
+      "count_2days_before": 77,
+      "count_latest_day": 79
+    },
+    {
+      "_time": "2026-11-03T12:00:00.000Z",
+      "count_1day_before": 64,
+      "count_2days_before": 86,
+      "count_latest_day": 56
+    },
+    {
+      "_time": "2026-11-03T18:00:00.000Z",
+      "count_1day_before": 79,
+      "count_2days_before": 64,
+      "count_latest_day": 74
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "syslog",
+  "builtin": true,
+  "version": 2,
+  "title": "Syslog (RFC 3164 and RFC 5424)",
+  "category": "os",
+  "docs": [
+    "https://www.rfc-editor.org/rfc/rfc3164",
+    "https://www.rfc-editor.org/rfc/rfc5424"
+  ],
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "msgid",
+    "message",
+    "structured_data"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "RFC 5424 structured data is kept: each element as an object under its SD-ID in the structured_data field (before, it was dropped), and so is the message id, as msgid (absent when the line has -). The change is in the syslog decoder, so it reaches every sourcetype parsed as syslog, imported copies included; upgrading a copy only records the new version."
+    },
+    {
+      "version": 1,
+      "note": "Samples and tests for the built-in syslog sourcetype."
+    }
+  ]
+}

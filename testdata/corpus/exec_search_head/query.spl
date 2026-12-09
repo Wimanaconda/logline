@@ -1,0 +1,1 @@
+index=web | timechart span=1d count by status | search 200>215 | head ('200'<232)

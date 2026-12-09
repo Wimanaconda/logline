@@ -1,0 +1,1 @@
+index=web | stats count by clientip | head 10 (count<100)

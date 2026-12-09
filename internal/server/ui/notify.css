@@ -1,0 +1,315 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Chat and paging (notify.js): Settings, Chat and paging (built from
+   the settings kit, kit.css), the action cards of the alert editor and
+   the Detections panel, and the previews that draw a message the way
+   each product shows it. The nf-* rules build on the kit's and on the
+   saved searches' sv-* ones in app.css. */
+
+:root {
+  /* Each destination type's hue, from the chart palette of the theme. */
+  --t-slack: var(--chart-7);
+  --t-teams: var(--chart-10);
+  --t-pagerduty: var(--chart-2);
+  --t-chat: var(--chart-6);
+  /* The previews: a chat window's surface, a card's, a bubble's. */
+  --nf-chat-bg: #1a1d21;
+  --nf-chat-text: #d1d2d3;
+  --nf-chat-muted: #9a9b9e;
+  --nf-chat-link: #1d9bd1;
+  --nf-card-bg: #292929;
+  --nf-card-border: #3d3d3d;
+  --nf-ok: #22c55e;
+  /* The products' own accents in the drawings: Slack's primary button
+     and mention, Teams' primary button and @mention. */
+  --nf-sk-primary: #007a5a;
+  --nf-sk-mention: #e8912d;
+  --nf-ac-primary: #5b5fc7;
+  --nf-ac-at: #7f85f5;
+  --nf-on-accent: #ffffff;
+}
+:root[data-theme="light"] {
+  --nf-chat-bg: #ffffff;
+  --nf-chat-text: #1d1c1d;
+  --nf-chat-muted: #616061;
+  --nf-chat-link: #1264a3;
+  --nf-card-bg: #ffffff;
+  --nf-card-border: #e1dfdd;
+  --nf-ok: #16a34a;
+  --nf-sk-mention: #b4630b;
+  --nf-ac-at: #4f52b2;
+}
+.t-slack { --ac: var(--t-slack); }
+.t-teams { --ac: var(--t-teams); }
+.t-pagerduty { --ac: var(--t-pagerduty); }
+.t-chat { --ac: var(--t-chat); }
+
+.t-all { --ac: var(--accent); }
+
+.nf-page { min-width: 0; }
+.nf-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.nf-crumbs a { color: var(--muted); }
+.nf-crumbs a:hover { color: var(--text); }
+.nf-crumbs + .kit-head { margin-top: 8px; }
+/* A product's mark in its own colour: the header's, a section's. */
+.kit-head-icon.nf-kindbadge { background: var(--ac); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--ac) 35%, transparent); }
+.kit-sec-icon.nf-kindbadge { background: color-mix(in srgb, var(--ac) 16%, transparent); color: var(--ac); }
+
+/* The products to pick from. */
+.nf-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.nf-kinds > li { display: flex; min-width: 0; }
+.nf-kind { position: relative; display: flex; flex: 1; align-items: center; gap: 14px; min-width: 0; padding: 16px; border: 1px solid var(--kit-line-strong); border-radius: var(--kit-radius-lg); background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 7%, var(--kit-field)), var(--kit-field) 60%); color: var(--text); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+a.nf-kind:hover { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac), var(--shadow-sm); text-decoration: none; transform: translateY(-1px); }
+a.nf-kind:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nf-kind-badge { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; border-radius: 13px; background: var(--ac); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--ac) 30%, transparent); }
+.nf-kind-badge .sv-ic { width: 25px; height: 25px; }
+.nf-kind-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.nf-kind-name { font-size: 15px; font-weight: 650; }
+.nf-kind-need { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.nf-kind-need b { color: var(--text); font-weight: 600; }
+.nf-kind-go { display: flex; margin-left: auto; color: var(--muted); transition: color .15s, transform .15s; }
+a.nf-kind:hover .nf-kind-go { color: var(--ac); transform: translateX(2px); }
+
+/* How a message reaches the team, in three steps. */
+.nf-flowstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
+.nf-flowstrip li { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px dashed var(--kit-line-strong); border-radius: var(--kit-radius); color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.nf-flowstrip li b { display: block; color: var(--text); font-size: 13px; }
+.nf-flowstrip li:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 50%; z-index: 1; width: 8px; height: 8px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
+.nf-flow-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--kit-soft); color: var(--accent); }
+.nf-kinds + .nf-flowstrip { margin: 16px 0 0; }
+.nf-flow-icon .sv-ic { width: 16px; height: 16px; }
+
+/* The toolbar over the list. */
+.nf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nf-toolbar .kit-input { flex: 1 1 220px; max-width: 360px; }
+.nf-toolbar .kit-select { width: auto; min-width: 180px; }
+.nf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nf-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--kit-line-strong); border-radius: 999px; background: var(--kit-field); color: var(--muted); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: border-color .12s, background-color .12s, color .12s; }
+.nf-chip:hover { color: var(--text); border-color: var(--muted); }
+.nf-chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--panel)); color: var(--text); }
+.nf-chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nf-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* The destination cards. */
+.nf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.nf-grid > .kit-empty { grid-column: 1 / -1; }
+.nf-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 16px 14px 18px; border: 1px solid var(--border); border-radius: var(--kit-radius-lg); background: var(--kit-field); color: var(--text); cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.nf-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ac); opacity: .85; }
+.nf-card:hover { border-color: color-mix(in srgb, var(--ac) 60%, var(--border)); box-shadow: var(--shadow-sm); }
+.nf-card:focus-within { border-color: var(--accent); }
+.nf-card.off { opacity: .72; }
+.nf-card.off::before { opacity: .3; }
+.nf-card-top { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.nf-card-top .sv-act-icon { width: 38px; height: 38px; border-radius: 10px; }
+.nf-card-title { flex: 1; min-width: 0; }
+.nf-card-title a { display: block; overflow: hidden; color: var(--text); font-size: 14.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.nf-card-title a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.nf-card-sub { overflow: hidden; color: var(--muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.nf-card-top .kit-chip { height: 22px; font-size: 11.5px; }
+.nf-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 12.5px; }
+.nf-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.nf-card-meta .sv-ic { width: 13px; height: 13px; }
+.nf-bad { color: var(--kit-bad); font-weight: 600; }
+.nf-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+.nf-card-used { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.nf-card-used .sv-ic { width: 13px; height: 13px; }
+
+/* The last day as 24 hourly bars: sent up, failed in red on top. */
+.nf-spark { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); align-items: end; gap: 2px; height: 30px; }
+.nf-spark i { display: flex; flex-direction: column-reverse; min-height: 2px; border-radius: 2px; background: var(--border); }
+.nf-spark i b { display: block; border-radius: 2px; }
+.nf-spark i b.s { background: color-mix(in srgb, var(--ac) 75%, transparent); }
+.nf-spark i b.f { background: var(--bad); }
+.nf-spark .h1 { height: 20%; } .nf-spark .h2 { height: 35%; } .nf-spark .h3 { height: 50%; } .nf-spark .h4 { height: 65%; } .nf-spark .h5 { height: 80%; } .nf-spark .h6 { height: 100%; }
+.nf-spark i.h0 { height: 2px; }
+.nf-spark i b.q1 { flex: 1; } .nf-spark i b.q2 { flex: 2; } .nf-spark i b.q3 { flex: 3; }
+.kit-card .nf-spark { height: 26px; margin-top: 4px; }
+.nf-sev-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.nf-sev { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: 6px; background: color-mix(in srgb, var(--sev) 12%, transparent); color: var(--sev); font-size: 11.5px; font-weight: 600; }
+.nf-sev .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sev); }
+
+/* The form: the guide beside the sections on a wide screen. */
+.nf-form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+.nf-typebox:empty { display: none; }
+.nf-guide { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--ac) 35%, var(--border)); border-radius: var(--kit-radius-lg); background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 9%, var(--panel)), var(--panel) 55%); box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.5; }
+.nf-guide h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 650; }
+.nf-guide h4 .sv-ic { color: var(--ac); }
+.nf-guide ol { margin: 0; padding-left: 20px; }
+.nf-guide li { margin: 0 0 6px; }
+.nf-guide li::marker { color: var(--ac); font-weight: 700; }
+.nf-guide code { padding: 1px 5px; border-radius: 4px; background: var(--sunken); font-size: 12px; overflow-wrap: anywhere; }
+.nf-guide .muted { font-size: 12.5px; }
+.nf-secret { display: flex; gap: 6px; }
+.nf-secret .kit-input { flex: 1; min-width: 0; }
+.nf-secret .sv-btn { height: 38px; }
+.nf-switches { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.nf-switchrow { display: flex; align-items: flex-start; gap: 6px; }
+.nf-switchrow > .kit-tip { margin-top: 1px; }
+.nf-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.nf-check { position: relative; display: inline-flex; }
+.nf-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nf-check span { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+.nf-check span .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sev, var(--muted)); }
+.nf-check input:checked + span { border-color: color-mix(in srgb, var(--sev, var(--accent)) 60%, var(--border)); background: color-mix(in srgb, var(--sev, var(--accent)) 13%, var(--panel)); color: var(--text); }
+.nf-check input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* A flow inline: preview, confirm, progress, result. */
+.nf-flow { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: var(--kit-radius-lg); background: var(--panel); box-shadow: var(--shadow-sm); }
+.nf-flow.is-danger { border-color: color-mix(in srgb, var(--bad) 45%, var(--border)); border-left: 4px solid var(--bad); }
+.nf-flow-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nf-flow-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 650; }
+.nf-flow-head h3 .sv-ic { color: var(--accent); }
+.nf-flow.is-danger .nf-flow-head h3 .sv-ic { color: var(--bad); }
+.nf-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 12.5px; }
+.nf-steps li { display: inline-flex; align-items: center; gap: 6px; }
+.nf-steps li + li::before { content: ""; width: 14px; height: 1px; background: var(--border); }
+.nf-steps li.on { color: var(--text); font-weight: 600; }
+.nf-steps li.done { color: var(--kit-ok); }
+.nf-result { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; }
+.nf-result code { font-size: 12px; }
+.nf-confirm { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.nf-confirm .kit-field { flex: 0 1 300px; }
+.nf-used { margin: 0; padding-left: 18px; font-size: 13px; }
+
+/* The detail page. */
+.nf-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.nf-lead-where { display: inline-flex; align-items: center; gap: 6px; }
+.nf-lead-where .sv-ic { width: 14px; height: 14px; }
+.nf-lead-desc { flex-basis: 100%; }
+.nf-cols { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 0 16px; align-items: start; }
+.nf-side { display: flex; flex-direction: column; min-width: 0; }
+.nf-log td { vertical-align: top; }
+.nf-log .c-time { width: 120px; white-space: nowrap; }
+.nf-log .c-status { width: 130px; }
+.nf-log .c-tries, .nf-log .c-code, .nf-log .c-took { width: 70px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nf-log .err { margin-top: 4px; color: var(--error-text); font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.nf-log .kind { color: var(--muted); font-size: 12px; }
+.nf-log .kit-chip { height: 22px; font-size: 11.5px; }
+.nf-used-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nf-used-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); font-size: 13.5px; overflow-wrap: anywhere; }
+.nf-used-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--kit-soft); color: var(--accent); }
+.nf-used-icon .sv-ic { width: 15px; height: 15px; }
+
+/* The action card's options and preview. */
+.nf-act-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.nf-act-grid .span { grid-column: 1 / -1; }
+.nf-act-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nf-dest-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nf-dest-line select { flex: 1 1 220px; }
+
+/* The preview: tabs over a drawing of the message. */
+.nf-preview { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nf-tabs { display: inline-flex; align-self: flex-start; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.nf-tabs button { height: 28px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.nf-tabs button[aria-selected="true"] { background: var(--panel); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border); }
+.nf-tabs button:focus-visible { outline: 2px solid var(--accent); }
+.nf-notes { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 12.5px; }
+.nf-notes li { display: flex; gap: 6px; }
+.nf-notes li::before { content: "·"; }
+.nf-json { margin: 0; max-height: 420px; overflow: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--sunken); font-size: 12px; line-height: 1.55; white-space: pre; }
+
+/* Slack, drawn: a message from the app with its coloured attachment. */
+.nf-slack { padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--nf-chat-bg); color: var(--nf-chat-text); font: 15px/1.46 var(--sans); overflow-wrap: anywhere; }
+.nf-slack-row { display: flex; gap: 10px; }
+.nf-avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 8px; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+.nf-slack-body { flex: 1; min-width: 0; }
+.nf-slack-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.nf-slack-name b { font-weight: 800; }
+.nf-app { padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--nf-chat-muted) 25%, transparent); color: var(--nf-chat-muted); font-size: 10px; font-weight: 700; }
+.nf-slack-time, .nf-muted { color: var(--nf-chat-muted); font-size: 12px; }
+.nf-slack a, .nf-chatmsg a { color: var(--nf-chat-link); }
+.nf-mention { padding: 0 2px; border-radius: 3px; background: color-mix(in srgb, var(--nf-sk-mention) 22%, transparent); color: var(--nf-sk-mention); font-weight: 600; }
+.nf-att { display: flex; margin-top: 6px; }
+.nf-att-bar { width: 4px; flex: none; border-radius: 4px; background: var(--sev, var(--muted)); }
+.nf-att-bar.resolved { background: var(--nf-ok); }
+.nf-att-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0 0 0 12px; }
+.nf-sk-header { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.nf-sk-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.nf-sk-context { color: var(--nf-chat-muted); font-size: 12.5px; }
+.nf-sk-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.nf-sk-btn { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--nf-chat-muted) 50%, transparent); border-radius: 4px; color: var(--nf-chat-text); font-size: 13px; font-weight: 700; }
+.nf-sk-btn.primary { border-color: var(--nf-sk-primary); background: var(--nf-sk-primary); color: var(--nf-on-accent); }
+.nf-pre { margin: 4px 0 0; padding: 8px 10px; overflow-x: auto; border: 1px solid color-mix(in srgb, var(--nf-chat-muted) 30%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--nf-chat-muted) 8%, transparent); font: 12px/1.5 var(--mono); white-space: pre; }
+.nf-quote { padding-left: 10px; border-left: 4px solid color-mix(in srgb, var(--nf-chat-muted) 50%, transparent); }
+.nf-thread { margin-top: 6px; color: var(--nf-chat-link); font-size: 12.5px; font-weight: 600; }
+
+/* Teams, drawn: an Adaptive Card. */
+.nf-teams { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb, var(--nf-card-bg) 85%, var(--bg)); font: 14px/1.43 var(--sans); }
+.nf-ac { max-width: 560px; overflow: hidden; border: 1px solid var(--nf-card-border); border-radius: 8px; background: var(--nf-card-bg); color: var(--nf-chat-text); box-shadow: var(--shadow-sm); }
+.nf-ac-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
+.nf-ac-container { margin: -14px -16px 2px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+.nf-ac-container.attention { background: color-mix(in srgb, var(--bad) 16%, var(--nf-card-bg)); }
+.nf-ac-container.warning { background: color-mix(in srgb, var(--warn) 16%, var(--nf-card-bg)); }
+.nf-ac-container.accent { background: color-mix(in srgb, var(--accent) 16%, var(--nf-card-bg)); }
+.nf-ac-container.good { background: color-mix(in srgb, var(--nf-ok) 16%, var(--nf-card-bg)); }
+.nf-ac-container.emphasis { background: color-mix(in srgb, var(--nf-chat-muted) 12%, var(--nf-card-bg)); }
+.nf-tb { white-space: pre-line; }
+.nf-tb.small { font-size: 12px; }
+.nf-tb.large { font-size: 18px; }
+.nf-tb.bolder { font-weight: 700; }
+.nf-tb.subtle { color: var(--nf-chat-muted); }
+.nf-tb.mono { font-family: var(--mono); }
+.nf-tb.c-attention { color: var(--bad); } .nf-tb.c-warning { color: var(--warn); } .nf-tb.c-accent { color: var(--accent); } .nf-tb.c-good { color: var(--nf-ok); }
+.nf-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; font-size: 13.5px; }
+.nf-facts dt { font-weight: 700; }
+.nf-facts dd { margin: 0; overflow-wrap: anywhere; }
+.nf-ac table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.nf-ac td { padding: 4px 6px; border: 1px solid var(--nf-card-border); vertical-align: top; overflow-wrap: anywhere; }
+.nf-ac-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
+.nf-ac-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--nf-card-border); border-radius: 4px; color: var(--nf-chat-text); font-size: 13px; font-weight: 600; }
+.nf-ac-btn.positive { border-color: var(--nf-ac-primary); background: var(--nf-ac-primary); color: var(--nf-on-accent); }
+.nf-at { color: var(--nf-ac-at); font-weight: 700; }
+
+/* PagerDuty, drawn: the incident the event opens. */
+.nf-pd { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); font-size: 13.5px; }
+.nf-pd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nf-pd-sev { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; color: var(--nf-on-accent); font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+.nf-pd-sev.critical { background: var(--sev-critical); } .nf-pd-sev.error { background: var(--sev-high); } .nf-pd-sev.warning { background: var(--sev-medium); } .nf-pd-sev.info { background: var(--sev-low); }
+.nf-pd-state { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+.nf-pd-state.resolve { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.nf-pd-state.acknowledge { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+.nf-pd-title { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+.nf-pd .sv-dl { font-size: 13px; }
+.nf-pd-details { margin: 0; max-height: 240px; overflow: auto; padding: 10px 12px; border-radius: 8px; background: var(--sunken); font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nf-pd-follow { display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--t-pagerduty) 9%, transparent); color: var(--text); font-size: 12.5px; }
+
+/* A chat webhook, drawn: Mattermost-like attachments, or text alone. */
+.nf-chatmsg { padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--nf-chat-bg); color: var(--nf-chat-text); font: 14px/1.5 var(--sans); overflow-wrap: anywhere; }
+.nf-legacy { display: flex; margin-top: 6px; border: 1px solid color-mix(in srgb, var(--nf-chat-muted) 30%, transparent); border-radius: 4px; }
+.nf-legacy .nf-att-bar { border-radius: 4px 0 0 4px; }
+.nf-legacy-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px; }
+.nf-legacy-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: 13px; }
+.nf-legacy-fields .long { grid-column: 1 / -1; }
+.nf-bubble { max-width: 560px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--nf-chat-muted) 12%, var(--nf-chat-bg)); white-space: pre-wrap; }
+
+@media (max-width: 1180px) {
+  .nf-form-layout, .nf-cols { grid-template-columns: minmax(0, 1fr); }
+  .nf-guide { position: static; }
+  .nf-form-layout .nf-guidebox { order: -1; }
+}
+@media (max-width: 760px) {
+  .nf-flowstrip, .nf-kinds { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .nf-flowstrip li:not(:last-child)::after { right: auto; left: 28px; top: auto; bottom: -7px; transform: rotate(135deg); }
+  .nf-act-grid, .nf-sk-fields, .nf-legacy-fields { grid-template-columns: minmax(0, 1fr); }
+  .nf-log thead { display: none; }
+  .nf-log tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .nf-log td { padding: 0 !important; border: 0 !important; }
+  .nf-log td.c-tries, .nf-log td.c-code, .nf-log td.c-took { display: none; }
+  .nf-log .c-time { width: auto; }
+  .nf-confirm .kit-field { flex: 1 1 100%; }
+  .nf-toolbar .kit-input { max-width: none; }
+}
+
+/* In the Detections side panel: one column. */
+.nf-det { display: flex; flex-direction: column; gap: 10px; }
+.det-panel .nf-act-grid { grid-template-columns: minmax(0, 1fr); }
+.det-panel .sv-act-body { padding: 0 12px 14px; }
+.det-panel .sv-act-head { padding: 10px 10px 10px 12px; }
+
+
+/* An action card's parts, spaced as the editor's sections are. */
+.nf-act { display: flex; flex-direction: column; gap: 14px; }
+.nf-act > .nf-act-foot { padding-top: 12px; border-top: 1px dashed var(--border); }
+.nf-flow-body { display: flex; flex-direction: column; gap: 12px; }
+.ib-dialog .nf-checks { margin-top: 10px; }

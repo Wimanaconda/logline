@@ -1,0 +1,64 @@
+{
+  "name": "azure:activity",
+  "version": 1,
+  "title": "Azure activity log and Entra sign-in logs",
+  "category": "cloud",
+  "description": "the records Azure Monitor exports through a diagnostic setting (to an event hub, a storage account or a Logpush-style forwarder), one JSON object per line: the subscription activity log (category Administrative, Security, Policy and the others, with time, resourceId, operationName, resultType, resultSignature, callerIpAddress, identity.authorization and identity.claims, level and properties) and the Microsoft Entra sign-in logs in the same envelope (category SignInLogs, NonInteractiveUserSignInLogs, ServicePrincipalSignInLogs, ManagedIdentitySignInLogs, with properties.userPrincipalName, appDisplayName, ipAddress, status and the rest). The record is kept whole. An activity record maps to the Change model: operationName splits into object_category (the provider and type, 'Microsoft.Compute/virtualMachines') and the vendor's verb (write, delete, read or the action's name), which becomes action created (a write whose statusCode is Created), modified (other writes), deleted, read, started, stopped (stop, deallocate, powerOff), restarted, or the action's own name; status from resultType (success, failure, pending for Start and Accept); object is the resource's name from resourceId, object_path the whole id, with resource_group and the subscription (dest); user is the caller's UPN from the claims, else the name, else the application id (user_type application); src is callerIpAddress; scope and role from the authorization; severity from level. A sign-in record maps to the Authentication model: action success when resultType is 0, else failure with the error code as reason_id and properties.status.failureReason as reason; user from userPrincipalName, app from appDisplayName, src from callerIpAddress or properties.ipAddress, dest from resourceDisplayName; user_agent, client_app and src_country from the properties. The event time is the record's time",
+  "docs": [
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log-schema",
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings",
+    "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-azure-monitor-sign-ins-log-schema"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "time",
+    "format": "%+"
+  },
+  "cim": {
+    "models": [
+      "Change",
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "time",
+    "resourceId",
+    "operationName",
+    "category",
+    "resultType",
+    "resultSignature",
+    "callerIpAddress",
+    "correlationId",
+    "identity",
+    "level",
+    "properties",
+    "tenantId",
+    "severity",
+    "action",
+    "operation",
+    "status",
+    "object",
+    "object_category",
+    "object_path",
+    "resource_group",
+    "dest",
+    "user",
+    "user_type",
+    "src",
+    "scope",
+    "role",
+    "app",
+    "reason",
+    "reason_id",
+    "user_agent",
+    "client_app",
+    "src_country",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

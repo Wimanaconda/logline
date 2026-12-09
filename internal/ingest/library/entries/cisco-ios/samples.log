@@ -1,0 +1,20 @@
+<187>45: sw1: Nov  5 2026 14:22:01.123 UTC: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+<189>46: sw1: Nov  5 2026 14:22:01.456 UTC: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+<187>47: sw1: Nov  5 2026 14:22:31.001 UTC: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+<189>48: sw1: Nov  5 2026 14:23:02.000 UTC: %SYS-5-CONFIG_I: Configured from console by admin on vty0 (10.0.4.17)
+<189>49: sw1: Nov  5 2026 14:23:00.500 UTC: %PARSER-5-CFGLOG_LOGGEDCMD: User:admin  logged command:interface GigabitEthernet0/1
+<189>50: sw1: Nov  5 2026 14:22:50.200 UTC: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: admin] [Source: 10.0.4.17] [localport: 22] at 14:22:50 UTC Thu Nov 5 2026
+<188>51: sw1: Nov  5 2026 14:22:55.300 UTC: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: root] [Source: 203.0.113.40] [localport: 22] [Reason: Login Authentication Failed] at 14:22:55 UTC Thu Nov 5 2026
+<190>52: sw1: Nov  5 2026 14:24:00.000 UTC: %SEC-6-IPACCESSLOGP: list 101 denied tcp 203.0.113.40(40112) -> 198.51.100.5(22), 1 packet
+<190>53: sw1: Nov  5 2026 14:24:05.000 UTC: %SEC-6-IPACCESSLOGDP: list 101 denied icmp 203.0.113.41 -> 198.51.100.5 (8/0), 3 packets
+<190>54: sw1: Nov  5 2026 14:24:06.000 UTC: %SEC-6-IPACCESSLOGP: list 101 permitted udp 10.0.4.17(51722) -> 192.0.2.53(53), 12 packets
+<190>55: sw1: Nov  5 2026 14:24:07.000 UTC: %SEC-6-IPACCESSLOGNP: list 101 denied 47 203.0.113.42 -> 198.51.100.5, 1 packet
+<190>56: sw1: Nov  5 2026 14:24:08.000 UTC: %SEC-6-IPACCESSLOGS: list 10 permitted 10.0.4.17 1 packet
+<190>57: sw1: Nov  5 2026 14:25:00.000 UTC: %SYS-6-LOGOUT: User admin has exited tty session 2(10.0.4.17)
+<189>58: sw1: Nov  5 2026 09:26:00.000 EST: %SYS-5-RELOAD: Reload requested by admin on vty0 (10.0.4.17). Reload Reason: Reload Command.
+<189>Nov  5 14:22:01 rtr2 59: Nov  5 2026 14:22:01: %OSPF-5-ADJCHG: Process 1, Nbr 10.0.0.2 on GigabitEthernet0/0 from FULL to DOWN, Neighbor Down: Dead timer expired
+<189>60: sw1: .Nov  5 2026 14:27:00.000 UTC: %SSH-5-SSH2_USERAUTH: User 'admin' authentication for SSH2 Session from 10.0.4.17 (tty = 0) using crypto cipher 'aes256-ctr', hmac 'hmac-sha2-256' Succeeded
+<188>61: sw1: Nov  5 2026 14:28:00.000 UTC: %SW_MATM-4-MACFLAP_NOTIF: Host 3c22.fb12.3456 in vlan 10 is flapping between port Gi1/0/5 and port Gi1/0/7
+<189>62: sw1: Nov  5 2026 14:30:00.000 UTC: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+<189>63: sw1: Nov  5 2026 14:31:00.000 UTC: %SSH-5-SSH2_CLOSE: SSH2 Session from 10.0.4.17 (tty = 0) for user 'admin' using crypto cipher 'aes256-ctr', hmac 'hmac-sha2-256' closed
+<189>Nov 15 2026 08:00:00 UTC: %SYS-5-RESTART: System restarted --

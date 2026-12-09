@@ -1,0 +1,44 @@
+{
+  "name": "elasticsearch:json",
+  "version": 1,
+  "title": "Elasticsearch JSON server log (7.x and 8.x)",
+  "category": "database",
+  "description": "Elasticsearch's JSON server log, one object per line, in the ECS shape of 8.x (@timestamp, log.level, message, log.logger, process.thread.name, event.dataset, elasticsearch.cluster.name, elasticsearch.node.name, and error.type, error.message and error.stack_trace for a logged exception) and the shape of 7.x (type, timestamp with a comma before the milliseconds, level, component, cluster.name, node.name, message and stacktrace as a list of lines). The dotted keys are kept with underscores (log.level as log_level), and the common names are set from whichever shape the line has: timestamp, level, severity (the level as one of the syslog words: TRACE and DEBUG debug, INFO info, WARN and DEPRECATION warning, ERROR err, FATAL and CRITICAL crit), message, logger, thread, cluster_name, node_name, exception, exception_message and stack_trace. The time carries its zone in both shapes. The deprecation log (event.dataset elasticsearch.deprecation) has the same shape",
+  "docs": [
+    "https://www.elastic.co/guide/en/elasticsearch/reference/current/logging.html",
+    "https://www.elastic.co/guide/en/elasticsearch/reference/7.17/logging.html",
+    "https://www.elastic.co/guide/en/ecs-logging/overview/current/intro.html"
+  ],
+  "decoder": "json",
+  "fields": [
+    "timestamp",
+    "level",
+    "severity",
+    "message",
+    "logger",
+    "thread",
+    "cluster_name",
+    "node_name",
+    "log_level",
+    "log_logger",
+    "process_thread_name",
+    "event_dataset",
+    "elasticsearch_cluster_name",
+    "elasticsearch_node_name",
+    "type",
+    "component",
+    "exception",
+    "exception_message",
+    "stack_trace",
+    "error_type",
+    "error_message",
+    "error_stack_trace",
+    "stacktrace"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

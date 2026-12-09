@@ -1,0 +1,1 @@
+index=web | eval n=tostring(bytes) | stats min(n) AS lo, max(n) AS hi, min(host) AS first_host, max(host) AS last_host

@@ -1,0 +1,1 @@
+index=os action=failure | dedup 2 user | table _time, user, src

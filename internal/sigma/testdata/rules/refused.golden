@@ -1,0 +1,49 @@
+## document at line 1
+title: Many failed sign-ins (an old-style count)
+level: medium (severity medium)
+mapping: product windows, service security
+refused: timeframe: a time window for an aggregation in the condition; write the count as a correlation rule (type event_count) over this rule instead
+refused: condition: an aggregation after | (count, min, max, near), the old form; write it as a correlation rule over this one
+
+## document at line 14
+title: An unknown modifier
+level:  (severity medium)
+mapping: product windows, category process_creation
+refused: selection: CommandLine: the modifier "sounds_like" is not supported
+
+## document at line 23
+title: A logsource nobody maps
+level:  (severity medium)
+refused: no row of the logsource table maps product plan9, service rio to events; add one under Logsources on the Detections page
+
+## document at line 32
+title: Lookbehind in a regular expression
+level:  (severity medium)
+mapping: product windows, category process_creation
+refused: selection: CommandLine: the regular expression "(?<=cmd)\\.exe" is not RE2 syntax (lookarounds and backreferences are not available): error parsing regexp: invalid named capture: `(?<=cmd)\.exe`
+
+## document at line 41
+title: Placeholders
+level:  (severity medium)
+mapping: product windows, category process_creation
+refused: selection: User: the expand modifier needs placeholder values this engine does not have
+
+## document at line 50
+title: A condition naming a selection that is not there
+level:  (severity medium)
+mapping: product windows, category process_creation
+refused: condition: "filter" is not a search identifier of this detection
+
+## document at line 59
+correlation: temporal within 5m over a, b
+title: Brute force followed by a success
+level:  (severity medium)
+refused: rules: no imported rule has the name or id "a"; import it, in the same file or before
+refused: rules: no imported rule has the name or id "b"; import it, in the same file or before
+
+## document at line 67
+not a rule: part of a rule collection (action: global); write each rule out in full as its own document
+
+## document at line 71
+not a rule: the rule has no title
+

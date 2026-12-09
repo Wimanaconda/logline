@@ -1,0 +1,29 @@
+-- query: index=web | fieldsummary maxvals=3 status method host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: field:string count:number distinct_count:number is_exact:number max:number mean:number min:number numeric_count:number stdev:number values:string
+-- sql:
+SELECT t4.`field` AS `field`, sum(t4.`__fs_e`) AS `count`, count() AS `distinct_count`, 1 AS `is_exact`, max(t4.`__fs_x`) AS `max`, any(t4.`__fs_mean`) AS `mean`, min(t4.`__fs_x`) AS `min`, sum(if(t4.`__fs_x` IS NULL, 0, t4.`__fs_c`)) AS `numeric_count`, if(sum(if(t4.`__fs_x` IS NULL, 0, t4.`__fs_c`)) < 2, NULL, sqrt(sum(if(t4.`__fs_x` IS NULL, 0, t4.`__fs_c` * pow(t4.`__fs_x` - t4.`__fs_mean`, 2))) / (sum(if(t4.`__fs_x` IS NULL, 0, t4.`__fs_c`)) - 1))) AS `stdev`, concat('[', arrayStringConcat(arrayMap(__t -> concat('{"value":', replaceAll(toJSONString(__t.2), '\\/', '/'), ',"count":', toString(-__t.1), '}'), arraySort(groupArraySorted(3)((-toInt64(t4.`__fs_c`), t4.`value`)))), ','), ']') AS `values`
+FROM (
+    SELECT *, toFloat64OrNull(t3.`value`) AS `__fs_x`, sum(t3.`__fs_c` * toFloat64OrNull(t3.`value`)) OVER (PARTITION BY t3.`field`) / nullIf(sum(if(toFloat64OrNull(t3.`value`) IS NULL, 0, t3.`__fs_c`)) OVER (PARTITION BY t3.`field`), 0) AS `__fs_mean`
+    FROM (
+        SELECT `field`, `value`, countMerge(`__s1`) AS `__fs_c`, countIfMerge(`__s2`) AS `__fs_e`
+        FROM cluster('logline', view(
+            SELECT __fs.1 AS `field`, __fs_v AS `value`, countState() AS `__s1`, countIfState(__fs_i = 1) AS `__s2`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+            ARRAY JOIN [('host', if(t1.`host` IS NULL, CAST([], 'Array(String)'), [t1.`host`])), ('status', arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t1.`fields`.`status`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t1.`fields`.`status`), '')), [ifNull(toJSONString(t1.`fields`.`status`), '')])))), ('method', arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t1.`fields`.`method`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t1.`fields`.`method`), '')), [ifNull(toJSONString(t1.`fields`.`method`), '')]))))] AS __fs
+            ARRAY JOIN __fs.2 AS __fs_v, arrayEnumerate(__fs.2) AS __fs_i
+            GROUP BY `field`, `value`
+        )) AS t2
+        GROUP BY `field`, `value`
+    ) AS t3
+) AS t4
+GROUP BY t4.`field`
+ORDER BY `field`

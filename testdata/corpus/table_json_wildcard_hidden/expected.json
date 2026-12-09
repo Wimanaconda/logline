@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "host",
+    "structured_data.origin@32473.ip",
+    "structured_data.origin@32473.software",
+    "structured_data.policy@32473.rule"
+  ],
+  "rows": [
+    {
+      "host": "fw-01",
+      "structured_data.origin@32473.ip": "10.0.0.1",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": "allow-https"
+    },
+    {
+      "host": "fw-02",
+      "structured_data.origin@32473.ip": "10.0.0.2",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": ""
+    },
+    {
+      "host": "fw-01",
+      "structured_data.origin@32473.ip": "10.0.0.1",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": null
+    },
+    {
+      "host": "fw-02",
+      "structured_data.origin@32473.ip": "10.0.0.2",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": "allow-https"
+    },
+    {
+      "host": "fw-01",
+      "structured_data.origin@32473.ip": "10.0.0.1",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": ""
+    },
+    {
+      "host": "fw-02",
+      "structured_data.origin@32473.ip": "10.0.0.2",
+      "structured_data.origin@32473.software": "fw",
+      "structured_data.policy@32473.rule": null
+    }
+  ]
+}

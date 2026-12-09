@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "slow",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 499,
+      "slow": "no"
+    },
+    {
+      "count": 39,
+      "slow": "yes"
+    }
+  ]
+}

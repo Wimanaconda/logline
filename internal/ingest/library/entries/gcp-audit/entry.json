@@ -1,0 +1,46 @@
+{
+  "name": "gcp:audit",
+  "version": 2,
+  "title": "Google Cloud audit logs",
+  "category": "cloud",
+  "description": "Cloud Audit Logs entries (admin activity, data access, system event, policy denied) as exported LogEntry JSON: the method, service, resource, caller and its address, the project and the log kind, and whether the call failed; mapped to the Change model. action is what the call did to the object, read from the verb the method name ends in: created (create, insert, add, generate, import, upload, write, copy), deleted (delete, remove, destroy, purge, drop), read (get, list, read, describe, search, query, export, download, lookup, test, check, fetch) or updated for any other verb (set, update, patch, enable, start, stop and the rest); status is success, or failure when the payload carries a status with a non-zero code, whose message is result. The entry's severity is given in the syslog words (ERROR as err, CRITICAL as crit, EMERGENCY as emerg; DEFAULT is none)",
+  "docs": [
+    "https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry",
+    "https://cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog",
+    "https://cloud.google.com/logging/docs/audit"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "timestamp"
+  },
+  "cim": {
+    "models": [
+      "Change"
+    ]
+  },
+  "fields": [
+    "severity",
+    "user",
+    "src",
+    "app",
+    "signature",
+    "object",
+    "object_category",
+    "project",
+    "audit_log",
+    "action",
+    "status",
+    "result",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "action is created, updated, deleted or read from the method's verb, as the Change model wants, and status alone says success or failure; result carries the status message; severity in the syslog words."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

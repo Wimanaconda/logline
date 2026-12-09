@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "host",
+    "season",
+    "count",
+    "samples",
+    "total"
+  ],
+  "rows": [
+    {
+      "count": 24,
+      "host": "db-01",
+      "samples": 72,
+      "season": "day",
+      "total": 107
+    },
+    {
+      "count": 24,
+      "host": "web-01",
+      "samples": 71,
+      "season": "day",
+      "total": 88
+    },
+    {
+      "count": 24,
+      "host": "web-02",
+      "samples": 72,
+      "season": "day",
+      "total": 87
+    },
+    {
+      "count": 24,
+      "host": "web-03",
+      "samples": 72,
+      "season": "day",
+      "total": 98
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+-- query: owner=* | stats count by index, sourcetype, owner, tier | sort index, owner, tier
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: index:string sourcetype:string owner:string tier:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t3.`index` AS `index`, t3.`sourcetype` AS `sourcetype`, t3.`owner` AS `owner`, t3.`tier` AS `tier`, count() AS `count`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT * EXCEPT (`__m`, `__lk0`, `__o0`, `__o1`), if(j1.`sourcetype` = 'nginx:access', if(`__m` = 1, `__o0`, NULL), if(j1.`fields`.`owner` IS NULL, NULL, toString(j1.`fields`.`owner`))) AS `owner`, if(j1.`sourcetype` = 'nginx:access', if(`__m` = 1, `__o1`, NULL), if(j1.`fields`.`tier` IS NULL, NULL, toString(j1.`fields`.`tier`))) AS `tier`
+            FROM (
+                SELECT *, coalesce(t1.`host`, '') AS `__lk0`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND NOT startsWith(`index`, '_')
+                ) AS t1
+            ) AS j1
+            LEFT ANY JOIN (
+                SELECT `host` AS `__lk0`, 1 AS `__m`, `team` AS `__o0`, `tier` AS `__o1`
+                FROM `logline`.`lookup_hosts`
+            ) AS l1 USING (`__lk0`)
+        ) AS t2
+        WHERE (t2.`owner` IS NOT NULL AND (t2.`owner` ILIKE '%'))
+    ) AS t3
+    WHERE t3.`index` IS NOT NULL AND t3.`sourcetype` IS NOT NULL AND t3.`owner` IS NOT NULL AND t3.`tier` IS NOT NULL
+    GROUP BY `index`, `sourcetype`, `owner`, `tier`
+    ORDER BY `index`, `sourcetype`, `owner`, `tier`
+) AS t4
+ORDER BY toFloat64OrNull(t4.`index`) ASC NULLS LAST, t4.`index` ASC, toFloat64OrNull(t4.`owner`) ASC NULLS LAST, t4.`owner` ASC, toFloat64OrNull(t4.`tier`) ASC NULLS LAST, t4.`tier` ASC, t4.`sourcetype` ASC
+LIMIT 10000

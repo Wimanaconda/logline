@@ -1,0 +1,1 @@
+index=os | lookup hosts host | dedup host | table host, team, tier | sort host

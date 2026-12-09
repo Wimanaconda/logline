@@ -1,0 +1,1 @@
+index=app | head 2 | fillnull | eval t=_time, d="1+02:03:04", m="10m", c="1,234", u="42ms", s="01:30.5" | convert timeformat="%Y-%m-%d %H:%M:%S" ctime(t) AS when dur2sec(d) memk(m) rmcomma(c) rmunit(u) mstime(s) num(c) AS n | table when, d, m, c, u, s, n

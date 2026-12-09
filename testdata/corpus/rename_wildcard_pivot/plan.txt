@@ -1,0 +1,18 @@
+-- query: index=web earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | timechart span=1d count by host | rename web-* AS server*
+-- range: 2026-11-01T00:00:00Z to 2026-11-04T00:00:00Z
+-- output: results
+-- schema: _time:time host:string count:number
+-- sql:
+SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, if(t1.`host` IS NULL, 'NULL', t1.`host`) AS `host`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1793491200000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793750400000, 'UTC')
+      AND (`index` = 'web')
+) AS t1
+GROUP BY `_time`, `host`
+ORDER BY `_time`, `host`
+-- residual:
+  pivot _time by host: count; top 10 series by sum of count, the rest as "OTHER"
+  rename web-* AS server*

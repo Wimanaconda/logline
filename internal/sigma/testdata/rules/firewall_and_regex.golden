@@ -1,0 +1,14 @@
+## document at line 1
+title: Remote administration ports reached from outside the private ranges
+level: medium (severity medium)
+mapping: category firewall
+search: index=* sourcetype IN ("cisco:asa", "paloalto:firewall", "fortinet:fortigate", "pfsense:filterlog", "unifi") (dest_port=22 OR dest_port=3389) action="allowed" | where NOT ((isnotnull(src) AND cidrmatch("10.0.0.0/8", src)) OR (isnotnull(src) AND cidrmatch("172.16.0.0/12", src)) OR (isnotnull(src) AND cidrmatch("192.168.0.0/16", src)))
+fields: action, dest_port, src
+
+## document at line 24
+title: Odd shapes of a command line
+level: low (severity low)
+mapping: product windows, category process_creation
+search: index=* sourcetype="windows:event:json" Channel="Microsoft-Windows-Sysmon/Operational" EventID=1 | where (match(CommandLine, "(?i)net\\s+user\\s+\\S+\\s+/add") OR match(Image, "(?si)^C:\\\\Windows\\\\System32\\\\cm.\\.exe$") OR match(CommandLine, "(?s)^.*IEX.*$") OR tonumber(TerminalSessionId)>=2 OR lower(ParentUser)==lower(User)) AND NOT (isnotnull(ParentUser) AND isnotnull(User) AND lower(ParentUser)==lower(User))
+fields: CommandLine, Image, ParentUser, TerminalSessionId, User
+

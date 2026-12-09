@@ -1,0 +1,1049 @@
+[
+  {
+    "fields": {
+      "action": "pending",
+      "app": "userpass",
+      "auth": {
+        "token_type": "default"
+      },
+      "dest": "test-host",
+      "event": "request",
+      "input_id": "test",
+      "mount_point": "auth/userpass/",
+      "mount_type": "userpass",
+      "operation": "update",
+      "path": "auth/userpass/login/alice",
+      "request": {
+        "client_id": "",
+        "client_token": "",
+        "client_token_accessor": "",
+        "data": {
+          "password": "hmac-sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000001",
+        "mount_accessor": "auth_userpass_1a2b3c4d",
+        "mount_class": "auth",
+        "mount_point": "auth/userpass/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "userpass",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "auth/userpass/login/alice",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51722
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000001",
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "time": "2026-11-05T14:22:01.123456789Z",
+      "type": "request",
+      "user": "alice",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:22:01.123456789Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "userpass",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "auth/userpass/",
+      "mount_type": "userpass",
+      "operation": "update",
+      "path": "auth/userpass/login/alice",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "",
+        "client_token": "",
+        "client_token_accessor": "",
+        "data": {
+          "password": "hmac-sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000001",
+        "mount_accessor": "auth_userpass_1a2b3c4d",
+        "mount_class": "auth",
+        "mount_point": "auth/userpass/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "userpass",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "auth/userpass/login/alice",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51722
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000001",
+      "response": {
+        "auth": {
+          "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "display_name": "userpass-alice",
+          "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+          "metadata": {
+            "username": "alice"
+          },
+          "policies": [
+            "default",
+            "dev-read"
+          ],
+          "token_issue_time": "2026-11-05T14:22:01Z",
+          "token_policies": [
+            "default",
+            "dev-read"
+          ],
+          "token_ttl": 3600,
+          "token_type": "service"
+        },
+        "mount_accessor": "auth_userpass_1a2b3c4d",
+        "mount_class": "auth",
+        "mount_point": "auth/userpass/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "userpass"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51722,
+      "time": "2026-11-05T14:22:01.223456789Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:22:01.223456789Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "userpass",
+      "auth": {
+        "token_type": "default"
+      },
+      "dest": "test-host",
+      "error": "invalid username or password",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "auth/userpass/",
+      "mount_type": "userpass",
+      "operation": "update",
+      "path": "auth/userpass/login/carol",
+      "reason": "invalid username or password",
+      "request": {
+        "client_id": "",
+        "client_token": "",
+        "client_token_accessor": "",
+        "data": {
+          "password": "hmac-sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000002",
+        "mount_accessor": "auth_userpass_1a2b3c4d",
+        "mount_class": "auth",
+        "mount_point": "auth/userpass/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "userpass",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "auth/userpass/login/carol",
+        "remote_address": "203.0.113.40",
+        "remote_port": 40200
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000002",
+      "response": {
+        "data": {
+          "error": "hmac-sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "mount_accessor": "auth_userpass_1a2b3c4d",
+        "mount_class": "auth",
+        "mount_point": "auth/userpass/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "userpass"
+      },
+      "src": "203.0.113.40",
+      "src_port": 40200,
+      "time": "2026-11-05T14:22:09.000000000Z",
+      "type": "response",
+      "user": "carol",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "request",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/data/app/db",
+      "object_category": "kv",
+      "operation": "create",
+      "path": "secret/data/app/db",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "data": {
+          "data": {
+            "password": "hmac-sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "username": "hmac-sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "options": {}
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000003",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "create",
+        "path": "secret/data/app/db",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51730
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000003",
+      "src": "10.0.4.17",
+      "src_port": 51730,
+      "status": "pending",
+      "time": "2026-11-05T14:23:00.000000000Z",
+      "token_type": "service",
+      "type": "request",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/data/app/db",
+      "object_category": "kv",
+      "operation": "create",
+      "path": "secret/data/app/db",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "data": {
+          "data": {
+            "password": "hmac-sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "username": "hmac-sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "options": {}
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000003",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "create",
+        "path": "secret/data/app/db",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51730
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000003",
+      "response": {
+        "data": {
+          "created_time": "hmac-sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "custom_metadata": null,
+          "deletion_time": "hmac-sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "destroyed": false,
+          "version": 1
+        },
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51730,
+      "status": "success",
+      "time": "2026-11-05T14:23:00.050000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:23:00.050Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/data/app/db",
+      "object_category": "kv",
+      "operation": "read",
+      "path": "secret/data/app/db",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000004",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "read",
+        "path": "secret/data/app/db",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51731
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000004",
+      "response": {
+        "data": {
+          "data": {
+            "password": "hmac-sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "username": "hmac-sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "metadata": {
+            "created_time": "hmac-sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "custom_metadata": null,
+            "deletion_time": "hmac-sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51731,
+      "status": "success",
+      "time": "2026-11-05T14:24:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "deleted",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/data/app/old",
+      "object_category": "kv",
+      "operation": "delete",
+      "path": "secret/data/app/old",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000005",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "delete",
+        "path": "secret/data/app/old",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51732
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000005",
+      "response": {
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51732,
+      "status": "success",
+      "time": "2026-11-05T14:25:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "auth": {
+        "accessor": "hmac-sha256:4444444444444444444444444444444444444444444444444444444444444444",
+        "client_token": "hmac-sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "display_name": "root",
+        "policies": [
+          "root"
+        ],
+        "token_issue_time": "2026-11-01T09:00:00Z",
+        "token_policies": [
+          "root"
+        ],
+        "token_ttl": 0,
+        "token_type": "service"
+      },
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "sys/",
+      "mount_type": "system",
+      "object": "sys/policies/acl/dev-read",
+      "object_category": "system",
+      "operation": "update",
+      "path": "sys/policies/acl/dev-read",
+      "policies": [
+        "root"
+      ],
+      "request": {
+        "client_id": "",
+        "client_token": "hmac-sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "client_token_accessor": "hmac-sha256:4444444444444444444444444444444444444444444444444444444444444444",
+        "data": {
+          "policy": "hmac-sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000006",
+        "mount_accessor": "system_5e6f7a8b",
+        "mount_class": "secret",
+        "mount_point": "sys/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "system",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "sys/policies/acl/dev-read",
+        "remote_address": "10.0.4.1",
+        "remote_port": 60000
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000006",
+      "response": {
+        "mount_accessor": "system_5e6f7a8b",
+        "mount_class": "secret",
+        "mount_point": "sys/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "system"
+      },
+      "src": "10.0.4.1",
+      "src_port": 60000,
+      "status": "success",
+      "time": "2026-11-05T14:26:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "root",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "approle",
+      "auth": {
+        "accessor": "hmac-sha256:7777777777777777777777777777777777777777777777777777777777777777",
+        "client_token": "hmac-sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "display_name": "approle",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000009",
+        "metadata": {
+          "role_name": "ci-deployer"
+        },
+        "policies": [
+          "default",
+          "ci-deploy"
+        ],
+        "token_issue_time": "2026-11-05T14:27:00Z",
+        "token_policies": [
+          "default",
+          "ci-deploy"
+        ],
+        "token_ttl": 1200,
+        "token_type": "service"
+      },
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "auth/approle/",
+      "mount_type": "approle",
+      "operation": "update",
+      "path": "auth/approle/login",
+      "policies": [
+        "default",
+        "ci-deploy"
+      ],
+      "request": {
+        "client_id": "",
+        "client_token": "",
+        "client_token_accessor": "",
+        "data": {
+          "role_id": "hmac-sha256:8888888888888888888888888888888888888888888888888888888888888888",
+          "secret_id": "hmac-sha256:9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000007",
+        "mount_accessor": "auth_approle_8c9d0e1f",
+        "mount_class": "auth",
+        "mount_point": "auth/approle/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "approle",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "auth/approle/login",
+        "remote_address": "192.0.2.77",
+        "remote_port": 44000
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000007",
+      "response": {
+        "auth": {
+          "accessor": "hmac-sha256:7777777777777777777777777777777777777777777777777777777777777777",
+          "client_token": "hmac-sha256:6666666666666666666666666666666666666666666666666666666666666666",
+          "display_name": "approle",
+          "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000009",
+          "metadata": {
+            "role_name": "ci-deployer"
+          },
+          "policies": [
+            "default",
+            "ci-deploy"
+          ],
+          "token_issue_time": "2026-11-05T14:27:00Z",
+          "token_policies": [
+            "default",
+            "ci-deploy"
+          ],
+          "token_ttl": 1200,
+          "token_type": "service"
+        },
+        "mount_accessor": "auth_approle_8c9d0e1f",
+        "mount_class": "auth",
+        "mount_point": "auth/approle/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "approle"
+      },
+      "src": "192.0.2.77",
+      "src_port": 44000,
+      "time": "2026-11-05T14:27:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "ci-deployer",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000009",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "success",
+      "app": "ldap",
+      "auth": {
+        "accessor": "hmac-sha256:bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222",
+        "client_token": "hmac-sha256:aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111",
+        "display_name": "ldap-bob",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000002",
+        "metadata": {
+          "username": "bob"
+        },
+        "policies": [
+          "default",
+          "team-a"
+        ],
+        "token_issue_time": "2026-11-05T14:28:00Z",
+        "token_policies": [
+          "default",
+          "team-a"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "auth/ldap/",
+      "mount_type": "ldap",
+      "namespace": "team-a/",
+      "operation": "update",
+      "path": "auth/ldap/login/bob",
+      "policies": [
+        "default",
+        "team-a"
+      ],
+      "request": {
+        "client_id": "",
+        "client_token": "",
+        "client_token_accessor": "",
+        "data": {
+          "password": "hmac-sha256:cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000008",
+        "mount_accessor": "auth_ldap_2b3c4d5e",
+        "mount_class": "auth",
+        "mount_point": "auth/ldap/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "ldap",
+        "namespace": {
+          "id": "nsa1b2",
+          "path": "team-a/"
+        },
+        "operation": "update",
+        "path": "auth/ldap/login/bob",
+        "remote_address": "10.0.4.18",
+        "remote_port": 52000
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000008",
+      "response": {
+        "auth": {
+          "accessor": "hmac-sha256:bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222",
+          "client_token": "hmac-sha256:aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111",
+          "display_name": "ldap-bob",
+          "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000002",
+          "metadata": {
+            "username": "bob"
+          },
+          "policies": [
+            "default",
+            "team-a"
+          ],
+          "token_issue_time": "2026-11-05T14:28:00Z",
+          "token_policies": [
+            "default",
+            "team-a"
+          ],
+          "token_ttl": 3600,
+          "token_type": "service"
+        },
+        "mount_accessor": "auth_ldap_2b3c4d5e",
+        "mount_class": "auth",
+        "mount_point": "auth/ldap/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "ldap"
+      },
+      "src": "10.0.4.18",
+      "src_port": 52000,
+      "time": "2026-11-05T14:28:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "bob",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000002",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:28:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "lease_id": "pki/issue/web/aBcDeFgHiJkLmNoPqRsTuVwX",
+      "mount_point": "pki/",
+      "mount_type": "pki",
+      "object": "pki/issue/web",
+      "object_category": "pki",
+      "operation": "update",
+      "path": "pki/issue/web",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "data": {
+          "common_name": "hmac-sha256:dddd4444dddd4444dddd4444dddd4444dddd4444dddd4444dddd4444dddd4444",
+          "ttl": "hmac-sha256:eeee5555eeee5555eeee5555eeee5555eeee5555eeee5555eeee5555eeee5555"
+        },
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000009",
+        "mount_accessor": "pki_0d1e2f3a",
+        "mount_class": "secret",
+        "mount_point": "pki/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "pki",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "update",
+        "path": "pki/issue/web",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51740
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000009",
+      "response": {
+        "data": {
+          "certificate": "hmac-sha256:ffff6666ffff6666ffff6666ffff6666ffff6666ffff6666ffff6666ffff6666",
+          "expiration": 1796480540,
+          "serial_number": "hmac-sha256:0000777700007777000077770000777700007777000077770000777700007777"
+        },
+        "mount_accessor": "pki_0d1e2f3a",
+        "mount_class": "secret",
+        "mount_point": "pki/",
+        "mount_running_version": "v1.18.0+builtin.vault",
+        "mount_type": "pki",
+        "secret": {
+          "lease_id": "pki/issue/web/aBcDeFgHiJkLmNoPqRsTuVwX"
+        }
+      },
+      "src": "10.0.4.17",
+      "src_port": 51740,
+      "status": "success",
+      "time": "2026-11-05T14:29:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/metadata/app/",
+      "object_category": "kv",
+      "operation": "list",
+      "path": "secret/metadata/app/",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000010",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "list",
+        "path": "secret/metadata/app/",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51741
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000010",
+      "response": {
+        "data": {
+          "keys": [
+            "hmac-sha256:1111888811118888111188881111888811118888111188881111888811118888"
+          ]
+        },
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51741,
+      "status": "success",
+      "time": "2026-11-05T14:30:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "auth": {
+        "accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "display_name": "userpass-alice",
+        "entity_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "metadata": {
+          "username": "alice"
+        },
+        "policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_issue_time": "2026-11-05T14:22:01Z",
+        "token_policies": [
+          "default",
+          "dev-read"
+        ],
+        "token_ttl": 3600,
+        "token_type": "service"
+      },
+      "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "dest": "test-host",
+      "error": "1 error occurred:\n\t* permission denied\n\n",
+      "event": "response",
+      "input_id": "test",
+      "mount_point": "secret/",
+      "mount_type": "kv",
+      "object": "secret/data/prod/db",
+      "object_category": "kv",
+      "operation": "read",
+      "path": "secret/data/prod/db",
+      "policies": [
+        "default",
+        "dev-read"
+      ],
+      "reason": "1 error occurred:\n\t* permission denied",
+      "request": {
+        "client_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+        "client_token": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "client_token_accessor": "hmac-sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "id": "7d9e3b2a-0001-4c5d-8e6f-000000000011",
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv",
+        "namespace": {
+          "id": "root"
+        },
+        "operation": "read",
+        "path": "secret/data/prod/db",
+        "remote_address": "10.0.4.17",
+        "remote_port": 51742
+      },
+      "request_id": "7d9e3b2a-0001-4c5d-8e6f-000000000011",
+      "response": {
+        "data": {
+          "error": "hmac-sha256:2222999922229999222299992222999922229999222299992222999922229999"
+        },
+        "mount_accessor": "kv_9f8e7d6c",
+        "mount_class": "secret",
+        "mount_point": "secret/",
+        "mount_running_version": "v0.20.0+builtin",
+        "mount_type": "kv"
+      },
+      "src": "10.0.4.17",
+      "src_port": 51742,
+      "status": "failure",
+      "time": "2026-11-05T14:31:00.000000000Z",
+      "token_type": "service",
+      "type": "response",
+      "user": "alice",
+      "user_id": "e1f2a3b4-0001-4c5d-8e6f-000000000001",
+      "vendor_product": "HashiCorp Vault"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  }
+]

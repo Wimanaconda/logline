@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "src",
+    "event_count",
+    "window_start",
+    "window_end"
+  ],
+  "rows": [
+    {
+      "event_count": 3,
+      "src": "198.51.100.77",
+      "window_end": 1793641599.314,
+      "window_start": 1793637999.314
+    }
+  ]
+}

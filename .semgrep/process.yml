@@ -1,0 +1,102 @@
+# Commands, decompression and request bodies (docs/SECURITY.md, "Rules
+# contributors keep"). Tests: process.go.
+rules:
+  - id: logline-no-shell
+    message: >-
+      A command run through a shell. The engine, the installer and the root
+      helper run programs with their arguments as a list, never as text a
+      shell reads: a value with a space, a quote or a `;` in it becomes
+      another command. Run the program directly (exec.Command("systemctl",
+      args...)); for a delay, wait in Go or use systemd-run's own options.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include: ["/internal/", "/cmd/", "/process.go"]
+    pattern-either:
+      - pattern: exec.Command("=~/^(/usr)?(/bin/)?(sh|bash|dash|zsh|ksh)$/", ...)
+      - pattern: exec.CommandContext($CTX, "=~/^(/usr)?(/bin/)?(sh|bash|dash|zsh|ksh)$/", ...)
+      - pattern: exec.Command("=~/^(?i)(cmd|cmd\.exe|powershell|powershell\.exe|pwsh)$/", ...)
+      - pattern: exec.CommandContext($CTX, "=~/^(?i)(cmd|cmd\.exe|powershell|powershell\.exe|pwsh)$/", ...)
+
+  - id: logline-unbounded-decompression
+    message: >-
+      A decompressing reader with no limit on what it gives back. A few
+      kilobytes of gzip or zip can expand to gigabytes (the U2 HEC bomb).
+      Read it through io.LimitReader (and treat reaching the limit as an
+      error), or check the declared size and count what is copied. If
+      every caller bounds it, say how in a
+      `// nosemgrep: logline-unbounded-decompression` comment.
+    severity: ERROR
+    languages: [go]
+    paths:
+      include: ["/internal/", "/cmd/", "/process.go"]
+    patterns:
+      - pattern-either:
+          - pattern: gzip.NewReader(...)
+          - pattern: zlib.NewReader(...)
+          - pattern: flate.NewReader(...)
+          - pattern: zip.NewReader(...)
+          - pattern: zip.OpenReader(...)
+          - pattern: lzw.NewReader(...)
+          - pattern: bzip2.NewReader(...)
+      # Bounded in the same expression.
+      - pattern-not-inside: io.LimitReader(...)
+      - pattern-not-inside: io.CopyN(...)
+      # Bounded later in the same function.
+      - pattern-not-inside: |
+          $Z, $ERR := $PKG.$NEW(...)
+          ...
+          io.LimitReader($Z, ...)
+      - pattern-not-inside: |
+          $Z, $ERR := $PKG.$NEW(...)
+          ...
+          io.CopyN($W, $Z, ...)
+      - pattern-not-inside: |
+          $Z, $ERR := $PKG.$NEW(...)
+          ...
+          $Z.Multistream(false)
+          ...
+          io.LimitReader($Z, ...)
+      - pattern-not-inside: |
+          $Z := $PKG.$NEW(...)
+          ...
+          io.LimitReader($Z, ...)
+      # A fixed number of bytes.
+      - pattern-not-inside: |
+          $Z, $ERR := $PKG.$NEW(...)
+          ...
+          io.ReadFull($Z, ...)
+      # A zip reader only lists its entries; each entry opened later is
+      # read through a limit.
+      - pattern-not-inside: |
+          $Z, $ERR := zip.$NEW(...)
+          ...
+          io.LimitReader(...)
+
+  - id: logline-unbounded-request-body
+    message: >-
+      A request body read whole with no cap. Wrap it first
+      (r.Body = http.MaxBytesReader(w, r.Body, limit)) or read it through
+      io.LimitReader, as the JSON handlers' decodeJSON does (1 MiB).
+    severity: ERROR
+    languages: [go]
+    paths:
+      include: ["/internal/", "/cmd/", "/process.go"]
+    patterns:
+      - pattern-either:
+          - pattern: io.ReadAll($R.Body)
+          - pattern: ioutil.ReadAll($R.Body)
+          - pattern: json.NewDecoder($R.Body)
+      - pattern-either:
+          - pattern-inside: |
+              func $F(..., $R *http.Request, ...) { ... }
+          - pattern-inside: |
+              func ($RECV $T) $F(..., $R *http.Request, ...) { ... }
+          - pattern-inside: |
+              func(..., $R *http.Request, ...) { ... }
+      - pattern-not-inside: |
+          $R.Body = http.MaxBytesReader(...)
+          ...
+      - pattern-not-inside: |
+          $B := http.MaxBytesReader(...)
+          ...

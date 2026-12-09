@@ -1,0 +1,20 @@
+<166>2026-11-05T14:22:01.123Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=abc123 user=root] Event 456 : User root@10.0.4.17 logged in as VMware-client/8.0.0
+<166>2026-11-05T14:52:01.456Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr] Event 457 : User root@10.0.4.17 logged out (login time: Thursday, 05 November, 2026 14:22:01, number of API invocations: 12, user agent: VMware-client/8.0.0)
+<166>2026-11-05T14:22:09.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr] Event 458 : Cannot login root@203.0.113.40
+<166>2026-11-05T14:22:09.001Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Default opID=def456] Rejected password for user root from 203.0.113.40
+<166>2026-11-05T14:22:00.900Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Default opID=def457] Accepted password for user root from 10.0.4.17
+<166>2026-11-05T14:23:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi789 user=vpxuser] Event 460 : web01 on esx01.example.com in ha-datacenter is powered on
+<166>2026-11-05T14:24:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi790 user=vpxuser] Event 461 : web01 on esx01.example.com in ha-datacenter is powered off
+<166>2026-11-05T14:25:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi791 user=root] Event 462 : Reconfigured web01 on esx01.example.com in ha-datacenter
+<166>2026-11-05T14:26:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi792 user=root] Event 463 : Created virtual machine web02 on esx01.example.com in ha-datacenter
+<166>2026-11-05T14:27:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi793 user=root] Event 464 : Removed web02 on esx01.example.com from ha-datacenter
+<166>2026-11-05T14:28:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi794 user=vpxuser] Event 465 : web01 on esx01.example.com in ha-datacenter is suspended
+<166>2026-11-05T14:29:00.000Z esx01.example.com Hostd: info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=ghi795 user=vpxuser] Event 466 : Migration of virtual machine web01 from esx01.example.com to esx02.example.com completed
+<182>2026-11-05T14:30:00.456Z esx01.example.com vmkernel: cpu12:2098765)NetPort: 1580: disabled port 0x4000012
+<180>2026-11-05T14:30:01.000Z esx01.example.com vmkwarning: cpu3:2097823)WARNING: ScsiDeviceIO: 1513: Failed write command to write-quiesced partition naa.600508b1001c7a2b3c4d5e6f70819283:1
+<166>2026-11-05T14:31:00.000Z esx01.example.com Vpxa: verbose vpxa[2099123] [Originator@6876 sub=vpxLro opID=jkl012-01] [VpxLRO] -- BEGIN lro-12345 -- vpxa -- vpxapi.VpxaService.setVmPowerState -- 52a1b2c3-d4e5-f6a7-b8c9-d0e1f2a3b4c5
+<14>2026-11-05T14:32:00.000Z esx01.example.com shell[2100001]: [root]: esxcli network ip interface list
+<38>2026-11-05T14:33:00.000Z esx01.example.com sshd[2100500]: Accepted keyboard-interactive/pam for root from 10.0.4.17 port 51722 ssh2
+<38>2026-11-05T14:33:30.000Z esx01.example.com sshd[2100501]: Failed keyboard-interactive/pam for invalid user admin from 203.0.113.40 port 40200 ssh2
+<166>2026-11-05T14:34:00.000Z esx01.example.com vobd: [GenericCorrelator] 123456789us: [vob.user.ssh.enabled] SSH access has been enabled.
+<166>1 2026-11-05T14:35:00.000Z esx01.example.com Hostd 2099671 - - warning hostd[2099671] [Originator@6876 sub=Vimsvc.TaskManager opID=mno345 user=root] Task Created : haTask-ha-host-vim.HostSystem.enterMaintenanceMode-123456789

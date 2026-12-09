@@ -1,0 +1,542 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Logline API",
+    "version": "1",
+    "summary": "Search jobs on a Logline engine.",
+    "description": "The versioned API for scripts and other programs. A search job runs outside the request: submit it, poll it or wait on it, read its result, cancel it. Jobs run as the account that submitted them, under the same concurrency caps and search limits as the web UI's searches, and keep their result for a while after they finish. Paths are relative to the engine's origin (https://host/). The unversioned /api endpoints are the web UI's and may change with it."
+  },
+  "servers": [{"url": "/"}],
+  "security": [{"bearer": []}, {"session": []}],
+  "tags": [
+    {"name": "jobs", "description": "Asynchronous searches."},
+    {"name": "meta", "description": "About the API."},
+    {"name": "tokens", "description": "API tokens and who the caller is. These are the web UI's endpoints under /api, described here because a script needs to know what its token may do; they follow the UI rather than the version."}
+  ],
+  "paths": {
+    "/api/v1": {
+      "get": {
+        "tags": ["meta"],
+        "summary": "API index",
+        "operationId": "apiIndex",
+        "responses": {
+          "200": {
+            "description": "Where things are.",
+            "content": {"application/json": {"schema": {
+              "type": "object",
+              "properties": {
+                "api": {"type": "string", "const": "logline"},
+                "version": {"type": "integer", "const": 1},
+                "engine": {"type": "string", "description": "The engine's build version."},
+                "openapi": {"type": "string", "description": "Path of this document."},
+                "jobs": {"type": "string", "description": "Path of the jobs collection."}
+              }
+            }}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"}
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "tags": ["meta"],
+        "summary": "This document",
+        "operationId": "openapi",
+        "responses": {
+          "200": {"description": "The OpenAPI 3.1 description of the API.", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"}
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "post": {
+        "tags": ["jobs"],
+        "summary": "Submit a search job",
+        "operationId": "createJob",
+        "description": "Queues the search. It starts as soon as the account's and the host's concurrency caps allow, in submission order. The answer is 202 with the job while it is queued or running, or 200 when wait_s was given and it finished in time. The Location header names the job.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobRequest"}}}},
+        "responses": {
+          "200": {"description": "The job finished within wait_s.", "headers": {"Location": {"$ref": "#/components/headers/Location"}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobEnvelope"}}}},
+          "202": {"description": "The job is queued or running.", "headers": {"Location": {"$ref": "#/components/headers/Location"}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobEnvelope"}}}},
+          "400": {"description": "The request is not a search: an empty query, a bad time zone, a negative ttl_s or wait_s, a reuse_s over 3600. A query that does not parse is accepted and fails as a job.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "429": {
+            "description": "The account, or the host, holds as many jobs as it may. Finished jobs are dropped oldest first to make room; this answer means every held job is still queued or running.",
+            "headers": {"Retry-After": {"schema": {"type": "integer"}, "description": "Seconds to wait before trying again."}},
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusyError"}}}
+          }
+        }
+      },
+      "get": {
+        "tags": ["jobs"],
+        "summary": "List jobs",
+        "operationId": "listJobs",
+        "description": "The caller's jobs, newest first: queued, running and finished ones whose results are still kept. An account with the searches.admin capability (admins) sees every account's.",
+        "responses": {
+          "200": {"description": "The jobs and the counts.", "content": {"application/json": {"schema": {
+            "type": "object",
+            "required": ["jobs", "queued", "running", "kept"],
+            "properties": {
+              "jobs": {"type": "array", "items": {"$ref": "#/components/schemas/Job"}},
+              "queued": {"type": "integer", "description": "Jobs waiting for a slot, every account's."},
+              "running": {"type": "integer", "description": "Jobs whose search is running, every account's."},
+              "kept": {"type": "integer", "description": "Finished jobs whose results are still held, every account's."}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"}
+        }
+      }
+    },
+    "/api/v1/jobs/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/JobID"}],
+      "get": {
+        "tags": ["jobs"],
+        "summary": "Read a job",
+        "operationId": "getJob",
+        "parameters": [{
+          "name": "wait", "in": "query", "schema": {"type": "integer", "minimum": 0, "maximum": 30},
+          "description": "Wait up to this many seconds for the job to finish before answering (at most 30). A job that is still going after that is answered as it then is."
+        }],
+        "responses": {
+          "200": {"description": "The job.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobEnvelope"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      },
+      "delete": {
+        "tags": ["jobs"],
+        "summary": "Cancel and delete a job",
+        "operationId": "deleteJob",
+        "description": "A queued job is dropped; a running job's search is cancelled (its ClickHouse query is killed); a finished job's result is released. The job is forgotten either way.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "responses": {
+          "200": {"description": "Done.", "content": {"application/json": {"schema": {
+            "type": "object",
+            "required": ["ok", "id", "was"],
+            "properties": {
+              "ok": {"type": "boolean", "const": true},
+              "id": {"type": "string"},
+              "was": {"$ref": "#/components/schemas/State", "description": "The job's state before the call."},
+              "state": {"$ref": "#/components/schemas/State", "description": "The job's state as it was forgotten; a running job's search may still be winding down."}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    },
+    "/api/v1/jobs/{id}/share": {
+      "parameters": [{"$ref": "#/components/parameters/JobID"}],
+      "post": {
+        "tags": ["jobs"],
+        "summary": "Share a done job by link",
+        "operationId": "shareJob",
+        "description": "Shares a done job: `link` opens the search page with the job's query, range and rows, without running the search again, and every signed-in account that may search reads the job, its results and slices of them as its owner does, whatever indexes it may search: the rows are the sharer's to show, and a search run again from them runs with the reader's own access. Before the share, and once it is unshared or ends, anyone else reads 404; nobody signed out reads it. The job's rows and record are kept seven days from the share: its `expires` becomes `shared_until`. Sharing a shared job again renews the week from now. The job's owner or an admin shares it; an account holds at most 20 shared jobs and 512 MiB of their rows. Needs the jobs kept in ClickHouse.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "responses": {
+          "200": {"description": "Shared.", "content": {"application/json": {"schema": {
+            "type": "object", "required": ["job", "link"],
+            "properties": {
+              "job": {"$ref": "#/components/schemas/Job"},
+              "link": {"type": "string", "description": "The address that opens the shared result on the search page."}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "409": {"description": "The job is not done (`kind` is its state), or the account shares as many jobs or bytes as it may (`kind` `share_cap`, with `shared`, `cap`, `bytes`, `adding` and `max_bytes`).", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "410": {"description": "The job's result expired; run the search again and share that.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "503": {"description": "This engine does not keep jobs in ClickHouse, or the job that just finished is not written there yet.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      },
+      "delete": {
+        "tags": ["jobs"],
+        "summary": "Stop sharing a job",
+        "operationId": "unshareJob",
+        "description": "Ends a job's share: the link stops opening it for other accounts, and the job's own lifetime comes back (`expires` as it was before the share), so a result past it reads as expired. Unsharing a job that is not shared answers 200 with `was_shared` false.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "responses": {
+          "200": {"description": "Not shared.", "content": {"application/json": {"schema": {
+            "type": "object", "required": ["job", "was_shared"],
+            "properties": {
+              "job": {"$ref": "#/components/schemas/Job"},
+              "was_shared": {"type": "boolean"}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    },
+    "/api/v1/jobs/{id}/search": {
+      "parameters": [{"$ref": "#/components/parameters/JobID"}],
+      "post": {
+        "tags": ["jobs"],
+        "summary": "Run commands over a job's result",
+        "operationId": "searchJobResult",
+        "description": "Runs a pipeline of commands over a done job's result in the engine, without another ClickHouse query: the job's rows are the input, so a dashboard runs its base search once as a job and slices the result for each panel. The query starts with a pipe (`| stats count by status`); every command with an in-process form is allowed (COMPATIBILITY.md, In-process execution), and one without answers 400. The answer is a search response: `events` is false once a transforming command ran, `limited` carries the job's own cut (a base that returns raw events is cut at the event cap, so keep a shared base to one that ends in a transforming command), and `residual` lists the steps. The job's own result is unchanged. A job that is not done answers as its results would.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobSearchRequest"}}}},
+        "responses": {
+          "200": {"description": "The result.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SearchResult"}}}},
+          "400": {"description": "The commands do not parse, or one of them cannot run over a result.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "409": {"description": "The job is queued, running or cancelled; the body says which and carries the job.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "410": {"description": "The job's result expired; a kept job's record stays in the history a week.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    },
+    "/api/v1/jobs/{id}/results": {
+      "parameters": [{"$ref": "#/components/parameters/JobID"}],
+      "get": {
+        "tags": ["jobs"],
+        "summary": "Read a job's results",
+        "operationId": "getJobResults",
+        "description": "The result of a done job: the search response with a page of its rows, or the whole result as CSV. A job that is not done answers with its state: 409 while queued, running or cancelled, and a failed job's own error status and body.",
+        "parameters": [
+          {"name": "offset", "in": "query", "schema": {"type": "integer", "minimum": 0, "default": 0}, "description": "First row to return."},
+          {"name": "count", "in": "query", "schema": {"type": "integer", "minimum": 0, "default": 0}, "description": "Rows to return; 0 means all from offset on."},
+          {"name": "format", "in": "query", "schema": {"type": "string", "enum": ["json", "csv", "ndjson"], "default": "json"}, "description": "csv answers a CSV file (the columns as the header, cells as their JSON text) and ndjson one JSON object a line. With offset or count they hold that page, as json does; with neither they stream every row, flushed as they go and read from ClickHouse for a kept result."},
+          {"name": "brief", "in": "query", "schema": {"type": "string"}, "description": "Any value leaves the field summary, the timeline, the stages, the residual and the SQL out of the page, for the later pages of a result already shown."}
+        ],
+        "responses": {
+          "200": {
+            "description": "The result.",
+            "content": {
+              "application/json": {"schema": {"$ref": "#/components/schemas/JobResults"}},
+              "text/csv": {"schema": {"type": "string"}}
+            }
+          },
+          "400": {"description": "The job failed: its query did not parse or plan.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "409": {"description": "The job is queued, running or cancelled; the body says which and carries the job.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "410": {"description": "The job's result expired; a kept job's record stays in the history a week.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "422": {"description": "The job failed: ClickHouse stopped its search at a limit of the search profile.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "502": {"description": "The job failed: ClickHouse refused its query.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "504": {"description": "The job failed: its search timed out.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": ["tokens"],
+        "summary": "Who the caller is",
+        "operationId": "me",
+        "description": "The account, its access as it is now (cut down to the token's indexes and capabilities under a token) and, under a token, the token itself without its hash.",
+        "responses": {
+          "200": {"description": "The caller.", "content": {"application/json": {"schema": {
+            "type": "object",
+            "required": ["user", "access", "via"],
+            "properties": {
+              "user": {"type": "object", "additionalProperties": true, "description": "The account: name, display name, role."},
+              "access": {"$ref": "#/components/schemas/Access"},
+              "via": {"type": "string", "enum": ["session", "token"]},
+              "must_change_password": {"type": "boolean"},
+              "token": {"$ref": "#/components/schemas/Token", "description": "Under a token: the token."}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"}
+        }
+      }
+    },
+    "/api/tokens": {
+      "get": {
+        "tags": ["tokens"],
+        "summary": "List the caller's tokens",
+        "operationId": "listTokens",
+        "description": "The caller's own tokens, oldest first, without their hashes; with all=1 and the tokens.admin capability, everyone's. Also the capabilities the caller holds, which a new token may hold, with their descriptions. Needs tokens.write (every built-in role holds it) or tokens.admin.",
+        "parameters": [{"name": "all", "in": "query", "schema": {"type": "string", "enum": ["1"]}, "description": "Everyone's tokens, for an account with tokens.admin."}],
+        "responses": {
+          "200": {"description": "The tokens.", "content": {"application/json": {"schema": {
+            "type": "object", "required": ["tokens", "capabilities"],
+            "properties": {
+              "tokens": {"type": ["array", "null"], "items": {"$ref": "#/components/schemas/Token"}},
+              "capabilities": {"type": "array", "items": {"type": "object", "required": ["name", "description"], "properties": {"name": {"type": "string"}, "description": {"type": "string"}}}}
+            }
+          }}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"}
+        }
+      },
+      "post": {
+        "tags": ["tokens"],
+        "summary": "Make a token",
+        "operationId": "createToken",
+        "description": "Makes a token for the caller and answers its secret once; only its hash is stored. Only from a browser session: a token never makes a token. Every option is checked: the indexes must be within the caller's own, each capability one the caller holds, the saved search one the caller can see. At each use the token acts as its owner, cut down to these options, and never holds more than the owner does then.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TokenRequest"}}}},
+        "responses": {
+          "201": {"description": "Made.", "content": {"application/json": {"schema": {
+            "type": "object", "required": ["token", "secret"],
+            "properties": {
+              "token": {"$ref": "#/components/schemas/Token"},
+              "secret": {"type": "string", "description": "The token, ll_ and 43 more characters. Shown this once."}
+            }
+          }}}},
+          "400": {"description": "An option is refused; error says which and why: no name or one over 100 characters, a scope other than search or full, ttl_hours below 0 or over 87600, a bad index pattern or one outside the caller's indexes, an unknown capability or one the caller lacks, a search or saved-search token whose capabilities leave out search, a saved search the caller cannot see or one without results, or a body that is not JSON of these types.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"}
+        }
+      }
+    },
+    "/api/tokens/{id}": {
+      "parameters": [{"name": "id", "in": "path", "required": true, "example": "8c2d4e6f1a3b5c7d", "schema": {"type": "string"}, "description": "The token's id (not its secret)."}],
+      "delete": {
+        "tags": ["tokens"],
+        "summary": "Revoke a token",
+        "operationId": "revokeToken",
+        "description": "Revokes one of the caller's tokens at once; with tokens.admin, anyone's.",
+        "parameters": [{"$ref": "#/components/parameters/ClientHeader"}],
+        "responses": {
+          "200": {"description": "Revoked.", "content": {"application/json": {"schema": {"type": "object", "properties": {"ok": {"type": "boolean", "const": true}}}}}},
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"description": "No such token of the caller's.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http", "scheme": "bearer",
+        "description": "An API token from the Account page: Authorization: Bearer ll_... A search-scoped token may use every endpoint here but making a token. A token reads another account's shared job only when its shared_results allows it."
+      },
+      "session": {
+        "type": "apiKey", "in": "cookie", "name": "logline_session",
+        "description": "The web UI's session. A state-changing request on a session must also send X-Logline-Client with any value."
+      }
+    },
+    "parameters": {
+      "JobID": {"name": "id", "in": "path", "required": true, "example": "5f3c2a1b9d8e7f60", "schema": {"type": "string"}, "description": "The job id, which is also the search's ClickHouse query id."},
+      "ClientHeader": {
+        "name": "X-Logline-Client", "in": "header", "required": false, "schema": {"type": "string"},
+        "description": "Required, with any value, when the request is authenticated by the session cookie; a bearer token does not need it."
+      }
+    },
+    "headers": {
+      "Location": {"schema": {"type": "string"}, "description": "The job's path, /api/v1/jobs/{id}."}
+    },
+    "responses": {
+      "Unauthorized": {"description": "Not signed in: no valid bearer token or session.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Forbidden": {"description": "A session request without X-Logline-Client, an account that must change its password first, one whose role lacks the search capability (kind forbidden, with the capability it needs), or, for a done job, its results or a search over them, a reader whose index access no longer covers the indexes the job ran with, unless the job is shared.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "NotFound": {"description": "No such job: it never existed, it expired, it was deleted, or it belongs to another account and is not shared, or the caller is an API token whose shared_results is off.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    },
+    "schemas": {
+      "Access": {
+        "type": "object",
+        "required": ["role", "capabilities", "indexes"],
+        "description": "What an account, or a token, may do and search now.",
+        "properties": {
+          "role": {"type": "string"},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "indexes": {"type": "array", "items": {"type": "string"}, "description": "Index patterns: a name, * as a wildcard, * for every ordinary index, _* for the platform's own."},
+          "own_indexes": {"type": "boolean", "description": "The indexes are the account's own list, not its role's."}
+        },
+        "additionalProperties": true
+      },
+      "TokenRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string", "maxLength": 100, "example": "nightly export"},
+          "scope": {"type": "string", "enum": ["search", "full"], "default": "search", "description": "search: the search endpoints only. full: every endpoint the token's capabilities allow."},
+          "ttl_hours": {"type": "number", "minimum": 0, "maximum": 87600, "default": 0, "description": "Hours until it stops working; 0 is no expiry."},
+          "indexes": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_*][a-z0-9_*-]{0,62}$"}, "description": "Index patterns within the caller's own; left out or empty, all the caller may read."},
+          "capabilities": {"type": "array", "items": {"type": "string"}, "description": "Capabilities the caller holds; left out or empty, all of them. A search or saved-search token needs search among them."},
+          "saved_search": {"type": "string", "description": "A saved search the caller can see: the token then fetches only its results, GET /api/saved/{id}/results."},
+          "shared_results": {"type": "boolean", "description": "Whether the token reads search jobs other accounts shared by link. Left out: true for a token without indexes, false for one with indexes."}
+        }
+      },
+      "Token": {
+        "type": "object",
+        "required": ["id", "name", "user", "scope", "shared_results", "created_at"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "user": {"type": "string", "description": "Its owner."},
+          "scope": {"type": "string", "enum": ["search", "full"]},
+          "indexes": {"type": "array", "items": {"type": "string"}, "description": "Absent: all its owner may read."},
+          "capabilities": {"type": "array", "items": {"type": "string"}, "description": "Absent: all its owner holds."},
+          "saved_search": {"type": "string"},
+          "shared_results": {"type": "boolean", "description": "Whether it reads search jobs other accounts shared by link; a token made before the setting existed shows the default that applies to it."},
+          "created_at": {"type": "string", "format": "date-time"},
+          "expires_at": {"type": "string", "format": "date-time", "description": "0001-01-01T00:00:00Z when it does not expire."},
+          "last_used": {"type": "string", "format": "date-time"}
+        }
+      },
+      "State": {
+        "type": "string",
+        "enum": ["queued", "running", "done", "failed", "cancelled"],
+        "description": "queued: waiting for a slot under the caps. running: its search is running. done: finished, results ready. failed: the search failed, see error. cancelled: cancelled while queued or running."
+      },
+      "JobRequest": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string", "example": "index=web status>=500 | stats count by host", "description": "The search, in SPL syntax."},
+          "earliest": {"type": "string", "default": "-24h", "description": "The time range's start when the query has no earliest=: a time modifier such as -15m, -7d@d, or an absolute time."},
+          "latest": {"type": "string", "default": "now", "description": "The range's end when the query has no latest=."},
+          "limit": {"type": "integer", "default": 1000, "description": "Cap on raw events returned; bounded by the engine's event cap."},
+          "tz": {"type": "string", "example": "UTC", "description": "IANA time zone earliest and latest are read in; UTC when empty."},
+          "fields": {"type": "boolean", "default": false, "description": "Also compute the field summary (the UI's sidebar)."},
+          "timeline": {"type": "boolean", "default": false, "description": "Also compute the histogram, for an event search."},
+          "ttl_s": {"type": "integer", "minimum": 0, "default": 600, "description": "Seconds the result is kept once the job finishes; 0 is the default (600), more than the maximum (3600) is the maximum."},
+          "wait_s": {"type": "integer", "minimum": 0, "maximum": 30, "default": 0, "description": "Wait up to this many seconds for the job to finish before answering, so a short search needs one call."},
+          "reuse_s": {"type": "integer", "minimum": 0, "maximum": 3600, "default": 0, "description": "Answer with a finished job of the caller's own instead of a new search: the same query, earliest, latest, tz and limit, submitted at most this many seconds ago, run over the indexes the caller would search now, and still held. The answer then has reused: true. A new job is kept at least this long."}
+        }
+      },
+      "JobEnvelope": {
+        "type": "object",
+        "required": ["job"],
+        "properties": {"job": {"$ref": "#/components/schemas/Job"}, "reused": {"type": "boolean", "description": "Set on a submit that reuse_s answered with an earlier job."}}
+      },
+      "Job": {
+        "type": "object",
+        "required": ["id", "state", "user", "via", "query", "earliest", "latest", "limit", "fields", "timeline", "ttl_s", "created", "queue_ahead"],
+        "properties": {
+          "id": {"type": "string"},
+          "state": {"$ref": "#/components/schemas/State"},
+          "user": {"type": "string", "description": "The account the job runs as."},
+          "via": {"type": "string", "enum": ["session", "token"], "description": "How that account submitted it."},
+          "query": {"type": "string"},
+          "earliest": {"type": "string"},
+          "latest": {"type": "string"},
+          "limit": {"type": "integer"},
+          "tz": {"type": "string"},
+          "fields": {"type": "boolean"},
+          "timeline": {"type": "boolean"},
+          "ttl_s": {"type": "integer", "description": "Seconds the result is kept after the job finishes."},
+          "created": {"type": "string", "format": "date-time"},
+          "started": {"type": "string", "format": "date-time", "description": "When its search started; absent while queued."},
+          "finished": {"type": "string", "format": "date-time", "description": "Absent until finished."},
+          "expires": {"type": "string", "format": "date-time", "description": "When the job is dropped; absent until finished."},
+          "queue_ahead": {"type": "integer", "description": "Jobs waiting ahead of this one while it is queued, every account's; 0 otherwise."},
+          "kept": {"type": "boolean", "description": "The job is kept in ClickHouse and read back from there: another engine's, one from before a restart, or a large result the engine let go of."},
+          "result_expired": {"type": "boolean", "description": "A kept done job whose rows went with its TTL; the record stays a week."},
+          "shared": {"type": "boolean", "description": "The job is shared by link: every signed-in account that may search reads it, whatever indexes it may search."},
+          "shared_by": {"type": "string", "description": "Who shared it."},
+          "shared_at": {"type": "string", "format": "date-time", "description": "When it was shared."},
+          "shared_until": {"type": "string", "format": "date-time", "description": "When the share ends: the job's rows and record are kept until then, and its expires says the same."},
+          "progress": {"$ref": "#/components/schemas/Progress", "description": "How far a running job's query has come, when ClickHouse could be asked; absent otherwise."},
+          "error": {"$ref": "#/components/schemas/JobError", "description": "Why a failed job failed, or that a cancelled job was cancelled."},
+          "result": {"$ref": "#/components/schemas/ResultSummary", "description": "A done job's result without its rows."},
+          "results": {"type": "string", "description": "Path of the rows, /api/v1/jobs/{id}/results, when done."}
+        }
+      },
+      "Progress": {
+        "type": "object",
+        "required": ["read_rows", "read_bytes", "memory_bytes", "elapsed_ms"],
+        "description": "From ClickHouse's system.processes, summed over the job's query and its subsearches.",
+        "properties": {
+          "read_rows": {"type": "integer"},
+          "read_bytes": {"type": "integer"},
+          "total_rows": {"type": "integer", "description": "ClickHouse's estimate of the rows the query reads in all, when it has one."},
+          "memory_bytes": {"type": "integer"},
+          "elapsed_ms": {"type": "number"}
+        }
+      },
+      "JobError": {
+        "type": "object",
+        "required": ["status", "kind", "error"],
+        "properties": {
+          "status": {"type": "integer", "description": "The HTTP status a synchronous search would have answered with, and the results endpoint answers with."},
+          "kind": {"type": "string", "enum": ["parse", "plan", "query", "limit", "timeout", "cancelled", "client_closed"]},
+          "error": {"type": "string"},
+          "detail": {"type": "object", "additionalProperties": true, "description": "The rest of the error body: pos for a parse error, limit and sql for a limit, sql for a refused query."}
+        }
+      },
+      "ResultSummary": {
+        "type": "object",
+        "required": ["events", "columns", "count", "limited", "elapsed_ms"],
+        "properties": {
+          "events": {"type": "boolean", "description": "The rows are raw events rather than a results table."},
+          "columns": {"type": "array", "items": {"type": "string"}},
+          "count": {"type": "integer", "description": "Rows in the result."},
+          "limited": {"type": "boolean", "description": "A cap cut the result."},
+          "limited_by": {"type": "string", "enum": ["events", "rows", "bytes"]},
+          "elapsed_ms": {"type": "number"}
+        }
+      },
+      "JobSearchRequest": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string", "example": "| head 10", "description": "The commands to run over the result, starting with a pipe, such as `| where count > 10 | stats sum(count) AS total`."}
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": ["query", "events", "columns", "rows", "count", "limited", "earliest", "latest", "elapsed_ms", "sql"],
+        "description": "A search response: the job's query with the commands appended, the columns and every row.",
+        "properties": {
+          "query": {"type": "string"},
+          "events": {"type": "boolean"},
+          "columns": {"type": "array", "items": {"type": "string"}},
+          "rows": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+          "count": {"type": "integer"},
+          "limited": {"type": "boolean"},
+          "limited_by": {"type": "string", "enum": ["events", "rows", "bytes"]},
+          "earliest": {"type": "string", "format": "date-time"},
+          "latest": {"type": "string", "format": "date-time"},
+          "elapsed_ms": {"type": "number", "description": "Time the commands took in the engine."},
+          "sql": {"type": "string", "description": "The SQL the job's own search ran."},
+          "residual": {"type": "array", "items": {"type": "string"}, "description": "The commands as the engine ran them."}
+        }
+      },
+      "JobResults": {
+        "type": "object",
+        "required": ["query", "events", "columns", "rows", "count", "limited", "earliest", "latest", "elapsed_ms", "sql", "offset", "total"],
+        "description": "The search response, as POST /api/search answers it, with a page of the rows.",
+        "properties": {
+          "query": {"type": "string"},
+          "events": {"type": "boolean"},
+          "columns": {"type": "array", "items": {"type": "string"}},
+          "rows": {"type": "array", "items": {"type": "object", "additionalProperties": true}, "description": "This page's rows, keyed by column. A time is RFC 3339 with milliseconds in UTC."},
+          "count": {"type": "integer", "description": "Rows in this page."},
+          "offset": {"type": "integer", "description": "Index of the page's first row in the whole result."},
+          "total": {"type": "integer", "description": "Rows in the whole result."},
+          "limited": {"type": "boolean"},
+          "limited_by": {"type": "string", "enum": ["events", "rows", "bytes"]},
+          "earliest": {"type": "string", "format": "date-time", "description": "The range the search ran over."},
+          "latest": {"type": "string", "format": "date-time"},
+          "elapsed_ms": {"type": "number"},
+          "sql": {"type": "string", "description": "The ClickHouse SQL the search ran."},
+          "residual": {"type": "array", "items": {"type": "string"}, "description": "Commands run in the engine after ClickHouse."},
+          "timeline": {"type": "array", "items": {"type": "object", "additionalProperties": true}, "description": "Histogram buckets, when timeline was asked for on an event search."},
+          "fields": {"type": "array", "items": {"type": "object", "additionalProperties": true}, "description": "Field summaries, when fields was asked for."}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string", "description": "What went wrong, for a person."},
+          "kind": {"type": "string", "description": "What went wrong, for a program: auth, csrf, forbidden, invalid, not_found, busy, parse, plan, query, limit, timeout, cancelled, queued, running."}
+        },
+        "additionalProperties": true
+      },
+      "BusyError": {
+        "allOf": [{"$ref": "#/components/schemas/Error"}, {
+          "type": "object",
+          "properties": {
+            "kind": {"type": "string", "const": "busy"},
+            "scope": {"type": "string", "const": "queue"},
+            "queue_scope": {"type": "string", "enum": ["user", "global"], "description": "Whose cap is full: the account's or the host's."},
+            "held": {"type": "integer", "description": "Jobs held in that scope."},
+            "cap": {"type": "integer"},
+            "retry_after_s": {"type": "integer"}
+          }
+        }]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+-- query: index=web (status=500 OR status=503) host=web-01 OR host=web-02 | stats count by host, status
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string status:string count:number
+-- sql:
+SELECT t1.`host` AS `host`, toString(t1.`fields`.`status`) AS `status`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND ((`index` = 'web') AND ((lowerUTF8(toString(`fields`.`status`)) = '500') OR (lowerUTF8(toString(`fields`.`status`)) = '503')) AND ((lowerUTF8(`host`) = 'web-01') OR (lowerUTF8(`host`) = 'web-02')))
+) AS t1
+WHERE t1.`host` IS NOT NULL AND t1.`fields`.`status` IS NOT NULL
+GROUP BY `host`, `status`
+ORDER BY `host`, `status`

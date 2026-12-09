@@ -1,0 +1,31 @@
+{
+  "columns": [
+    "zone",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 181,
+      "zone": "documentation"
+    },
+    {
+      "count": 165,
+      "zone": "internal"
+    },
+    {
+      "count": 95,
+      "zone": [
+        "internal",
+        "lab"
+      ]
+    },
+    {
+      "count": 176,
+      "zone": "office"
+    },
+    {
+      "count": 286,
+      "zone": "unknown"
+    }
+  ]
+}

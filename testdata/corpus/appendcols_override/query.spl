@@ -1,0 +1,1 @@
+| inputlookup hosts | sort host | appendcols override=true maxout=2 [| inputlookup hosts | sort - host | eval tier="replaced" | fields tier]

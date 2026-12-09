@@ -1,0 +1,62 @@
+{
+  "name": "m365:audit",
+  "version": 1,
+  "title": "Microsoft 365 unified audit log",
+  "category": "security",
+  "description": "Microsoft 365 audit records as the Office 365 Management Activity API delivers them in its content blobs, one JSON object per line, in the common schema (Id, RecordType, CreationTime, Operation, OrganizationId, UserType, UserKey, Workload, ResultStatus, ObjectId, UserId, ClientIP) with each workload's own properties kept. The object is kept whole and read into flat fields: event_id from Id, signature from Operation, record_type as the name of the RecordType number (AzureActiveDirectoryStsLogon, SharePointFileOperation, ExchangeAdmin and the rest), user from UserId, user_type as the UserType word (Regular, Admin, Application, ServicePrincipal), src from ClientIP, app and dest from Workload, result from ResultStatus, object from ObjectId, reason from LogonError, http_user_agent from UserAgent or the extended properties, file_name, site and target_user where the workload gives them, severity from an alert's Severity, and vendor_product Microsoft 365. A sign-in (UserLoggedIn, UserLoginFailed and the account logon record types) maps to the Authentication model, action success or failure; every other record maps to the Change model: the operation's verb says whether something was created (Add user, New-, Create, Upload, SharingSet, MemberAdded; a role or permission grant such as 'Add member to role.' is modified), deleted (Delete, Remove, Hard delete), read (FileAccessed, FileDownloaded, FilePreviewed, MailItemsAccessed, Get-) or modified (the rest), object_category is the record type, and status is success unless ResultStatus says Failed or False. CreationTime is UTC without a zone and is the event time",
+  "docs": [
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "CreationTime",
+    "format": "%Y-%m-%dT%H:%M:%S"
+  },
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "Id",
+    "RecordType",
+    "CreationTime",
+    "Operation",
+    "OrganizationId",
+    "UserType",
+    "UserKey",
+    "Workload",
+    "ResultStatus",
+    "ObjectId",
+    "UserId",
+    "ClientIP",
+    "event_id",
+    "signature",
+    "record_type",
+    "user",
+    "user_type",
+    "src",
+    "app",
+    "dest",
+    "result",
+    "object",
+    "object_category",
+    "reason",
+    "http_user_agent",
+    "file_name",
+    "site",
+    "target_user",
+    "severity",
+    "action",
+    "status",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

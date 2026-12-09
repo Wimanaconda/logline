@@ -1,0 +1,22 @@
+-- query: index=net | fields - structured_data.meta@32473.* | table host, structured_data.*, nothing.*
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: host:string structured_data.origin@32473.ip:string structured_data.origin@32473.software:string structured_data.policy@32473.rule:string
+-- sql:
+SELECT *
+FROM cluster('logline', view(
+    SELECT *
+    FROM (
+        SELECT t1.`host` AS `host`, if(t1.`fields`.`structured_data.origin@32473.ip` IS NULL, NULL, toString(t1.`fields`.`structured_data.origin@32473.ip`)) AS `structured_data.origin@32473.ip`, if(t1.`fields`.`structured_data.origin@32473.software` IS NULL, NULL, toString(t1.`fields`.`structured_data.origin@32473.software`)) AS `structured_data.origin@32473.software`, if(t1.`fields`.`structured_data.policy@32473.rule` IS NULL, NULL, toString(t1.`fields`.`structured_data.policy@32473.rule`)) AS `structured_data.policy@32473.rule`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'net')
+        ) AS t1
+    ) AS t2
+    LIMIT 1000
+)) AS t3
+LIMIT 1000

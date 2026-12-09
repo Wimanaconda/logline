@@ -1,0 +1,7 @@
+## document at line 1
+title: Password guessing words in the authentication log
+level: medium (severity medium)
+attack: attack.credential-access, attack.t1110
+mapping: product linux, service auth
+search: index=* sourcetype="linux_secure" ("Failed password for invalid user" OR "authentication failure*rhost=")
+

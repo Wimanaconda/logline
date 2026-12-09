@@ -1,0 +1,18 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Search limits (page-limits.js), on the settings kit
+   (kit.css); these are its own few pieces, from app.css's tokens. */
+
+.lim-page [hidden] { display: none !important; }
+.lim-fact { display: inline-flex; align-items: flex-start; gap: 6px; }
+.lim-fact > span:first-child { min-width: 0; }
+#lim-once .kit-meter { margin-bottom: 14px; max-width: 640px; }
+
+/* The fields: a number with its unit, wide enough for a size in bytes. */
+.lim-group + .lim-group .kit-sub { margin-top: 18px; }
+.lim-num { display: flex; max-width: 320px; }
+.lim-num .kit-input { flex: 1; width: auto; min-width: 0; }
+.lim-form .kit-field-label .kit-chip { height: 20px; margin-left: auto; font-size: 11px; }
+.lim-form .kit-field.is-changed .kit-input { border-color: var(--accent); }
+.lim-form .kit-hint .kit-btn { height: 24px; margin-left: 2px; padding: 0 8px; font-size: 12px; vertical-align: baseline; }

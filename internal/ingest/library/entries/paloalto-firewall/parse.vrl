@@ -1,0 +1,135 @@
+# The record is CSV; which columns mean what depends on the log type,
+# in the order PAN-OS documents for each.
+f = parse_csv(to_string(.fields.record) ?? "") ?? []
+del(.fields.record)
+typ = to_string(.fields.type) ?? ""
+o = {}
+if typ == "TRAFFIC" || typ == "THREAT" {
+  o = {
+    "time_generated": get(f, [6]) ?? null, "src": get(f, [7]) ?? null, "dest": get(f, [8]) ?? null,
+    "src_translated_ip": get(f, [9]) ?? null, "dest_translated_ip": get(f, [10]) ?? null, "rule": get(f, [11]) ?? null,
+    "src_user": get(f, [12]) ?? null, "dest_user": get(f, [13]) ?? null, "app": get(f, [14]) ?? null,
+    "vsys": get(f, [15]) ?? null, "src_zone": get(f, [16]) ?? null, "dest_zone": get(f, [17]) ?? null,
+    "src_interface": get(f, [18]) ?? null, "dest_interface": get(f, [19]) ?? null, "log_action": get(f, [20]) ?? null,
+    "session_id": get(f, [22]) ?? null, "repeat_count": get(f, [23]) ?? null, "src_port": get(f, [24]) ?? null,
+    "dest_port": get(f, [25]) ?? null, "src_translated_port": get(f, [26]) ?? null, "dest_translated_port": get(f, [27]) ?? null,
+    "flags": get(f, [28]) ?? null, "transport": get(f, [29]) ?? null, "vendor_action": get(f, [30]) ?? null
+  }
+}
+if typ == "TRAFFIC" {
+  o = merge(o, {
+    "bytes": get(f, [31]) ?? null, "bytes_out": get(f, [32]) ?? null, "bytes_in": get(f, [33]) ?? null,
+    "packets": get(f, [34]) ?? null, "start_time": get(f, [35]) ?? null, "duration": get(f, [36]) ?? null,
+    "category": get(f, [37]) ?? null, "sequence_number": get(f, [39]) ?? null, "action_flags": get(f, [40]) ?? null,
+    "src_country": get(f, [41]) ?? null, "dest_country": get(f, [42]) ?? null, "packets_out": get(f, [44]) ?? null,
+    "packets_in": get(f, [45]) ?? null, "session_end_reason": get(f, [46]) ?? null, "vsys_name": get(f, [51]) ?? null,
+    "device_name": get(f, [52]) ?? null, "action_source": get(f, [53]) ?? null, "rule_uuid": get(f, [65]) ?? null,
+    "policy_id": get(f, [68]) ?? null, "xff": get(f, [75]) ?? null, "src_hostname": get(f, [82]) ?? null,
+    "src_mac": get(f, [83]) ?? null, "dest_hostname": get(f, [90]) ?? null, "dest_mac": get(f, [91]) ?? null,
+    "high_res_timestamp": get(f, [102]) ?? null
+  })
+}
+if typ == "THREAT" {
+  o = merge(o, {
+    "url_filename": get(f, [31]) ?? null, "threat_id": get(f, [32]) ?? null, "category": get(f, [33]) ?? null,
+    "severity": get(f, [34]) ?? null, "direction": get(f, [35]) ?? null, "sequence_number": get(f, [36]) ?? null,
+    "action_flags": get(f, [37]) ?? null, "src_country": get(f, [38]) ?? null, "dest_country": get(f, [39]) ?? null,
+    "http_content_type": get(f, [41]) ?? null, "pcap_id": get(f, [42]) ?? null, "file_hash": get(f, [43]) ?? null,
+    "cloud": get(f, [44]) ?? null, "url_index": get(f, [45]) ?? null, "http_user_agent": get(f, [46]) ?? null,
+    "file_type": get(f, [47]) ?? null, "xff": get(f, [48]) ?? null, "http_referrer": get(f, [49]) ?? null,
+    "sender": get(f, [50]) ?? null, "subject": get(f, [51]) ?? null, "recipient": get(f, [52]) ?? null,
+    "report_id": get(f, [53]) ?? null, "vsys_name": get(f, [58]) ?? null, "device_name": get(f, [59]) ?? null,
+    "http_method": get(f, [63]) ?? null, "threat_category": get(f, [69]) ?? null, "content_version": get(f, [70]) ?? null,
+    "http_headers": get(f, [74]) ?? null, "url_category_list": get(f, [75]) ?? null, "rule_uuid": get(f, [76]) ?? null,
+    "src_hostname": get(f, [86]) ?? null, "src_mac": get(f, [87]) ?? null, "dest_hostname": get(f, [94]) ?? null,
+    "dest_mac": get(f, [95]) ?? null, "high_res_timestamp": get(f, [107]) ?? null
+  })
+}
+if typ == "SYSTEM" {
+  o = {
+    "time_generated": get(f, [6]) ?? null, "vsys": get(f, [7]) ?? null, "event_id": get(f, [8]) ?? null,
+    "object": get(f, [9]) ?? null, "module": get(f, [12]) ?? null, "severity": get(f, [13]) ?? null,
+    "description": get(f, [14]) ?? null, "sequence_number": get(f, [15]) ?? null, "action_flags": get(f, [16]) ?? null,
+    "vsys_name": get(f, [21]) ?? null, "device_name": get(f, [22]) ?? null, "high_res_timestamp": get(f, [25]) ?? null
+  }
+}
+if typ == "CONFIG" {
+  o = {
+    "time_generated": get(f, [6]) ?? null, "src": get(f, [7]) ?? null, "vsys": get(f, [8]) ?? null,
+    "command": get(f, [9]) ?? null, "user": get(f, [10]) ?? null, "client": get(f, [11]) ?? null,
+    "result": get(f, [12]) ?? null, "object_path": get(f, [13]) ?? null, "before_change": get(f, [14]) ?? null,
+    "after_change": get(f, [15]) ?? null, "sequence_number": get(f, [16]) ?? null, "action_flags": get(f, [17]) ?? null,
+    "vsys_name": get(f, [22]) ?? null, "device_name": get(f, [23]) ?? null, "device_group": get(f, [24]) ?? null,
+    "audit_comment": get(f, [25]) ?? null, "high_res_timestamp": get(f, [27]) ?? null
+  }
+}
+# An empty column is no field.
+o = filter(o) -> |_k, v| { v != null && v != "" }
+for_each(["session_id", "repeat_count", "src_port", "dest_port", "src_translated_port", "dest_translated_port", "bytes", "bytes_out", "bytes_in", "packets", "duration", "packets_out", "packets_in", "policy_id", "url_index", "report_id", "sequence_number"]) -> |_i, k| {
+  v = get!(o, [k])
+  if v != null { o = set!(o, [k], to_int(v) ?? v) }
+}
+.fields = merge(object!(.fields), o)
+.fields.vendor_product = "Palo Alto Networks PAN-OS"
+# The device names itself in the record; the syslog header is the fallback.
+if exists(.fields.device_name) {
+  .host = .fields.device_name
+} else if exists(.fields.syslog_host) {
+  .host = .fields.syslog_host
+}
+.fields.dvc = .host
+# The high resolution timestamp carries the zone; the generated time
+# does not and is read as UTC.
+hr = to_string(.fields.high_res_timestamp) ?? ""
+t, err = parse_timestamp(hr, "%+")
+if err != null { t, err = parse_timestamp(to_string(.fields.time_generated) ?? "", "%Y/%m/%d %H:%M:%S") }
+if err == null { ._time = t }
+# The threat column is "name(id)"; URL filtering logs give only the id.
+if is_string(.fields.threat_id) {
+  m, err = parse_regex(string!(.fields.threat_id), r'^(?P<name>.*?)\((?P<id>\d+)\)$')
+  if err == null {
+    if m.name != "" { .fields.signature = m.name }
+    .fields.signature_id = to_int(m.id) ?? m.id
+  }
+}
+if exists(.fields.url_filename) {
+  if .fields.subtype == "url" { .fields.url = .fields.url_filename } else { .fields.file_name = .fields.url_filename }
+}
+if exists(.fields.src_user) && !exists(.fields.user) { .fields.user = .fields.src_user }
+# Network traffic: the firewall's action, as allowed or blocked.
+va = to_string(.fields.vendor_action) ?? ""
+if typ == "TRAFFIC" || typ == "THREAT" {
+  if includes(["allow", "alert", "continue", "override", "block-continue"], va) {
+    .fields.action = "allowed"
+  } else if va != "" {
+    .fields.action = "blocked"
+  }
+}
+# Authentication: administrator logins among the system events.
+if typ == "SYSTEM" {
+  eid = .fields.event_id
+  desc = to_string(.fields.description) ?? ""
+  if eid == "auth-success" { .fields.action = "success" }
+  if eid == "auth-fail" { .fields.action = "failure" }
+  if eid == "auth-success" || eid == "auth-fail" {
+    a, err = parse_regex(desc, r'(?:User (?P<user>\S+) logged in via (?P<app>\S+) from (?P<src>\S+)(?: using (?P<method>\S+))?|user \x27(?P<user2>[^\x27]+)\x27.* From: (?P<src2>[^\s.]+(?:\.\d+)*)\.?$)')
+    if err == null {
+      a = compact(a)
+      if a.user != null { .fields.user = a.user }
+      if a.user2 != null { .fields.user = a.user2 }
+      if a.src != null { .fields.src = a.src }
+      if a.src2 != null { .fields.src = a.src2 }
+      if a.method != null { .fields.app = downcase(string!(a.method)) } else if a.app != null { .fields.app = downcase(string!(a.app)) }
+    }
+    .fields.dest = .host
+  }
+}
+# Change: configuration commands.
+if typ == "CONFIG" {
+  cmd = to_string(.fields.command) ?? ""
+  .fields.action = get({"add": "created", "clone": "created", "set": "modified", "edit": "modified", "rename": "modified", "move": "modified", "commit": "modified", "delete": "deleted"}, [cmd]) ?? cmd
+  .fields.object = if exists(.fields.object_path) { .fields.object_path } else { "configuration" }
+  .fields.object_category = "configuration"
+  .fields.status = if .fields.result == "Succeeded" { "success" } else { "failure" }
+  .fields.dest = .host
+}

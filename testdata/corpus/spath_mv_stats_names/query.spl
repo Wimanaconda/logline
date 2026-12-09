@@ -1,0 +1,1 @@
+index=app | head 4 | streamstats count AS n | eval _raw=case(n=1, "{\"tags\":[\"a\",\"b\"],\"one\":[\"x\"],\"none\":[],\"items\":[{\"id\":1,\"kind\":\"k\"},{\"id\":2}],\"level\":\"info\"}", n=2, "<event><tag>a</tag><tag>c</tag><user>u2</user></event>", n=3, "{\"tags\":\"a\",\"one\":\"y\"}", true(), _raw) | spath | stats count by items{}.id

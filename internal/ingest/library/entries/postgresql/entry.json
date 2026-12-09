@@ -1,0 +1,57 @@
+{
+  "name": "postgresql",
+  "version": 2,
+  "title": "PostgreSQL server log (default stderr format)",
+  "category": "database",
+  "description": "the PostgreSQL server log with the default log_line_prefix ('%m [%p] '): time, process, level and message, the client of a connection, the user and database it authorized, failed authentications and statement durations; authentication lines map to the Authentication model. The level is kept as PostgreSQL writes it and given as severity in the syslog words, mapped as PostgreSQL maps them when it logs to syslog: DEBUG1 to DEBUG5 debug, INFO and LOG info, NOTICE and WARNING notice, ERROR (a statement aborted) warning, FATAL (a session ended) err, PANIC crit",
+  "docs": [
+    "https://www.postgresql.org/docs/current/runtime-config-logging.html"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?) (?P<log_tz>\\S+) \\[(?P<pid>\\d+)\\] (?P<level>[A-Z]+\\d?):\\s+(?P<message>.*)$",
+  "extract": [
+    "connection received: host=(?P<src>\\S+)(?: port=(?P<src_port>\\d+))?",
+    "connection authorized: user=(?P<user>\\S+)(?: database=(?P<database>\\S+))?",
+    "authentication failed for user \\\"(?P<user>[^\\\"]+)\\\"",
+    "duration: (?P<duration_ms>[\\d.]+) ms"
+  ],
+  "numeric": [
+    "pid",
+    "src_port",
+    "duration_ms"
+  ],
+  "timestamp": {
+    "field": "timestamp",
+    "format": "%Y-%m-%d %H:%M:%S%.f"
+  },
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "log_tz",
+    "pid",
+    "level",
+    "severity",
+    "message",
+    "src",
+    "src_port",
+    "user",
+    "database",
+    "duration_ms",
+    "action",
+    "app",
+    "dest"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "severity from the level, in the syslog words, as PostgreSQL maps them for syslog."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

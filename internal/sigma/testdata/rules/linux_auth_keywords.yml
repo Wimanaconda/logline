@@ -1,0 +1,18 @@
+# Example rule written for Logline's tests: words in the authentication
+# log that say someone is guessing passwords.
+title: Password guessing words in the authentication log
+id: 2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8003
+status: test
+description: The SSH daemon logs a failed password or an unknown user.
+tags:
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  product: linux
+  service: auth
+detection:
+  keywords:
+    - 'Failed password for invalid user'
+    - 'authentication failure*rhost='
+  condition: keywords
+level: medium

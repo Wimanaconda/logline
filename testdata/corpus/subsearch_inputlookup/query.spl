@@ -1,0 +1,1 @@
+index=os [| inputlookup hosts | where team="data" | fields host] | stats count by host

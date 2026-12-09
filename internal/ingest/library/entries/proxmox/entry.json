@@ -1,0 +1,78 @@
+{
+  "name": "proxmox",
+  "version": 1,
+  "title": "Proxmox VE daemons over syslog, and the pveproxy access log",
+  "category": "virtualization",
+  "description": "Proxmox VE's syslog lines from pvedaemon, pveproxy, pvestatd, pve-ha-lrm and the qm and pct commands, and the lines of /var/log/pveproxy/access.log. The task lines name the actor in angle brackets ('<root@pam> starting task UPID:...', 'end task UPID:...: OK' or the error) and the UPID is split into node, task_pid, task_pstart and task_start (hex), task_type (qmstart, vzshutdown, vzdump, qmigrate ...), vmid and task_user; the worker's own line ('start VM 100: UPID...') and configuration updates ('update VM 100: -memory 4096') give the guest type and id and the changed options; authentication lines give the user, and for a failure the client address and the reason. Access log lines (client, user, time, request, status and size, as the common log format with the date written dd/mm/yyyy) are read into the Web model: src, user, http_method, uri_path and uri_query, http_version, status and bytes. The syslog header gives host, time, app and severity (a header without a zone is read as UTC, one without a year as the current year); an access line's time is its own. Tasks map to the Change model: action started, stopped, restarted, created, deleted or modified from the task type (or the type itself when it is none of those), the vmid as object, the guest kind as object_category, the actor as user, status pending when the task starts and success or failure from how it ended; logins map to the Authentication model with action success or failure and this node as dest",
+  "docs": [
+    "https://pve.proxmox.com/pve-docs/pve-admin-guide.html",
+    "https://pve.proxmox.com/wiki/Proxmox_VE_API",
+    "https://pve.proxmox.com/pve-docs/api-viewer/index.html"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\]: <(?P<actor>[^>\\s]+)> ",
+    "UPID:(?P<node>[^:\\s]+):(?P<task_pid>[0-9A-Fa-f]+):(?P<task_pstart>[0-9A-Fa-f]+):(?P<task_start>[0-9A-Fa-f]+):(?P<task_type>[^:\\s]+):(?P<vmid>[^:\\s]*):(?P<task_user>[^:\\s]+):",
+    "\\]: (?:<[^>]+> )?(?P<task_event>starting task|end task) (?P<upid>UPID:\\S+?:)(?: (?P<task_status>.*))?$",
+    "\\]: (?P<task_verb>start|stop|shutdown|reboot|suspend|resume|destroy|create|clone|migrate|restore) (?P<guest_type>VM|CT) (?P<vmid>\\d+): UPID:",
+    "\\]: <[^>]+> update (?P<guest_type>VM|CT) (?P<vmid>\\d+): (?P<object_attrs>.*)$",
+    "successful auth for user \\x27(?P<user>[^\\x27]+)\\x27",
+    "authentication failure; rhost=(?P<src>\\S+) user=(?P<user>\\S+) msg=(?P<reason>.*)$",
+    "^(?:::ffff:)?(?P<client>[0-9A-Fa-f.:]+) - (?P<http_user>\\S+) \\[(?P<access_time>\\d{2}/\\d{2}/\\d{4}:\\d{2}:\\d{2}:\\d{2} [+-]\\d{4})\\] \"(?P<http_method>[A-Z]+) (?P<uri>\\S+) (?P<http_version>HTTP/[\\d.]+)\" (?P<status>\\d{3}) (?P<bytes>\\d+|-)$"
+  ],
+  "numeric": [
+    "status",
+    "bytes"
+  ],
+  "cim": {
+    "models": [
+      "Change",
+      "Authentication",
+      "Web"
+    ]
+  },
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "actor",
+    "node",
+    "task_pid",
+    "task_pstart",
+    "task_start",
+    "task_type",
+    "vmid",
+    "task_user",
+    "task_event",
+    "upid",
+    "task_status",
+    "task_verb",
+    "guest_type",
+    "object_attrs",
+    "user",
+    "src",
+    "reason",
+    "client",
+    "access_time",
+    "http_method",
+    "uri",
+    "uri_path",
+    "uri_query",
+    "http_version",
+    "status",
+    "bytes",
+    "action",
+    "object",
+    "object_category",
+    "dest",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

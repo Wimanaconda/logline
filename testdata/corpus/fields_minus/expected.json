@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "_time",
+    "source",
+    "sourcetype",
+    "index",
+    "duration_ms",
+    "level",
+    "msg",
+    "service"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T18:43:12.478Z",
+      "duration_ms": 1250,
+      "index": "app",
+      "level": "error",
+      "msg": "payment declined",
+      "service": "auth-svc",
+      "source": "/var/log/app/auth_svc.log",
+      "sourcetype": "json"
+    },
+    {
+      "_time": "2026-11-03T18:41:43.523Z",
+      "duration_ms": 1266,
+      "index": "app",
+      "level": "error",
+      "msg": "payment declined",
+      "service": "catalog",
+      "source": "/var/log/app/catalog.log",
+      "sourcetype": "json"
+    }
+  ]
+}

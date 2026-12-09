@@ -1,0 +1,31 @@
+{
+  "name": "kubernetes:container",
+  "version": 1,
+  "title": "Kubernetes container logs (CRI format)",
+  "category": "containers",
+  "description": "container logs as the kubelet's container runtime writes them under /var/log/pods: time, stream and partial-line tag, the line as _raw, and the namespace, pod and container from the file path",
+  "docs": [
+    "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    "https://github.com/kubernetes/design-proposals-archive/blob/main/node/kubelet-cri-logging.md"
+  ],
+  "decoder": "regex",
+  "regex": "^(?P<time>\\S+) (?P<stream>stdout|stderr) (?P<logtag>[FP]) (?P<log>.*)$",
+  "timestamp": {
+    "field": "time"
+  },
+  "fields": [
+    "stream",
+    "partial",
+    "namespace",
+    "pod",
+    "pod_uid",
+    "container"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ],
+  "input": "file"
+}

@@ -1,0 +1,1 @@
+index=web | timechart span=1d count by status | stats sum(200) AS ok, avg(404) AS nf, max(503) AS worst, dc(500) AS kinds, values(500) AS vals, count

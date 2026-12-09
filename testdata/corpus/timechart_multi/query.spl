@@ -1,0 +1,1 @@
+index=app | timechart span=12h avg(duration_ms) AS avg_ms, max(duration_ms) AS max_ms

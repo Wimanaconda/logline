@@ -1,0 +1,726 @@
+[
+  {
+    "fields": {
+      "action": "started",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 0,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Compute/virtualMachines/start/action",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Virtual Machine Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-dddddddddddd",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "9980e02c-c2be-4d73-94e8-173b1dc7cf3c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01"
+        },
+        "claims": {
+          "appid": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+          "aud": "https://management.core.windows.net/",
+          "exp": "1793892000",
+          "http://schemas.microsoft.com/identity/claims/objectidentifier": "eeeeeeee-0000-1111-2222-ffffffffffff",
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "iat": "1793888400",
+          "iss": "https://sts.windows.net/99999999-8888-7777-6666-555555555555/",
+          "name": "Alice Example",
+          "nbf": "1793888400"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "WEB01",
+      "object_category": "MICROSOFT.COMPUTE/VIRTUALMACHINES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "operation": "MICROSOFT.COMPUTE/VIRTUALMACHINES/START/ACTION",
+      "operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/START/ACTION",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Compute/virtualMachines/start/action",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789abc",
+        "statusCode": "Accepted"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Started.",
+      "resultType": "Start",
+      "role": "Virtual Machine Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "pending",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:22:01.1234567Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:22:01.123456700Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "started",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 29876,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Compute/virtualMachines/start/action",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Virtual Machine Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-dddddddddddd",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "9980e02c-c2be-4d73-94e8-173b1dc7cf3c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01"
+        },
+        "claims": {
+          "appid": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "WEB01",
+      "object_category": "MICROSOFT.COMPUTE/VIRTUALMACHINES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "operation": "MICROSOFT.COMPUTE/VIRTUALMACHINES/START/ACTION",
+      "operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/START/ACTION",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Compute/virtualMachines/start/action",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789abc",
+        "statusCode": "OK"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.",
+      "resultType": "Success",
+      "role": "Virtual Machine Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:22:31.0000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:22:31Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbc",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 45210,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Compute/virtualMachines/write",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-ddddddddddde",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod",
+            "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02"
+        },
+        "claims": {
+          "appid": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "WEB02",
+      "object_category": "MICROSOFT.COMPUTE/VIRTUALMACHINES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB02",
+      "operation": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
+      "operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Compute/virtualMachines/write",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789abd",
+        "statusCode": "Created"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB02",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.Created",
+      "resultType": "Success",
+      "role": "Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:23:00.5000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:23:00.500Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbd",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 1200,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Compute/virtualMachines/write",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-ddddddddddde",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod",
+            "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02"
+        },
+        "claims": {
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "WEB02",
+      "object_category": "MICROSOFT.COMPUTE/VIRTUALMACHINES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB02",
+      "operation": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
+      "operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Compute/virtualMachines/write",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789abe",
+        "statusCode": "OK"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB02",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.",
+      "resultType": "Success",
+      "role": "Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web02",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:24:00.0000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "deleted",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbe",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 3100,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Network/networkSecurityGroups/securityRules/delete",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Network Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-dddddddddddf",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "4d97b98b-1d4f-4787-a291-c67834d212e7"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-web/securityRules/allow-ssh-any"
+        },
+        "claims": {
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "ALLOW-SSH-ANY",
+      "object_category": "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/NSG-WEB/SECURITYRULES/ALLOW-SSH-ANY",
+      "operation": "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/DELETE",
+      "operationName": "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/DELETE",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-web/securityRules/allow-ssh-any",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Network/networkSecurityGroups/securityRules/delete",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789abf",
+        "statusCode": "OK"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/NSG-WEB/SECURITYRULES/ALLOW-SSH-ANY",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.",
+      "resultType": "Success",
+      "role": "Network Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-web/securityRules/allow-ssh-any",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:25:00.0000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "callerIpAddress": "203.0.113.41",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbf",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 800,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Authorization/roleAssignments/write",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-fffffffffff0",
+            "principalType": "User",
+            "role": "Owner",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-ddddddddddd0",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/providers/Microsoft.Authorization/roleAssignments/12121212-3434-5656-7878-909090909090"
+        },
+        "claims": {
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "bob@example.com",
+          "name": "Bob Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "12121212-3434-5656-7878-909090909090",
+      "object_category": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/PROVIDERS/MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/12121212-3434-5656-7878-909090909090",
+      "operation": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+      "operationName": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/providers/Microsoft.Authorization/roleAssignments/12121212-3434-5656-7878-909090909090",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Authorization/roleAssignments/write",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789ac0",
+        "statusCode": "Created"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/PROVIDERS/MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/12121212-3434-5656-7878-909090909090",
+      "resultSignature": "Succeeded.Created",
+      "resultType": "Success",
+      "role": "Owner",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/providers/Microsoft.Authorization/roleAssignments/12121212-3434-5656-7878-909090909090",
+      "severity": "info",
+      "src": "203.0.113.41",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:26:00.0000000Z",
+      "user": "bob@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "callerIpAddress": "198.51.100.23",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc0",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 150,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Storage/storageAccounts/listKeys/action",
+          "evidence": {
+            "principalId": "abababab-0000-1111-2222-cdcdcdcdcdcd",
+            "principalType": "ServicePrincipal",
+            "role": "Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-ddddddddddd1",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod",
+            "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/stproddata01"
+        },
+        "claims": {
+          "appid": "abababab-0000-1111-2222-cdcdcdcdcdcd",
+          "appidacr": "2",
+          "aud": "https://management.azure.com/",
+          "idtyp": "app"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "STPRODDATA01",
+      "object_category": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.STORAGE/STORAGEACCOUNTS/STPRODDATA01",
+      "operation": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "operationName": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/stproddata01",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Storage/storageAccounts/listKeys/action",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789ac1",
+        "statusCode": "OK"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.STORAGE/STORAGEACCOUNTS/STPRODDATA01",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.",
+      "resultType": "Success",
+      "role": "Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/stproddata01",
+      "severity": "info",
+      "src": "198.51.100.23",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:27:00.0000000Z",
+      "user": "abababab-0000-1111-2222-cdcdcdcdcdcd",
+      "user_type": "application",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "stopped",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc1",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 2300,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.Compute/virtualMachines/deallocate/action",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Virtual Machine Contributor",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-dddddddddddd",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "9980e02c-c2be-4d73-94e8-173b1dc7cf3c"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01"
+        },
+        "claims": {
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Error",
+      "location": "global",
+      "object": "WEB01",
+      "object_category": "MICROSOFT.COMPUTE/VIRTUALMACHINES",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "operation": "MICROSOFT.COMPUTE/VIRTUALMACHINES/DEALLOCATE/ACTION",
+      "operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/DEALLOCATE/ACTION",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.Compute/virtualMachines/deallocate/action",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789ac2",
+        "statusCode": "Conflict",
+        "statusMessage": "{\"error\":{\"code\":\"OperationNotAllowed\",\"message\":\"Operation 'deallocate' is not allowed on VM 'web01' since the VM is being updated.\"}}"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINES/WEB01",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Failed.Conflict",
+      "resultType": "Failure",
+      "role": "Virtual Machine Contributor",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/web01",
+      "severity": "err",
+      "src": "203.0.113.40",
+      "status": "failure",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:28:00.0000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:28:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "callerIpAddress": "203.0.113.40",
+      "category": "Administrative",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc2",
+      "dest": "11111111-2222-3333-4444-555555555555",
+      "durationMs": 40,
+      "identity": {
+        "authorization": {
+          "action": "Microsoft.KeyVault/vaults/read",
+          "evidence": {
+            "principalId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+            "principalType": "User",
+            "role": "Reader",
+            "roleAssignmentId": "cccccccc-0000-1111-2222-ddddddddddd2",
+            "roleAssignmentScope": "/subscriptions/11111111-2222-3333-4444-555555555555",
+            "roleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7"
+          },
+          "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.KeyVault/vaults/kv-prod"
+        },
+        "claims": {
+          "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn": "alice@example.com",
+          "name": "Alice Example"
+        }
+      },
+      "input_id": "test",
+      "level": "Information",
+      "location": "global",
+      "object": "KV-PROD",
+      "object_category": "MICROSOFT.KEYVAULT/VAULTS",
+      "object_path": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.KEYVAULT/VAULTS/KV-PROD",
+      "operation": "MICROSOFT.KEYVAULT/VAULTS/READ",
+      "operationName": "MICROSOFT.KEYVAULT/VAULTS/READ",
+      "properties": {
+        "entity": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.KeyVault/vaults/kv-prod",
+        "eventCategory": "Administrative",
+        "hierarchy": "99999999-8888-7777-6666-555555555555/11111111-2222-3333-4444-555555555555",
+        "message": "Microsoft.KeyVault/vaults/read",
+        "serviceRequestId": "12345678-aaaa-bbbb-cccc-123456789ac3",
+        "statusCode": "OK"
+      },
+      "resourceId": "/SUBSCRIPTIONS/11111111-2222-3333-4444-555555555555/RESOURCEGROUPS/RG-PROD/PROVIDERS/MICROSOFT.KEYVAULT/VAULTS/KV-PROD",
+      "resource_group": "RG-PROD",
+      "resultSignature": "Succeeded.",
+      "resultType": "Success",
+      "role": "Reader",
+      "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod/providers/Microsoft.KeyVault/vaults/kv-prod",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "status": "success",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:29:00.0000000Z",
+      "user": "alice@example.com",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Level": 4,
+      "action": "success",
+      "app": "Microsoft Azure CLI",
+      "callerIpAddress": "203.0.113.40",
+      "category": "SignInLogs",
+      "client_app": "Mobile Apps and Desktop clients",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc3",
+      "dest": "Windows Azure Service Management API",
+      "durationMs": 0,
+      "identity": "Alice Example",
+      "input_id": "test",
+      "location": "US",
+      "operationName": "Sign-in activity",
+      "operationVersion": "1.0",
+      "properties": {
+        "appDisplayName": "Microsoft Azure CLI",
+        "appId": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+        "authenticationRequirement": "multiFactorAuthentication",
+        "clientAppUsed": "Mobile Apps and Desktop clients",
+        "conditionalAccessStatus": "success",
+        "createdDateTime": "2026-11-05T14:30:00.0000000+00:00",
+        "deviceDetail": {
+          "browser": "Python Requests 2.32",
+          "deviceId": "",
+          "operatingSystem": "Linux"
+        },
+        "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc3",
+        "ipAddress": "203.0.113.40",
+        "isInteractive": true,
+        "location": {
+          "city": "Chicago",
+          "countryOrRegion": "US",
+          "state": "Illinois"
+        },
+        "resourceDisplayName": "Windows Azure Service Management API",
+        "resourceId": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "riskLevelAggregated": "none",
+        "riskState": "none",
+        "status": {
+          "errorCode": 0
+        },
+        "userAgent": "python-requests/2.32",
+        "userDisplayName": "Alice Example",
+        "userId": "eeeeeeee-0000-1111-2222-ffffffffffff",
+        "userPrincipalName": "alice@example.com"
+      },
+      "resourceId": "/tenants/99999999-8888-7777-6666-555555555555/providers/Microsoft.aadiam",
+      "resultSignature": "None",
+      "resultType": "0",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "src_country": "US",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:30:00.0000000Z",
+      "user": "alice@example.com",
+      "user_agent": "python-requests/2.32",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Level": 4,
+      "action": "failure",
+      "app": "Azure Portal",
+      "callerIpAddress": "198.51.100.23",
+      "category": "SignInLogs",
+      "client_app": "Browser",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc4",
+      "dest": "Windows Azure Service Management API",
+      "durationMs": 0,
+      "identity": "Carol Example",
+      "input_id": "test",
+      "location": "NL",
+      "operationName": "Sign-in activity",
+      "operationVersion": "1.0",
+      "properties": {
+        "appDisplayName": "Azure Portal",
+        "appId": "c44b4083-3bb0-49c1-b47d-974e53cbdf3c",
+        "authenticationRequirement": "singleFactorAuthentication",
+        "clientAppUsed": "Browser",
+        "conditionalAccessStatus": "notApplied",
+        "createdDateTime": "2026-11-05T14:31:00.0000000+00:00",
+        "deviceDetail": {
+          "browser": "Chrome 130.0.0",
+          "deviceId": "",
+          "operatingSystem": "Windows 10"
+        },
+        "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc4",
+        "ipAddress": "198.51.100.23",
+        "isInteractive": true,
+        "location": {
+          "city": "Amsterdam",
+          "countryOrRegion": "NL",
+          "state": "Noord-Holland"
+        },
+        "resourceDisplayName": "Windows Azure Service Management API",
+        "resourceId": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "riskLevelAggregated": "none",
+        "riskState": "none",
+        "status": {
+          "errorCode": 50126,
+          "failureReason": "Error validating credentials due to invalid username or password."
+        },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+        "userDisplayName": "Carol Example",
+        "userId": "eeeeeeee-0000-1111-2222-fffffffffff1",
+        "userPrincipalName": "carol@example.com"
+      },
+      "reason": "Error validating credentials due to invalid username or password.",
+      "reason_id": "50126",
+      "resourceId": "/tenants/99999999-8888-7777-6666-555555555555/providers/Microsoft.aadiam",
+      "resultDescription": "Error validating credentials due to invalid username or password.",
+      "resultSignature": "None",
+      "resultType": "50126",
+      "severity": "info",
+      "src": "198.51.100.23",
+      "src_country": "NL",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:31:00.0000000Z",
+      "user": "carol@example.com",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "Level": 4,
+      "action": "success",
+      "app": "ci-deployer",
+      "callerIpAddress": "192.0.2.77",
+      "category": "ServicePrincipalSignInLogs",
+      "correlationId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc5",
+      "dest": "Windows Azure Service Management API",
+      "durationMs": 0,
+      "identity": "ci-deployer",
+      "input_id": "test",
+      "location": "US",
+      "operationName": "Sign-in activity",
+      "operationVersion": "1.0",
+      "properties": {
+        "appDisplayName": "ci-deployer",
+        "appId": "abababab-0000-1111-2222-cdcdcdcdcdcd",
+        "createdDateTime": "2026-11-05T14:32:00.0000000+00:00",
+        "credentialKeyId": "abcdef12-3456-7890-abcd-ef1234567890",
+        "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbc5",
+        "ipAddress": "192.0.2.77",
+        "location": {
+          "city": "Ashburn",
+          "countryOrRegion": "US",
+          "state": "Virginia"
+        },
+        "resourceDisplayName": "Windows Azure Service Management API",
+        "resourceId": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "servicePrincipalCredentialKeyId": "abcdef12-3456-7890-abcd-ef1234567890",
+        "servicePrincipalId": "fdfdfdfd-0000-1111-2222-efefefefefef",
+        "servicePrincipalName": "ci-deployer",
+        "status": {
+          "errorCode": 0
+        }
+      },
+      "resourceId": "/tenants/99999999-8888-7777-6666-555555555555/providers/Microsoft.aadiam",
+      "resultSignature": "None",
+      "resultType": "0",
+      "severity": "info",
+      "src": "192.0.2.77",
+      "src_country": "US",
+      "tenantId": "99999999-8888-7777-6666-555555555555",
+      "time": "2026-11-05T14:32:00.0000000Z",
+      "user": "ci-deployer",
+      "user_type": "application",
+      "vendor_product": "Microsoft Azure"
+    },
+    "time": "2026-11-05T14:32:00Z",
+    "host": "test-host"
+  }
+]

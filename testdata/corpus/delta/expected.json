@@ -1,0 +1,196 @@
+{
+  "columns": [
+    "_time",
+    "count",
+    "change",
+    "delta(count)"
+  ],
+  "rows": [
+    {
+      "_time": "2026-10-06T00:00:00.000Z",
+      "change": null,
+      "count": 0,
+      "delta(count)": null
+    },
+    {
+      "_time": "2026-10-07T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": null
+    },
+    {
+      "_time": "2026-10-08T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-09T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-10T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-11T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-12T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-13T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-14T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-15T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-16T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-17T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-18T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-19T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-20T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-21T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-22T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-23T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-24T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-25T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-26T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-27T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-28T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-29T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-30T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-10-31T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": 0
+    },
+    {
+      "_time": "2026-11-01T00:00:00.000Z",
+      "change": 303,
+      "count": 303,
+      "delta(count)": 303
+    },
+    {
+      "_time": "2026-11-02T00:00:00.000Z",
+      "change": 10,
+      "count": 313,
+      "delta(count)": 313
+    },
+    {
+      "_time": "2026-11-03T00:00:00.000Z",
+      "change": -26,
+      "count": 287,
+      "delta(count)": -16
+    },
+    {
+      "_time": "2026-11-04T00:00:00.000Z",
+      "change": -287,
+      "count": 0,
+      "delta(count)": -313
+    },
+    {
+      "_time": "2026-11-05T00:00:00.000Z",
+      "change": 0,
+      "count": 0,
+      "delta(count)": -287
+    }
+  ]
+}

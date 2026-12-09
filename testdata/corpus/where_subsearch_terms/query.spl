@@ -1,0 +1,1 @@
+| inputlookup hosts | where [| inputlookup hosts | where tier="canary" OR team="data" | return 5 host] | sort host

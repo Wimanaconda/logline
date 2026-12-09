@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "class",
+    "count"
+  ],
+  "rows": [
+    {
+      "class": "client",
+      "count": 101
+    },
+    {
+      "class": "ok",
+      "count": 659
+    },
+    {
+      "class": "redirect",
+      "count": 75
+    },
+    {
+      "class": "server",
+      "count": 68
+    }
+  ]
+}

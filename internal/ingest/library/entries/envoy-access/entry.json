@@ -1,0 +1,60 @@
+{
+  "name": "envoy:access",
+  "version": 1,
+  "title": "Envoy proxy access log (default format)",
+  "category": "web",
+  "description": "Envoy's access log in its default format string: the start time in brackets, the request line (method, path with query, protocol), the response code, the response flags, bytes received and sent, the request duration and the upstream service time in milliseconds, then X-Forwarded-For, User-Agent, X-Request-Id, the authority and the upstream host, each in quotes. A value Envoy does not have is '-' and becomes no field. For the Web model: src the first address in X-Forwarded-For, dest this proxy, http_method, url, uri_path and uri_query, protocol, status, bytes_in and bytes_out (bytes the bytes sent), duration in seconds (duration_ms as logged), site the authority and http_user_agent; request_id, response_flags, upstream_service_time, upstream_host and its upstream_ip and upstream_port are Envoy's own. A TCP proxy's line has '-' for the request and 0 for the code. The start time is UTC with milliseconds (%START_TIME%'s default) and carries its Z",
+  "docs": [
+    "https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage"
+  ],
+  "decoder": "regex",
+  "regex": "^\\[(?P<timestamp>[^\\]]+)\\] \"(?P<http_method>\\S+) (?P<url>\\S+) (?P<protocol>[^\"]*)\" (?P<status>\\S+) (?P<response_flags>\\S+) (?P<bytes_in>\\d+) (?P<bytes_out>\\d+) (?P<duration_ms>\\S+) (?P<upstream_service_time>\\S+) \"(?P<x_forwarded_for>[^\"]*)\" \"(?P<http_user_agent>[^\"]*)\" \"(?P<request_id>[^\"]*)\" \"(?P<site>[^\"]*)\" \"(?P<upstream_host>[^\"]*)\"",
+  "numeric": [
+    "status",
+    "bytes_in",
+    "bytes_out",
+    "duration_ms",
+    "upstream_service_time"
+  ],
+  "timestamp": {
+    "field": "timestamp"
+  },
+  "cim": {
+    "models": [
+      "Web"
+    ]
+  },
+  "fields": [
+    "timestamp",
+    "http_method",
+    "url",
+    "uri_path",
+    "uri_query",
+    "protocol",
+    "status",
+    "response_flags",
+    "bytes_in",
+    "bytes_out",
+    "bytes",
+    "duration_ms",
+    "duration",
+    "upstream_service_time",
+    "x_forwarded_for",
+    "src",
+    "dest",
+    "http_user_agent",
+    "request_id",
+    "site",
+    "upstream_host",
+    "upstream_ip",
+    "upstream_port",
+    "app",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

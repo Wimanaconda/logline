@@ -1,0 +1,41 @@
+{
+  "name": "windows:event:winlogbeat",
+  "version": 1,
+  "title": "Windows events shipped as JSON by Winlogbeat",
+  "category": "os",
+  "description": "Windows event log records as Winlogbeat 7 and 8 write them, one JSON object each (through its file, Logstash, Kafka or HTTP output): the record under winlog (channel, provider, event id, record id, computer and the event data), the Elastic Common Schema's event (code, action, outcome) and log.level, and the rendered message. The shipper's own agent and ecs objects are dropped. The event time is @timestamp, the host winlog.computer_name (else host.name). The shared names: signature_id is the event id as a number, signature the message's first line, severity log.level in the syslog words (information as info, error as err, critical as crit, verbose as debug), user the event data's TargetUserName (else SubjectUserName), src and src_port the client of a network logon (IpAddress and IpPort, a - or a port of 0 being none), process NewProcessName, dest this host and app windows; logons (4624 and 4625) map to the Authentication model with action success or failure",
+  "docs": [
+    "https://www.elastic.co/guide/en/beats/winlogbeat/current/exported-fields-winlog.html",
+    "https://www.elastic.co/guide/en/beats/winlogbeat/current/exported-fields-ecs.html",
+    "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
+    "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "winlog",
+    "event",
+    "log",
+    "message",
+    "signature_id",
+    "signature",
+    "severity",
+    "user",
+    "src",
+    "src_port",
+    "dest",
+    "action",
+    "app",
+    "process"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

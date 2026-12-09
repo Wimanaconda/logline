@@ -1,0 +1,1 @@
+{"linux_secure":{"extract":["sshd\\[\\d+\\]: (?<ssh_outcome>Accepted|Failed) (?<ssh_method>\\w+) for "]}}

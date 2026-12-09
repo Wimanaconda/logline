@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "structured_data.policy@32473.rule"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-04T00:05:00.000Z",
+      "host": "fw-02",
+      "structured_data.policy@32473.rule": null
+    },
+    {
+      "_time": "2026-11-04T00:04:00.000Z",
+      "host": "fw-01",
+      "structured_data.policy@32473.rule": ""
+    },
+    {
+      "_time": "2026-11-04T00:02:00.000Z",
+      "host": "fw-01",
+      "structured_data.policy@32473.rule": null
+    },
+    {
+      "_time": "2026-11-04T00:01:00.000Z",
+      "host": "fw-02",
+      "structured_data.policy@32473.rule": ""
+    }
+  ]
+}

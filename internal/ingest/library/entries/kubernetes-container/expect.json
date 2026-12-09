@@ -1,0 +1,44 @@
+[
+  {
+    "fields": {
+      "container": "checkout",
+      "input_id": "test",
+      "namespace": "shop",
+      "partial": false,
+      "pod": "checkout-7d9f8b6c5-x2x9q",
+      "pod_uid": "0b5e1d2c-3f4a-4b6c-9d8e-112233445566",
+      "stream": "stdout"
+    },
+    "time": "2026-11-05T14:22:01.123456789Z",
+    "host": "test-host",
+    "raw": "GET /healthz 200",
+    "source": "/var/log/pods/shop_checkout-7d9f8b6c5-x2x9q_0b5e1d2c-3f4a-4b6c-9d8e-112233445566/checkout/0.log"
+  },
+  {
+    "fields": {
+      "container": "checkout",
+      "input_id": "test",
+      "level": "warn",
+      "ms": 812,
+      "msg": "slow query",
+      "namespace": "shop",
+      "partial": false,
+      "pod": "checkout-7d9f8b6c5-x2x9q",
+      "stream": "stderr"
+    },
+    "time": "2026-11-05T14:22:02.000000001Z",
+    "host": "test-host",
+    "raw": "{\"level\":\"warn\",\"msg\":\"slow query\",\"ms\":812}",
+    "source": "/var/log/containers/checkout-7d9f8b6c5-x2x9q_shop_checkout-4f1c2b3a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a.log"
+  },
+  {
+    "fields": {
+      "input_id": "test",
+      "partial": true,
+      "stream": "stdout"
+    },
+    "time": "2026-11-05T14:22:03.500Z",
+    "host": "test-host",
+    "raw": "first part of a line longer than the runtime buffer"
+  }
+]

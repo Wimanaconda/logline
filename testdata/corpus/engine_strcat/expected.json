@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "host",
+    "method",
+    "key",
+    "key2"
+  ],
+  "rows": [
+    {
+      "host": "web-02",
+      "key": "web-02-GET",
+      "key2": null,
+      "method": "GET"
+    },
+    {
+      "host": "web-03",
+      "key": "web-03-GET",
+      "key2": null,
+      "method": "GET"
+    },
+    {
+      "host": "web-02",
+      "key": "web-02-GET",
+      "key2": null,
+      "method": "GET"
+    }
+  ]
+}

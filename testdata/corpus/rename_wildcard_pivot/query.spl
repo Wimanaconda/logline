@@ -1,0 +1,1 @@
+index=web earliest=11/01/2026:00:00:00 latest=11/04/2026:00:00:00 | timechart span=1d count by host | rename web-* AS server*

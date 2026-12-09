@@ -1,0 +1,108 @@
+## document at line 1
+title: Failed Windows sign-in
+level: low (severity low)
+mapping: product windows, service security
+search: index=* sourcetype="windows:event:json" Channel="Security" EventID=4625
+fields: EventID
+
+## document at line 16
+correlation: event_count >= 10 within 5m by IpAddress over windows_failed_logon
+title: Ten failed Windows sign-ins from one address within five minutes
+level: high (severity high)
+attack: attack.credential-access, attack.t1110
+mapping: event_count over Failed Windows sign-in
+search: index=* sourcetype="windows:event:json" Channel="Security" EventID=4625 | sort 0 _time | streamstats time_window=300s count AS event_count by IpAddress | addinfo | where _time>=info_max_time-3600 AND event_count>=10 | stats min(_time) AS first_end, max(_time) AS window_end, max(event_count) AS event_count by IpAddress | eval window_start=first_end-300 | table IpAddress, event_count, window_start, window_end
+fields: EventID, IpAddress
+test: index=* sourcetype="windows:event:json" Channel="Security" EventID=4625 | sort 0 _time | streamstats time_window=300s count AS event_count by IpAddress | where event_count>=10 | stats min(_time) AS first_end, max(_time) AS window_end, max(event_count) AS event_count by IpAddress | eval window_start=first_end-300 | table IpAddress, event_count, window_start, window_end
+events: index=* sourcetype="windows:event:json" Channel="Security" EventID=4625
+group by: IpAddress; metric: event_count
+
+## document at line 33
+title: Failed SSH password
+level: low (severity low)
+mapping: product linux, service sshd
+search: index=* sourcetype="linux_secure" app="sshd" action="failure"
+fields: action
+
+## document at line 45
+correlation: event_count >= 3 within 1h by src over failed_ssh_login
+title: SSH password guessing from one address
+level: medium (severity medium)
+mapping: event_count over Failed SSH password
+search: index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=3600s count AS event_count by src | addinfo | where _time>=info_max_time-3600 AND event_count>=3 | stats min(_time) AS first_end, max(_time) AS window_end, max(event_count) AS event_count by src | eval window_start=first_end-3600 | table src, event_count, window_start, window_end
+fields: action, src
+test: index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=3600s count AS event_count by src | where event_count>=3 | stats min(_time) AS first_end, max(_time) AS window_end, max(event_count) AS event_count by src | eval window_start=first_end-3600 | table src, event_count, window_start, window_end
+events: index=* sourcetype="linux_secure" app="sshd" action="failure"
+group by: src; metric: event_count
+
+## document at line 56
+correlation: value_count of user > 1 within 2h by src over 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e03
+title: One address trying many accounts over SSH
+level: medium (severity medium)
+mapping: value_count over Failed SSH password
+search: index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=7200s dc(user) AS value_count by src | addinfo | where _time>=info_max_time-3600 AND value_count>1 | stats min(_time) AS first_end, max(_time) AS window_end, max(value_count) AS value_count by src | eval window_start=first_end-7200 | table src, value_count, window_start, window_end
+fields: action, src, user
+test: index=* sourcetype="linux_secure" app="sshd" action="failure" | sort 0 _time | streamstats time_window=7200s dc(user) AS value_count by src | where value_count>1 | stats min(_time) AS first_end, max(_time) AS window_end, max(value_count) AS value_count by src | eval window_start=first_end-7200 | table src, value_count, window_start, window_end
+events: index=* sourcetype="linux_secure" app="sshd" action="failure"
+group by: src; metric: value_count
+
+## document at line 70
+title: A web page not found
+level: informational (severity info)
+mapping: category webserver
+search: index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") status=404
+fields: status
+
+## document at line 81
+correlation: temporal within 30m by source_address over failed_ssh_login, web_not_found
+title: An address probing the web site and guessing SSH passwords
+level: high (severity high)
+mapping: temporal over Failed SSH password, A web page not found
+search: (index=* sourcetype="linux_secure" app="sshd" action="failure") OR (index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") status=404) | eval sigma_rule_1=if((lower(sourcetype)=="linux_secure" AND lower(app)=="sshd" AND lower(action)=="failure"), 1, null()), sigma_rule_2=if(((lower(sourcetype)=="nginx:access" OR lower(sourcetype)=="apache:access" OR lower(sourcetype)=="iis:w3c" OR lower(sourcetype)=="haproxy:http" OR lower(sourcetype)=="caddy:json" OR lower(sourcetype)=="traefik:json" OR lower(sourcetype)=="envoy:access" OR lower(sourcetype)=="node:json") AND status==404), 1, null()) | where isnotnull(sigma_rule_1) OR isnotnull(sigma_rule_2) | eval source_address=coalesce(if(isnotnull(sigma_rule_1), src, null()), if(isnotnull(sigma_rule_2), clientip, null())) | sort 0 _time | streamstats time_window=1800s count(sigma_rule_1) AS seen_1, count(sigma_rule_2) AS seen_2 by source_address | eval rules_seen=if(seen_1>0, 1, 0) + if(seen_2>0, 1, 0) | addinfo | where _time>=info_max_time-3600 AND rules_seen>=2 | stats min(_time) AS first_end, max(_time) AS window_end, max(rules_seen) AS rules_seen by source_address | eval window_start=first_end-1800 | table source_address, rules_seen, window_start, window_end
+fields: action, clientip, src, status
+test: (index=* sourcetype="linux_secure" app="sshd" action="failure") OR (index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") status=404) | eval sigma_rule_1=if((lower(sourcetype)=="linux_secure" AND lower(app)=="sshd" AND lower(action)=="failure"), 1, null()), sigma_rule_2=if(((lower(sourcetype)=="nginx:access" OR lower(sourcetype)=="apache:access" OR lower(sourcetype)=="iis:w3c" OR lower(sourcetype)=="haproxy:http" OR lower(sourcetype)=="caddy:json" OR lower(sourcetype)=="traefik:json" OR lower(sourcetype)=="envoy:access" OR lower(sourcetype)=="node:json") AND status==404), 1, null()) | where isnotnull(sigma_rule_1) OR isnotnull(sigma_rule_2) | eval source_address=coalesce(if(isnotnull(sigma_rule_1), src, null()), if(isnotnull(sigma_rule_2), clientip, null())) | sort 0 _time | streamstats time_window=1800s count(sigma_rule_1) AS seen_1, count(sigma_rule_2) AS seen_2 by source_address | eval rules_seen=if(seen_1>0, 1, 0) + if(seen_2>0, 1, 0) | where rules_seen>=2 | stats min(_time) AS first_end, max(_time) AS window_end, max(rules_seen) AS rules_seen by source_address | eval window_start=first_end-1800 | table source_address, rules_seen, window_start, window_end
+events: (index=* sourcetype="linux_secure" app="sshd" action="failure") OR (index=* sourcetype IN ("nginx:access", "apache:access", "iis:w3c", "haproxy:http", "caddy:json", "traefik:json", "envoy:access", "node:json") status=404) | eval sigma_rule_1=if((lower(sourcetype)=="linux_secure" AND lower(app)=="sshd" AND lower(action)=="failure"), 1, null()), sigma_rule_2=if(((lower(sourcetype)=="nginx:access" OR lower(sourcetype)=="apache:access" OR lower(sourcetype)=="iis:w3c" OR lower(sourcetype)=="haproxy:http" OR lower(sourcetype)=="caddy:json" OR lower(sourcetype)=="traefik:json" OR lower(sourcetype)=="envoy:access" OR lower(sourcetype)=="node:json") AND status==404), 1, null()) | where isnotnull(sigma_rule_1) OR isnotnull(sigma_rule_2) | eval source_address=coalesce(if(isnotnull(sigma_rule_1), src, null()), if(isnotnull(sigma_rule_2), clientip, null()))
+group by: source_address; metric: rules_seen
+
+## document at line 98
+correlation: temporal_ordered within 10m over failed_ssh_login, web_not_found
+title: Ordered steps (refused)
+level:  (severity medium)
+refused: type temporal_ordered: rules that must match in a set order are not supported; temporal, the rules in any order, is
+
+## document at line 106
+correlation: value_sum >= 1000 within 10m over web_not_found
+title: A sum of bytes (refused)
+level:  (severity medium)
+refused: type value_sum: not supported; event_count, value_count and temporal are
+
+## document at line 115
+correlation: event_count within 10m over failed_ssh_login
+title: Fewer than five (refused)
+level:  (severity medium)
+refused: condition: lt: only a threshold to reach (gt or gte) is supported; a count over a sliding window crosses it on the way up
+
+## document at line 123
+correlation: event_count >= 5 within 2d over failed_ssh_login
+title: A window of two days (refused)
+level:  (severity medium)
+refused: timespan 2d: at most a day; every run reads the window again, so a longer one is refused
+
+## document at line 131
+correlation: event_count >= 5 within 10m over failed_ssh_login, no_such_rule
+title: A rule that is not here (refused)
+level:  (severity medium)
+refused: rules: no imported rule has the name or id "no_such_rule"; import it, in the same file or before
+
+## document at line 141
+correlation: event_count >= 2 within 10m over 7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e04
+title: A correlation over a correlation (refused)
+level:  (severity medium)
+refused: rules: "7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e04" is a correlation rule; a correlation over another correlation is not supported
+
+## document at line 150
+correlation: value_count >= 2 within 10m by src over failed_ssh_login
+title: A value count without its field (refused)
+level:  (severity medium)
+refused: condition: value_count needs the field whose distinct values it counts (field: User)
+

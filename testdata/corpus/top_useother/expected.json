@@ -1,0 +1,29 @@
+{
+  "columns": [
+    "uri",
+    "count",
+    "percent"
+  ],
+  "rows": [
+    {
+      "count": 103,
+      "percent": 11.406423,
+      "uri": "/admin"
+    },
+    {
+      "count": 103,
+      "percent": 11.406423,
+      "uri": "/api/v1/health"
+    },
+    {
+      "count": 101,
+      "percent": 11.184939,
+      "uri": "/static/style.css"
+    },
+    {
+      "count": 596,
+      "percent": 66.002215,
+      "uri": "OTHER"
+    }
+  ]
+}

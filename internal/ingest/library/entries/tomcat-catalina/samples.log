@@ -1,0 +1,14 @@
+05-Nov-2026 14:22:01.204 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/9.0.98
+05-Nov-2026 14:22:03.410 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+05-Nov-2026 14:22:05.117 WARNING [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/opt/tomcat/webapps/shop.war] is taking longer than expected
+05-Nov-2026 14:22:07.880 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+05-Nov-2026 14:22:07.902 SEVERE [main] org.apache.catalina.core.ContainerBase.addChildInternal ContainerBase.addChild: start:
+	org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/shop]]
+		at org.apache.catalina.util.LifecycleBase.handleSubClassException(LifecycleBase.java:440)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:198)
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:726)
+	Caused by: java.lang.IllegalStateException: Datasource jdbc/shop is not bound
+		at com.example.shop.boot.StartupListener.contextInitialized(StartupListener.java:41)
+		... 4 more
+05-Nov-2026 14:22:09.002 FINE [http-nio-8080-exec-3] org.apache.catalina.core.StandardWrapper.allocate Returning non-STM instance
+05-Nov-2026 14:22:10.555 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [8412] milliseconds

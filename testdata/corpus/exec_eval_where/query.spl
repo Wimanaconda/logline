@@ -1,0 +1,1 @@
+index=web | timechart span=1d count by status | eval errors='500'+'503', ratio=round(errors/'200',3), tag=if(errors>12,"bad","ok") | where errors > 10 | table _time, errors, ratio, tag

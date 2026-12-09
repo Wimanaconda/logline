@@ -1,0 +1,293 @@
+[
+  {
+    "fields": {
+      "action": "allowed",
+      "app": "named",
+      "category": "queries",
+      "dest": "192.0.2.53",
+      "flags": "+E(0)K",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0a1b20 198.51.100.23#51722 (www.example.com): query: www.example.com IN A +E(0)K (192.0.2.53)",
+      "query": "www.example.com",
+      "query_action": "query",
+      "query_class": "IN",
+      "query_name": "www.example.com",
+      "query_type": "A",
+      "recursion_desired": true,
+      "severity": "info",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "timestamp": "05-Nov-2026 14:22:01.204",
+      "transport": "udp",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:01.204Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "allowed",
+      "app": "named",
+      "category": "queries",
+      "dest": "2001:db8:1::53",
+      "flags": "-E(0)TDK",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0a1b20 2001:db8::23#53411 (mail.example.com): query: mail.example.com IN AAAA -E(0)TDK (2001:db8:1::53)",
+      "query": "mail.example.com",
+      "query_action": "query",
+      "query_class": "IN",
+      "query_name": "mail.example.com",
+      "query_type": "AAAA",
+      "recursion_desired": false,
+      "severity": "info",
+      "src": "2001:db8::23",
+      "src_port": 53411,
+      "timestamp": "05-Nov-2026 14:22:01.310",
+      "transport": "tcp",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:01.310Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "allowed",
+      "app": "named",
+      "category": "queries",
+      "dest": "10.0.4.53",
+      "flags": "+E(0)",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0b2c30 10.0.4.17#40112 (intranet.corp.example): view internal: query: intranet.corp.example IN A +E(0) (10.0.4.53)",
+      "query": "intranet.corp.example",
+      "query_action": "query",
+      "query_class": "IN",
+      "query_name": "intranet.corp.example",
+      "query_type": "A",
+      "recursion_desired": true,
+      "severity": "info",
+      "src": "10.0.4.17",
+      "src_port": 40112,
+      "timestamp": "05-Nov-2026 14:22:02.000",
+      "transport": "udp",
+      "vendor_product": "ISC BIND",
+      "view": "internal"
+    },
+    "time": "2026-11-05T14:22:02Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "allowed",
+      "app": "named",
+      "category": "queries",
+      "client_subnet": "198.51.100.0/24/0",
+      "dest": "192.0.2.53",
+      "flags": "+E(0)K",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0a1b20 198.51.100.23#51722 (example.org): query: example.org IN MX +E(0)K [ECS 198.51.100.0/24/0] (192.0.2.53)",
+      "query": "example.org",
+      "query_action": "query",
+      "query_class": "IN",
+      "query_name": "example.org",
+      "query_type": "MX",
+      "recursion_desired": true,
+      "severity": "info",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "timestamp": "05-Nov-2026 14:22:02.515",
+      "transport": "udp",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:02.515Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "blocked",
+      "app": "named",
+      "category": "security",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0c3d40 203.0.113.40#40112 (example.com): query (cache) 'example.com/A/IN' denied",
+      "query": "example.com",
+      "query_action": "query (cache)",
+      "query_class": "IN",
+      "query_name": "example.com",
+      "query_type": "A",
+      "severity": "info",
+      "src": "203.0.113.40",
+      "src_port": 40112,
+      "timestamp": "05-Nov-2026 14:22:03.001",
+      "vendor_product": "ISC BIND",
+      "verdict": "denied"
+    },
+    "time": "2026-11-05T14:22:03.001Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "blocked",
+      "app": "named",
+      "category": "rpz",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0a1b20 198.51.100.23#51722 (www.malware.example): rpz QNAME NXDOMAIN rewrite www.malware.example/A/IN via www.malware.example.rpz.local",
+      "query": "www.malware.example",
+      "query_action": "rpz",
+      "query_class": "IN",
+      "query_name": "www.malware.example",
+      "query_type": "A",
+      "rpz_policy": "NXDOMAIN",
+      "rpz_rule": "www.malware.example.rpz.local",
+      "rpz_trigger": "QNAME",
+      "severity": "info",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "timestamp": "05-Nov-2026 14:22:04.120",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:04.120Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "app": "named",
+      "category": "query-errors",
+      "input_id": "test",
+      "message": "client @0x7f3e5c0d4e50 198.51.100.23#51722 (broken.example.net): query failed (SERVFAIL) for broken.example.net/IN/A at query.c:7382",
+      "query": "broken.example.net",
+      "query_action": "query failed",
+      "query_class": "IN",
+      "query_name": "broken.example.net",
+      "query_type": "A",
+      "reply_code": "SERVFAIL",
+      "severity": "info",
+      "src": "198.51.100.23",
+      "src_port": 51722,
+      "timestamp": "05-Nov-2026 14:22:05.777",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:05.777Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "lame-servers",
+      "dest": "203.0.113.60",
+      "dest_port": 53,
+      "input_id": "test",
+      "message": "lame server resolving 'example.net' (in 'example.net'?): 203.0.113.60#53",
+      "query": "example.net",
+      "severity": "info",
+      "timestamp": "05-Nov-2026 14:22:06.000",
+      "vendor_product": "ISC BIND",
+      "zone": "example.net"
+    },
+    "time": "2026-11-05T14:22:06Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "lame-servers",
+      "dest": "2001:db8:ffff::53",
+      "dest_port": 53,
+      "input_id": "test",
+      "message": "network unreachable resolving 'slow.example.org/AAAA/IN': 2001:db8:ffff::53#53",
+      "query": "slow.example.org",
+      "query_class": "IN",
+      "query_type": "AAAA",
+      "severity": "info",
+      "timestamp": "05-Nov-2026 14:22:06.500",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:06.500Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "general",
+      "input_id": "test",
+      "message": "zone example.com/IN: loaded serial 2026110501",
+      "query_class": "IN",
+      "serial": 2026110501,
+      "severity": "notice",
+      "timestamp": "05-Nov-2026 14:22:10.000",
+      "vendor_product": "ISC BIND",
+      "zone": "example.com",
+      "zone_event": "loaded serial"
+    },
+    "time": "2026-11-05T14:22:10Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "notify",
+      "input_id": "test",
+      "message": "zone example.com/IN: sending notifies (serial 2026110501)",
+      "query_class": "IN",
+      "severity": "info",
+      "timestamp": "05-Nov-2026 14:22:10.050",
+      "vendor_product": "ISC BIND",
+      "zone": "example.com",
+      "zone_event": "sending notifies"
+    },
+    "time": "2026-11-05T14:22:10.050Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "xfer-in",
+      "input_id": "test",
+      "message": "transfer of 'example.net/IN' from 192.0.2.53#53: Transfer completed: 1 messages, 42 records, 1208 bytes, 0.012 secs (100666 bytes/sec) (serial 2026110502)",
+      "query_class": "IN",
+      "severity": "info",
+      "src": "192.0.2.53",
+      "src_port": 53,
+      "timestamp": "05-Nov-2026 14:22:11.000",
+      "transfer_result": "Transfer completed",
+      "vendor_product": "ISC BIND",
+      "zone": "example.net"
+    },
+    "time": "2026-11-05T14:22:11Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "update",
+      "input_id": "test",
+      "key": "dhcpupdate",
+      "message": "client @0x7f3e5c0e5f60 10.0.4.1#51722/key dhcpupdate: updating zone 'corp.example/IN': adding an RR at 'laptop-17.corp.example' A 10.0.4.90",
+      "query": "laptop-17.corp.example",
+      "query_action": "updating zone",
+      "query_class": "IN",
+      "query_type": "A",
+      "severity": "info",
+      "src": "10.0.4.1",
+      "src_port": 51722,
+      "timestamp": "05-Nov-2026 14:22:12.000",
+      "update_action": "adding",
+      "vendor_product": "ISC BIND",
+      "zone": "corp.example"
+    },
+    "time": "2026-11-05T14:22:12Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "app": "named",
+      "category": "general",
+      "input_id": "test",
+      "message": "dns_rdata_fromtext: db.example.com:12: near 'www': bad name (check-names)",
+      "severity": "warning",
+      "timestamp": "2026-11-05T14:22:13.000Z",
+      "vendor_product": "ISC BIND"
+    },
+    "time": "2026-11-05T14:22:13Z",
+    "host": "test-host"
+  }
+]

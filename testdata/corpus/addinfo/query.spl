@@ -1,0 +1,1 @@
+index=web | head 1 | addinfo | table info_min_time, info_max_time, info_search_time

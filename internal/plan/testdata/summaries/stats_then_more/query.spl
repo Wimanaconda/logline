@@ -1,0 +1,1 @@
+index=web | stats sum(bytes) AS bytes by status | eval mb=round(bytes/1048576, 2) | where mb > 1 | sort -mb

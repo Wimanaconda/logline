@@ -1,0 +1,18 @@
+-- backfill 2026-11-04T12:00:00.000Z to 2026-11-05T11:55:00.000Z at the mark 2026-11-05T11:57:00.000Z
+-- refill after: 2026-11-05T10:55:00.000Z to 2026-11-05T11:55:00.000Z
+-- setting async_insert = 0
+-- setting distributed_foreground_insert = 1
+-- setting prefer_localhost_replica = 0
+INSERT INTO `logline`.`summary_k9_all`
+SELECT *
+FROM cluster('logline', view(
+SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 5 MINUTE, 'UTC'), 3, 'UTC') AS `_time`, t1.`host` AS `host`, countState() AS `__s1`, uniqExactState(toString(t1.`fields`.`clientip`)) AS `__s2`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE ((`_time` >= fromUnixTimestamp64Milli(1793793600000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793876100000, 'UTC')) OR (`_time` >= fromUnixTimestamp64Milli(1793876100000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793879700000, 'UTC') AND `_indextime` < fromUnixTimestamp64Milli(1793879820000, 'UTC')))
+      AND ((`index` = 'web') AND (`fields`.`status` IS NOT NULL AND (toFloat64OrNull(toString(`fields`.`status`)) >= 500)))
+) AS t1
+WHERE t1.`host` IS NOT NULL
+GROUP BY `_time`, `host`
+))

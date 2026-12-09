@@ -1,0 +1,12 @@
+# The role letter as a word, and the level symbol as the syslog words
+# the library uses for severity: '.' (debug) is debug, '-' (verbose) is
+# info, '*' (notice) notice, '#' (warning) warning; the symbol stays in
+# level_id.
+if is_string(.fields.role_id) {
+  role = get({"M": "master", "S": "replica", "X": "sentinel", "C": "child"}, [string!(.fields.role_id)]) ?? null
+  if role != null { .fields.role = role }
+}
+if is_string(.fields.level_id) {
+  sev = get({".": "debug", "-": "info", "*": "notice", "#": "warning"}, [string!(.fields.level_id)]) ?? null
+  if sev != null { .fields.severity = sev }
+}

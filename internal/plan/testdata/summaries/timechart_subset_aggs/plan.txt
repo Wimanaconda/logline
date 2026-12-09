@@ -1,0 +1,27 @@
+-- query: index=web status>=500 | timechart span=1h avg(bytes) AS mean_bytes by host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_errors_5m (span 5m)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T10:00:00Z
+--   from the events: 2026-11-05T10:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time host:string mean_bytes:number
+-- sql:
+SELECT `_time`, `host`, avgMerge(`__s1`) AS `mean_bytes`
+FROM (
+    SELECT toDateTime64(toStartOfInterval(`sm`.`_time`, INTERVAL 1 HOUR, 'UTC'), 3, 'UTC') AS `_time`, `sm`.`host` AS `host`, `sm`.`__s2` AS `__s1`
+    FROM `logline`.`summary_a1` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793872800000, 'UTC')
+    UNION ALL
+    SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 1 HOUR, 'UTC'), 3, 'UTC') AS `_time`, if(t1.`host` IS NULL, 'NULL', t1.`host`) AS `host`, avgState(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1793872800000, 'UTC') AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'web') AND (`fields`.`status` IS NOT NULL AND (toFloat64OrNull(toString(`fields`.`status`)) >= 500)))
+    ) AS t1
+    GROUP BY `_time`, `host`
+) AS t2
+GROUP BY `_time`, `host`
+ORDER BY `_time`, `host`
+-- residual:
+  pivot _time by host: mean_bytes; top 10 series by sum of mean_bytes, the rest as "OTHER"; empty cells null

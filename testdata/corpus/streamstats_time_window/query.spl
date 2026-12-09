@@ -1,0 +1,1 @@
+index=web | head 8 | streamstats time_window=3m count AS n | table _time, n

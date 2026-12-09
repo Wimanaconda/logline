@@ -1,0 +1,1 @@
+index=web | stats count by status | rangemap field=status ok=200-299 moved=300-399 default=failed

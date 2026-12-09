@@ -1,0 +1,2 @@
+-- query: | from summary=web_errors_5m span=7m
+-- error: from: span=7m is not a whole number of the summary's 5m buckets

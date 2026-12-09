@@ -1,0 +1,1 @@
+| multisearch [search index=web status>=500] [search index=os action=failure | eval kind="auth"] | eval kind=coalesce(kind, "web") | stats count by index, kind

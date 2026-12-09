@@ -1,0 +1,1 @@
+index=app | eval big=case(duration_ms>1900, 0, duration_ms>200, 1) | head (big=1) null=true | table _time, duration_ms, big

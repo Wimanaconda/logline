@@ -1,0 +1,69 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Upgrade (upgrade.js). The page is built from the settings
+   kit (kit.css); these are its own pieces, from app.css's and the kit's
+   tokens, so the light theme follows. The upgrade and rollback frames
+   (.up-flow) also hold the confirm and the steps the Cluster page
+   shares, restyled here only inside them. */
+
+.up-para { margin: 0 0 10px; max-width: 78ch; }
+.up-bad { color: var(--kit-bad); }
+.up-tablewrap { box-shadow: none; }
+.up-row-actions { white-space: nowrap; text-align: right; }
+.up-notes { max-height: 360px; overflow: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); font-size: 13px; line-height: 1.55; white-space: pre-wrap; }
+
+/* Get a release: the two ways side by side. */
+.up-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.up-way { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.up-way .kit-actions { margin-top: 0; }
+.up-way-title { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 650; }
+.up-way-title .sv-ic { width: 17px; height: 17px; color: var(--accent); }
+#up-get .kit-sec-inner > div:last-child:not(:empty) { margin-top: 12px; }
+
+/* The update check. */
+.up-check-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* An upgrade or a rollback under way. */
+.up-flow { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: var(--kit-radius); background: var(--kit-field); }
+.up-flow-head { display: flex; align-items: center; gap: 10px; }
+.up-flow-head h4 { margin: 0; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.up-flow-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--kit-soft); color: var(--accent); }
+.up-flow-icon .sv-ic { width: 17px; height: 17px; }
+.up-flow .up-para { margin: 0; }
+.up-raw { margin: 4px 0 0; }
+.up-flow .panel.confirm { margin: 6px 0 0; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--kit-warn) 45%, var(--border)); border-left: 4px solid var(--kit-warn); border-radius: var(--kit-radius); background: var(--panel); }
+.up-flow .panel.confirm .form { max-width: none; }
+.up-flow .panel.confirm input[type="text"] { height: 38px; max-width: 260px; padding: 0 12px; border: 1px solid var(--kit-line-strong); border-radius: 8px; background: var(--kit-field); color: var(--text); font-family: var(--mono); }
+.up-flow .panel.confirm input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.up-flow .downtime p { max-width: 80ch; line-height: 1.55; }
+.up-flow .downtime .table-wrap { margin: 8px 0; }
+.up-flow ol.phases { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--panel); }
+
+/* The compatibility check as a checklist. */
+.up-report { display: flex; flex-direction: column; gap: 10px; }
+.up-moves { display: flex; flex-wrap: wrap; gap: 8px; }
+.up-move { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); font-size: 12.5px; }
+.up-move .sv-ic { width: 14px; height: 14px; color: var(--muted); }
+.up-move.is-moving { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.up-move.is-moving .sv-ic { color: var(--accent); }
+.up-move-name { color: var(--muted); font-weight: 600; }
+.up-check-count { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.up-checks { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--panel); }
+.up-check { --c: var(--kit-off); display: flex; gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.up-check:last-child { border-bottom: 0; }
+.up-check.is-ok { --c: var(--kit-ok); }
+.up-check.is-warn { --c: var(--kit-warn); background: color-mix(in srgb, var(--kit-warn) 5%, transparent); }
+.up-check.is-error { --c: var(--kit-bad); background: color-mix(in srgb, var(--kit-bad) 6%, transparent); }
+.up-check-mark { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.up-check-mark .sv-ic { width: 14px; height: 14px; stroke-width: 2.4; }
+.up-check-body { flex: 1; min-width: 0; }
+.up-check-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13.5px; }
+.up-check-head .kit-chip { height: 20px; font-size: 11px; }
+.up-check p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.up-check .up-check-fix { color: var(--text); }
+
+@media (max-width: 640px) {
+  .up-row-actions { white-space: normal; text-align: left; }
+  .up-flow { padding: 14px 12px; }
+}

@@ -1,0 +1,80 @@
+.fields.vendor_product = "Duo"
+activity = exists(.fields.activity_id)
+if activity {
+  .fields.log = "activity"
+  .fields.event_id = .fields.activity_id
+  if is_string(.fields.ts) {
+    t, err = parse_timestamp(.fields.ts, "%+")
+    if err == null { ._time = t }
+  }
+} else {
+  .fields.log = "authentication"
+  if exists(.fields.txid) { .fields.event_id = .fields.txid }
+}
+# The access device: where the person was.
+ad = object(.fields.access_device) ?? {}
+if is_string(ad.ip) && ad.ip != "" {
+  .fields.src = ad.ip
+} else if is_string(ad.ip.address) && ad.ip.address != "" {
+  .fields.src = ad.ip.address
+}
+loc = object(ad.location) ?? {}
+if is_string(loc.city) { .fields.src_city = loc.city }
+if is_string(loc.state) { .fields.src_state = loc.state }
+if is_string(loc.country) { .fields.src_country = loc.country }
+if is_string(ad.os) { .fields.client_os = ad.os }
+if is_string(ad.browser) { .fields.client_browser = ad.browser }
+# The application, the authentication's or the activity's.
+appl = object(.fields.application) ?? {}
+if is_string(appl.name) && appl.name != "" {
+  .fields.app = appl.name
+  .fields.dest = appl.name
+}
+if !activity {
+  u = object(.fields.user) ?? {}
+  if is_string(u.name) { .fields.user = u.name }
+  if is_string(u.key) { .fields.user_id = u.key }
+  if is_array(u.groups) { .fields.user_groups = u.groups }
+  et = to_string(.fields.event_type) ?? ""
+  if et != "" { .fields.signature = et }
+  if is_string(.fields.factor) { .fields.authentication_method = .fields.factor }
+  dev = object(.fields.auth_device) ?? {}
+  if is_string(dev.name) && dev.name != "" { .fields.auth_device_name = dev.name }
+  if is_string(dev.ip) && dev.ip != "" { .fields.auth_device_ip = dev.ip }
+  result = to_string(.fields.result) ?? ""
+  results = {"success": "success", "denied": "failure", "fraud": "failure", "failure": "failure", "error": "failure"}
+  a = get(results, [result]) ?? null
+  if a != null { .fields.action = a }
+  if !exists(.fields.app) { .fields.app = "Duo" }
+  if !exists(.fields.dest) { .fields.dest = "Duo" }
+} else {
+  actor = object(.fields.actor) ?? {}
+  if is_string(actor.name) { .fields.user = actor.name }
+  if is_string(actor.key) { .fields.user_id = actor.key }
+  if is_string(actor.type) { .fields.user_type = actor.type }
+  name = to_string(.fields.action.name) ?? ""
+  if name != "" { .fields.signature = name }
+  tgt = object(.fields.target) ?? {}
+  if is_string(tgt.name) { .fields.object = tgt.name }
+  if is_string(tgt.type) { .fields.object_category = tgt.type }
+  outcome = downcase(to_string(.fields.outcome.result) ?? "success")
+  status = if outcome == "failure" || outcome == "error" || outcome == "denied" { "failure" } else { "success" }
+  if match(name, r'^admin_(login|2fa)') {
+    # An administrator signing in to the Admin Panel.
+    .fields.action = if status == "failure" || ends_with(name, "_error") { "failure" } else { "success" }
+    .fields.app = "Duo Admin Panel"
+    .fields.dest = "Duo Admin Panel"
+  } else if name != "" {
+    .fields.action = if match(name, r'_(create|add|enroll|activate|import)$') {
+      "created"
+    } else if match(name, r'_(delete|remove|revoke|purge)$') {
+      "deleted"
+    } else {
+      "modified"
+    }
+    .fields.status = status
+    if !exists(.fields.dest) { .fields.dest = "Duo" }
+    if !exists(.fields.object) { .fields.object = name }
+    if !exists(.fields.object_category) { .fields.object_category = "activity" }
+  }
+}

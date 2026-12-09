@@ -1,0 +1,16 @@
+-- query: | makeresults | eval tags="a,b,,c" | makemv delim="," tags | eval n=mvcount(tags)
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time tags:array n:number
+-- sql:
+SELECT *, length(t3.`tags`) AS `n`
+FROM (
+    SELECT * REPLACE (if(t2.`tags` IS NULL, [], arrayFilter(__v -> __v != '', splitByString(',', ifNull(t2.`tags`, '')))) AS `tags`)
+    FROM (
+        SELECT *, 'a,b,,c' AS `tags`
+        FROM (
+            SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`
+            FROM (SELECT arrayJoin(range(1)) AS `__row`)
+        ) AS t1
+    ) AS t2
+) AS t3

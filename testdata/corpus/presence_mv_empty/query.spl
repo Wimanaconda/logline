@@ -1,0 +1,1 @@
+index=app | head 4 | streamstats count AS n | eval _raw=case(n=1, "{\"tags\":[\"x\",\"y\"]}", n=2, "{\"tags\":[]}", n=3, "{\"tags\":\"\"}", true(), "{}") | spath | search tags="" | table n, tags

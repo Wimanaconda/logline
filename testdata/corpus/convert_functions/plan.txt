@@ -1,0 +1,61 @@
+-- query: index=app | head 2 | eval t=_time, d="1+02:03:04", m="10m", c="1,234", u="42ms", s="01:30.5" | convert timeformat="%Y-%m-%d %H:%M:%S" ctime(t) AS when dur2sec(d) memk(m) rmcomma(c) rmunit(u) mstime(s) num(c) AS n | table when, d, m, c, u, s, n
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: when:string d:string m:string c:string u:string s:string n:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t15.`when` AS `when`, t15.`d` AS `d`, t15.`m` AS `m`, t15.`c` AS `c`, t15.`u` AS `u`, t15.`s` AS `s`, t15.`n` AS `n`
+    FROM (
+        SELECT *, toFloat64OrNull(t14.`c`) AS `n`
+        FROM (
+            SELECT * EXCEPT (`s`), if(match(t13.`s`, '^\\s*(\\d+:)?\\d+(\\.\\d+)?\\s*$'), toString(if(match(t13.`s`, ':'), ((toFloat64OrNull(arrayElement(splitByString(':', t13.`s`), toInt64(if(0 < 0, length(splitByString(':', t13.`s`)) + 0 + 1, 0 + 1)))) * 60) + toFloat64OrNull(arrayElement(splitByString(':', t13.`s`), toInt64(if(1 < 0, length(splitByString(':', t13.`s`)) + 1 + 1, 1 + 1))))), toFloat64OrNull(t13.`s`))), t13.`s`) AS `s`
+            FROM (
+                SELECT * EXCEPT (`u`), if(match(t12.`u`, '^\\s*[-+]?(\\d+\\.?\\d*|\\.\\d+)'), toString(toFloat64OrNull(replaceRegexpAll(t12.`u`, '^\\s*([-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?).*$', '\\1'))), t12.`u`) AS `u`
+                FROM (
+                    SELECT * EXCEPT (`c`), replaceRegexpAll(t11.`c`, ',', '') AS `c`
+                    FROM (
+                        SELECT * EXCEPT (`m`), if(match(t10.`m`, '^\\s*(\\d+\\.?\\d*|\\.\\d+)\\s*[kKmMgG]?\\s*$'), toString((toFloat64OrNull(replaceRegexpAll(t10.`m`, '^\\s*([0-9.]+)\\s*[kKmMgG]?\\s*$', '\\1')) * multiIf(match(t10.`m`, '[mM]\\s*$'), 1024, match(t10.`m`, '[gG]\\s*$'), 1048576, 1, 1, NULL))), t10.`m`) AS `m`
+                        FROM (
+                            SELECT * EXCEPT (`d`), if(match(t9.`d`, '^\\s*(\\d+\\+)?\\d+:\\d+:\\d+(\\.\\d+)?\\s*$'), toString(((if(match(t9.`d`, '\\+'), toFloat64OrNull(arrayElement(splitByString('+', t9.`d`), toInt64(if(0 < 0, length(splitByString('+', t9.`d`)) + 0 + 1, 0 + 1)))), 0) * 86400) + (((toFloat64OrNull(arrayElement(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1)))), toInt64(if(0 < 0, length(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1))))) + 0 + 1, 0 + 1)))) * 3600) + (toFloat64OrNull(arrayElement(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1)))), toInt64(if(1 < 0, length(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1))))) + 1 + 1, 1 + 1)))) * 60)) + toFloat64OrNull(arrayElement(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1)))), toInt64(if(2 < 0, length(splitByString(':', arrayElement(splitByString('+', t9.`d`), toInt64(if(-1 < 0, length(splitByString('+', t9.`d`)) + -1 + 1, -1 + 1))))) + 2 + 1, 2 + 1))))))), t9.`d`) AS `d`
+                            FROM (
+                                SELECT *, coalesce(formatDateTime(toDateTime64(t8.`t`, 3, 'UTC'), '%Y-%m-%d %H:%i:%S', 'UTC'), toString(t8.`t`)) AS `when`
+                                FROM (
+                                    SELECT *, '01:30.5' AS `s`
+                                    FROM (
+                                        SELECT *, '42ms' AS `u`
+                                        FROM (
+                                            SELECT *, '1,234' AS `c`
+                                            FROM (
+                                                SELECT *, '10m' AS `m`
+                                                FROM (
+                                                    SELECT *, '1+02:03:04' AS `d`
+                                                    FROM (
+                                                        SELECT *, (toFloat64(toUnixTimestamp64Milli(t2.`_time`)) / 1000) AS `t`
+                                                        FROM (
+                                                            SELECT *
+                                                            FROM (
+                                                                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                                                FROM `logline`.`events`
+                                                                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                                                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                                                  AND (`index` = 'app')
+                                                            ) AS t1
+                                                            ORDER BY t1.`_time` DESC
+                                                            LIMIT 2
+                                                        ) AS t2
+                                                    ) AS t3
+                                                ) AS t4
+                                            ) AS t5
+                                        ) AS t6
+                                    ) AS t7
+                                ) AS t8
+                            ) AS t9
+                        ) AS t10
+                    ) AS t11
+                ) AS t12
+            ) AS t13
+        ) AS t14
+    ) AS t15
+) AS t16
+LIMIT 1000

@@ -1,0 +1,1 @@
+index=web | chart limit=2 count, max(bytes) AS max_bytes over method by uri

@@ -1,0 +1,1 @@
+index=web | stats count, dc(clientip) as clients by host | addtotals row=false col=true labelfield=host label=all

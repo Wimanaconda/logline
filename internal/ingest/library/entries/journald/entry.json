@@ -1,0 +1,24 @@
+{
+  "name": "journald",
+  "builtin": true,
+  "version": 1,
+  "title": "systemd journal",
+  "category": "os",
+  "input": "journald",
+  "sample_events": true,
+  "docs": [
+    "https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html"
+  ],
+  "fields": [
+    "unit",
+    "process",
+    "pid",
+    "priority"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "Samples and tests for the built-in journald sourcetype; the fields come from the journald input."
+    }
+  ]
+}

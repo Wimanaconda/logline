@@ -1,0 +1,168 @@
+{
+  "id": "logline-network-traffic",
+  "title": "Network traffic",
+  "description": "Connections over every Network Traffic-model sourcetype (cisco:asa, pfsense:filterlog, suricata:eve, zeek:json's conn records): allowed, blocked and torn down over time, the blocked sources, the destination ports, bytes, the top talkers, and what blocks (the rule or the signature).",
+  "tags": [
+    "logline",
+    "network",
+    "security",
+    "cim"
+  ],
+  "reads": [
+    "*"
+  ],
+  "earliest": "-24h",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "net",
+      "query": "index=* sourcetype IN (cisco:asa, pfsense:filterlog, suricata:eve, zeek:json) (action=allowed OR action=blocked OR action=teardown)"
+    }
+  ],
+  "panels": [
+    {
+      "id": "connections",
+      "title": "Connections",
+      "type": "single",
+      "query": "| stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "net"
+    },
+    {
+      "id": "blocked",
+      "title": "Blocked",
+      "type": "single",
+      "query": "| search action=blocked | stats count",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "net"
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "type": "single",
+      "query": "| stats dc(src) as sources",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "net"
+    },
+    {
+      "id": "destinations",
+      "title": "Destinations",
+      "type": "single",
+      "query": "| stats dc(dest) as destinations",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "net"
+    },
+    {
+      "id": "by-action",
+      "title": "Connections by action",
+      "type": "area",
+      "query": "| timechart count by action",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 4
+      },
+      "base": "net"
+    },
+    {
+      "id": "transports",
+      "title": "By transport",
+      "type": "pie",
+      "query": "| stats count by transport",
+      "layout": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "base": "net"
+    },
+    {
+      "id": "blocked-sources",
+      "title": "Blocked sources",
+      "type": "table",
+      "query": "| search action=blocked | stats count, dc(dest) as destinations, dc(dest_port) as ports, max(_time) as last by src | sort -count | head 20 | eval last=strftime(last, \"%Y-%m-%d %H:%M:%S\")",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "net"
+    },
+    {
+      "id": "dest-ports",
+      "title": "Destination ports",
+      "type": "bar",
+      "query": "| top limit=10 dest_port",
+      "layout": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 5
+      },
+      "base": "net"
+    },
+    {
+      "id": "bytes",
+      "title": "Bytes",
+      "type": "area",
+      "query": "| timechart sum(bytes) as bytes",
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "net"
+    },
+    {
+      "id": "talkers",
+      "title": "Top talkers",
+      "type": "table",
+      "query": "| stats count, sum(bytes) as bytes by src, dest | sort -bytes | head 20",
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "net"
+    },
+    {
+      "id": "blocked-by",
+      "title": "What blocks: rule or signature",
+      "type": "table",
+      "query": "| search action=blocked | eval blocker=coalesce(rule, signature) | stats count, dc(src) as sources by sourcetype, blocker | sort -count | head 20",
+      "layout": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 4
+      },
+      "base": "net"
+    }
+  ]
+}

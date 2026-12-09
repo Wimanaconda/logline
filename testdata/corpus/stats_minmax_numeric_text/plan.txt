@@ -1,0 +1,16 @@
+-- query: index=web | eval n=tostring(bytes) | stats min(n) AS lo, max(n) AS hi, min(host) AS first_host, max(host) AS last_host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: lo:string hi:string first_host:string last_host:string
+-- sql:
+SELECT if(countIf(t2.`n` IS NOT NULL AND toFloat64OrNull(t2.`n`) IS NULL) = 0, toString(min(toFloat64OrNull(t2.`n`))), min(t2.`n`)) AS `lo`, if(countIf(t2.`n` IS NOT NULL AND toFloat64OrNull(t2.`n`) IS NULL) = 0, toString(max(toFloat64OrNull(t2.`n`))), max(t2.`n`)) AS `hi`, if(countIf(t2.`host` IS NOT NULL AND toFloat64OrNull(t2.`host`) IS NULL) = 0, toString(min(toFloat64OrNull(t2.`host`))), min(t2.`host`)) AS `first_host`, if(countIf(t2.`host` IS NOT NULL AND toFloat64OrNull(t2.`host`) IS NULL) = 0, toString(max(toFloat64OrNull(t2.`host`))), max(t2.`host`)) AS `last_host`
+FROM (
+    SELECT *, toString(t1.`fields`.`bytes`) AS `n`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+) AS t2

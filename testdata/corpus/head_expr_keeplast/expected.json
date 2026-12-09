@@ -1,0 +1,58 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "status",
+    "uri"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-03T23:56:24.354Z",
+      "host": "web-02",
+      "status": "200",
+      "uri": "/login"
+    },
+    {
+      "_time": "2026-11-03T23:51:55.159Z",
+      "host": "web-03",
+      "status": "200",
+      "uri": "/static/style.css"
+    },
+    {
+      "_time": "2026-11-03T23:51:32.368Z",
+      "host": "web-02",
+      "status": "200",
+      "uri": "/api/v1/health"
+    },
+    {
+      "_time": "2026-11-03T23:49:13.979Z",
+      "host": "web-02",
+      "status": "200",
+      "uri": "/login"
+    },
+    {
+      "_time": "2026-11-03T23:47:47.115Z",
+      "host": "web-02",
+      "status": "200",
+      "uri": "/api/v1/users"
+    },
+    {
+      "_time": "2026-11-03T23:42:06.224Z",
+      "host": "web-03",
+      "status": "200",
+      "uri": "/login"
+    },
+    {
+      "_time": "2026-11-03T23:36:04.159Z",
+      "host": "web-01",
+      "status": "200",
+      "uri": "/index.html"
+    },
+    {
+      "_time": "2026-11-03T23:23:25.271Z",
+      "host": "web-02",
+      "status": "404",
+      "uri": "/api/v1/orders"
+    }
+  ]
+}

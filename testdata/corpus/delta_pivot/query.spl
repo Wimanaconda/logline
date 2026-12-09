@@ -1,0 +1,1 @@
+index=web | timechart span=1d count by method | delta GET AS get_change

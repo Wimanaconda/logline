@@ -1,0 +1,1 @@
+index=web | ioc only=true min_confidence=50 clientip | stats count by clientip, ioc_value, ioc_confidence

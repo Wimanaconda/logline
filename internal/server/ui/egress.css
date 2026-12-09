@@ -1,0 +1,73 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Outbound and proxy (egress.js). The page is built from the
+   settings kit (kit.css); these are its own pieces, in app.css's tokens
+   so the light theme follows. */
+
+.eg-changed { color: var(--muted); }
+.eg-text { width: 100%; }
+.eg-form { display: block; }
+.eg-manual { margin-top: 14px; }
+#eg-proxy .eg-manual { margin-top: 14px; }
+.eg-save-msg:empty { display: none; }
+.eg-save-msg { flex: 1 1 100%; }
+.eg-save-note { flex: 1 1 260px; }
+.eg-saved-test { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--panel); }
+.eg-saved-test > .kit-label { display: block; margin-bottom: 8px; }
+.eg-none { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border: 1px dashed var(--kit-line-strong); border-radius: var(--kit-radius); color: var(--muted); font-size: 13px; }
+.eg-none .sv-ic { color: var(--kit-ok); }
+.eg-tablewrap { box-shadow: none; }
+.eg-table code { font-size: 12px; }
+.eg-nowrap { white-space: nowrap; }
+.eg-chipline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+
+/* The destinations, grouped by what uses them. */
+.eg-dest-bar { margin: 14px 0; }
+.eg-groups { display: flex; flex-direction: column; gap: 14px; }
+.eg-group { border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); overflow: hidden; }
+.eg-group-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--muted) 6%, transparent); font-size: 13.5px; font-weight: 650; }
+.eg-group-head .kit-hint { margin-left: auto; font-variant-numeric: tabular-nums; }
+.eg-group-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--kit-soft); color: var(--accent); }
+.eg-group-icon .sv-ic { width: 16px; height: 16px; }
+.eg-dest-list { margin: 0; padding: 0; list-style: none; }
+.eg-dest { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 6px 16px; padding: 11px 14px; border-top: 1px solid var(--border); }
+.eg-dest:first-child { border-top: 0; }
+.eg-dest-main { min-width: 0; }
+.eg-dest-name { font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.eg-dest-url { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.eg-dest-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.eg-dest-facts .kit-chip { height: 22px; font-size: 11.5px; }
+.eg-dest-act { justify-self: end; }
+.eg-dest-err { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; }
+.eg-dest-err:empty { display: none; }
+.eg-dest-test:not(:empty) { margin-top: 14px; }
+
+/* A test: the route, then each step with its time as a bar (the kit's stepTimes). */
+.eg-test { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.eg-test-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
+.eg-test-url { font-size: 12.5px; overflow-wrap: anywhere; }
+.eg-testform { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.eg-testform .kit-field { flex: 1 1 320px; }
+#eg-test .eg-test { margin-top: 14px; }
+
+/* The certificates. */
+.eg-cas { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eg-ca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.eg-ca-icon { display: flex; color: var(--accent); }
+.eg-ca-text { flex: 1 1 260px; min-width: 0; }
+.eg-ca-name { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
+.eg-ca.is-removed .eg-ca-text { text-decoration: line-through; color: var(--muted); }
+#eg-ca .kit-callout { margin-top: 10px; }
+
+/* An enforced list that would block. */
+.eg-would { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.eg-would-list { margin: 0; padding-left: 20px; font-size: 13px; }
+.eg-would-list li { margin: 3px 0; }
+.eg-would-list code { font-size: 12px; }
+
+@media (max-width: 900px) {
+  .eg-dest { grid-template-columns: minmax(0, 1fr) auto; }
+  .eg-dest-facts { grid-column: 1 / -1; grid-row: 2; }
+  .eg-dest-act { grid-column: 2; grid-row: 1; }
+}

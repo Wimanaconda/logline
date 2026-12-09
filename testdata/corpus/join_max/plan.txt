@@ -1,0 +1,12 @@
+-- query: | inputlookup hosts | join max=0 team [| inputlookup hosts | rename host AS peer | fields team, peer] | table host, team, peer | sort host, peer
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string team:string tier:string
+-- sql:
+SELECT `host`, `team`, `tier`
+FROM `logline`.`lookup_hosts`
+ORDER BY `__row`
+-- residual:
+  join type=inner max=0 team [4 rows]
+  table host, team, peer
+  sort 10000 +host, +peer

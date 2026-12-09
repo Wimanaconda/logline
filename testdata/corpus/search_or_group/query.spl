@@ -1,0 +1,1 @@
+index=web (status=500 OR status=503) NOT host=web-01 | stats count by host, status

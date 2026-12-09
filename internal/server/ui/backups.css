@@ -1,0 +1,47 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Backups (backups.js). The page is built from the settings
+   kit (kit.css); these are its own few pieces. The colours are app.css's
+   tokens, so the light theme follows. */
+
+/* Back up now: the one big button, the other steps beside it. */
+.bk-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); border-radius: var(--kit-radius); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 9%, var(--kit-field)), var(--kit-field) 70%); }
+.bk-go-main { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; }
+.bk-go-main .kit-hint { max-width: 36ch; }
+.bk-go-side { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-opts { max-width: 640px; }
+.bk-out:empty { display: none; }
+.bk-out { margin-top: 12px; }
+
+/* The lists of backups. */
+.bk-tablewrap { box-shadow: none; }
+.bk-table td { padding: 10px 14px; }
+.bk-table code { font-size: 12px; white-space: nowrap; }
+.bk-table td:nth-child(2) { white-space: nowrap; }
+.bk-row-actions { white-space: nowrap; text-align: right; }
+.bk-row-actions .sv-btn + .sv-btn { margin-left: 6px; }
+.bk-ver { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--muted); font-size: 12.5px; }
+.bk-para { margin: 0 0 10px; max-width: 78ch; }
+
+/* A restore under way. */
+.bk-restore-panel { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--kit-line-strong); border-radius: var(--kit-radius); background: var(--kit-field); }
+.bk-restore-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14.5px; font-weight: 650; overflow-wrap: anywhere; }
+.bk-restore-title .sv-ic { color: var(--accent); }
+.bk-danger { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--border)); border-left: 4px solid var(--bad); border-radius: var(--kit-radius); background: var(--panel); }
+.bk-danger .kit-field { max-width: 420px; }
+
+/* The passphrase: the two ways to set one. */
+.bk-pass-grid { margin-top: 14px; }
+.bk-pass-way { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.bk-pass-way .kit-hint { margin: 0; }
+.bk-test-note { display: inline-flex; align-items: center; gap: 4px; }
+#bk-target .kit-kv { margin-bottom: 4px; }
+#bk-schedule .kit-kv, #bk-restore .kit-kv { margin-bottom: 16px; }
+
+@media (max-width: 640px) {
+  .bk-go { padding: 14px; }
+  .bk-go-main .kit-btn.lg { width: 100%; }
+  .bk-row-actions { white-space: normal; text-align: left; }
+  .bk-row-actions .sv-btn + .sv-btn { margin: 6px 0 0; }
+}

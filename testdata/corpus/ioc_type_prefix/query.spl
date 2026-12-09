@@ -1,0 +1,1 @@
+index=os sourcetype=linux_secure | ioc type=cidr prefix=ti_ src | stats count by ti_value, ti_type

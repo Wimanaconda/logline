@@ -1,0 +1,94 @@
+{
+  "name": "vmware:esxi",
+  "version": 1,
+  "title": "VMware ESXi syslog (hostd, vmkernel, vpxa)",
+  "category": "virtualization",
+  "description": "the syslog an ESXi host forwards: hostd, vpxa and the other daemons' lines, 'info hostd[2099671] [Originator@6876 sub=Vimsvc.ha-eventmgr opID=... user=...] Event 456 : ...', give the daemon's own level (as the severity word: verbose and trivia as debug, info, warning, error as err, panic as crit), process and process_id, the originator's sub, op_id and op_user, and the event's id and text; vmkernel and vmkwarning lines give the CPU, world and module; the shell's command log gives the user and command; sshd's lines the authentication; vobd's the observation id. The event texts are the vSphere event descriptions: user sessions (logged in, logged out, cannot login, with the user, address and user agent) and hostd's accepted and rejected passwords map to the Authentication model with action success or failure and this host as dest; the virtual machine events (powered on, powered off, suspended, reset, reconfigured, created, removed, migrated) map to the Change model with action started, stopped, restarted, modified, created or deleted, the machine's name as object, 'virtual machine' as object_category, the originator's user as user and this host as dest. The syslog header gives host and time (ESXi writes ISO 8601 with a zone, in RFC 3164 or RFC 5424 shape)",
+  "docs": [
+    "https://knowledge.broadcom.com/external/article/318939",
+    "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/vim.event.UserLoginSessionEvent.html",
+    "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/vim.event.BadUsernameSessionEvent.html",
+    "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/vim.event.VmPoweredOnEvent.html",
+    "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/vim.event.VmPoweredOffEvent.html"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "(?::|-) (?P<log_level>verbose|info|warning|error|debug|trivia|panic) (?P<process>\\w+)\\[(?P<process_id>\\d+)\\] \\[Originator@6876 (?P<originator>[^\\]]*)\\]",
+    "\\bsub=(?P<sub>[^\\s\\]]+)",
+    "\\bopID=(?P<op_id>[^\\s\\]]+)",
+    "\\buser=(?P<op_user>[^\\s\\]]+)",
+    "Event (?P<event_id>\\d+) : (?P<event>.*)$",
+    "User (?P<user>[^@\\s]+)@(?P<src>[0-9A-Fa-f.:]+) logged (?P<session_event>in|out)",
+    "logged in as (?P<http_user_agent>.*)$",
+    "Cannot login (?P<user>[^@\\s]+)@(?P<src>[0-9A-Fa-f.:]+)",
+    "(?P<auth_result>Accepted|Rejected) password for user (?P<user>\\S+) from (?P<src>[0-9A-Fa-f.:]+)",
+    "sshd\\[\\d+\\]: (?P<ssh_result>Accepted|Failed) (?P<auth_method>\\S+) for (?:invalid user )?(?P<user>\\S+) from (?P<src>\\S+) port (?P<src_port>\\d+)",
+    "Event \\d+ : (?P<vm>.+?) on (?P<vm_host>\\S+) in (?P<datacenter>\\S+) is (?P<power_state>.+)$",
+    "Event \\d+ : (?P<vm_op>Reconfigured|Created virtual machine|Removed|Cloned|Renamed) (?P<vm>.+?) on (?P<vm_host>\\S+) (?:in|from) (?P<datacenter>\\S+)$",
+    "Migration of virtual machine (?P<vm>.+?) from (?P<vm_host>\\S+) to (?P<dest_host>\\S+) completed",
+    "(?P<vmk_cpu>cpu\\d+):(?P<vmk_world>\\d+)\\)(?:WARNING: )?(?P<vmk_module>[A-Za-z0-9_]+): ",
+    "shell\\[\\d+\\]: \\[(?P<user>[^\\]]+)\\]: (?P<command>.*)$",
+    "\\[(?P<vob_id>vob\\.[^\\]]+)\\] (?P<vob_message>.*)$"
+  ],
+  "numeric": [
+    "process_id",
+    "event_id",
+    "src_port",
+    "vmk_world"
+  ],
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "log_level",
+    "process",
+    "process_id",
+    "originator",
+    "sub",
+    "op_id",
+    "op_user",
+    "event_id",
+    "event",
+    "user",
+    "src",
+    "src_port",
+    "session_event",
+    "http_user_agent",
+    "auth_result",
+    "ssh_result",
+    "auth_method",
+    "vm",
+    "vm_host",
+    "datacenter",
+    "power_state",
+    "vm_op",
+    "dest_host",
+    "vmk_cpu",
+    "vmk_world",
+    "vmk_module",
+    "command",
+    "vob_id",
+    "vob_message",
+    "action",
+    "object",
+    "object_category",
+    "status",
+    "dest",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

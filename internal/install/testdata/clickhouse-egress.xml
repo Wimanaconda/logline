@@ -1,0 +1,19 @@
+<!-- Written by `logline`: the outbound setting (egress.json) for ClickHouse's own calls, the cold tier's bucket (docs/OUTBOUND.md). Do not edit: `logline egress clickhouse apply` rewrites it. -->
+<clickhouse>
+    <proxy>
+        <https>
+            <uri>http://proxy.corp.example:3128</uri>
+        </https>
+        <no_proxy>127.0.0.1,::1,localhost,10.0.0.1,10.0.0.2,10.0.0.3,.corp.example</no_proxy>
+    </proxy>
+    <openSSL>
+        <client>
+            <caConfig>/etc/logline/clickhouse/egress-ca.pem</caConfig>
+            <loadDefaultCAFile>false</loadDefaultCAFile>
+            <verificationMode>strict</verificationMode>
+            <invalidCertificateHandler>
+                <name>RejectCertificateHandler</name>
+            </invalidCertificateHandler>
+        </client>
+    </openSSL>
+</clickhouse>

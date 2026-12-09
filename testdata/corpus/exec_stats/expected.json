@@ -1,0 +1,25 @@
+{
+  "columns": [
+    "ok",
+    "nf",
+    "worst",
+    "kinds",
+    "vals",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 31,
+      "kinds": 4,
+      "nf": 3.258065,
+      "ok": 659,
+      "vals": [
+        "0",
+        "12",
+        "6",
+        "9"
+      ],
+      "worst": 10
+    }
+  ]
+}

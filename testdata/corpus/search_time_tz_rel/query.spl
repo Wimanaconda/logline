@@ -1,0 +1,1 @@
+index=os earliest=-4d@d latest=-3d@d+12h | stats count by action

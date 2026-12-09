@@ -1,0 +1,27 @@
+-- query: index=os sourcetype=linux_secure | iplocation src | stats count by Country
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: Country:string count:number
+-- sql:
+SELECT `Country`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t3.`Country` AS `Country`, countState() AS `__s1`
+    FROM (
+        SELECT * EXCEPT (`__geo`), dictGet('logline.geoip_v1_loc', 'city', t2.`__geo`) AS `City`, dictGet('logline.geoip_v1_loc', 'region', t2.`__geo`) AS `Region`, dictGet('logline.geoip_v1_loc', 'country', t2.`__geo`) AS `Country`, dictGet('logline.geoip_v1_loc', 'lat', t2.`__geo`) AS `lat`, dictGet('logline.geoip_v1_loc', 'lon', t2.`__geo`) AS `lon`
+        FROM (
+            SELECT *, dictGet('logline.geoip_v1_net', 'loc', tuple(ifNull(toIPv6OrNull(trimBoth(coalesce(toString(t1.`fields`.`src`), ''))), toIPv6('::')))) AS `__geo`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND ((`index` = 'os') AND (lowerUTF8(`sourcetype`) = 'linux_secure'))
+            ) AS t1
+        ) AS t2
+    ) AS t3
+    WHERE t3.`Country` IS NOT NULL
+    GROUP BY `Country`
+)) AS t4
+GROUP BY `Country`
+ORDER BY `Country`

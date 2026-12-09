@@ -1,0 +1,40 @@
+# Envoy writes '-' for a value it does not have; that is no field.
+if .fields.http_method == "-" { del(.fields.http_method) }
+if .fields.url == "-" { del(.fields.url) }
+if .fields.protocol == "-" { del(.fields.protocol) }
+if .fields.status == "-" { del(.fields.status) }
+if .fields.response_flags == "-" { del(.fields.response_flags) }
+if .fields.duration_ms == "-" { del(.fields.duration_ms) }
+if .fields.upstream_service_time == "-" { del(.fields.upstream_service_time) }
+if .fields.x_forwarded_for == "-" { del(.fields.x_forwarded_for) }
+if .fields.http_user_agent == "-" { del(.fields.http_user_agent) }
+if .fields.request_id == "-" { del(.fields.request_id) }
+if .fields.site == "-" { del(.fields.site) }
+if .fields.upstream_host == "-" { del(.fields.upstream_host) }
+.fields.app = "envoy"
+.fields.vendor_product = "Envoy"
+# The proxy is the server the request reached, for the Web model.
+.fields.dest = .host
+# The first address in X-Forwarded-For is the client; the rest are the
+# proxies on the way.
+if is_string(.fields.x_forwarded_for) {
+  m, err = parse_regex(string!(.fields.x_forwarded_for), r'^\s*(?P<src>[^,\s]+)')
+  if err == null { .fields.src = m.src }
+}
+if is_string(.fields.url) {
+  u, err = parse_regex(string!(.fields.url), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+}
+if exists(.fields.bytes_out) { .fields.bytes = .fields.bytes_out }
+# The duration is milliseconds.
+if exists(.fields.duration_ms) { .fields.duration = (to_float(.fields.duration_ms) ?? 0.0) / 1000.0 }
+if is_string(.fields.upstream_host) {
+  m, err = parse_regex(string!(.fields.upstream_host), r'^(?P<upstream_ip>.+):(?P<upstream_port>\d+)$')
+  if err == null {
+    .fields.upstream_ip = m.upstream_ip
+    .fields.upstream_port = to_int(m.upstream_port) ?? m.upstream_port
+  }
+}

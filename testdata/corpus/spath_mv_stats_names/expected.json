@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "items{}.id",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 1,
+      "items{}.id": "1"
+    },
+    {
+      "count": 1,
+      "items{}.id": "2"
+    }
+  ]
+}

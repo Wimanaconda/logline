@@ -1,0 +1,1 @@
+index=app level=error | head 5 | reverse | table _time, service, msg

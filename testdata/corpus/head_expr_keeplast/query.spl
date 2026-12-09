@@ -1,0 +1,1 @@
+index=web | head (status=200) keeplast=true | table _time, host, status, uri

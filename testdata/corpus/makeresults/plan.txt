@@ -1,0 +1,22 @@
+-- query: | makeresults count=3 | streamstats count | eval double=count*2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time count:number double:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos1`)
+FROM (
+    SELECT *, (t3.`count` * 2) AS `double`
+    FROM (
+        SELECT *, count() OVER w AS `count`
+        FROM (
+            SELECT *, row_number() OVER () AS `__streamstats_pos1`
+            FROM (
+                SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`
+                FROM (SELECT arrayJoin(range(3)) AS `__row`)
+            ) AS t1
+        ) AS t2
+        WINDOW w AS (ORDER BY t2.`__streamstats_pos1` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t2.`__streamstats_pos1` ASC
+    ) AS t3
+) AS t4
+ORDER BY t4.`__streamstats_pos1` ASC

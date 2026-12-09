@@ -1,0 +1,927 @@
+[
+  {
+    "fields": {
+      "action": "success",
+      "actor": {
+        "callerType": "USER",
+        "email": "alice@example.com",
+        "profileId": "110011223344556677001"
+      },
+      "app": "Google Workspace",
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0001\"",
+      "event_id": "-6275040104532980001",
+      "event_type": "login",
+      "events": [
+        {
+          "name": "login_success",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "google_password"
+            },
+            {
+              "multiValue": [
+                "password"
+              ],
+              "name": "login_challenge_method"
+            },
+            {
+              "boolValue": false,
+              "name": "is_suspicious"
+            }
+          ],
+          "type": "login"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:22:01.123Z",
+        "uniqueQualifier": "-6275040104532980001"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.40",
+      "is_suspicious": false,
+      "kind": "admin#reports#activity",
+      "login_challenge_method": [
+        "password"
+      ],
+      "login_type": "google_password",
+      "signature": "login_success",
+      "src": "203.0.113.40",
+      "user": "alice@example.com",
+      "user_id": "110011223344556677001",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:22:01.123Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "failure",
+      "actor": {
+        "callerType": "USER",
+        "email": "carol@example.com",
+        "profileId": "110011223344556677003"
+      },
+      "app": "Google Workspace",
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0002\"",
+      "event_id": "-6275040104532980002",
+      "event_type": "login",
+      "events": [
+        {
+          "name": "login_failure",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "google_password"
+            },
+            {
+              "name": "login_failure_type",
+              "value": "login_failure_invalid_password"
+            },
+            {
+              "multiValue": [
+                "password"
+              ],
+              "name": "login_challenge_method"
+            }
+          ],
+          "type": "login"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:22:09.000Z",
+        "uniqueQualifier": "-6275040104532980002"
+      },
+      "input_id": "test",
+      "ipAddress": "198.51.100.23",
+      "kind": "admin#reports#activity",
+      "login_challenge_method": [
+        "password"
+      ],
+      "login_failure_type": "login_failure_invalid_password",
+      "login_type": "google_password",
+      "signature": "login_failure",
+      "src": "198.51.100.23",
+      "user": "carol@example.com",
+      "user_id": "110011223344556677003",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:22:09Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "challenged",
+      "actor": {
+        "callerType": "USER",
+        "email": "alice@example.com",
+        "profileId": "110011223344556677001"
+      },
+      "app": "Google Workspace",
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0003\"",
+      "event_id": "-6275040104532980003",
+      "event_type": "login",
+      "events": [
+        {
+          "name": "login_challenge",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "google_password"
+            },
+            {
+              "multiValue": [
+                "idv_preregistered_phone"
+              ],
+              "name": "login_challenge_method"
+            },
+            {
+              "name": "login_challenge_status",
+              "value": "Challenge Passed."
+            }
+          ],
+          "type": "login"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:22:20.000Z",
+        "uniqueQualifier": "-6275040104532980003"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.40",
+      "kind": "admin#reports#activity",
+      "login_challenge_method": [
+        "idv_preregistered_phone"
+      ],
+      "login_challenge_status": "Challenge Passed.",
+      "login_type": "google_password",
+      "signature": "login_challenge",
+      "src": "203.0.113.40",
+      "user": "alice@example.com",
+      "user_id": "110011223344556677001",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:22:20Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "actor": {
+        "callerType": "USER",
+        "email": "bob@example.com",
+        "profileId": "110011223344556677002"
+      },
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "etag": "\"ETag-0004\"",
+      "event_id": "-6275040104532980004",
+      "event_type": "login",
+      "events": [
+        {
+          "name": "logout",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "saml"
+            }
+          ],
+          "type": "login"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:23:00.000Z",
+        "uniqueQualifier": "-6275040104532980004"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.41",
+      "kind": "admin#reports#activity",
+      "login_type": "saml",
+      "signature": "logout",
+      "src": "203.0.113.41",
+      "user": "bob@example.com",
+      "user_id": "110011223344556677002",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:23:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "actor": {
+        "callerType": "USER",
+        "email": "carol@example.com",
+        "profileId": "110011223344556677003"
+      },
+      "affected_email_address": "carol@example.com",
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "etag": "\"ETag-0005\"",
+      "event_id": "-6275040104532980005",
+      "event_type": "account_warning",
+      "events": [
+        {
+          "name": "suspicious_login",
+          "parameters": [
+            {
+              "name": "affected_email_address",
+              "value": "carol@example.com"
+            },
+            {
+              "intValue": "1793888640000000",
+              "name": "login_timestamp"
+            }
+          ],
+          "type": "account_warning"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:24:00.000Z",
+        "uniqueQualifier": "-6275040104532980005"
+      },
+      "input_id": "test",
+      "ipAddress": "198.51.100.23",
+      "kind": "admin#reports#activity",
+      "login_timestamp": "1793888640000000",
+      "severity": "warning",
+      "signature": "suspicious_login",
+      "src": "198.51.100.23",
+      "user": "carol@example.com",
+      "user_id": "110011223344556677003",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:24:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "actor": {
+        "callerType": "USER",
+        "email": "dave@example.com",
+        "profileId": "110011223344556677004"
+      },
+      "application": "login",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "etag": "\"ETag-0006\"",
+      "event_id": "-6275040104532980006",
+      "event_type": "2sv_change",
+      "events": [
+        {
+          "name": "2sv_enroll",
+          "type": "2sv_change"
+        }
+      ],
+      "id": {
+        "applicationName": "login",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:25:00.000Z",
+        "uniqueQualifier": "-6275040104532980006"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.42",
+      "kind": "admin#reports#activity",
+      "signature": "2sv_enroll",
+      "src": "203.0.113.42",
+      "user": "dave@example.com",
+      "user_id": "110011223344556677004",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:25:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "actor": {
+        "callerType": "USER",
+        "email": "admin@example.com",
+        "profileId": "110011223344556677000"
+      },
+      "application": "admin",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0007\"",
+      "event_id": "-6275040104532980007",
+      "event_type": "USER_SETTINGS",
+      "events": [
+        {
+          "name": "CREATE_USER",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "erin@example.com"
+            }
+          ],
+          "type": "USER_SETTINGS"
+        }
+      ],
+      "id": {
+        "applicationName": "admin",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:26:00.000Z",
+        "uniqueQualifier": "-6275040104532980007"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.10",
+      "kind": "admin#reports#activity",
+      "object": "erin@example.com",
+      "object_category": "USER_SETTINGS",
+      "signature": "CREATE_USER",
+      "src": "203.0.113.10",
+      "status": "success",
+      "target_user": "erin@example.com",
+      "user": "admin@example.com",
+      "user_email": "erin@example.com",
+      "user_id": "110011223344556677000",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:26:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "callerType": "USER",
+        "email": "admin@example.com",
+        "profileId": "110011223344556677000"
+      },
+      "application": "admin",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0008\"",
+      "event_id": "-6275040104532980008",
+      "event_type": "USER_SETTINGS",
+      "events": [
+        {
+          "name": "GRANT_ADMIN_PRIVILEGE",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "bob@example.com"
+            }
+          ],
+          "type": "USER_SETTINGS"
+        }
+      ],
+      "id": {
+        "applicationName": "admin",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:27:00.000Z",
+        "uniqueQualifier": "-6275040104532980008"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.10",
+      "kind": "admin#reports#activity",
+      "object": "bob@example.com",
+      "object_category": "USER_SETTINGS",
+      "signature": "GRANT_ADMIN_PRIVILEGE",
+      "src": "203.0.113.10",
+      "status": "success",
+      "target_user": "bob@example.com",
+      "user": "admin@example.com",
+      "user_email": "bob@example.com",
+      "user_id": "110011223344556677000",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:27:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "deleted",
+      "actor": {
+        "callerType": "USER",
+        "email": "admin@example.com",
+        "profileId": "110011223344556677000"
+      },
+      "application": "admin",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0009\"",
+      "event_id": "-6275040104532980009",
+      "event_type": "USER_SETTINGS",
+      "events": [
+        {
+          "name": "DELETE_USER",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "frank@example.com"
+            }
+          ],
+          "type": "USER_SETTINGS"
+        }
+      ],
+      "id": {
+        "applicationName": "admin",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:28:00.000Z",
+        "uniqueQualifier": "-6275040104532980009"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.10",
+      "kind": "admin#reports#activity",
+      "object": "frank@example.com",
+      "object_category": "USER_SETTINGS",
+      "signature": "DELETE_USER",
+      "src": "203.0.113.10",
+      "status": "success",
+      "target_user": "frank@example.com",
+      "user": "admin@example.com",
+      "user_email": "frank@example.com",
+      "user_id": "110011223344556677000",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:28:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "callerType": "USER",
+        "email": "admin@example.com",
+        "profileId": "110011223344556677000"
+      },
+      "application": "admin",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0010\"",
+      "event_id": "-6275040104532980010",
+      "event_type": "USER_SETTINGS",
+      "events": [
+        {
+          "name": "CHANGE_PASSWORD",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "carol@example.com"
+            }
+          ],
+          "type": "USER_SETTINGS"
+        }
+      ],
+      "id": {
+        "applicationName": "admin",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:29:00.000Z",
+        "uniqueQualifier": "-6275040104532980010"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.10",
+      "kind": "admin#reports#activity",
+      "object": "carol@example.com",
+      "object_category": "USER_SETTINGS",
+      "signature": "CHANGE_PASSWORD",
+      "src": "203.0.113.10",
+      "status": "success",
+      "target_user": "carol@example.com",
+      "user": "admin@example.com",
+      "user_email": "carol@example.com",
+      "user_id": "110011223344556677000",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:29:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "actor": {
+        "callerType": "USER",
+        "email": "admin@example.com",
+        "profileId": "110011223344556677000"
+      },
+      "application": "admin",
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0011\"",
+      "event_id": "-6275040104532980011",
+      "event_type": "GROUP_SETTINGS",
+      "events": [
+        {
+          "name": "CREATE_GROUP",
+          "parameters": [
+            {
+              "name": "GROUP_EMAIL",
+              "value": "finance@example.com"
+            }
+          ],
+          "type": "GROUP_SETTINGS"
+        }
+      ],
+      "group_email": "finance@example.com",
+      "id": {
+        "applicationName": "admin",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:30:00.000Z",
+        "uniqueQualifier": "-6275040104532980011"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.10",
+      "kind": "admin#reports#activity",
+      "object": "finance@example.com",
+      "object_category": "GROUP_SETTINGS",
+      "signature": "CREATE_GROUP",
+      "src": "203.0.113.10",
+      "status": "success",
+      "user": "admin@example.com",
+      "user_id": "110011223344556677000",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:30:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "read",
+      "actor": {
+        "callerType": "USER",
+        "email": "alice@example.com",
+        "profileId": "110011223344556677001"
+      },
+      "actor_is_collaborator_account": false,
+      "application": "drive",
+      "billable": false,
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "doc_id": "1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789",
+      "doc_title": "Q4 budget",
+      "doc_type": "spreadsheet",
+      "etag": "\"ETag-0012\"",
+      "event_id": "-6275040104532980012",
+      "event_type": "access",
+      "events": [
+        {
+          "name": "view",
+          "parameters": [
+            {
+              "boolValue": true,
+              "name": "primary_event"
+            },
+            {
+              "boolValue": false,
+              "name": "billable"
+            },
+            {
+              "name": "doc_id",
+              "value": "1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789"
+            },
+            {
+              "name": "doc_type",
+              "value": "spreadsheet"
+            },
+            {
+              "name": "doc_title",
+              "value": "Q4 budget"
+            },
+            {
+              "name": "visibility",
+              "value": "private"
+            },
+            {
+              "name": "owner",
+              "value": "alice@example.com"
+            },
+            {
+              "boolValue": false,
+              "name": "owner_is_shared_drive"
+            },
+            {
+              "boolValue": false,
+              "name": "actor_is_collaborator_account"
+            }
+          ],
+          "type": "access"
+        }
+      ],
+      "id": {
+        "applicationName": "drive",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:31:00.000Z",
+        "uniqueQualifier": "-6275040104532980012"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.40",
+      "kind": "admin#reports#activity",
+      "object": "Q4 budget",
+      "object_category": "access",
+      "owner": "alice@example.com",
+      "owner_is_shared_drive": false,
+      "primary_event": true,
+      "signature": "view",
+      "src": "203.0.113.40",
+      "status": "success",
+      "user": "alice@example.com",
+      "user_id": "110011223344556677001",
+      "vendor_product": "Google Workspace",
+      "visibility": "private"
+    },
+    "time": "2026-11-05T14:31:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "modified",
+      "actor": {
+        "callerType": "USER",
+        "email": "bob@example.com",
+        "profileId": "110011223344556677002"
+      },
+      "application": "drive",
+      "billable": true,
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "doc_id": "1zYxWvUtSrQpOnMlKjIhGfEdCbA9876543210",
+      "doc_title": "Vendor contract draft",
+      "doc_type": "document",
+      "etag": "\"ETag-0013\"",
+      "event_id": "-6275040104532980013",
+      "event_type": "acl_change",
+      "events": [
+        {
+          "name": "change_user_access",
+          "parameters": [
+            {
+              "boolValue": true,
+              "name": "primary_event"
+            },
+            {
+              "boolValue": true,
+              "name": "billable"
+            },
+            {
+              "name": "doc_id",
+              "value": "1zYxWvUtSrQpOnMlKjIhGfEdCbA9876543210"
+            },
+            {
+              "name": "doc_type",
+              "value": "document"
+            },
+            {
+              "name": "doc_title",
+              "value": "Vendor contract draft"
+            },
+            {
+              "name": "visibility",
+              "value": "shared_externally"
+            },
+            {
+              "name": "owner",
+              "value": "bob@example.com"
+            },
+            {
+              "name": "target_user",
+              "value": "partner@example.net"
+            },
+            {
+              "multiValue": [
+                "none"
+              ],
+              "name": "old_value"
+            },
+            {
+              "multiValue": [
+                "can_edit"
+              ],
+              "name": "new_value"
+            },
+            {
+              "name": "visibility_change",
+              "value": "external"
+            }
+          ],
+          "type": "acl_change"
+        }
+      ],
+      "id": {
+        "applicationName": "drive",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:32:00.000Z",
+        "uniqueQualifier": "-6275040104532980013"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.41",
+      "kind": "admin#reports#activity",
+      "new_value": [
+        "can_edit"
+      ],
+      "object": "Vendor contract draft",
+      "object_category": "acl_change",
+      "old_value": [
+        "none"
+      ],
+      "owner": "bob@example.com",
+      "primary_event": true,
+      "signature": "change_user_access",
+      "src": "203.0.113.41",
+      "status": "success",
+      "target_user": "partner@example.net",
+      "user": "bob@example.com",
+      "user_id": "110011223344556677002",
+      "vendor_product": "Google Workspace",
+      "visibility": "shared_externally",
+      "visibility_change": "external"
+    },
+    "time": "2026-11-05T14:32:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "deleted",
+      "actor": {
+        "callerType": "USER",
+        "email": "alice@example.com",
+        "profileId": "110011223344556677001"
+      },
+      "application": "drive",
+      "billable": false,
+      "caller_type": "USER",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "doc_id": "1qWeRtYuIoPaSdFgHjKlZxCvBnM1234567890",
+      "doc_title": "Old exports",
+      "doc_type": "folder",
+      "etag": "\"ETag-0014\"",
+      "event_id": "-6275040104532980014",
+      "event_type": "access",
+      "events": [
+        {
+          "name": "delete",
+          "parameters": [
+            {
+              "boolValue": true,
+              "name": "primary_event"
+            },
+            {
+              "boolValue": false,
+              "name": "billable"
+            },
+            {
+              "name": "doc_id",
+              "value": "1qWeRtYuIoPaSdFgHjKlZxCvBnM1234567890"
+            },
+            {
+              "name": "doc_type",
+              "value": "folder"
+            },
+            {
+              "name": "doc_title",
+              "value": "Old exports"
+            },
+            {
+              "name": "visibility",
+              "value": "private"
+            },
+            {
+              "name": "owner",
+              "value": "alice@example.com"
+            }
+          ],
+          "type": "access"
+        }
+      ],
+      "id": {
+        "applicationName": "drive",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:33:00.000Z",
+        "uniqueQualifier": "-6275040104532980014"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.40",
+      "kind": "admin#reports#activity",
+      "object": "Old exports",
+      "object_category": "access",
+      "owner": "alice@example.com",
+      "primary_event": true,
+      "signature": "delete",
+      "src": "203.0.113.40",
+      "status": "success",
+      "user": "alice@example.com",
+      "user_id": "110011223344556677001",
+      "vendor_product": "Google Workspace",
+      "visibility": "private"
+    },
+    "time": "2026-11-05T14:33:00Z",
+    "host": "test-host"
+  },
+  {
+    "fields": {
+      "action": "created",
+      "actor": {
+        "callerType": "USER",
+        "email": "dave@example.com",
+        "profileId": "110011223344556677004"
+      },
+      "app_name": "Example Mail Client",
+      "application": "token",
+      "caller_type": "USER",
+      "client_id": "123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com",
+      "client_type": "WEB",
+      "customer_id": "C01abcde2",
+      "dest": "Google Workspace",
+      "etag": "\"ETag-0015\"",
+      "event_id": "-6275040104532980015",
+      "event_type": "auth",
+      "events": [
+        {
+          "name": "authorize",
+          "parameters": [
+            {
+              "name": "client_id",
+              "value": "123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com"
+            },
+            {
+              "name": "app_name",
+              "value": "Example Mail Client"
+            },
+            {
+              "name": "client_type",
+              "value": "WEB"
+            },
+            {
+              "multiMessageValue": [
+                {
+                  "parameter": [
+                    {
+                      "name": "scope_name",
+                      "value": "https://mail.google.com/"
+                    },
+                    {
+                      "multiValue": [
+                        "GMAIL"
+                      ],
+                      "name": "product_bucket"
+                    }
+                  ]
+                }
+              ],
+              "name": "scope_data"
+            },
+            {
+              "multiValue": [
+                "https://mail.google.com/"
+              ],
+              "name": "scope"
+            }
+          ],
+          "type": "auth"
+        }
+      ],
+      "id": {
+        "applicationName": "token",
+        "customerId": "C01abcde2",
+        "time": "2026-11-05T14:34:00.000Z",
+        "uniqueQualifier": "-6275040104532980015"
+      },
+      "input_id": "test",
+      "ipAddress": "203.0.113.42",
+      "kind": "admin#reports#activity",
+      "object": "Example Mail Client",
+      "object_category": "auth",
+      "scope": [
+        "https://mail.google.com/"
+      ],
+      "signature": "authorize",
+      "src": "203.0.113.42",
+      "status": "success",
+      "user": "dave@example.com",
+      "user_id": "110011223344556677004",
+      "vendor_product": "Google Workspace"
+    },
+    "time": "2026-11-05T14:34:00Z",
+    "host": "test-host"
+  }
+]

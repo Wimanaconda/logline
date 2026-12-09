@@ -1,0 +1,31 @@
+-- query: index=web | head 1 | addinfo | table info_min_time, info_max_time, info_search_time
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: info_min_time:number info_max_time:number info_search_time:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t5.`info_min_time` AS `info_min_time`, t5.`info_max_time` AS `info_max_time`, t5.`info_search_time` AS `info_search_time`
+    FROM (
+        SELECT *, 1793880000.000 AS `info_search_time`
+        FROM (
+            SELECT *, 1793880000.000 AS `info_max_time`
+            FROM (
+                SELECT *, 1791288000.000 AS `info_min_time`
+                FROM (
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'web')
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 1
+                ) AS t2
+            ) AS t3
+        ) AS t4
+    ) AS t5
+) AS t6
+LIMIT 1000

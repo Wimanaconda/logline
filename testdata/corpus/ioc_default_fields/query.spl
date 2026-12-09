@@ -1,0 +1,1 @@
+index=os | ioc | where isnotnull(ioc_value) | stats count by ioc_field, ioc_feeds, ioc_tags

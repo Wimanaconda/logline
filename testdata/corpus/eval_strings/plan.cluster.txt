@@ -1,0 +1,41 @@
+-- query: index=os | eval who = upper(user) . "@" . src, n = len(user) | where like(who, "A%") | stats count by who, n | sort -count, +who | head 5
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: who:string n:number count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT `who`, `n`, countMerge(`__s1`) AS `count`
+        FROM cluster('logline', view(
+            SELECT t4.`who` AS `who`, t4.`n` AS `n`, countState() AS `__s1`
+            FROM (
+                SELECT *
+                FROM (
+                    SELECT *, lengthUTF8(toString(t2.`fields`.`user`)) AS `n`
+                    FROM (
+                        SELECT *, concat(ifNull(concat(ifNull(upperUTF8(toString(t1.`fields`.`user`)), ''), ifNull('@', '')), ''), ifNull(toString(t1.`fields`.`src`), '')) AS `who`
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'os')
+                        ) AS t1
+                    ) AS t2
+                ) AS t3
+                WHERE like(t3.`who`, 'A%')
+            ) AS t4
+            WHERE t4.`who` IS NOT NULL AND t4.`n` IS NOT NULL
+            GROUP BY `who`, `n`
+        )) AS t5
+        GROUP BY `who`, `n`
+        ORDER BY `who`, `n`
+    ) AS t6
+    ORDER BY t6.`count` DESC, toFloat64OrNull(t6.`who`) ASC NULLS LAST, t6.`who` ASC, t6.`n` ASC
+    LIMIT 10000
+) AS t7
+ORDER BY t7.`count` DESC, toFloat64OrNull(t7.`who`) ASC NULLS LAST, t7.`who` ASC, t7.`n` ASC
+LIMIT 5

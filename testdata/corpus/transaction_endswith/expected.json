@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "logins",
+    "avg_tries",
+    "max_tries"
+  ],
+  "rows": [
+    {
+      "avg_tries": 0.934579,
+      "logins": 107,
+      "max_tries": 6
+    }
+  ]
+}

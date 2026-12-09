@@ -1,0 +1,1 @@
+index=os | head 8 | streamstats reset_on_change=t count AS c by host | table _time, host, user, c

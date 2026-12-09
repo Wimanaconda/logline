@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "host",
+    "bps",
+    "count",
+    "listed"
+  ],
+  "rows": [
+    {
+      "bps": 0.03876,
+      "count": 314,
+      "host": "web-01",
+      "listed": 100
+    },
+    {
+      "bps": 0.122674,
+      "count": 299,
+      "host": "web-02",
+      "listed": 100
+    },
+    {
+      "bps": -0.029446,
+      "count": 290,
+      "host": "web-03",
+      "listed": 100
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "columns": [
+    "host",
+    "team",
+    "errors"
+  ],
+  "rows": [
+    {
+      "errors": 0,
+      "host": "db-01",
+      "team": [
+        "data"
+      ]
+    },
+    {
+      "errors": 20,
+      "host": "web-01",
+      "team": [
+        "platform"
+      ]
+    },
+    {
+      "errors": 22,
+      "host": "web-02",
+      "team": [
+        "platform"
+      ]
+    },
+    {
+      "errors": 26,
+      "host": "web-03",
+      "team": [
+        "platform"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+.fields.app = "traefik"
+.fields.vendor_product = "Traefik"
+.fields.dest = .host
+# The logrus level words, as the syslog words the library uses for
+# severity: warn is warning, error is err, fatal and panic are crit,
+# trace is debug.
+if is_string(.fields.level) {
+  lvl = downcase(string!(.fields.level))
+  .fields.severity = if lvl == "warn" { "warning" } else if lvl == "error" { "err" } else if lvl == "fatal" || lvl == "panic" { "crit" } else if lvl == "trace" { "debug" } else { lvl }
+}
+if exists(.fields.ClientHost) { .fields.src = .fields.ClientHost }
+if exists(.fields.ClientPort) { .fields.src_port = to_int(.fields.ClientPort) ?? .fields.ClientPort }
+if is_string(.fields.ClientUsername) && .fields.ClientUsername != "-" { .fields.user = .fields.ClientUsername }
+if exists(.fields.RequestHost) { .fields.site = .fields.RequestHost }
+if exists(.fields.RequestMethod) { .fields.http_method = .fields.RequestMethod }
+if exists(.fields.RequestProtocol) { .fields.protocol = .fields.RequestProtocol }
+if is_string(.fields.RequestPath) {
+  .fields.url = .fields.RequestPath
+  u, err = parse_regex(string!(.fields.RequestPath), r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+}
+if exists(.fields.DownstreamStatus) { .fields.status = .fields.DownstreamStatus }
+if exists(.fields.DownstreamContentSize) { .fields.bytes = .fields.DownstreamContentSize }
+if exists(.fields.RequestContentSize) { .fields.bytes_in = .fields.RequestContentSize }
+# Duration is nanoseconds.
+if exists(.fields.Duration) { .fields.duration = (to_float(.fields.Duration) ?? 0.0) / 1000000000.0 }
+if exists(.fields."request_User-Agent") { .fields.http_user_agent = .fields."request_User-Agent" }
+if exists(.fields.request_Referer) { .fields.http_referrer = .fields.request_Referer }
+# A request no router matched has '-' for both.
+if is_string(.fields.RouterName) && .fields.RouterName != "-" { .fields.router = .fields.RouterName }
+if is_string(.fields.ServiceName) && .fields.ServiceName != "-" { .fields.service = .fields.ServiceName }

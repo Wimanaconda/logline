@@ -1,0 +1,1 @@
+index=os | head 10 | dedup action consecutive=true | table _time, action

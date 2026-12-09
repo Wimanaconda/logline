@@ -1,0 +1,26 @@
+-- query: index=web | chart bins=5 count over _time by method
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: _time:time method:string count:number
+-- sql:
+SELECT `_time`, `method`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t2.`_time` AS `_time`, if(t2.`fields`.`method` IS NULL, 'NULL', toString(t2.`fields`.`method`)) AS `method`, countState() AS `__s1`
+    FROM (
+        SELECT * EXCEPT (`_time`), toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 7 DAY, 'UTC'), 3, 'UTC') AS `_time`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+    ) AS t2
+    WHERE t2.`_time` IS NOT NULL
+    GROUP BY `_time`, `method`
+)) AS t3
+GROUP BY `_time`, `method`
+ORDER BY `_time`, `method`
+-- residual:
+  pivot _time by method: count; top 10 series by sum of count, the rest as "OTHER"; empty cells null

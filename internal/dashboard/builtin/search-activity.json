@@ -1,0 +1,139 @@
+{
+  "id": "logline-search-activity",
+  "title": "Search activity",
+  "description": "Who searches, how much and how fast, from the audit log: searches over time, their duration, the slowest, the ones cut at a cap or refused, and the ones that failed.",
+  "tags": [
+    "logline",
+    "search"
+  ],
+  "reads": [
+    "_audit"
+  ],
+  "earliest": "-24h",
+  "latest": "now",
+  "refresh_s": 300,
+  "searches": [
+    {
+      "id": "searches",
+      "query": "index=_audit event=search"
+    }
+  ],
+  "panels": [
+    {
+      "id": "count",
+      "title": "Searches",
+      "type": "single",
+      "query": "| stats count",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "searches"
+    },
+    {
+      "id": "users",
+      "title": "Accounts searching",
+      "type": "single",
+      "query": "| stats dc(actor) as accounts",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "searches"
+    },
+    {
+      "id": "avg",
+      "title": "Average duration, ms",
+      "type": "single",
+      "query": "| stats avg(details.elapsed_ms) as avg_ms | eval avg_ms=round(avg_ms)",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "searches"
+    },
+    {
+      "id": "failed",
+      "title": "Failed",
+      "type": "single",
+      "query": "| search ok=false | stats count",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      "base": "searches"
+    },
+    {
+      "id": "over-time",
+      "title": "Searches by account",
+      "type": "area",
+      "query": "| timechart count by actor",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      },
+      "base": "searches"
+    },
+    {
+      "id": "duration",
+      "title": "Duration, ms",
+      "type": "line",
+      "query": "| timechart avg(details.elapsed_ms) as average, max(details.elapsed_ms) as slowest",
+      "layout": {
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      },
+      "base": "searches"
+    },
+    {
+      "id": "slowest",
+      "title": "Slowest searches",
+      "type": "table",
+      "query": "| sort -details.elapsed_ms | head 20 | table _time, actor, details.elapsed_ms, details.count, details.query",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 5
+      },
+      "base": "searches"
+    },
+    {
+      "id": "capped",
+      "title": "Cut at a cap, or refused",
+      "type": "table",
+      "query": "index=_audit (event=search details.limited=true) OR event=search.rejected OR event=job.rejected | eval reason=coalesce('details.limited_by', 'details.scope') | stats count by event, actor, reason",
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "id": "errors",
+      "title": "Failed searches",
+      "type": "table",
+      "query": "| search ok=false | table _time, actor, error, details.query | head 50",
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 4
+      },
+      "base": "searches"
+    }
+  ]
+}

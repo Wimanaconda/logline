@@ -1,0 +1,27 @@
+-- query: index=web | stats rate(bytes) AS bps, count, list(uri) AS uris by host | eval listed=mvcount(uris) | fields host, bps, count, listed
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string bps:number count:number listed:number
+-- sql:
+SELECT t4.`host` AS `host`, t4.`bps` AS `bps`, t4.`count` AS `count`, t4.`listed` AS `listed`
+FROM (
+    SELECT *, length(t3.`uris`) AS `listed`
+    FROM (
+        SELECT `host`, (argMaxIfMerge(`__s1`) - argMinIfMerge(`__s2`)) / nullIf(maxIfMerge(`__s3`) - minIfMerge(`__s4`), 0) AS `bps`, countMerge(`__s5`) AS `count`, groupArrayMerge(100)(`__s6`) AS `uris`
+        FROM cluster('logline', view(
+            SELECT t1.`host` AS `host`, argMaxIfState(toFloat64OrNull(toString(t1.`fields`.`bytes`)), t1.`_time`, toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) AS `__s1`, argMinIfState(toFloat64OrNull(toString(t1.`fields`.`bytes`)), t1.`_time`, toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) AS `__s2`, maxIfState((toFloat64(toUnixTimestamp64Milli(t1.`_time`)) / 1000), toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) AS `__s3`, minIfState((toFloat64(toUnixTimestamp64Milli(t1.`_time`)) / 1000), toFloat64OrNull(toString(t1.`fields`.`bytes`)) IS NOT NULL) AS `__s4`, countState() AS `__s5`, groupArrayState(100)(toString(t1.`fields`.`uri`)) AS `__s6`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+            WHERE t1.`host` IS NOT NULL
+            GROUP BY `host`
+        )) AS t2
+        GROUP BY `host`
+        ORDER BY `host`
+    ) AS t3
+) AS t4

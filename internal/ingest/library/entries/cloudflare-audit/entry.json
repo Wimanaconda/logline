@@ -1,0 +1,62 @@
+{
+  "name": "cloudflare:audit",
+  "version": 1,
+  "title": "Cloudflare account audit logs",
+  "category": "security",
+  "description": "Cloudflare account audit log records as the audit logs API (version 2, GET /accounts/{account_id}/logs/audit) returns them, one JSON object per line: id, account, action (type, result, description, time), actor (id, type, context, email, ip_address, token_id, token_name), raw (method, uri, status_code, user_agent, cf_ray_id), resource (id, type, product, scope) and zone. The object is kept whole and read into flat fields: event_id, vendor_action from action.type, message and signature from action.description, result from action.result, user, user_id, user_type and actor_context from the actor, src from its address, token_id and token_name when a token acted, http_method, uri_path, status_code, http_user_agent and ray_id from the raw request, object from resource.id, object_category from resource.type, product and scope from the resource, account_id, account_name, zone_id and zone_name; dest is the zone's name, else the account's. A login maps to the Authentication model (action success or failure, app Cloudflare); every other record maps to the Change model, action created, deleted, read or modified from the action type (create, delete, view, update) with status success or failure from the result. The event time is action.time",
+  "docs": [
+    "https://developers.cloudflare.com/api/resources/accounts/subresources/logs/subresources/audit/methods/list/",
+    "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/"
+  ],
+  "decoder": "json",
+  "cim": {
+    "models": [
+      "Change",
+      "Authentication"
+    ]
+  },
+  "fields": [
+    "id",
+    "account",
+    "action",
+    "actor",
+    "raw",
+    "resource",
+    "zone",
+    "event_id",
+    "vendor_action",
+    "message",
+    "signature",
+    "result",
+    "user",
+    "user_id",
+    "user_type",
+    "actor_context",
+    "src",
+    "token_id",
+    "token_name",
+    "http_method",
+    "uri_path",
+    "status_code",
+    "http_user_agent",
+    "ray_id",
+    "object",
+    "object_category",
+    "product",
+    "scope",
+    "account_id",
+    "account_name",
+    "zone_id",
+    "zone_name",
+    "dest",
+    "app",
+    "status",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

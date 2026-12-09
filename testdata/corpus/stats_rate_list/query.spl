@@ -1,0 +1,1 @@
+index=web | stats rate(bytes) AS bps, count, list(uri) AS uris by host | eval listed=mvcount(uris) | fields host, bps, count, listed

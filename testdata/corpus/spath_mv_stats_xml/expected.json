@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "event.tag",
+    "event.user",
+    "count",
+    "ns"
+  ],
+  "rows": [
+    {
+      "count": 1,
+      "event.tag": "a",
+      "event.user": "u2",
+      "ns": [
+        "2"
+      ]
+    },
+    {
+      "count": 1,
+      "event.tag": "c",
+      "event.user": "u2",
+      "ns": [
+        "2"
+      ]
+    }
+  ]
+}

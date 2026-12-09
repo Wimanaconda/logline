@@ -1,0 +1,1 @@
+| from summary=web_status_1h | sort -count | head 3

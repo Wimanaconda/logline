@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "name": "okta",
+  "version": "1.0.0",
+  "title": "Okta",
+  "description": "Okta's System Log: sign-ins, MFA, password and account changes, app assignments and admin actions, read with the System Log API, parsed by the okta:system sourcetype (Authentication and Change), with a sign-in dashboard and saved searches for failed sign-ins and admin changes.",
+  "publisher": "Logline",
+  "connects": ["okta"],
+  "docs": [
+    "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/SystemLog/",
+    "https://developer.okta.com/docs/reference/rl-global-mgmt/",
+    "https://help.okta.com/en-us/content/topics/security/api.htm"
+  ],
+  "connectors": [
+    {
+      "name": "system-log",
+      "title": "System Log",
+      "description": "Polls GET /api/v1/logs with since and until, oldest first, 1000 records a page, following the Link header. The token is an Okta API token (Security, API, Tokens) of an account allowed to read the System Log, such as a read-only administrator.",
+      "docs": ["https://developer.okta.com/docs/api/openapi/okta-management/management/tag/SystemLog/"],
+      "hosts": ["*.okta.com", "*.oktapreview.com", "*.okta-emea.com", "*.okta-gov.com"],
+      "settings": [
+        {"name": "domain", "title": "Okta domain", "type": "host", "required": true, "example": "yourcompany.okta.com", "help": "The org's Okta domain (not a custom domain)."},
+        {"name": "token", "title": "API token", "type": "secret", "required": true}
+      ],
+      "auth": {"type": "header", "name": "Authorization", "value": "SSWS {{token}}"},
+      "request": {
+        "url": "https://{{domain}}/api/v1/logs",
+        "query": {"since": "{{window.start}}", "until": "{{window.end}}", "sortOrder": "ASCENDING", "limit": "1000"}
+      },
+      "pagination": {"type": "link"},
+      "records": {"time": "published", "id": "uuid"},
+      "window": {"start": "1h", "overlap": "2m", "delay": "1m", "max": "6h"},
+      "interval": "60s",
+      "requests_per_minute": 30,
+      "event": {"sourcetype": "okta:system", "source": "okta:{{domain}}", "host": "{{domain}}"}
+    }
+  ],
+  "sourcetypes": ["okta:system"],
+  "dashboards": [
+    {
+      "id": "okta-sign-ins",
+      "title": "Okta sign-ins",
+      "description": "Okta's System Log: sign-ins by result, the users and addresses failing most, MFA and admin changes.",
+      "tags": ["okta", "authentication"],
+      "earliest": "-24h",
+      "latest": "now",
+      "refresh_s": 300,
+      "searches": [{"id": "okta", "query": "index=* sourcetype=okta:system"}],
+      "panels": [
+        {"id": "successes", "title": "Successful sign-ins", "type": "single", "base": "okta", "query": "| search eventType=user.session.start action=success | stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "failures", "title": "Failed sign-ins", "type": "single", "base": "okta", "query": "| search eventType=user.session.start action=failure | stats count", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "users", "title": "Users", "type": "single", "base": "okta", "query": "| stats dc(user) as users", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "countries", "title": "Countries", "type": "single", "base": "okta", "query": "| stats dc(src_country) as countries", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "by-result", "title": "Sign-ins by result", "type": "area", "base": "okta", "query": "| search eventType=user.session.start | timechart count by action", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "event-types", "title": "Events by type", "type": "pie", "base": "okta", "query": "| stats count by eventType | sort - count | head 8", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "failing-users", "title": "Users failing to sign in", "type": "table", "base": "okta", "query": "| search eventType=user.session.start action=failure | stats count as failures, dc(src) as addresses, values(src_country) as countries by user | sort - failures | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "admin-changes", "title": "Admin and policy changes", "type": "table", "base": "okta", "query": "| search eventType=user.account.privilege.* OR eventType=policy.* OR eventType=application.user_membership.* | table _time, eventType, user, displayMessage | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "okta-failed-sign-ins",
+      "title": "Okta: failed sign-ins by user",
+      "description": "Users with five or more failed sign-ins in the last hour, with the addresses they came from.",
+      "query": "index=* sourcetype=okta:system eventType=user.session.start action=failure | stats count as failures, values(src) as addresses by user | where failures >= 5 | sort - failures",
+      "earliest": "-1h",
+      "latest": "now",
+      "schedule": {"cron": "0 * * * *", "enabled": false}
+    },
+    {
+      "id": "okta-admin-changes",
+      "title": "Okta: administrator role changes",
+      "description": "Administrator roles granted or revoked in the last day.",
+      "query": "index=* sourcetype=okta:system eventType=user.account.privilege.* | table _time, eventType, user, displayMessage",
+      "earliest": "-24h",
+      "latest": "now"
+    }
+  ]
+}

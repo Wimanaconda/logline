@@ -1,0 +1,18 @@
+-- query: index=os | stats count by action | addcoltotals labelfield=action
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: action:string count:number
+-- sql:
+SELECT toString(t1.`fields`.`action`) AS `action`, count() AS `count`
+FROM (
+    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+    FROM `logline`.`events`
+    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+      AND (`index` = 'os')
+) AS t1
+WHERE t1.`fields`.`action` IS NOT NULL
+GROUP BY `action`
+ORDER BY `action`
+-- residual:
+  addcoltotals labelfield=action label="Total"

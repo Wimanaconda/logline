@@ -1,0 +1,2 @@
+-- query: | from summary=nope
+-- error: from: there is no summary named nope that you can read

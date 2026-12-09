@@ -1,0 +1,54 @@
+/* Copyright 2026 Carbon Hammer LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Settings, Storage and backups (page-storage.js), on the settings kit
+   (kit.css); these are its own few pieces, from app.css's tokens. */
+
+.st-para { margin: 0 0 10px; max-width: 78ch; }
+
+/* The disks: one tile each, with its meter. */
+.st-disks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.st-disk { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.st-disk.is-retired { opacity: .75; border-style: dashed; }
+.st-disk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.st-disk-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: var(--kit-soft); color: var(--accent); }
+.st-disk-icon .sv-ic { width: 17px; height: 17px; }
+.st-disk-name { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 13.5px; }
+.st-disk-name .kit-mono { color: var(--muted); font-size: 12px; }
+.st-disk .kit-hint { margin: 0; }
+
+/* The ways to change it: a title, a line and the command. */
+.st-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.st-step { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--kit-radius); background: var(--kit-field); }
+.st-step-head { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+.st-step .kit-hint { margin: 0; }
+.st-step pre { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* What uses the space: each filesystem with what lives on it. */
+.st-fs { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 14px; border-bottom: 1px solid var(--border); }
+.st-fs:first-child { padding-top: 0; }
+.st-fs .kit-meter-head span:first-child { color: var(--text); font-weight: 600; font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.st-fs .kit-hint { margin: 0; }
+.st-uses { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-use { padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--kit-field); color: var(--muted); font-size: 12px; }
+
+/* The checks, worst first. */
+.st-checks { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.st-check { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.st-check:last-child { border-bottom: 0; }
+.st-check .kit-chip { flex: none; min-width: 84px; justify-content: center; }
+.st-check-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13.5px; }
+.st-check-msg { color: var(--muted); overflow-wrap: anywhere; }
+.st-check-fix { display: inline-flex; align-items: flex-start; gap: 5px; color: var(--text); font-size: 12.5px; overflow-wrap: anywhere; }
+.st-check-fix .sv-ic { flex: none; margin-top: 2px; color: var(--accent); }
+
+/* The backups on this host. */
+.st-tablewrap { box-shadow: none; }
+.st-table td { padding: 9px 14px; }
+.st-table code { font-size: 12px; white-space: nowrap; }
+#st-backups .kit-kv { margin-bottom: 6px; }
+#st-tier .kit-kv, #st-tier .kit-meter { margin-bottom: 14px; }
+
+@media (max-width: 640px) {
+  .st-check { flex-direction: column; gap: 6px; }
+}

@@ -1,0 +1,100 @@
+# Security scanning (docs/SECURITY-SCANNING.md): Go's vulnerability
+# database against the code the engine and the agent actually call
+# (govulncheck), gosec's static checks, and gitleaks over the whole
+# history for committed secrets. On every pull request and main, and
+# every Monday, since a new advisory can land on code that did not
+# change. Every tool is pinned and runs from the Go module proxy, so
+# nothing is downloaded outside the checksum database.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Vulnerabilities in the modules and the standard library that the
+  # code reaches, for Linux (the engine and the agent) and for the
+  # agent's other systems. A finding fails the job; the fix is usually a
+  # module or toolchain bump (go.mod's toolchain line).
+  govulncheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The toolchain go.mod names, installed as it is: a tool built with
+      # the go line's older Go cannot type-check the newer standard
+      # library the toolchain line selects.
+      - id: go
+        run: echo "version=$(sed -n 's/^toolchain go//p' go.mod)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.go.outputs.version }}
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0 && govulncheck -version
+      - name: The engine, the agent and the tools (Linux)
+        run: govulncheck ./...
+      - name: The agent on Windows and macOS
+        run: |
+          GOOS=windows govulncheck ./cmd/logline-agent
+          GOOS=darwin govulncheck ./cmd/logline-agent
+
+  # Static security checks. The rules left out are explained in
+  # docs/SECURITY-SCANNING.md; a finding that was read and is safe
+  # carries `// #nosec Gxxx -- why` on its line.
+  gosec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The toolchain go.mod names, installed as it is: a tool built with
+      # the go line's older Go cannot type-check the newer standard
+      # library the toolchain line selects.
+      - id: go
+        run: echo "version=$(sed -n 's/^toolchain go//p' go.mod)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.go.outputs.version }}
+      - name: gosec
+        run: >-
+          go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -quiet
+          -exclude=G104,G301,G302,G306,G103,G115,G404
+          -exclude-dir=ssotest -exclude-dir=s3test -exclude-dir=sftptest
+          -exclude-dir=statetest -exclude-dir=e2e
+          ./...
+
+  # Secrets in any commit. Findings read and known not to be secrets
+  # (test fixtures, synthetic sample logs) are in .gitleaksignore by
+  # fingerprint; values are redacted in the log.
+  gitleaks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The toolchain go.mod names, installed as it is: a tool built with
+      # the go line's older Go cannot type-check the newer standard
+      # library the toolchain line selects.
+      - id: go
+        run: echo "version=$(sed -n 's/^toolchain go//p' go.mod)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.go.outputs.version }}
+      - name: gitleaks
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner -v .

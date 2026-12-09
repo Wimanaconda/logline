@@ -1,0 +1,1 @@
+index=web | stats avg(bytes) as avg_bytes, max(bytes) as max_bytes by host | foreach *_bytes [eval <<FIELD>>=round(<<FIELD>>/1024, 1), <<MATCHSTR>>_label="kb"]

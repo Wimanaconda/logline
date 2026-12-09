@@ -1,0 +1,54 @@
+{
+  "columns": [
+    "service",
+    "level",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 5,
+      "level": "error",
+      "service": "auth-svc"
+    },
+    {
+      "count": 46,
+      "level": "info",
+      "service": "auth-svc"
+    },
+    {
+      "count": 18,
+      "level": "warn",
+      "service": "auth-svc"
+    },
+    {
+      "count": 7,
+      "level": "error",
+      "service": "catalog"
+    },
+    {
+      "count": 51,
+      "level": "info",
+      "service": "catalog"
+    },
+    {
+      "count": 13,
+      "level": "warn",
+      "service": "catalog"
+    },
+    {
+      "count": 11,
+      "level": "error",
+      "service": "checkout"
+    },
+    {
+      "count": 47,
+      "level": "info",
+      "service": "checkout"
+    },
+    {
+      "count": 19,
+      "level": "warn",
+      "service": "checkout"
+    }
+  ]
+}

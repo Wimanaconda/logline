@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "_time",
+    "host",
+    "source",
+    "sourcetype",
+    "_raw"
+  ],
+  "rows": [
+    {
+      "_raw": null,
+      "_time": "2026-11-05T12:00:00.000Z",
+      "host": null,
+      "source": null,
+      "sourcetype": null
+    }
+  ]
+}

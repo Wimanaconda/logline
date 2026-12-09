@@ -1,0 +1,4 @@
+LEEF:1.0|ExampleCo|MailGuard|4.2|MSG_QUARANTINED|src=192.0.2.10	dst=198.51.100.25	sev=5	cat=spam	srcPort=50311	dstPort=25	usrName=joe.black	proto=TCP	devTime=Nov 05 2026 14:21:44
+LEEF:2.0|ExampleCo|NetWatch|1.0|41|^|src=10.0.1.8^dst=10.0.0.5^sev=7^srcPort=81^dstPort=21^proto=TCP^cat=anomaly^devTime=1793888521000
+<13>Nov  5 14:22:01 fw-edge-1 LEEF:2.0|ExampleCo|EdgeGuard|3.2|DENY|x09|devTime=Nov 05 2026 14:22:01	proto=UDP	src=203.0.113.9	srcPort=5353	dst=10.0.1.5	dstPort=53	action=blocked	usrName=-	sev=3	cat=firewall
+<134>2026-11-05T14:22:05Z idp-1 LEEF:1.0|ExampleCo|SignOn|2.1|LOGIN_FAILED|identSrc=198.51.100.77	usrName=alice	sev=6	cat=authentication	reason=bad password

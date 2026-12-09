@@ -1,0 +1,4 @@
+<38>1 2026-11-05T14:22:01Z bastion sshd 2231 - - Connection closed by 198.51.100.23 port 51722 [preauth]
+<165>1 2026-11-05T14:22:01.204Z web-03 shop 4211 ID47 [exampleSDID@32473 order="4211"] order 4211 shipped
+<14>2026-11-05T14:22:09+00:00 web-03 cron[811]: (root) CMD (/usr/local/bin/rotate-logs)
+<34>Oct 11 22:14:15 mymachine su[12345]: 'su root' failed for lonvick on /dev/pts/8

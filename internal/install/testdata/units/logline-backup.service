@@ -1,0 +1,34 @@
+# Written by `logline install`. Started nightly by logline-backup.timer; see docs/BACKUP.md.
+[Unit]
+Description=Logline nightly backup
+Documentation=https://logline.cloud/docs/backup
+After=logline-clickhouse.service
+Wants=logline-clickhouse.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/logline backup --scheduled --keep 7
+Environment=LOGLINE_BACKUP_SANDBOX=1
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+ReadWritePaths=/var/lib/logline
+CPUAccounting=true
+MemoryAccounting=true
+IOAccounting=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native

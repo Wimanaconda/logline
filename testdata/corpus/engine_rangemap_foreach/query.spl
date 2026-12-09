@@ -1,0 +1,1 @@
+index=web | head 4 | fillnull | rangemap field=status ok=200-299 default=other | foreach byte* [eval <<FIELD>>_kb=round(<<FIELD>>/1024)] | table status, range, bytes, bytes_kb

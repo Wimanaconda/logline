@@ -1,0 +1,1 @@
+index=web | chart max(bytes) by status

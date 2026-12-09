@@ -1,0 +1,21 @@
+-- query: index=web | stats count AS hits, dc(clientip) AS users by status | sort -hits
+-- range: 2026-08-07T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_status_1h (span 1h)
+--   from the summary: 2026-08-07T12:00:00Z to 2026-11-05T12:00:00Z
+--   from the events: none
+-- output: results
+-- schema: status:string hits:number users:number
+-- sql:
+SELECT *
+FROM (
+    SELECT `status`, countMerge(`__s1`) AS `hits`, uniqExactMerge(`__s2`) AS `users`
+    FROM (
+        SELECT `sm`.`status` AS `status`, `sm`.`__s1` AS `__s1`, `sm`.`__s3` AS `__s2`
+        FROM `logline`.`summary_b2` AS `sm`
+        WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1786104000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+    ) AS t2
+    GROUP BY `status`
+    ORDER BY `status`
+) AS t3
+ORDER BY t3.`hits` DESC, t3.`status` ASC
+LIMIT 10000

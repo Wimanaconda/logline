@@ -1,0 +1,1 @@
+index=os sourcetype=linux_secure src_port=6* | stats count by ssh_outcome, ssh_method | sort ssh_outcome, ssh_method

@@ -1,0 +1,21 @@
+-- query: index=web status=500 OR host=web-01 | stats count by index
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: index:string count:number
+-- sql:
+SELECT `index`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t1.`index` AS `index`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'web') AND ((lowerUTF8(toString(`fields`.`status`)) = '500') OR (lowerUTF8(`host`) = 'web-01')))
+    ) AS t1
+    WHERE t1.`index` IS NOT NULL
+    GROUP BY `index`
+)) AS t2
+GROUP BY `index`
+ORDER BY `index`

@@ -1,0 +1,25 @@
+-- query: index=* | spath | where isnotnull(ts) AND duration_ms > 1900 | stats count by service
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: service:string count:number
+-- sql:
+SELECT arrayJoin(arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t3.`fields`.`service`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t3.`fields`.`service`), '')), [ifNull(toJSONString(t3.`fields`.`service`), '')])))) AS `service`, count() AS `count`
+FROM (
+    SELECT *
+    FROM (
+        WITH if(match(t1.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayFilter(__p -> __p.1 != '', arrayFold((__a, __t) -> multiIf(startsWith(__t, '<![CDATA['), (__a.1, arrayPushBack(__a.2, (arrayStringConcat(__a.1, '.'), substring(__t, 10, length(__t) - 12)))), startsWith(__t, '<?') OR startsWith(__t, '<!'), __a, startsWith(__t, '</'), (arrayPopBack(__a.1), __a.2), startsWith(__t, '<'), (if(endsWith(__t, '/>'), __a.1, arrayPushBack(__a.1, extract(__t, '^<([^\\s/>]+)'))), arrayConcat(__a.2, arrayMap(__g -> (concat(arrayStringConcat(arrayPushBack(__a.1, extract(__t, '^<([^\\s/>]+)')), '.'), '{@', __g[1], '}'), decodeXMLComponent(concat(__g[2], __g[3]))), extractAllGroupsVertical(__t, '\\s([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')')))), replaceRegexpAll(__t, '^\\s+|\\s+$', '') = '', __a, (__a.1, arrayPushBack(__a.2, (arrayStringConcat(__a.1, '.'), decodeXMLComponent(replaceRegexpAll(__t, '^\\s+|\\s+$', '')))))), extractAll(t1.`_raw`, '<!\\[CDATA\\[(?s:.*?)\\]\\]>|<!--(?s:.*?)-->|<[^>]*>|[^<]+'), (CAST([], 'Array(String)'), CAST([], 'Array(Tuple(String, String))'))).2), CAST([], 'Array(Tuple(String, String))')) AS __spath_xml
+        SELECT * REPLACE (CAST(JSONMergePatch(toJSONString(t1.`fields`), multiIf(match(t1.`_raw`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), concat('{', arrayStringConcat(arrayMap(__k -> concat(toJSONString(__k), ':', if(countEqual(arrayMap(__p -> __p.1, __spath_xml), __k) = 1, toJSONString(arrayFirst(__p -> __p.1 = __k, __spath_xml).2), toJSONString(arrayMap(__p -> __p.2, arrayFilter(__p -> __p.1 = __k, __spath_xml))))), arrayDistinct(arrayMap(__p -> __p.1, __spath_xml))), ','), '}'), JSONType(t1.`_raw`) = 'Object', t1.`_raw`, '{}')), 'JSON') AS `fields`)
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (NOT startsWith(`index`, '_'))
+        ) AS t1
+        SETTINGS input_format_try_infer_dates = 0, input_format_try_infer_datetimes = 0
+    ) AS t2
+    WHERE and(isNotNull(t2.`fields`.`ts`), arrayExists(__l -> (toFloat64OrNull(toString(__l)) > 1900), arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', if(JSONType(ifNull(toJSONString(t2.`fields`.`duration_ms`), '')) = 'Array', JSONExtractArrayRaw(ifNull(toJSONString(t2.`fields`.`duration_ms`), '')), [ifNull(toJSONString(t2.`fields`.`duration_ms`), '')])))))
+) AS t3
+WHERE t3.`fields`.`service` IS NOT NULL
+GROUP BY `service`
+ORDER BY `service`

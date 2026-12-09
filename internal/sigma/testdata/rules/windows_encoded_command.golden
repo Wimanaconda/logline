@@ -1,0 +1,8 @@
+## document at line 1
+title: PowerShell started with an encoded command
+level: high (severity high)
+attack: attack.execution, attack.t1059.001
+mapping: product windows, category process_creation
+search: index=* sourcetype="windows:event:json" Channel="Microsoft-Windows-Sysmon/Operational" EventID=1 Image="*\\powershell.exe" CommandLine IN ("* -enc *", "* /enc *", "* –enc *", "* —enc *", "* ―enc *", "* -encodedcommand *", "* /encodedcommand *", "* –encodedcommand *", "* —encodedcommand *", "* ―encodedcommand *", "*SW52b2tlLVdlYlJlcXVlc3*", "*ludm9rZS1XZWJSZXF1ZXN0*", "*JbnZva2UtV2ViUmVxdWVzd*")
+fields: CommandLine, Image
+

@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "user",
+    "count",
+    "sources"
+  ],
+  "rows": [
+    {
+      "count": 42,
+      "sources": 4,
+      "user": "admin"
+    },
+    {
+      "count": 73,
+      "sources": 7,
+      "user": "alice"
+    },
+    {
+      "count": 75,
+      "sources": 7,
+      "user": "bob"
+    },
+    {
+      "count": 66,
+      "sources": 7,
+      "user": "carol"
+    },
+    {
+      "count": 34,
+      "sources": 4,
+      "user": "oracle"
+    },
+    {
+      "count": 20,
+      "sources": 4,
+      "user": "root"
+    },
+    {
+      "count": 35,
+      "sources": 4,
+      "user": "test"
+    },
+    {
+      "count": 35,
+      "sources": 4,
+      "user": "ubuntu"
+    }
+  ]
+}

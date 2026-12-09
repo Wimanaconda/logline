@@ -1,0 +1,45 @@
+Logline
+Copyright 2026 Carbon Hammer LLC
+
+This product is licensed under the Apache License, Version 2.0 (the
+LICENSE file). The Logline name and logo are trademarks of Carbon Hammer
+LLC; the license grants no right to use them (its section 6), and
+TRADEMARKS.md says how they may be used. Logline is not affiliated with,
+endorsed by or sponsored by Splunk; "SPL-compatible" describes the search
+syntax it accepts.
+
+Logline contains the following third-party components, each under its own
+license, which governs that component. The license texts are in the Go
+module cache for the modules and beside the files for the UI libraries
+(internal/server/ui/vendor).
+
+Go modules compiled into the binary
+
+  The Go standard library                      BSD-3-Clause  The Go Authors
+  golang.org/x/crypto                           BSD-3-Clause  The Go Authors
+  golang.org/x/sys                              BSD-3-Clause  The Go Authors
+  golang.org/x/oauth2                           BSD-3-Clause  The Go Authors
+  golang.org/x/net                              BSD-3-Clause  The Go Authors
+  golang.org/x/text                             BSD-3-Clause  The Go Authors
+  github.com/coreos/go-oidc/v3                  Apache-2.0    CoreOS, Inc.
+  github.com/go-jose/go-jose/v4                 Apache-2.0    Square Inc. and the go-jose authors
+  github.com/go-ldap/ldap/v3                    MIT           Michael Mitton and contributors
+  github.com/go-asn1-ber/asn1-ber               MIT           Michael Mitton and contributors
+  github.com/Azure/go-ntlmssp                   MIT           Microsoft
+  github.com/google/uuid                        BSD-3-Clause  Google Inc.
+
+Browser libraries served by the embedded web interface
+
+  Apache ECharts                                Apache-2.0    The Apache Software Foundation
+  GridStack.js                                  MIT           Alain Dumesny and contributors
+
+Separate programs the installer downloads, not part of Logline
+
+  ClickHouse                                    Apache-2.0    ClickHouse, Inc.
+  Vector                                        MPL-2.0       Datadog, Inc.
+
+The Apache-2.0 components are used under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0); this file is the NOTICE
+their license asks for. The MIT and BSD components require that their
+copyright notices and license text accompany them, which the module
+cache and the vendor directory do.

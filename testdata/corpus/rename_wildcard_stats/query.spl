@@ -1,0 +1,1 @@
+index=web | rename client* AS src_* | stats count, avg(bytes) AS avg_bytes, max(bytes) AS max_bytes by src_ip | rename *_bytes AS bytes_* | sort -count, src_ip | head 3

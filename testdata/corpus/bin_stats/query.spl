@@ -1,0 +1,1 @@
+index=web | bin span=12h _time | stats count by _time

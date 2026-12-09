@@ -1,0 +1,1 @@
+index=os | eval who = upper(user) . "@" . src, n = len(user) | where like(who, "A%") | stats count by who, n | sort -count, +who | head 5

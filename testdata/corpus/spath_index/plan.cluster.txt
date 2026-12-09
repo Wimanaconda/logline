@@ -1,0 +1,49 @@
+-- query: index=app | head 2 | eval j="{\"a\":[{\"b\":1},{\"b\":\"two\"}],\"c\":[[\"x\",\"y\"],[\"z\"]]}" | spath input=j output=first path=a{0}.b | spath input=j output=second path=a{1}.b | spath input=j output=none path=a{5}.b | spath input=j output=all path=a{}.b | spath input=j output=inner path=c{}{1} | spath input=j output=nested path=c{1}{0} | table first, second, none, all, inner, nested
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: first:string second:string none:string all:array inner:array nested:string
+-- sql:
+SELECT *
+FROM (
+    SELECT t10.`first` AS `first`, t10.`second` AS `second`, t10.`none` AS `none`, t10.`all` AS `all`, t10.`inner` AS `inner`, t10.`nested` AS `nested`
+    FROM (
+        SELECT *, if(match(t9.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), CAST([], 'Array(Tuple(String, String))'))), 1), multiIf(JSONType(if(length(JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))) > 0, JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))[1], 'null')) = 'String', JSONExtractString(if(length(JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))) > 0, JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))[1], 'null')), JSONType(if(length(JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))) > 0, JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))[1], 'null')) = 'Null', NULL, JSONExtractRaw(if(length(JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))) > 0, JSONExtractArrayRaw(if(length(JSONExtractArrayRaw(t9.`j`, 'c')) > 1, JSONExtractArrayRaw(t9.`j`, 'c')[2], 'null'))[1], 'null')))) AS `nested`
+        FROM (
+            SELECT *, if(match(t8.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arraySlice(arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<c(\\s[^>]*?)?(?:/>|>(.*?)</c\\s*>)')), [('', t8.`j`)])), 1, 1))), arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', arrayMap(__j -> if(length(JSONExtractArrayRaw(__j)) > 1, JSONExtractArrayRaw(__j)[2], 'null'), JSONExtractArrayRaw(t8.`j`, 'c'))))) AS `inner`
+            FROM (
+                SELECT *, if(match(t7.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<b(\\s[^>]*?)?(?:/>|>(.*?)</b\\s*>)')), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<a(\\s[^>]*?)?(?:/>|>(.*?)</a\\s*>)')), [('', t7.`j`)])))))), arrayMap(__j -> if(JSONType(__j) = 'String', JSONExtractString(__j), __j), arrayFilter(__j -> JSONType(__j) != 'Null', arrayMap(__j -> JSONExtractRaw(__j, 'b'), JSONExtractArrayRaw(t7.`j`, 'a'))))) AS `all`
+                FROM (
+                    SELECT *, if(match(t6.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<b(\\s[^>]*?)?(?:/>|>(.*?)</b\\s*>)')), arraySlice(arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<a(\\s[^>]*?)?(?:/>|>(.*?)</a\\s*>)')), [('', t6.`j`)])), 5, 1))))), 1), multiIf(JSONType(if(length(JSONExtractArrayRaw(t6.`j`, 'a')) > 5, JSONExtractArrayRaw(t6.`j`, 'a')[6], 'null'), 'b') = 'String', JSONExtractString(if(length(JSONExtractArrayRaw(t6.`j`, 'a')) > 5, JSONExtractArrayRaw(t6.`j`, 'a')[6], 'null'), 'b'), JSONType(if(length(JSONExtractArrayRaw(t6.`j`, 'a')) > 5, JSONExtractArrayRaw(t6.`j`, 'a')[6], 'null'), 'b') = 'Null', NULL, JSONExtractRaw(if(length(JSONExtractArrayRaw(t6.`j`, 'a')) > 5, JSONExtractArrayRaw(t6.`j`, 'a')[6], 'null'), 'b'))) AS `none`
+                    FROM (
+                        SELECT *, if(match(t5.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<b(\\s[^>]*?)?(?:/>|>(.*?)</b\\s*>)')), arraySlice(arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<a(\\s[^>]*?)?(?:/>|>(.*?)</a\\s*>)')), [('', t5.`j`)])), 1, 1))))), 1), multiIf(JSONType(if(length(JSONExtractArrayRaw(t5.`j`, 'a')) > 1, JSONExtractArrayRaw(t5.`j`, 'a')[2], 'null'), 'b') = 'String', JSONExtractString(if(length(JSONExtractArrayRaw(t5.`j`, 'a')) > 1, JSONExtractArrayRaw(t5.`j`, 'a')[2], 'null'), 'b'), JSONType(if(length(JSONExtractArrayRaw(t5.`j`, 'a')) > 1, JSONExtractArrayRaw(t5.`j`, 'a')[2], 'null'), 'b') = 'Null', NULL, JSONExtractRaw(if(length(JSONExtractArrayRaw(t5.`j`, 'a')) > 1, JSONExtractArrayRaw(t5.`j`, 'a')[2], 'null'), 'b'))) AS `second`
+                        FROM (
+                            SELECT *, if(match(t4.`j`, '^\\s*<[A-Za-z_:?!](?s:.*)>\\s*$'), arrayElementOrNull(arrayFilter(__v -> __v != '', arrayMap(__x -> multiIf(match(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$'), replaceRegexpOne(__x.2, '^\\s*<!\\[CDATA\\[((?s:.*))\\]\\]>\\s*$', '\\1'), position(__x.2, '<') > 0, replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''), decodeXMLComponent(replaceRegexpAll(__x.2, '^\\s+|\\s+$', ''))), arrayFlatten(arrayMap(__x -> arrayMap(__g -> (__g[1], __g[2]), extractAllGroupsVertical(__x.2, '(?s)<b(\\s[^>]*?)?(?:/>|>(.*?)</b\\s*>)')), CAST([], 'Array(Tuple(String, String))'))))), 1), multiIf(JSONType(if(length(JSONExtractArrayRaw(t4.`j`, 'a')) > 0, JSONExtractArrayRaw(t4.`j`, 'a')[1], 'null'), 'b') = 'String', JSONExtractString(if(length(JSONExtractArrayRaw(t4.`j`, 'a')) > 0, JSONExtractArrayRaw(t4.`j`, 'a')[1], 'null'), 'b'), JSONType(if(length(JSONExtractArrayRaw(t4.`j`, 'a')) > 0, JSONExtractArrayRaw(t4.`j`, 'a')[1], 'null'), 'b') = 'Null', NULL, JSONExtractRaw(if(length(JSONExtractArrayRaw(t4.`j`, 'a')) > 0, JSONExtractArrayRaw(t4.`j`, 'a')[1], 'null'), 'b'))) AS `first`
+                            FROM (
+                                SELECT *, '{"a":[{"b":1},{"b":"two"}],"c":[["x","y"],["z"]]}' AS `j`
+                                FROM (
+                                    SELECT *
+                                    FROM cluster('logline', view(
+                                        SELECT *
+                                        FROM (
+                                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                                            FROM `logline`.`events`
+                                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                                              AND (`index` = 'app')
+                                        ) AS t1
+                                        ORDER BY t1.`_time` DESC
+                                        LIMIT 2
+                                    )) AS t2
+                                    ORDER BY t2.`_time` DESC
+                                    LIMIT 2
+                                ) AS t3
+                            ) AS t4
+                        ) AS t5
+                    ) AS t6
+                ) AS t7
+            ) AS t8
+        ) AS t9
+    ) AS t10
+) AS t11
+LIMIT 1000

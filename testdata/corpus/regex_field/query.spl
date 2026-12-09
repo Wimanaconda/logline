@@ -1,0 +1,1 @@
+index=web | regex uri="^/api/v1/orders" | stats count by uri

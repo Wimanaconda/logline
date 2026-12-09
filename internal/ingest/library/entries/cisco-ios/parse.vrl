@@ -1,0 +1,57 @@
+# The level is a digit; name it with the syslog words.
+sev = to_int(.fields.severity_id) ?? 6
+.fields.severity = get(["emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"], [sev]) ?? "info"
+if exists(.fields.facility) && exists(.fields.mnemonic) {
+  .fields.signature_id = (to_string(.fields.facility) ?? "") + "-" + (to_string(.fields.severity_id) ?? "") + "-" + (to_string(.fields.mnemonic) ?? "")
+}
+# The sequence number may come before or after the origin host.
+if exists(.fields.sequence2) {
+  s2 = del(.fields.sequence2)
+  .fields.sequence = to_int(s2) ?? s2
+}
+if exists(.fields.origin) {
+  .host = .fields.origin
+} else if exists(.fields.syslog_host) {
+  .host = .fields.syslog_host
+}
+.fields.dvc = .host
+.fields.app = "ios"
+.fields.vendor_product = "Cisco IOS"
+# The device's timestamp, when its clock is authoritative ('*' says it
+# was never set); a missing year is the current one, and a zone name is
+# applied when it is a fixed abbreviation we know.
+ts = to_string(.fields.timestamp) ?? ""
+if ts != "" && .fields.clock_flag != "*" {
+  m, err = parse_regex(ts, r'^(?P<mon>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})(?: (?P<year>\d{4}))? (?P<hms>\d{2}:\d{2}:\d{2}(?:\.\d+)?)$')
+  if err == null {
+    year = if m.year != null { to_string(m.year) } else { format_timestamp!(now(), "%Y") }
+    zones = {"UTC": "+0000", "GMT": "+0000", "EST": "-0500", "EDT": "-0400", "CST": "-0600", "CDT": "-0500", "MST": "-0700", "MDT": "-0600", "PST": "-0800", "PDT": "-0700", "CET": "+0100", "CEST": "+0200", "BST": "+0100", "IST": "+0530", "JST": "+0900", "AEST": "+1000", "AEDT": "+1100"}
+    off = get(zones, [to_string(.fields.timezone) ?? ""]) ?? null
+    if !is_string(off) { off = "+0000" }
+    s = to_string(m.mon) + " " + to_string(m.day) + " " + year + " " + to_string(m.hms) + " " + to_string!(off)
+    t, err = parse_timestamp(s, "%b %d %Y %H:%M:%S%.f %z")
+    if err == null { ._time = t }
+  }
+}
+if is_string(.fields.transport) { .fields.transport = downcase(string!(.fields.transport)) }
+# Change: configuration and reloads.
+mn = .fields.mnemonic
+if mn == "CONFIG_I" || mn == "CFGLOG_LOGGEDCMD" {
+  .fields.action = "modified"
+  .fields.object = "running-config"
+  .fields.object_category = "configuration"
+  .fields.status = "success"
+}
+if mn == "RELOAD" {
+  .fields.action = "restarted"
+  .fields.object = "system"
+  .fields.object_category = "device"
+  .fields.status = "success"
+}
+# Authentication: logins to the device.
+if .fields.login_result == "Success" || .fields.ssh_result == "Succeeded" { .fields.action = "success" }
+if .fields.login_result == "failed" || .fields.ssh_result == "Failed" { .fields.action = "failure" }
+# Network traffic: access-list log messages.
+if .fields.acl_action == "permitted" { .fields.action = "allowed" }
+if .fields.acl_action == "denied" { .fields.action = "blocked" }
+if exists(.fields.user) && !exists(.fields.dest) { .fields.dest = .host }

@@ -1,0 +1,86 @@
+# The gate every pull request passes, and main after each merge: the
+# same commands as the local gate in TODO.md ("Working on it"), on
+# Linux, with the integration tests against the ClickHouse the installer
+# pins and Vector from its pinned image.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # gofmt, both vets, the builds for the other systems the agent and the
+  # tools run on, and the unit tests.
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "gofmt wants to rewrite:"; echo "$files"; exit 1
+          fi
+      - name: go vet
+        run: go vet ./...
+      - name: go vet, integration tests included
+        run: go vet -tags integration ./...
+      - name: Build for Windows and macOS
+        run: |
+          GOOS=windows go build ./...
+          GOOS=darwin go build ./...
+      - name: Unit tests
+        run: go test -count=1 ./...
+
+  # The integration tests and the search corpus on a real ClickHouse, at
+  # the version internal/install/layout.go pins. Two runs: every package
+  # at once, then the tests that restart ClickHouse (storage, the
+  # conversion to a replica) on their own, since a restart under the
+  # first run fails whatever else is talking to the server.
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LOGLINE_CH_DSN: http://default:logline@127.0.0.1:8123
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Start the pinned ClickHouse
+        run: |
+          version="$(sed -n 's/^\tClickHouseVersion *= *"\(.*\)"$/\1/p' internal/install/layout.go)"
+          test -n "$version" || { echo "no ClickHouseVersion in internal/install/layout.go"; exit 1; }
+          docker run -d --name logline-ch -p 127.0.0.1:8123:8123 -e CLICKHOUSE_PASSWORD=logline -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 "clickhouse/clickhouse-server:$version"
+          for i in $(seq 1 60); do
+            curl -sf "$LOGLINE_CH_DSN/ping" >/dev/null && break
+            sleep 1
+          done
+          curl -sf "$LOGLINE_CH_DSN/?query=SELECT%20version()"
+      - name: Integration tests and the corpus
+        run: go test -count=1 -tags integration ./...
+      - name: The tests that restart ClickHouse
+        env:
+          LOGLINE_CH_CONTAINER: logline-ch
+        run: go test -count=1 -tags integration ./internal/e2e
+      - name: Nothing rewrote a golden file
+        run: git diff --exit-code
+      - name: ClickHouse's log, when something failed
+        if: failure()
+        run: docker logs --tail 200 logline-ch

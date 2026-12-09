@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "action",
+    "count",
+    "_time"
+  ],
+  "rows": [
+    {
+      "_time": null,
+      "action": "failure",
+      "count": 273
+    },
+    {
+      "_time": null,
+      "action": "success",
+      "count": 107
+    },
+    {
+      "_time": "2026-11-05T12:00:00.000Z",
+      "action": "none",
+      "count": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+-- query: index=web | stats values(method) as methods by host | nomv methods
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string methods:string
+-- sql:
+SELECT * EXCEPT (`methods`), arrayStringConcat(t3.`methods`, '
+') AS `methods`
+FROM (
+    SELECT `host`, arraySort(groupUniqArrayMerge(`__s1`)) AS `methods`
+    FROM cluster('logline', view(
+        SELECT t1.`host` AS `host`, groupUniqArrayState(toString(t1.`fields`.`method`)) AS `__s1`
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        ) AS t1
+        WHERE t1.`host` IS NOT NULL
+        GROUP BY `host`
+    )) AS t2
+    GROUP BY `host`
+    ORDER BY `host`
+) AS t3

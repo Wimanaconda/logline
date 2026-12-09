@@ -1,0 +1,64 @@
+{
+  "columns": [
+    "field",
+    "count",
+    "distinct_count",
+    "is_exact",
+    "max",
+    "mean",
+    "min",
+    "numeric_count",
+    "stdev",
+    "values"
+  ],
+  "rows": [
+    {
+      "count": 4,
+      "distinct_count": 2,
+      "field": "kind",
+      "is_exact": 1,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "numeric_count": 0,
+      "stdev": null,
+      "values": "[{\"value\":\"a\",\"count\":2},{\"value\":\"b\",\"count\":2}]"
+    },
+    {
+      "count": 4,
+      "distinct_count": 4,
+      "field": "n",
+      "is_exact": 1,
+      "max": 4,
+      "mean": 2.5,
+      "min": 1,
+      "numeric_count": 4,
+      "stdev": 1.290994,
+      "values": "[{\"value\":\"1\",\"count\":1},{\"value\":\"2\",\"count\":1}]"
+    },
+    {
+      "count": 3,
+      "distinct_count": 3,
+      "field": "size",
+      "is_exact": 1,
+      "max": 20,
+      "mean": 15,
+      "min": 10,
+      "numeric_count": 2,
+      "stdev": 7.071068,
+      "values": "[{\"value\":\"10\",\"count\":1},{\"value\":\"20\",\"count\":1}]"
+    },
+    {
+      "count": 4,
+      "distinct_count": 2,
+      "field": "tags",
+      "is_exact": 1,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "numeric_count": 0,
+      "stdev": null,
+      "values": "[{\"value\":\"p\",\"count\":4},{\"value\":\"q\",\"count\":4}]"
+    }
+  ]
+}

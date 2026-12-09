@@ -1,0 +1,40 @@
+{
+  "columns": [
+    "index",
+    "total",
+    "per_action",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 217,
+      "index": "app",
+      "per_action": "none",
+      "total": 1506
+    },
+    {
+      "count": 6,
+      "index": "net",
+      "per_action": "none",
+      "total": 1506
+    },
+    {
+      "count": 107,
+      "index": "os",
+      "per_action": "107",
+      "total": 1506
+    },
+    {
+      "count": 273,
+      "index": "os",
+      "per_action": "273",
+      "total": 1506
+    },
+    {
+      "count": 903,
+      "index": "web",
+      "per_action": "none",
+      "total": 1506
+    }
+  ]
+}

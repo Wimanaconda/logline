@@ -1,0 +1,17 @@
+-- query: index=web | top limit=5 status
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- summary: web_status_1h (span 1h)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+--   from the events: none
+-- output: results
+-- schema: status:string count:number percent:number
+-- sql:
+SELECT `status`, countMerge(`__s1`) AS `count`, countMerge(`__s1`) * 100 / sum(countMerge(`__s1`)) OVER () AS `percent`
+FROM (
+    SELECT `sm`.`status` AS `status`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_b2` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+) AS t2
+GROUP BY `status`
+ORDER BY `count` DESC, `status`
+LIMIT 5

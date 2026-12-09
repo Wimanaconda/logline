@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "first",
+    "all",
+    "second",
+    "ids",
+    "lang",
+    "none",
+    "prices",
+    "json_attr"
+  ],
+  "rows": [
+    {
+      "all": [
+        "Rivers \u0026 Hills",
+        "a \u003cb\u003e c"
+      ],
+      "first": "Rivers \u0026 Hills",
+      "ids": [
+        "b1",
+        "b2"
+      ],
+      "json_attr": null,
+      "lang": "en",
+      "none": null,
+      "prices": [
+        "10.5"
+      ],
+      "second": "a \u003cb\u003e c"
+    }
+  ]
+}

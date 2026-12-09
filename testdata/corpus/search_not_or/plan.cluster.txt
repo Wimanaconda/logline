@@ -1,0 +1,21 @@
+-- query: index=os NOT host=db-01 OR action=failure | stats count by host, action
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string action:string count:number
+-- sql:
+SELECT `host`, `action`, countMerge(`__s1`) AS `count`
+FROM cluster('logline', view(
+    SELECT t1.`host` AS `host`, toString(t1.`fields`.`action`) AS `action`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND ((`index` = 'os') AND (NOT (lowerUTF8(`host`) = 'db-01') OR (lowerUTF8(toString(`fields`.`action`)) = 'failure')))
+    ) AS t1
+    WHERE t1.`host` IS NOT NULL AND t1.`fields`.`action` IS NOT NULL
+    GROUP BY `host`, `action`
+)) AS t2
+GROUP BY `host`, `action`
+ORDER BY `host`, `action`

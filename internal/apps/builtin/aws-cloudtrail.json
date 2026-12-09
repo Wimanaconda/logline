@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "name": "aws-cloudtrail",
+  "version": "1.0.0",
+  "title": "AWS CloudTrail",
+  "description": "An AWS account's CloudTrail management events for one region (API calls, console sign-ins, IAM changes), read with CloudTrail's LookupEvents API, parsed by the aws:cloudtrail sourcetype (Authentication), with a dashboard and saved searches for root activity and console sign-in failures.",
+  "publisher": "Logline",
+  "connects": ["aws"],
+  "docs": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-cli.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html"
+  ],
+  "connectors": [
+    {
+      "name": "lookup-events",
+      "title": "Management events (LookupEvents)",
+      "description": "Polls LookupEvents for one region with a StartTime and EndTime window, 50 events a call, following NextToken, fifteen minutes behind now (CloudTrail's delivery delay). It reads the last 90 days of management events, not data events; add one input per region. The credentials need cloudtrail:LookupEvents.",
+      "docs": ["https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html"],
+      "hosts": ["cloudtrail.*.amazonaws.com"],
+      "settings": [
+        {"name": "region", "title": "Region", "type": "string", "required": true, "example": "us-east-1"},
+        {"name": "access_key_id", "title": "Access key id", "type": "string", "required": true, "example": "AKIA..."},
+        {"name": "secret_access_key", "title": "Secret access key", "type": "secret", "required": true},
+        {"name": "session_token", "title": "Session token", "type": "secret", "help": "Only for temporary credentials."}
+      ],
+      "auth": {"type": "aws_sigv4", "region": "{{region}}", "service": "cloudtrail", "access_key": "{{access_key_id}}", "secret_key": "{{secret_access_key}}", "session_token": "{{session_token}}"},
+      "request": {
+        "method": "POST",
+        "url": "https://cloudtrail.{{region}}.amazonaws.com/",
+        "headers": {"Content-Type": "application/x-amz-json-1.1", "X-Amz-Target": "com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.LookupEvents"},
+        "body": {"StartTime": "{{window.start|unix}}", "EndTime": "{{window.end|unix}}", "MaxResults": 50, "NextToken": "{{cursor}}"}
+      },
+      "pagination": {"type": "cursor", "next": "NextToken", "param": "NextToken", "in": "body"},
+      "records": {"path": "Events", "time": "EventTime", "time_format": "unix", "id": "EventId", "raw": "CloudTrailEvent"},
+      "window": {"start": "1h", "overlap": "5m", "delay": "15m", "max": "6h"},
+      "interval": "300s",
+      "requests_per_minute": 100,
+      "event": {"sourcetype": "aws:cloudtrail", "source": "aws:cloudtrail:{{region}}", "host": "cloudtrail.{{region}}"}
+    }
+  ],
+  "sourcetypes": ["aws:cloudtrail"],
+  "dashboards": [
+    {
+      "id": "aws-cloudtrail",
+      "title": "AWS CloudTrail",
+      "description": "CloudTrail management events: calls over time, the services and callers, errors, console sign-ins and root use.",
+      "tags": ["aws", "cloud"],
+      "earliest": "-24h",
+      "latest": "now",
+      "refresh_s": 600,
+      "searches": [{"id": "ct", "query": "index=* sourcetype=aws:cloudtrail"}],
+      "panels": [
+        {"id": "calls", "title": "Calls", "type": "single", "base": "ct", "query": "| stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "errors", "title": "Calls that failed", "type": "single", "base": "ct", "query": "| where isnotnull(errorCode) | stats count", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "callers", "title": "Callers", "type": "single", "base": "ct", "query": "| stats dc(user_arn) as callers", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "root", "title": "Root account use", "type": "single", "base": "ct", "query": "| search user_type=Root | stats count", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "by-service", "title": "Calls by service", "type": "area", "base": "ct", "query": "| timechart count by eventSource", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "errors-by-code", "title": "Errors by code", "type": "pie", "base": "ct", "query": "| where isnotnull(errorCode) | stats count by errorCode | sort - count | head 8", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "sign-ins", "title": "Console sign-ins", "type": "table", "base": "ct", "query": "| search eventName=ConsoleLogin | stats count by user, src, action | sort - count | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "iam", "title": "IAM changes", "type": "table", "base": "ct", "query": "| search eventSource=iam.amazonaws.com NOT eventName=Get* NOT eventName=List* | table _time, eventName, user, src | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "aws-root-activity",
+      "title": "AWS: root account activity",
+      "description": "Calls made with the root account in the last day.",
+      "query": "index=* sourcetype=aws:cloudtrail user_type=Root | table _time, eventName, eventSource, src, awsRegion",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "30 * * * *", "enabled": false}
+    },
+    {
+      "id": "aws-console-failures",
+      "title": "AWS: failed console sign-ins",
+      "description": "Console sign-ins that failed in the last hour, by user and address.",
+      "query": "index=* sourcetype=aws:cloudtrail eventName=ConsoleLogin action=failure | stats count by user, src",
+      "earliest": "-1h",
+      "latest": "now"
+    }
+  ]
+}

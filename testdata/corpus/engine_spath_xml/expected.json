@@ -1,0 +1,43 @@
+{
+  "columns": [
+    "first",
+    "ids",
+    "second",
+    "catalog.book.title",
+    "catalog.book{@id}"
+  ],
+  "rows": [
+    {
+      "catalog.book.title": [
+        "Rivers \u0026 Hills",
+        "a \u003cb\u003e c"
+      ],
+      "catalog.book{@id}": [
+        "b1",
+        "b2"
+      ],
+      "first": "Rivers \u0026 Hills",
+      "ids": [
+        "b1",
+        "b2"
+      ],
+      "second": "a \u003cb\u003e c"
+    },
+    {
+      "catalog.book.title": [
+        "Rivers \u0026 Hills",
+        "a \u003cb\u003e c"
+      ],
+      "catalog.book{@id}": [
+        "b1",
+        "b2"
+      ],
+      "first": "Rivers \u0026 Hills",
+      "ids": [
+        "b1",
+        "b2"
+      ],
+      "second": "a \u003cb\u003e c"
+    }
+  ]
+}

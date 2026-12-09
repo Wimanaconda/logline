@@ -1,0 +1,30 @@
+-- query: index=web earliest=11/03/2026:23:00:00 latest=11/04/2026:00:00:00 | head 2 | eval local=strftime(_time, "%Y-%m-%d %H:%M:%S"), day=relative_time(_time, "@d") | table _time, local, day
+-- range: 2026-11-03T17:30:00Z to 2026-11-03T18:30:00Z
+-- time zone: Asia/Kolkata
+-- output: events
+-- schema: _time:time local:string day:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t4.`_time` AS `_time`, t4.`local` AS `local`, t4.`day` AS `day`
+    FROM (
+        SELECT *, (toFloat64(toUnixTimestamp64Milli(toDateTime64(toStartOfDay(toDateTime64((toFloat64(toUnixTimestamp64Milli(t3.`_time`)) / 1000), 3, 'Asia/Kolkata')), 3, 'Asia/Kolkata'))) / 1000) AS `day`
+        FROM (
+            SELECT *, formatDateTime(toDateTime64((toFloat64(toUnixTimestamp64Milli(t2.`_time`)) / 1000), 3, 'Asia/Kolkata'), '%Y-%m-%d %H:%i:%S', 'Asia/Kolkata') AS `local`
+            FROM (
+                SELECT *
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1793727000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793730600000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+                ORDER BY t1.`_time` DESC
+                LIMIT 2
+            ) AS t2
+        ) AS t3
+    ) AS t4
+) AS t5
+ORDER BY t5.`_time` DESC
+LIMIT 1000

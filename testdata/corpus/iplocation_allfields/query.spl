@@ -1,0 +1,1 @@
+| makeresults | eval ip=split("45.33.32.156,10.0.0.5,203.0.113.9,2001:200::1,2a02:c7c::9,1.0.2.7,not-an-address", ",") | mvexpand ip | iplocation prefix=geo_ allfields=true ip | table ip geo_*

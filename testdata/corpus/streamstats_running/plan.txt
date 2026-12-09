@@ -1,0 +1,31 @@
+-- query: index=web | head 5 | streamstats count AS n, sum(bytes) AS running | table _time, host, bytes, n, running
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time host:string bytes:string n:number running:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos2`)
+FROM (
+    SELECT t4.`_time` AS `_time`, t4.`host` AS `host`, if(t4.`fields`.`bytes` IS NULL, NULL, toString(t4.`fields`.`bytes`)) AS `bytes`, t4.`n` AS `n`, t4.`running` AS `running`, t4.`__streamstats_pos2` AS `__streamstats_pos2`
+    FROM (
+        SELECT *, count() OVER w AS `n`, sum(toFloat64OrNull(toString(t3.`fields`.`bytes`))) OVER w AS `running`
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t2.`_time` DESC) AS `__streamstats_pos2`
+            FROM (
+                SELECT *
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+                ORDER BY t1.`_time` DESC
+                LIMIT 5
+            ) AS t2
+        ) AS t3
+        WINDOW w AS (ORDER BY t3.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t3.`_time` DESC, t3.`__streamstats_pos2` ASC
+    ) AS t4
+) AS t5
+ORDER BY t5.`_time` DESC, t5.`__streamstats_pos2` ASC
+LIMIT 1000

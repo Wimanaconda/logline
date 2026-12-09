@@ -1,0 +1,51 @@
+.fields.vendor_product = "Proxmox VE"
+# The actor in angle brackets made the change; an authentication line
+# names the account it is about instead.
+if exists(.fields.actor) && !exists(.fields.user) { .fields.user = .fields.actor }
+if exists(.fields.user) && exists(.fields.reason) { .fields.action = "failure" }
+if exists(.fields.user) && contains(to_string(.fields.message) ?? "", "successful auth") { .fields.action = "success" }
+# Tasks: the type's verb is the change, the guest its object.
+tt = to_string(.fields.task_type) ?? ""
+if tt != "" {
+  actions = {"qmstart": "started", "vzstart": "started", "qmstop": "stopped", "vzstop": "stopped", "qmshutdown": "stopped", "vzshutdown": "stopped", "qmsuspend": "stopped", "qmresume": "started", "qmreboot": "restarted", "vzreboot": "restarted", "qmreset": "restarted", "qmcreate": "created", "vzcreate": "created", "qmclone": "created", "vzclone": "created", "qmrestore": "created", "vzrestore": "created", "qmdestroy": "deleted", "vzdestroy": "deleted", "qmigrate": "modified", "vzmigrate": "modified", "qmconfig": "modified", "vzconfig": "modified", "vzdump": "created"}
+  a = get(actions, [tt]) ?? null
+  .fields.action = if a != null { a } else { tt }
+  if starts_with(tt, "qm") {
+    .fields.object_category = "virtual machine"
+  } else if tt == "vzdump" {
+    .fields.object_category = "backup"
+  } else if starts_with(tt, "vz") {
+    .fields.object_category = "container"
+  }
+  if exists(.fields.vmid) && .fields.vmid != "" { .fields.object = .fields.vmid }
+  te = .fields.task_event
+  if te == "starting task" { .fields.status = "pending" }
+  if te == "end task" { .fields.status = if .fields.task_status == "OK" { "success" } else { "failure" } }
+}
+if .fields.vmid == "" { del(.fields.vmid) }
+if exists(.fields.object_attrs) {
+  .fields.action = "modified"
+  .fields.object = .fields.vmid
+  .fields.object_category = if .fields.guest_type == "CT" { "container" } else { "virtual machine" }
+  .fields.status = "success"
+}
+if exists(.fields.task_verb) && !exists(.fields.object_category) {
+  .fields.object_category = if .fields.guest_type == "CT" { "container" } else { "virtual machine" }
+}
+# The pveproxy access log: not syslog, so the line is read whole.
+if exists(.fields.client) {
+  .fields.app = "pveproxy"
+  .fields.src = .fields.client
+  if .fields.http_user != "-" { .fields.user = .fields.http_user }
+  del(.fields.http_user)
+  if .fields.bytes == "-" { del(.fields.bytes) }
+  uri = to_string(.fields.uri) ?? ""
+  u, err = parse_regex(uri, r'^(?P<uri_path>[^?]*)(?:\?(?P<uri_query>.*))?$')
+  if err == null {
+    .fields.uri_path = u.uri_path
+    if u.uri_query != null { .fields.uri_query = u.uri_query }
+  }
+  t, err = parse_timestamp(to_string(.fields.access_time) ?? "", "%d/%m/%Y:%H:%M:%S %z")
+  if err == null { ._time = t }
+}
+if exists(.fields.user) || exists(.fields.client) { .fields.dest = .host }

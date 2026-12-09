@@ -1,0 +1,71 @@
+{
+  "name": "duo:admin",
+  "version": 1,
+  "title": "Duo Admin API logs",
+  "category": "security",
+  "description": "Duo's authentication and activity logs as the Admin API returns them (GET /admin/v2/logs/authentication and GET /admin/v2/logs/activity), one JSON object per line. An authentication log carries txid, isotimestamp, event_type (authentication or enrollment), result (success, denied, fraud), reason, factor, the user (name, key, groups), the application (name, key), the access_device (ip, location, os, browser) and the auth_device; an activity log carries activity_id, ts, action (name), actor (name, type), target (name, type), application, outcome and the access_device. The object is kept whole and read into flat fields: event_id from txid or activity_id, log as authentication or activity, signature (an authentication's event_type, an activity's action name), user, user_id and user_groups, src, src_city, src_state and src_country from the access device, client_os and client_browser, authentication_method from the factor, reason, result, app and dest from the application, auth_device_name and auth_device_ip, trusted_endpoint_status. An authentication maps to the Authentication model: success is success, denied and fraud are failure. An activity maps to the Change model, action created, deleted or modified from the action name's verb, with the target as object and its type as object_category and the outcome as status; an administrator's sign-in (admin_login, admin_login_error, admin_2fa_error) maps to Authentication instead. The event time is isotimestamp or ts",
+  "docs": [
+    "https://duo.com/docs/adminapi",
+    "https://duo.com/docs/adminapi#authentication-logs",
+    "https://duo.com/docs/adminapi#activity-logs"
+  ],
+  "decoder": "json",
+  "timestamp": {
+    "field": "isotimestamp"
+  },
+  "cim": {
+    "models": [
+      "Authentication",
+      "Change"
+    ]
+  },
+  "fields": [
+    "txid",
+    "isotimestamp",
+    "timestamp",
+    "event_type",
+    "result",
+    "reason",
+    "factor",
+    "user",
+    "application",
+    "access_device",
+    "auth_device",
+    "email",
+    "trusted_endpoint_status",
+    "activity_id",
+    "ts",
+    "action",
+    "actor",
+    "target",
+    "outcome",
+    "akey",
+    "event_id",
+    "log",
+    "signature",
+    "user_id",
+    "user_groups",
+    "user_type",
+    "src",
+    "src_city",
+    "src_state",
+    "src_country",
+    "client_os",
+    "client_browser",
+    "authentication_method",
+    "auth_device_name",
+    "auth_device_ip",
+    "app",
+    "dest",
+    "object",
+    "object_category",
+    "status",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

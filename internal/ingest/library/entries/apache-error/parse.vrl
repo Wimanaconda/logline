@@ -1,0 +1,7 @@
+# Apache's level words, as the syslog words the library uses for severity:
+# error is err, warn is warning, trace1 to trace8 are debug; emerg, alert,
+# crit, notice, info and debug are the same words.
+if is_string(.fields.level) {
+  lvl = downcase(string!(.fields.level))
+  .fields.severity = if lvl == "error" { "err" } else if lvl == "warn" { "warning" } else if starts_with(lvl, "trace") { "debug" } else { lvl }
+}

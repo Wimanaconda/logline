@@ -1,0 +1,33 @@
+# W3C logs write the time in UTC, as separate date and time columns.
+if is_string(.fields.date) && is_string(.fields.time) {
+  t, err = parse_timestamp(string!(.fields.date) + " " + string!(.fields.time), "%Y-%m-%d %H:%M:%S", timezone: "UTC")
+  if err == null { ._time = t }
+}
+# The #Date header line carries its own time; the other header lines
+# keep the time they were received.
+if .fields.directive == "Date" && is_string(.fields.directive_value) {
+  t, err = parse_timestamp(string!(.fields.directive_value), "%Y-%m-%d %H:%M:%S", timezone: "UTC")
+  if err == null { ._time = t }
+}
+# A '-' column is a value not logged.
+.fields = filter(object!(.fields)) -> |_k, v| { v != "-" }
+.fields.app = "iis"
+.fields.vendor_product = "Microsoft IIS"
+if exists(.fields.c_ip) { .fields.src = .fields.c_ip }
+if exists(.fields.s_ip) { .fields.dest = .fields.s_ip }
+if exists(.fields.s_port) { .fields.dest_port = .fields.s_port }
+if exists(.fields.cs_method) { .fields.http_method = .fields.cs_method }
+if exists(.fields.cs_username) { .fields.user = .fields.cs_username }
+if exists(.fields.sc_status) { .fields.status = .fields.sc_status }
+if is_string(.fields.cs_uri_stem) {
+  .fields.uri_path = .fields.cs_uri_stem
+  .fields.url = .fields.cs_uri_stem
+  if is_string(.fields.cs_uri_query) {
+    .fields.uri_query = .fields.cs_uri_query
+    .fields.url = string!(.fields.cs_uri_stem) + "?" + string!(.fields.cs_uri_query)
+  }
+}
+# IIS writes the spaces of the user agent and referer as '+'.
+if is_string(.fields.cs_user_agent) { .fields.http_user_agent = replace(string!(.fields.cs_user_agent), "+", " ") }
+if is_string(.fields.cs_referer) { .fields.http_referrer = replace(string!(.fields.cs_referer), "+", " ") }
+if exists(.fields.time_taken) { .fields.duration = (to_float(.fields.time_taken) ?? 0.0) / 1000.0 }

@@ -1,0 +1,4 @@
+2026-11-05T14:22:01.204913Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.40'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-11-05T14:22:09.880122Z 18 [Note] [MY-010926] [Server] Access denied for user 'report'@'10.0.4.17' (using password: YES)
+2026-11-05T14:23:12.001003Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-05T14:23:40.415550Z 7 [ERROR] [MY-012592] [InnoDB] Operating system error number 28 in a file operation.

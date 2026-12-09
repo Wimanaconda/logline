@@ -1,0 +1,1 @@
+index=web uri=/api/* host=web-0* | stats count by host

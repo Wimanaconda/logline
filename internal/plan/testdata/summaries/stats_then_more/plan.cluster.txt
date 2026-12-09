@@ -1,0 +1,29 @@
+-- query: index=web | stats sum(bytes) AS bytes by status | eval mb=round(bytes/1048576, 2) | where mb > 1 | sort -mb
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- summary: web_status_1h (span 1h)
+--   from the summary: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+--   from the events: none
+-- output: results
+-- schema: status:string bytes:number mb:number
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT *, round((t3.`bytes` / nullIf(1048576, 0)), 2) AS `mb`
+        FROM (
+            SELECT `status`, sumMerge(`__s1`) AS `bytes`
+            FROM (
+                SELECT `sm`.`status` AS `status`, `sm`.`__s2` AS `__s1`
+                FROM `logline`.`summary_b2_all` AS `sm`
+                WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+            ) AS t2
+            GROUP BY `status`
+            ORDER BY `status`
+        ) AS t3
+    ) AS t4
+    WHERE (t4.`mb` > 1)
+) AS t5
+ORDER BY t5.`mb` DESC, t5.`status` ASC
+LIMIT 10000

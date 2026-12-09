@@ -1,0 +1,37 @@
+-- query: index=os | head 8 | streamstats window=2 global=false count AS c, dc(user) AS users by host | table _time, host, user, c, users
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: events
+-- schema: _time:time host:string user:string c:number users:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos3`)
+FROM (
+    SELECT t5.`_time` AS `_time`, t5.`host` AS `host`, if(t5.`fields`.`user` IS NULL, NULL, toString(t5.`fields`.`user`)) AS `user`, t5.`c` AS `c`, t5.`users` AS `users`, t5.`__streamstats_pos3` AS `__streamstats_pos3`
+    FROM (
+        SELECT *, if(t4.`host` IS NULL, NULL, count() OVER w) AS `c`, if(t4.`host` IS NULL, NULL, uniqExact(toString(t4.`fields`.`user`)) OVER w) AS `users`
+        FROM (
+            SELECT *, row_number() OVER (ORDER BY t3.`_time` DESC) AS `__streamstats_pos3`
+            FROM (
+                SELECT *
+                FROM cluster('logline', view(
+                    SELECT *
+                    FROM (
+                        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                        FROM `logline`.`events`
+                        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                          AND (`index` = 'os')
+                    ) AS t1
+                    ORDER BY t1.`_time` DESC
+                    LIMIT 8
+                )) AS t2
+                ORDER BY t2.`_time` DESC
+                LIMIT 8
+            ) AS t3
+        ) AS t4
+        WINDOW w AS (PARTITION BY t4.`host` ORDER BY t4.`__streamstats_pos3` ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)
+        ORDER BY t4.`_time` DESC, t4.`__streamstats_pos3` ASC
+    ) AS t5
+) AS t6
+ORDER BY t6.`_time` DESC, t6.`__streamstats_pos3` ASC
+LIMIT 1000

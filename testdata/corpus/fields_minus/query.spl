@@ -1,0 +1,1 @@
+index=app level=error | fields - _raw, _indextime, trace_id, host | head 2

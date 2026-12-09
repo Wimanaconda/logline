@@ -1,0 +1,53 @@
+{
+  "columns": [
+    "host",
+    "status",
+    "count",
+    "total",
+    "pct"
+  ],
+  "rows": [
+    {
+      "count": 4,
+      "host": "web-01",
+      "pct": 1.27,
+      "status": "500",
+      "total": 314
+    },
+    {
+      "count": 8,
+      "host": "web-01",
+      "pct": 2.55,
+      "status": "503",
+      "total": 314
+    },
+    {
+      "count": 11,
+      "host": "web-02",
+      "pct": 3.68,
+      "status": "500",
+      "total": 299
+    },
+    {
+      "count": 6,
+      "host": "web-02",
+      "pct": 2.01,
+      "status": "503",
+      "total": 299
+    },
+    {
+      "count": 12,
+      "host": "web-03",
+      "pct": 4.14,
+      "status": "500",
+      "total": 290
+    },
+    {
+      "count": 9,
+      "host": "web-03",
+      "pct": 3.1,
+      "status": "503",
+      "total": 290
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "columns": [
+    "search"
+  ],
+  "rows": [
+    {
+      "search": "[ ( host=\"db-01\" , team=\"data\" ) ; ( host=\"web-01\" , team=\"platform\" ) ; ( host=\"web-02\" , team=\"platform\" ) ]"
+    }
+  ]
+}

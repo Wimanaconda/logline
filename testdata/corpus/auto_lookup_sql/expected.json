@@ -1,0 +1,25 @@
+{
+  "columns": [
+    "index",
+    "sourcetype",
+    "owner",
+    "tier",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 290,
+      "index": "web",
+      "owner": "platform",
+      "sourcetype": "nginx:access",
+      "tier": "canary"
+    },
+    {
+      "count": 613,
+      "index": "web",
+      "owner": "platform",
+      "sourcetype": "nginx:access",
+      "tier": "prod"
+    }
+  ]
+}

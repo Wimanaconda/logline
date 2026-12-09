@@ -1,0 +1,16 @@
+# MySQL's priorities, as the syslog words the library uses for severity:
+# ERROR is err, Warning is warning, Note is info, and System (startup,
+# shutdown, the version) is notice, significant but not an error.
+if is_string(.fields.level) {
+  lvl = downcase(string!(.fields.level))
+  if lvl == "error" { .fields.severity = "err" }
+  if lvl == "warning" { .fields.severity = "warning" }
+  if lvl == "note" { .fields.severity = "info" }
+  if lvl == "system" { .fields.severity = "notice" }
+}
+# A refused login, for the Authentication model.
+if exists(.fields.user) {
+  .fields.action = "failure"
+  .fields.app = "mysql"
+  .fields.dest = .host
+}

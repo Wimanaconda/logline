@@ -1,0 +1,17 @@
+-- query: index=web | timechart span=1d count
+-- range: 2026-10-16T00:00:00Z to 2026-10-26T00:00:00Z
+-- cluster: logline
+-- summary: web_total_1d (span 1d)
+--   from the summary: 2026-10-16T00:00:00Z to 2026-10-26T00:00:00Z
+--   from the events: none
+-- output: results
+-- schema: _time:time count:number
+-- sql:
+SELECT `_time`, countMerge(`__s1`) AS `count`
+FROM (
+    SELECT toDateTime64(toStartOfInterval(`sm`.`_time`, INTERVAL 1 DAY, 'UTC'), 3, 'UTC') AS `_time`, `sm`.`__s1` AS `__s1`
+    FROM `logline`.`summary_c3_all` AS `sm`
+    WHERE `sm`.`_time` >= fromUnixTimestamp64Milli(1792108800000, 'UTC') AND `sm`.`_time` < fromUnixTimestamp64Milli(1792972800000, 'UTC')
+) AS t2
+GROUP BY `_time`
+ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1792108800000, 'UTC'), INTERVAL 1 DAY, 'UTC'), 3, 'UTC') TO fromUnixTimestamp64Milli(1792972800000, 'UTC') STEP INTERVAL 1 DAY

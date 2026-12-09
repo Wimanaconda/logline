@@ -1,0 +1,28 @@
+-- query: index=web | stats avg(bytes) as avg_bytes, max(bytes) as max_bytes by host | foreach *_bytes [eval <<FIELD>>=round(<<FIELD>>/1024, 1), <<MATCHSTR>>_label="kb"]
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: host:string avg_bytes:number max_bytes:number avg_label:string max_label:string
+-- sql:
+SELECT *, 'kb' AS `max_label`
+FROM (
+    SELECT * EXCEPT (`max_bytes`), round((t4.`max_bytes` / nullIf(1024, 0)), 1) AS `max_bytes`
+    FROM (
+        SELECT *, 'kb' AS `avg_label`
+        FROM (
+            SELECT * EXCEPT (`avg_bytes`), round((t2.`avg_bytes` / nullIf(1024, 0)), 1) AS `avg_bytes`
+            FROM (
+                SELECT t1.`host` AS `host`, avg(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `avg_bytes`, max(toFloat64OrNull(toString(t1.`fields`.`bytes`))) AS `max_bytes`
+                FROM (
+                    SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                    FROM `logline`.`events`
+                    WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                      AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                      AND (`index` = 'web')
+                ) AS t1
+                WHERE t1.`host` IS NOT NULL
+                GROUP BY `host`
+                ORDER BY `host`
+            ) AS t2
+        ) AS t3
+    ) AS t4
+) AS t5

@@ -1,0 +1,16 @@
+<166>Nov 05 2026 14:22:01 fw1 : %ASA-6-302013: Built inbound TCP connection 12345 for outside:203.0.113.40/40112 (203.0.113.40/40112) to inside:10.0.4.17/443 (198.51.100.5/443)
+<166>Nov 05 2026 14:22:13 fw1 : %ASA-6-302014: Teardown TCP connection 12345 for outside:203.0.113.40/40112 to inside:10.0.4.17/443 duration 0:00:12 bytes 4821 TCP FINs from inside
+<166>Nov 05 2026 14:22:01 fw1 : %ASA-6-302015: Built outbound UDP connection 12346 for outside:192.0.2.53/53 (192.0.2.53/53) to inside:10.0.4.17/51722 (198.51.100.5/51722)
+<164>Nov 05 2026 14:22:05 fw1 : %ASA-4-106023: Deny tcp src outside:203.0.113.40/40112 dst inside:10.0.4.17/22 by access-group "outside_access_in" [0x8c3d5a2e, 0x0]
+<164>Nov 05 2026 14:22:05 fw1 : %ASA-4-106023: Deny icmp src outside:203.0.113.41 dst inside:10.0.4.17 (type 8, code 0) by access-group "outside_access_in" [0x8c3d5a2e, 0x0]
+<166>Nov 05 2026 14:22:06 fw1 : %ASA-6-106100: access-list outside_access_in permitted tcp outside/203.0.113.40(40112) -> inside/10.0.4.17(443) hit-cnt 1 first hit [0x8c3d5a2e, 0x0]
+<166>Nov 05 2026 14:22:07 fw1 : %ASA-6-106015: Deny TCP (no connection) from 203.0.113.40/40112 to 198.51.100.5/443 flags SYN ACK  on interface outside
+<162>Nov 05 2026 14:22:08 fw1 : %ASA-2-106001: Inbound TCP connection denied from 203.0.113.42/60000 to 198.51.100.5/23 flags SYN  on interface outside
+<166>Nov 05 2026 14:22:20 fw1 : %ASA-6-113004: AAA user authentication Successful : server = 10.0.4.5 : user = jdoe
+<166>Nov 05 2026 14:22:25 fw1 : %ASA-6-113005: AAA user authentication Rejected : reason = Invalid password : server = 10.0.4.5 : user = jdoe : user IP = 203.0.113.40
+<166>Nov 05 2026 14:22:30 fw1 : %ASA-6-113015: AAA user authentication Rejected : reason = User was not found : local database : user = guest : user IP = 203.0.113.41
+<166>Nov 05 2026 14:22:35 fw1 : %ASA-6-605005: Login permitted from 10.0.4.17/51722 to inside:198.51.100.5/ssh for user "admin"
+<165>Nov 05 2026 14:22:40 fw1 : %ASA-5-111008: User 'admin' executed the 'configure terminal' command.
+<165>Nov 05 2026 14:22:41 fw1 : %ASA-5-111010: User 'admin', running 'CLI' from IP 10.0.4.17, executed 'write memory'
+<166>Nov 05 2026 14:22:50: %ASA-6-302013: Built inbound TCP connection 12350 for outside:2001:db8::40/40112 (2001:db8::40/40112) to inside:2001:db8:1::17/443 (2001:db8:1::17/443)
+Nov 05 2026 14:22:55 fw1 : %ASA-7-710005: UDP request discarded from 10.0.4.99/137 to inside:10.0.4.255/netbios-ns

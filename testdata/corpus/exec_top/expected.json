@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "band",
+    "n",
+    "percent"
+  ],
+  "rows": [
+    {
+      "band": "high",
+      "n": 2,
+      "percent": 66.666667
+    },
+    {
+      "band": "low",
+      "n": 1,
+      "percent": 33.333333
+    }
+  ]
+}

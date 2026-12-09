@@ -1,0 +1,424 @@
+{
+  "columns": [
+    "user",
+    "src",
+    "_time",
+    "count",
+    "entity_first_seen",
+    "unusual",
+    "state",
+    "reason"
+  ],
+  "rows": [
+    {
+      "_time": "2026-11-01T00:19:33.586Z",
+      "count": 11,
+      "entity_first_seen": "2026-11-01T00:19:33.586Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "admin"
+    },
+    {
+      "_time": "2026-11-01T02:06:19.611Z",
+      "count": 14,
+      "entity_first_seen": "2026-11-01T00:19:33.586Z",
+      "reason": "",
+      "src": "203.0.113.9",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "admin"
+    },
+    {
+      "_time": "2026-11-01T05:15:08.985Z",
+      "count": 6,
+      "entity_first_seen": "2026-11-01T00:19:33.586Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "admin"
+    },
+    {
+      "_time": "2026-11-01T07:23:45.312Z",
+      "count": 11,
+      "entity_first_seen": "2026-11-01T00:19:33.586Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "admin"
+    },
+    {
+      "_time": "2026-11-01T00:03:51.013Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T00:46:29.863Z",
+      "count": 12,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T01:01:30.316Z",
+      "count": 14,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "10.0.0.5",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T02:16:57.476Z",
+      "count": 13,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "10.0.1.7",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T07:22:25.086Z",
+      "count": 12,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "10.0.0.12",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T08:18:20.267Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T20:33:46.895Z",
+      "count": 6,
+      "entity_first_seen": "2026-11-01T00:03:51.013Z",
+      "reason": "first src 203.0.113.9 for alice since 2026-11-01 00:00",
+      "src": "203.0.113.9",
+      "state": "ready",
+      "unusual": 1,
+      "user": "alice"
+    },
+    {
+      "_time": "2026-11-01T00:17:25.716Z",
+      "count": 17,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "",
+      "src": "10.0.0.12",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T01:19:11.600Z",
+      "count": 16,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T02:35:15.200Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T06:31:38.902Z",
+      "count": 10,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T16:28:54.971Z",
+      "count": 7,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "first src 203.0.113.9 for bob since 2026-11-01 00:00",
+      "src": "203.0.113.9",
+      "state": "ready",
+      "unusual": 1,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T18:47:56.345Z",
+      "count": 10,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "first src 10.0.0.5 for bob since 2026-11-01 00:00",
+      "src": "10.0.0.5",
+      "state": "ready",
+      "unusual": 1,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T19:45:23.350Z",
+      "count": 7,
+      "entity_first_seen": "2026-11-01T00:17:25.716Z",
+      "reason": "first src 10.0.1.7 for bob since 2026-11-01 00:00",
+      "src": "10.0.1.7",
+      "state": "ready",
+      "unusual": 1,
+      "user": "bob"
+    },
+    {
+      "_time": "2026-11-01T01:50:06.562Z",
+      "count": 13,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "10.0.1.7",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T02:06:11.157Z",
+      "count": 11,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "10.0.0.5",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T05:09:18.822Z",
+      "count": 10,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "10.0.0.12",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T07:05:57.282Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "203.0.113.9",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T08:19:02.344Z",
+      "count": 10,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T10:37:58.959Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T20:44:10.901Z",
+      "count": 6,
+      "entity_first_seen": "2026-11-01T01:50:06.562Z",
+      "reason": "first src 203.0.113.44 for carol since 2026-11-01 00:00",
+      "src": "203.0.113.44",
+      "state": "ready",
+      "unusual": 1,
+      "user": "carol"
+    },
+    {
+      "_time": "2026-11-01T00:12:40.659Z",
+      "count": 14,
+      "entity_first_seen": "2026-11-01T00:12:40.659Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-01T01:12:50.988Z",
+      "count": 5,
+      "entity_first_seen": "2026-11-01T00:12:40.659Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-01T01:41:44.705Z",
+      "count": 3,
+      "entity_first_seen": "2026-11-01T00:12:40.659Z",
+      "reason": "",
+      "src": "203.0.113.9",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-01T02:22:09.547Z",
+      "count": 12,
+      "entity_first_seen": "2026-11-01T00:12:40.659Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "oracle"
+    },
+    {
+      "_time": "2026-11-01T01:27:08.254Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T01:27:08.254Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-01T04:49:37.063Z",
+      "count": 3,
+      "entity_first_seen": "2026-11-01T01:27:08.254Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-01T20:20:04.422Z",
+      "count": 4,
+      "entity_first_seen": "2026-11-01T01:27:08.254Z",
+      "reason": "first src 203.0.113.9 for root since 2026-11-01 00:00",
+      "src": "203.0.113.9",
+      "state": "ready",
+      "unusual": 1,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-01T22:02:23.652Z",
+      "count": 5,
+      "entity_first_seen": "2026-11-01T01:27:08.254Z",
+      "reason": "first src 203.0.113.44 for root since 2026-11-01 00:00",
+      "src": "203.0.113.44",
+      "state": "ready",
+      "unusual": 1,
+      "user": "root"
+    },
+    {
+      "_time": "2026-11-01T06:13:01.162Z",
+      "count": 9,
+      "entity_first_seen": "2026-11-01T06:13:01.162Z",
+      "reason": "",
+      "src": "203.0.113.9",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "test"
+    },
+    {
+      "_time": "2026-11-01T07:31:41.320Z",
+      "count": 10,
+      "entity_first_seen": "2026-11-01T06:13:01.162Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "test"
+    },
+    {
+      "_time": "2026-11-01T10:09:00.119Z",
+      "count": 9,
+      "entity_first_seen": "2026-11-01T06:13:01.162Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "test"
+    },
+    {
+      "_time": "2026-11-01T23:21:47.443Z",
+      "count": 7,
+      "entity_first_seen": "2026-11-01T06:13:01.162Z",
+      "reason": "first src 45.33.32.156 for test since 2026-11-01 00:00",
+      "src": "45.33.32.156",
+      "state": "ready",
+      "unusual": 1,
+      "user": "test"
+    },
+    {
+      "_time": "2026-11-01T00:29:19.931Z",
+      "count": 12,
+      "entity_first_seen": "2026-11-01T00:29:19.931Z",
+      "reason": "",
+      "src": "203.0.113.44",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "ubuntu"
+    },
+    {
+      "_time": "2026-11-01T06:46:13.496Z",
+      "count": 6,
+      "entity_first_seen": "2026-11-01T00:29:19.931Z",
+      "reason": "",
+      "src": "198.51.100.77",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "ubuntu"
+    },
+    {
+      "_time": "2026-11-01T08:24:15.119Z",
+      "count": 8,
+      "entity_first_seen": "2026-11-01T00:29:19.931Z",
+      "reason": "",
+      "src": "203.0.113.9",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "ubuntu"
+    },
+    {
+      "_time": "2026-11-01T09:34:56.689Z",
+      "count": 9,
+      "entity_first_seen": "2026-11-01T00:29:19.931Z",
+      "reason": "",
+      "src": "45.33.32.156",
+      "state": "warming up",
+      "unusual": 0,
+      "user": "ubuntu"
+    }
+  ]
+}

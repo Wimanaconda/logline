@@ -1,0 +1,98 @@
+{
+  "name": "unifi",
+  "version": 1,
+  "title": "Ubiquiti UniFi devices' syslog",
+  "category": "network",
+  "description": "the syslog UniFi gateways, access points and switches send: the gateway's firewall log, which is the Linux kernel's netfilter LOG line tagged '[RULESET-rule-A|D|R]' (ruleset, rule and the accept, drop or reject letter as rule_action; IN and OUT interfaces, the MAC field split into dest_mac and src_mac, SRC and DST, LEN as bytes, TTL or HOPLIMIT, PROTO as transport, SPT and DPT, the TCP flags, the ICMP type and code), the gateway's dnsmasq DHCP lines (DHCPDISCOVER, OFFER, REQUEST, ACK, NAK with their interface, address, MAC and host name, named as the dhcpd entry does), and the access points' lines, whose header carries the device model, MAC and firmware in parentheses before the writing process: hostapd's station events (interface, station MAC, the 802.11, WPA or RADIUS layer and the event: associated, disassociated, deauthenticated, handshake completed) and wevent's EVENT_STA_JOIN and EVENT_STA_LEAVE. The syslog header gives host (the device's name), time and severity; UniFi devices write no year and no zone, so the time is read as the current year in UTC. Firewall lines map to the Network Traffic model with action allowed or blocked, dvc this device",
+  "docs": [
+    "https://ipset.netfilter.org/iptables-extensions.man.html",
+    "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html",
+    "https://w1.fi/hostapd/",
+    "https://help.ui.com/hc/en-us/articles/204959834"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\(\"(?P<device_model>[^,\"]+),(?P<device_mac>[0-9A-Fa-f:]+),v?(?P<device_version>[^\"]+)\"\\) (?P<device_process>[A-Za-z0-9_.-]+)(?:\\[(?P<device_pid>\\d+)\\])?: ",
+    "\\[(?P<ruleset>[A-Z][A-Za-z0-9_]*)-(?P<rule_tag>[A-Za-z0-9_-]+)\\]IN=(?P<in_interface>\\S*) OUT=(?P<out_interface>\\S*)",
+    " MAC=(?P<mac>[0-9a-f:]+)",
+    " SRC=(?P<src>[0-9A-Fa-f.:]+) DST=(?P<dest>[0-9A-Fa-f.:]+) LEN=(?P<bytes>\\d+)",
+    " TTL=(?P<ttl>\\d+)",
+    " HOPLIMIT=(?P<hop_limit>\\d+)",
+    " ID=(?P<ip_id>\\d+) ",
+    " PROTO=(?P<transport>[A-Z0-9]+)",
+    " SPT=(?P<src_port>\\d+) DPT=(?P<dest_port>\\d+)",
+    " TYPE=(?P<icmp_type>\\d+) CODE=(?P<icmp_code>\\d+)",
+    " RES=0x[0-9a-f]+ (?P<tcp_flags>(?:(?:CWR|ECE|URG|ACK|PSH|RST|SYN|FIN) )+)URGP=",
+    "(?P<dhcp_message>DHCP(?:DISCOVER|OFFER|REQUEST|ACK|DECLINE|RELEASE|INFORM))\\((?P<interface>[^)]+)\\)(?: (?P<ip>\\d{1,3}(?:\\.\\d{1,3}){3}))? (?P<mac>(?:[0-9a-f]{2}:){5}[0-9a-f]{2})(?: (?P<hostname>\\S+))?$",
+    "(?P<dhcp_message>DHCPNAK)\\((?P<interface>[^)]+)\\) (?P<ip>\\d{1,3}(?:\\.\\d{1,3}){3}) (?P<mac>(?:[0-9a-f]{2}:){5}[0-9a-f]{2}) (?P<reason>.+)$",
+    "hostapd: (?P<interface>\\w+): STA (?P<mac>[0-9a-f:]{17}) (?P<wifi_layer>IEEE 802\\.11|IEEE 802\\.1X|WPA|RADIUS|MLME): (?P<wifi_event>.*)$",
+    "EVENT_STA_(?P<sta_event>JOIN|LEAVE) (?P<interface>\\w+): (?P<mac>[0-9a-f:]{17}) / (?P<radio>\\d+)"
+  ],
+  "numeric": [
+    "bytes",
+    "ttl",
+    "hop_limit",
+    "ip_id",
+    "src_port",
+    "dest_port",
+    "icmp_type",
+    "icmp_code",
+    "radio"
+  ],
+  "cim": {
+    "models": [
+      "Network_Traffic"
+    ]
+  },
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "device_model",
+    "device_mac",
+    "device_version",
+    "ruleset",
+    "rule",
+    "rule_action",
+    "in_interface",
+    "out_interface",
+    "mac",
+    "src_mac",
+    "dest_mac",
+    "src",
+    "dest",
+    "bytes",
+    "ttl",
+    "hop_limit",
+    "ip_id",
+    "transport",
+    "src_port",
+    "dest_port",
+    "icmp_type",
+    "icmp_code",
+    "tcp_flags",
+    "dhcp_message",
+    "interface",
+    "ip",
+    "hostname",
+    "reason",
+    "dest_ip",
+    "dest_nt_host",
+    "signature",
+    "wifi_layer",
+    "wifi_event",
+    "sta_event",
+    "radio",
+    "action",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

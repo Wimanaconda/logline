@@ -1,0 +1,19 @@
+-- query: index=web | bin span=12h _time | stats count by _time
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time count:number
+-- sql:
+SELECT t2.`_time` AS `_time`, count() AS `count`
+FROM (
+    SELECT * EXCEPT (`_time`), toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 12 HOUR, 'UTC'), 3, 'UTC') AS `_time`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+) AS t2
+WHERE t2.`_time` IS NOT NULL
+GROUP BY `_time`
+ORDER BY `_time`

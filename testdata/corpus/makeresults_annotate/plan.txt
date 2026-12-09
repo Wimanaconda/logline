@@ -1,0 +1,10 @@
+-- query: | makeresults annotate=true | table _time, host, source, sourcetype, _raw
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: _time:time host:string source:string sourcetype:string _raw:string
+-- sql:
+SELECT t1.`_time` AS `_time`, t1.`host` AS `host`, t1.`source` AS `source`, t1.`sourcetype` AS `sourcetype`, t1.`_raw` AS `_raw`
+FROM (
+    SELECT fromUnixTimestamp64Milli(1793880000000, 'UTC') AS `_time`, CAST(NULL AS Nullable(String)) AS `_raw`, CAST(NULL AS Nullable(String)) AS `host`, CAST(NULL AS Nullable(String)) AS `source`, CAST(NULL AS Nullable(String)) AS `sourcetype`
+    FROM (SELECT arrayJoin(range(1)) AS `__row`)
+) AS t1

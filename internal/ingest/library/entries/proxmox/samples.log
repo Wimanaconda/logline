@@ -1,0 +1,21 @@
+<30>2026-11-05T14:22:01+00:00 pve1 pvedaemon[1234]: <root@pam> successful auth for user 'alice@pve'
+<30>2026-11-05T14:22:05+00:00 pve1 pvedaemon[1234]: authentication failure; rhost=203.0.113.40 user=root@pam msg=Authentication failure
+<30>2026-11-05T14:22:10+00:00 pve1 pvedaemon[1234]: <root@pam> starting task UPID:pve1:00001A2B:0012D687:69F2A6B9:qmstart:100:root@pam:
+<30>2026-11-05T14:22:10+00:00 pve1 pvedaemon[6699]: start VM 100: UPID:pve1:00001A2B:0012D687:69F2A6B9:qmstart:100:root@pam:
+<30>2026-11-05T14:22:12+00:00 pve1 pvedaemon[1234]: <root@pam> end task UPID:pve1:00001A2B:0012D687:69F2A6B9:qmstart:100:root@pam: OK
+<30>2026-11-05T14:23:00+00:00 pve1 pvedaemon[1234]: <alice@pve> starting task UPID:pve1:00001B3C:0012D900:69F2A6C8:vzshutdown:101:alice@pve:
+<30>2026-11-05T14:24:01+00:00 pve1 pvedaemon[1234]: <alice@pve> end task UPID:pve1:00001B3C:0012D900:69F2A6C8:vzshutdown:101:alice@pve: command 'lxc-stop -n 101 --nokill --timeout 60' failed: exit code 1
+<30>2026-11-05T14:25:00+00:00 pve1 pvedaemon[1234]: <root@pam> update VM 100: -memory 4096 -cores 4
+<30>2026-11-05T14:26:00+00:00 pve1 pct[2100]: <root@pam> starting task UPID:pve1:00000834:0012DA00:69F2A6D0:vzstart:101:root@pam:
+<30>2026-11-05T14:27:00+00:00 pve1 qm[2200]: <root@pam> starting task UPID:pve1:00000898:0012DB00:69F2A6E0:qmstop:100:root@pam:
+<30>2026-11-05T14:28:00+00:00 pve1 pvedaemon[1234]: <root@pam> starting task UPID:pve1:00001C4D:0012DC00:69F2A6F0:vzdump:100:root@pam:
+<30>2026-11-05T14:29:00+00:00 pve1 pvedaemon[1234]: <root@pam> starting task UPID:pve1:00001D5E:0012DD00:69F2A700:qmigrate:100:root@pam:
+<30>2026-11-05T14:29:30+00:00 pve1 pvedaemon[1234]: <root@pam> starting task UPID:pve1:00001E6F:0012DE00:69F2A710:qmcreate:102:root@pam:
+<30>2026-11-05T14:29:40+00:00 pve1 pvedaemon[1234]: <root@pam> end task UPID:pve1:00001E6F:0012DE00:69F2A710:qmcreate:102:root@pam: OK
+<30>2026-11-05T14:30:00+00:00 pve1 pvedaemon[1234]: <root@pam> starting task UPID:pve1:00001F70:0012DF00:69F2A720:qmdestroy:102:root@pam:
+<30>2026-11-05T14:31:00+00:00 pve1 pveproxy[1300]: worker 1301 started
+<30>2026-11-05T14:31:05+00:00 pve1 pvestatd[1201]: status update time (5.123 seconds)
+<30>2026-11-05T14:31:10+00:00 pve1 pve-ha-lrm[1400]: successfully acquired lock 'ha_agent_pve1_lock'
+10.0.4.17 - alice@pve [05/11/2026:14:22:01 +0000] "GET /api2/json/cluster/resources?type=vm HTTP/1.1" 200 4821
+::ffff:10.0.4.18 - root@pam [05/11/2026:14:22:05 +0000] "POST /api2/json/nodes/pve1/qemu/100/status/start HTTP/1.1" 200 123
+203.0.113.40 - - [05/11/2026:09:22:09 -0500] "POST /api2/json/access/ticket HTTP/1.1" 401 -

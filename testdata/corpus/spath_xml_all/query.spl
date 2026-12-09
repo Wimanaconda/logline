@@ -1,0 +1,1 @@
+index=app | head 4 | streamstats count AS n | eval _raw=if(n % 2 = 0, "<event kind=\"audit\"> <user>u" . n . "</user> <tag>a</tag><tag>b &lt;c&gt;</tag> </event>", _raw) | spath | eval tags=mvcount('event.tag'), joined=mvjoin('event.tag', "|"), second=mvindex('event.tag', 1) | table n, level, event.user, event{@kind}, tags, joined, second

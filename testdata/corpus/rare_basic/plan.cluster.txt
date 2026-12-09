@@ -1,0 +1,22 @@
+-- query: index=web | rare limit=3 uri
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: uri:string count:number percent:number
+-- sql:
+SELECT `uri`, countMerge(`__s1`) AS `count`, countMerge(`__s1`) * 100 / sum(countMerge(`__s1`)) OVER () AS `percent`
+FROM cluster('logline', view(
+    SELECT toString(t1.`fields`.`uri`) AS `uri`, countState() AS `__s1`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'web')
+    ) AS t1
+    WHERE t1.`fields`.`uri` IS NOT NULL
+    GROUP BY `uri`
+)) AS t2
+GROUP BY `uri`
+ORDER BY `count` ASC, `uri`
+LIMIT 3

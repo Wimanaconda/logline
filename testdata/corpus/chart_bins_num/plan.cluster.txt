@@ -1,0 +1,23 @@
+-- query: index=web | chart bins=10 count over bytes
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: bytes:number count:number
+-- sql:
+SELECT t3.`bytes` AS `bytes`, count() AS `count`
+FROM (
+    SELECT *, floor(toFloat64OrNull(toString(t2.`fields`.`bytes`)) / pow(10, arrayFirst(__k -> floor(t2.`__bins_hi1` / pow(10, __k)) - floor(t2.`__bins_lo1` / pow(10, __k)) + 1 <= 10, arrayMap(__i -> toInt64(__i) - 12, range(40))))) * pow(10, arrayFirst(__k -> floor(t2.`__bins_hi1` / pow(10, __k)) - floor(t2.`__bins_lo1` / pow(10, __k)) + 1 <= 10, arrayMap(__i -> toInt64(__i) - 12, range(40)))) AS `bytes`
+    FROM (
+        SELECT *, min(toFloat64OrNull(toString(t1.`fields`.`bytes`))) OVER () AS `__bins_lo1`, max(toFloat64OrNull(toString(t1.`fields`.`bytes`))) OVER () AS `__bins_hi1`
+        FROM cluster('logline', view(
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND (`index` = 'web')
+        )) AS t1
+    ) AS t2
+) AS t3
+WHERE t3.`bytes` IS NOT NULL
+GROUP BY `bytes`
+ORDER BY `bytes`

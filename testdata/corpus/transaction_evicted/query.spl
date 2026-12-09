@@ -1,0 +1,1 @@
+index=os user=alice | transaction user maxpause=2h startswith="action=failure" endswith=eval(action="success") keepevicted=true | stats count, sum(eventcount) AS events by closed_txn

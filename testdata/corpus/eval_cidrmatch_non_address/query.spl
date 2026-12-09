@@ -1,0 +1,1 @@
+index=web | eval inside = if(cidrmatch("10.0.0.0/8", clientip), "private", "other"), host_inside = if(cidrmatch("10.0.0.0/8", host), "yes", "no") | stats count by inside, host_inside

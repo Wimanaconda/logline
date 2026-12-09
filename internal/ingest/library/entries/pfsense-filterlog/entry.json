@@ -1,0 +1,87 @@
+{
+  "name": "pfsense:filterlog",
+  "version": 2,
+  "title": "pfSense and OPNsense firewall log (filterlog)",
+  "category": "network",
+  "description": "the packet filter log that pfSense and OPNsense send over syslog as filterlog, a comma-separated record: rule, sub-rule, anchor, tracker id, interface, reason, action (pass, block, reject), direction and IP version, then the IPv4 header (tos, ecn, ttl, id, offset, flags, protocol id, protocol) or the IPv6 one (class, flow label, hop limit, protocol, protocol id), length, source and destination, and the protocol's own fields: ports, data length and for TCP the flags, sequence and acknowledgement numbers, window, urgent pointer and options; the ICMP type with the fields its type carries (id and sequence, the unreachable destination, protocol and port, the MTU, a description); the CARP type, ttl, vhid, version, advbase and advskew. The syslog header gives host, time and severity; pfSense writes RFC 5424 with a zone, and a traditional header without one is read as UTC with the current year. For the Network Traffic model: src, dest, src_port, dest_port, transport (the protocol, lower case), bytes (the length), rule, direction, dvc this firewall, and action allowed for pass and blocked for block and reject, the filter's own word kept as filter_action",
+  "docs": [
+    "https://docs.netgate.com/pfsense/en/latest/monitoring/logs/raw-filter-format.html"
+  ],
+  "decoder": "syslog",
+  "extract": [
+    "\\bfilterlog\\b[^,]*? \\d*,[^,]*,[^,]*,[^,]*,(?P<interface>[^,]+),[^,]*,(?P<filter_action>pass|block|reject),(?P<direction>in|out),(?P<ip_version>[46]),"
+  ],
+  "cim": {
+    "models": [
+      "Network_Traffic"
+    ]
+  },
+  "fields": [
+    "app",
+    "pid",
+    "severity",
+    "facility",
+    "message",
+    "rule",
+    "subrule",
+    "anchor",
+    "tracker",
+    "interface",
+    "reason",
+    "filter_action",
+    "direction",
+    "ip_version",
+    "tos",
+    "ecn",
+    "ttl",
+    "id",
+    "offset",
+    "flags",
+    "protocol_id",
+    "protocol",
+    "class",
+    "flow_label",
+    "hop_limit",
+    "length",
+    "src",
+    "dest",
+    "src_port",
+    "dest_port",
+    "data_length",
+    "tcp_flags",
+    "seq",
+    "ack",
+    "window",
+    "urg",
+    "tcp_options",
+    "icmp_type",
+    "icmp_id",
+    "icmp_seq",
+    "icmp_dest",
+    "icmp_protocol",
+    "icmp_port",
+    "icmp_mtu",
+    "icmp_description",
+    "carp_type",
+    "carp_ttl",
+    "carp_vhid",
+    "carp_version",
+    "carp_advbase",
+    "carp_advskew",
+    "transport",
+    "bytes",
+    "action",
+    "dvc",
+    "vendor_product"
+  ],
+  "changes": [
+    {
+      "version": 2,
+      "note": "An extraction reads the start of a filterlog record (interface, action, direction, IP version) from lines whose tag is filterlog. The fields are the ones the record's parsing gave before, with the same values; the extraction lets the sourcetype guess tell a filterlog line from another program's syslog line, which it ranked level with plain syslog before."
+    },
+    {
+      "version": 1,
+      "note": "First version."
+    }
+  ]
+}

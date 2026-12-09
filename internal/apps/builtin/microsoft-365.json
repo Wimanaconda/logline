@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "name": "microsoft-365",
+  "version": "1.0.0",
+  "title": "Microsoft 365 audit",
+  "description": "Microsoft 365's unified audit log: Entra ID sign-ins and directory changes, Exchange mailbox and admin operations, SharePoint and OneDrive file access and sharing, Teams, and the compliance center's alerts, read with the Office 365 Management Activity API, parsed by the m365:audit sourcetype (Authentication and Change), with a dashboard and saved searches for failed sign-ins, forwarding and inbox rules, role grants and external sharing. Commercial cloud tenants only (GCC, GCC High and DoD use other hosts). Verified against documentation only.",
+  "publisher": "Logline",
+  "connects": ["microsoft-365"],
+  "docs": [
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference",
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/get-started-with-office-365-management-apis",
+    "https://learn.microsoft.com/en-us/office/office-365-management-api/troubleshooting-the-office-365-management-activity-api"
+  ],
+  "connectors": [
+    {
+      "name": "activity-feed",
+      "title": "Management Activity feed",
+      "description": "Polls GET /api/v1.0/{tenant}/activity/feed/subscriptions/content for one content type in a startTime..endTime window of at most 24 hours (times are UTC without a zone), following the NextPageUri header, then fetches each listed content blob and reads its records (one input per content type). The credential is an Entra ID app registration with the application permission ActivityFeed.Read on Office 365 Management APIs, granted admin consent, using a client secret through the client credentials grant with the scope https://manage.office.com/.default. Before the first poll the operator starts the subscription once: POST https://manage.office.com/api/v1.0/{tenant}/activity/feed/subscriptions/start?contentType={content type} with the same token (the Graph Explorer or curl will do); a content type that is not subscribed lists nothing. Microsoft lists a blob minutes to hours after its records happened, so a blob listed again in the overlap is read once by its records' ids.",
+      "docs": ["https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference"],
+      "hosts": ["manage.office.com", "login.microsoftonline.com"],
+      "settings": [
+        {"name": "tenant", "title": "Tenant id", "type": "string", "required": true, "example": "41463f53-8812-40f4-890f-865bf6e35190", "help": "The tenant's directory id (Entra admin center, Overview)."},
+        {"name": "content_type", "title": "Content type", "type": "choice", "required": true, "default": "Audit.AzureActiveDirectory", "choices": ["Audit.AzureActiveDirectory", "Audit.Exchange", "Audit.SharePoint", "Audit.General", "DLP.All"], "help": "The subscription this input reads; start it once as the description says."},
+        {"name": "client_id", "title": "Application (client) id", "type": "string", "required": true, "help": "The app registration's client id."},
+        {"name": "client_secret", "title": "Client secret", "type": "secret", "required": true}
+      ],
+      "auth": {"type": "oauth2_client", "token_url": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/token", "client_id": "{{client_id}}", "client_secret": "{{client_secret}}", "scopes": ["https://manage.office.com/.default"]},
+      "request": {
+        "url": "https://manage.office.com/api/v1.0/{{tenant}}/activity/feed/subscriptions/content",
+        "query": {"contentType": "{{content_type}}", "startTime": "{{window.start|datetime}}", "endTime": "{{window.end|datetime}}", "PublisherIdentifier": "{{tenant}}"}
+      },
+      "pagination": {"type": "header", "header": "NextPageUri"},
+      "records": {"follow": "contentUri", "time": "CreationTime", "id": "Id"},
+      "window": {"start": "1h", "overlap": "2m", "delay": "5m", "max": "24h"},
+      "interval": "300s",
+      "requests_per_minute": 20,
+      "event": {"sourcetype": "m365:audit", "source": "m365:{{content_type}}", "host": "{{tenant}}"}
+    }
+  ],
+  "sourcetypes": ["m365:audit"],
+  "dashboards": [
+    {
+      "id": "microsoft-365-audit",
+      "title": "Microsoft 365 audit",
+      "description": "Microsoft 365's unified audit log: sign-ins by result, the users failing most, directory and mailbox changes, file sharing and downloads, activity by workload.",
+      "tags": ["microsoft", "m365", "authentication"],
+      "earliest": "-24h",
+      "latest": "now",
+      "refresh_s": 300,
+      "searches": [{"id": "m365", "query": "index=* sourcetype=m365:audit"}],
+      "panels": [
+        {"id": "successes", "title": "Successful sign-ins", "type": "single", "base": "m365", "query": "| search signature=UserLoggedIn | stats count", "layout": {"x": 0, "y": 0, "w": 3, "h": 2}},
+        {"id": "failures", "title": "Failed sign-ins", "type": "single", "base": "m365", "query": "| search signature=UserLoginFailed | stats count", "layout": {"x": 3, "y": 0, "w": 3, "h": 2}},
+        {"id": "directory", "title": "Directory changes", "type": "single", "base": "m365", "query": "| search record_type=AzureActiveDirectory | stats count", "layout": {"x": 6, "y": 0, "w": 3, "h": 2}},
+        {"id": "downloads", "title": "File downloads", "type": "single", "base": "m365", "query": "| search signature=FileDownloaded OR signature=FileSyncDownloadedFull | stats count", "layout": {"x": 9, "y": 0, "w": 3, "h": 2}},
+        {"id": "by-result", "title": "Sign-ins by result", "type": "area", "base": "m365", "query": "| search record_type=AzureActiveDirectoryStsLogon | timechart count by action", "layout": {"x": 0, "y": 2, "w": 8, "h": 4}},
+        {"id": "workloads", "title": "Activity by workload", "type": "pie", "base": "m365", "query": "| stats count by app | sort - count | head 8", "layout": {"x": 8, "y": 2, "w": 4, "h": 4}},
+        {"id": "failing-users", "title": "Users failing to sign in", "type": "table", "base": "m365", "query": "| search signature=UserLoginFailed | stats count as failures, dc(src) as addresses, values(reason) as reasons by user | sort - failures | head 20", "layout": {"x": 0, "y": 6, "w": 6, "h": 4}},
+        {"id": "admin-changes", "title": "Directory and mailbox changes", "type": "table", "base": "m365", "query": "| search record_type=AzureActiveDirectory OR record_type=ExchangeAdmin | table _time, signature, user, object, result | head 50", "layout": {"x": 6, "y": 6, "w": 6, "h": 4}},
+        {"id": "files", "title": "Sharing and downloads", "type": "table", "base": "m365", "query": "| search record_type=SharePointSharingOperation OR signature=FileDownloaded OR signature=FileSyncDownloadedFull | table _time, signature, user, file_name, site, target_user, src | head 50", "layout": {"x": 0, "y": 10, "w": 12, "h": 4}}
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "id": "microsoft-365-failed-sign-ins",
+      "title": "Microsoft 365: failed sign-ins by user",
+      "description": "Users with five or more failed sign-ins in the last hour, with the addresses they came from and Entra's logon errors.",
+      "query": "index=* sourcetype=m365:audit signature=UserLoginFailed | stats count as failures, values(src) as addresses, values(reason) as errors by user | where failures >= 5 | sort - failures",
+      "earliest": "-1h",
+      "latest": "now",
+      "schedule": {"cron": "0 * * * *", "enabled": false}
+    },
+    {
+      "id": "microsoft-365-forwarding-and-inbox-rules",
+      "title": "Microsoft 365: mail forwarding and inbox rules",
+      "description": "Inbox rules created or changed and mailboxes set to forward in the last day, the usual trace of a compromised mailbox.",
+      "query": "index=* sourcetype=m365:audit record_type=ExchangeAdmin (signature=New-InboxRule OR signature=Set-InboxRule OR signature=Set-Mailbox OR signature=New-TransportRule OR signature=Set-TransportRule) | table _time, signature, user, object, src, result",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "20 * * * *", "enabled": false}
+    },
+    {
+      "id": "microsoft-365-role-grants",
+      "title": "Microsoft 365: directory role grants",
+      "description": "Members added to Entra ID roles and app role assignments in the last day.",
+      "query": "index=* sourcetype=m365:audit record_type=AzureActiveDirectory (signature=\"Add member to role.\" OR signature=\"Add eligible member to role.\" OR signature=\"Add app role assignment to service principal.\" OR signature=\"Add app role assignment grant to user.\") | table _time, signature, user, target_user, object",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "30 7 * * *", "enabled": false}
+    },
+    {
+      "id": "microsoft-365-external-sharing",
+      "title": "Microsoft 365: files shared with guests and anonymous links",
+      "description": "SharePoint and OneDrive sharing set for guests or through anonymous links in the last day.",
+      "query": "index=* sourcetype=m365:audit record_type=SharePointSharingOperation (TargetUserOrGroupType=Guest OR signature=AnonymousLinkCreated OR signature=SharingInvitationCreated OR signature=CompanyLinkCreated) | table _time, signature, user, file_name, site, target_user, TargetUserOrGroupType",
+      "earliest": "-24h",
+      "latest": "now",
+      "schedule": {"cron": "45 7 * * *", "enabled": false}
+    }
+  ]
+}

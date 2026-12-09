@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "host",
+    "structured_data.origin@32473.software",
+    "count"
+  ],
+  "rows": [
+    {
+      "count": 3,
+      "host": "fw-01",
+      "structured_data.origin@32473.software": "fw"
+    },
+    {
+      "count": 3,
+      "host": "fw-02",
+      "structured_data.origin@32473.software": "fw"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+-- query: index=web | head 8 | streamstats reset_before="(status!=200)" count AS n | table _time, status, n
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time status:string n:number
+-- sql:
+SELECT * EXCEPT (`__streamstats_pos2`, `__streamstats_start3`, `__streamstats_end3`, `__streamstats_run4`)
+FROM (
+    SELECT t6.`_time` AS `_time`, if(t6.`fields`.`status` IS NULL, NULL, toString(t6.`fields`.`status`)) AS `status`, t6.`n` AS `n`, t6.`__streamstats_pos2` AS `__streamstats_pos2`, t6.`__streamstats_start3` AS `__streamstats_start3`, t6.`__streamstats_end3` AS `__streamstats_end3`, t6.`__streamstats_run4` AS `__streamstats_run4`
+    FROM (
+        SELECT *, count() OVER w AS `n`
+        FROM (
+            SELECT *, sum(t4.`__streamstats_start3`) OVER (ORDER BY t4.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) + coalesce(sum(t4.`__streamstats_end3`) OVER (ORDER BY t4.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS `__streamstats_run4`
+            FROM (
+                SELECT *, toUInt8((toFloat64OrNull(toString(t3.`fields`.`status`)) != 200)) AS `__streamstats_start3`, 0 AS `__streamstats_end3`
+                FROM (
+                    SELECT *, row_number() OVER (ORDER BY t2.`_time` DESC) AS `__streamstats_pos2`
+                    FROM (
+                        SELECT *
+                        FROM (
+                            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                            FROM `logline`.`events`
+                            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                              AND (`index` = 'web')
+                        ) AS t1
+                        ORDER BY t1.`_time` DESC
+                        LIMIT 8
+                    ) AS t2
+                ) AS t3
+            ) AS t4
+        ) AS t5
+        WINDOW w AS (PARTITION BY t5.`__streamstats_run4` ORDER BY t5.`__streamstats_pos2` ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        ORDER BY t5.`_time` DESC, t5.`__streamstats_pos2` ASC
+    ) AS t6
+) AS t7
+ORDER BY t7.`_time` DESC, t7.`__streamstats_pos2` ASC
+LIMIT 1000

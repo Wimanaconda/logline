@@ -1,0 +1,10 @@
+{
+  "columns": [
+    "search"
+  ],
+  "rows": [
+    {
+      "search": "(host=\"db-01\" AND team=\"data\" AND tier=\"prod\")"
+    }
+  ]
+}

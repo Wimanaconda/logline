@@ -1,0 +1,1 @@
+index=web | eval seg=split(uri, "/") | mvexpand seg | stats count by seg

@@ -1,0 +1,1 @@
+index=web | stats count by host, status | streamstats sum(count) AS cumulative by host | where status="200" OR status="503"

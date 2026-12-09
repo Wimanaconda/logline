@@ -1,0 +1,23 @@
+-- query: | inputlookup hosts | where tier="prod" | stats count by team | sort team
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: team:string count:number
+-- sql:
+SELECT *
+FROM (
+    SELECT t2.`team` AS `team`, count() AS `count`
+    FROM (
+        SELECT *
+        FROM (
+            SELECT `host`, `team`, `tier`
+            FROM `logline`.`lookup_hosts`
+            ORDER BY `__row`
+        ) AS t1
+        WHERE (t1.`tier` = 'prod')
+    ) AS t2
+    WHERE t2.`team` IS NOT NULL
+    GROUP BY `team`
+    ORDER BY `team`
+) AS t3
+ORDER BY toFloat64OrNull(t3.`team`) ASC NULLS LAST, t3.`team` ASC
+LIMIT 10000

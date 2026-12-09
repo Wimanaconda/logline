@@ -1,0 +1,48 @@
+# The time is t.$date, ISO 8601 with its offset.
+ts = get(.fields, ["t", "$date"]) ?? null
+if ts != null {
+  .fields.timestamp = ts
+  t, err = parse_timestamp(to_string(ts) ?? "", "%+")
+  if err == null { ._time = t }
+}
+del(.fields.t)
+# s is a severity letter (F fatal, E error, W warning, I informational,
+# D1 to D5 debug), given as the syslog words the library uses for
+# severity: crit, err, warning, info, debug.
+if is_string(.fields.s) {
+  s = string!(.fields.s)
+  .fields.severity_id = s
+  sev = get({"F": "crit", "E": "err", "W": "warning", "I": "info"}, [s]) ?? null
+  .fields.severity = if sev != null { sev } else if starts_with(s, "D") { "debug" } else { downcase(s) }
+}
+if exists(.fields.c) { .fields.component = .fields.c }
+if exists(.fields.ctx) { .fields.context = .fields.ctx }
+if exists(.fields.msg) { .fields.message = .fields.msg }
+attr = object(.fields.attr) ?? {}
+if attr != {} {
+  # remote is address:port, the address in brackets when IPv6.
+  if is_string(attr.remote) {
+    m, err = parse_regex(string!(attr.remote), r'^\[?(?P<src>[^\]]+?)\]?:(?P<src_port>\d+)$')
+    if err == null {
+      .fields.src = m.src
+      .fields.src_port = to_int(m.src_port) ?? m.src_port
+    }
+  }
+  if exists(attr.connectionId) { .fields.connection_id = attr.connectionId }
+  if exists(attr.principalName) { .fields.user = attr.principalName }
+  if exists(attr.mechanism) { .fields.authentication_method = attr.mechanism }
+  if exists(attr.authenticationDatabase) { .fields.auth_database = attr.authenticationDatabase }
+  if exists(attr.ns) { .fields.namespace = attr.ns }
+  if exists(attr.durationMillis) {
+    .fields.duration_ms = attr.durationMillis
+    .fields.duration = (to_float(attr.durationMillis) ?? 0.0) / 1000.0
+  }
+  if is_string(attr.error) { .fields.reason = attr.error }
+}
+# Logins, for the Authentication model.
+msg = to_string(.fields.msg) ?? ""
+if msg == "Authentication succeeded" || msg == "Authentication failed" {
+  .fields.action = if msg == "Authentication succeeded" { "success" } else { "failure" }
+  .fields.app = "mongodb"
+  .fields.dest = .host
+}

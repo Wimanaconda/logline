@@ -1,0 +1,21 @@
+-- query: | inputlookup hosts | stats values(host) AS host by tier | sort tier | return 2 host
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: results
+-- schema: tier:string host:array
+-- sql:
+SELECT *
+FROM (
+    SELECT t1.`tier` AS `tier`, arraySort(groupUniqArray(t1.`host`)) AS `host`
+    FROM (
+        SELECT `host`, `team`, `tier`
+        FROM `logline`.`lookup_hosts`
+        ORDER BY `__row`
+    ) AS t1
+    WHERE t1.`tier` IS NOT NULL
+    GROUP BY `tier`
+    ORDER BY `tier`
+) AS t2
+ORDER BY toFloat64OrNull(t2.`tier`) ASC NULLS LAST, t2.`tier` ASC
+LIMIT 10000
+-- residual:
+  return 2 host

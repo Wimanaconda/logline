@@ -1,0 +1,25 @@
+-- query: index=app level=error | fields - _raw, _indextime, trace_id, host | head 2
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- output: events
+-- schema: _time:time source:string sourcetype:string index:string +fields
+-- sql:
+SELECT *
+FROM (
+    SELECT *
+    FROM (
+        SELECT * EXCEPT (`_raw`, `_indextime`, `host`)
+        FROM (
+            SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+            FROM `logline`.`events`
+            WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+              AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+              AND ((`index` = 'app') AND (lowerUTF8(toString(`fields`.`level`)) = 'error'))
+        ) AS t1
+    ) AS t2
+    ORDER BY t2.`_time` DESC
+    LIMIT 2
+) AS t3
+ORDER BY t3.`_time` DESC
+LIMIT 1000
+-- residual:
+  search-time fields: -_raw, -_indextime, -trace_id, -host

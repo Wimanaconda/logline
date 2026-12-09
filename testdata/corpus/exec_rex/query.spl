@@ -1,0 +1,1 @@
+index=web | chart count over host by status | rex field=host "(?<kind>[a-z]+)-(?<num>\d+)" | rex field=host mode=sed "s/web/node/" | table host, kind, num

@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- Copyright 2026 Carbon Hammer LLC
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logline</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/kit.css">
+<link rel="stylesheet" href="/static/contentmenu.css">
+<link rel="stylesheet" href="/static/search.css">
+<link rel="stylesheet" href="/static/vendor/gridstack.min.css">
+<link rel="stylesheet" href="/static/dashboards.css">
+<link rel="stylesheet" href="/static/inbox.css">
+<link rel="stylesheet" href="/static/notify.css">
+<link rel="stylesheet" href="/static/egress.css">
+<link rel="stylesheet" href="/static/intel.css">
+<link rel="stylesheet" href="/static/extract.css">
+<link rel="stylesheet" href="/static/unusual.css">
+<link rel="stylesheet" href="/static/vulns.css">
+<link rel="stylesheet" href="/static/summaries.css">
+<link rel="stylesheet" href="/static/firewall.css">
+<link rel="stylesheet" href="/static/backups.css">
+<link rel="stylesheet" href="/static/page-sourcetypes.css">
+<link rel="stylesheet" href="/static/page-service.css">
+<link rel="stylesheet" href="/static/page-config.css">
+<link rel="stylesheet" href="/static/page-about.css">
+<link rel="stylesheet" href="/static/agents.css">
+<link rel="stylesheet" href="/static/guard.css">
+<link rel="stylesheet" href="/static/page-storage.css">
+<link rel="stylesheet" href="/static/page-limits.css">
+<link rel="stylesheet" href="/static/page-mail.css">
+<link rel="stylesheet" href="/static/page-macros.css">
+<link rel="stylesheet" href="/static/page-indexes.css">
+<link rel="stylesheet" href="/static/page-lookups.css">
+<link rel="stylesheet" href="/static/page-inputs.css">
+<link rel="stylesheet" href="/static/ops.css">
+<link rel="stylesheet" href="/static/upgrade.css">
+<link rel="stylesheet" href="/static/page-health.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="22" height="22">Logline</a>
+  <nav>
+    <a href="#" id="nav-search" class="active">Search</a>
+    <a href="#inbox" id="nav-inbox" hidden>Inbox<span class="nav-count" id="inbox-count" hidden></span></a>
+    <span class="topmenu cm" id="content-menu">
+      <button type="button" id="nav-content" class="topmenu-button cm-button" aria-expanded="false" aria-controls="content-list">Content <span class="caret" aria-hidden="true">&#x25BE;</span></button>
+      <div class="topmenu-list cm-list" id="content-list" hidden>
+        <p class="cm-head" id="content-head">What you build from searches</p>
+        <ul class="cm-items" aria-labelledby="content-head">
+          <li><a href="#dashboards" id="nav-dashboards" class="cm-item k-dash"><span class="cm-icon" data-icon="grid"></span><span class="cm-text"><span class="cm-title">Dashboards</span><span class="cm-desc">Panels of charts you look at.</span></span></a></li>
+          <li><a href="#saved" id="nav-saved" class="cm-item k-saved"><span class="cm-icon" data-icon="bookmark"></span><span class="cm-text"><span class="cm-title">Saved searches</span><span class="cm-desc">A search you keep, run again or on a schedule, and send as a report.</span></span></a></li>
+          <li><a href="#detections" id="nav-detections" class="cm-item k-det"><span class="cm-icon" data-icon="shield"></span><span class="cm-text"><span class="cm-title">Detections</span><span class="cm-desc">Rules that watch for threats and raise alerts in the Inbox with a severity.</span></span></a></li>
+        </ul>
+      </div>
+    </span>
+    <a href="#intel" id="nav-intel">Threat intel</a>
+    <a href="#jobs" id="nav-jobs">Jobs</a>
+    <a href="#inputs" id="nav-inputs">Inputs</a>
+    <a href="#health" id="nav-health">Health</a>
+    <a href="#cluster" id="nav-cluster" hidden>Cluster</a>
+    <span class="topmenu" id="settings-menu" hidden>
+      <button type="button" id="nav-settings" class="topmenu-button" aria-haspopup="true" aria-expanded="false">Settings <span class="caret">&#x25BE;</span></button>
+      <div class="topmenu-list" id="settings-list" role="menu" hidden></div>
+    </span>
+  </nav>
+  <span class="spacer"></span>
+  <span class="bell-menu" id="bell-menu" hidden>
+    <button type="button" id="bell" class="bell-button" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="Notifications"><svg class="sv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span id="bell-count" class="bell-count" hidden></span></button>
+    <div class="bell-panel" id="bell-panel" role="region" aria-label="Notifications" hidden></div>
+  </span>
+  <span id="health" class="health" title="checking">
+    <span class="dot"></span><span class="label">connecting</span>
+  </span>
+  <button type="button" id="report-problem" class="linkish" title="Tell the Logline team about a problem, with this host's logs attached; the answer comes to your inbox" hidden>Report a problem</button>
+  <a href="#settings/account" id="nav-account" class="whoami" hidden></a>
+  <button id="theme" class="linkish" title="Switch between dark and light">Light</button>
+  <button id="logout" class="linkish" hidden>Sign out</button>
+</header>
+
+<div id="guard-banner" class="guard-banner" role="alert" hidden></div>
+
+<div id="upgrade-banner" class="upgrade-banner" role="status" aria-live="polite" hidden></div>
+
+<div id="firewall-banner" class="fw-banner" role="status" aria-live="polite" hidden></div>
+
+<div id="panic-banner" class="panic" role="alert" hidden>
+  <span class="panic-text"></span>
+  <button type="button" id="panic-copy" class="linkish">Copy bug report</button>
+  <button type="button" id="panic-send" class="linkish" hidden>Send to the maintainers</button>
+  <button type="button" id="panic-dismiss" class="linkish">Dismiss</button>
+  <pre id="panic-report" class="panic-report" hidden></pre>
+  <div id="panic-send-box" class="panic-send" hidden></div>
+</div>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-card" autocomplete="on">
+    <h1><img src="/static/logo.svg" alt="" width="56" height="56">Logline</h1>
+    <div id="login-sso" class="sso-buttons" hidden></div>
+    <label id="login-provider-row" hidden>Sign in with<select id="login-provider"><option value="">Local account</option></select></label>
+    <label>Username<input id="login-user" autocomplete="username" required autofocus></label>
+    <label>Password<input id="login-pass" type="password" autocomplete="current-password" required></label>
+    <div id="login-error" class="error" hidden></div>
+    <button class="primary" type="submit" id="login-button">Sign in</button>
+    <p class="legal">&copy; 2026 Logline. Open source under the <a href="https://logline.cloud/license" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</p>
+  </form>
+</div>
+
+<main id="page-search" class="search-page" hidden>
+  <aside id="rail" class="rail" aria-label="Fields, data and history">
+    <div class="rail-tabs" role="tablist" aria-label="Panel">
+      <button type="button" role="tab" id="tab-fields" data-tab="fields" aria-controls="rail-fields" aria-selected="false" tabindex="-1" title="The fields of the events your last search returned">This search<span id="fields-n" class="count" hidden></span></button>
+      <button type="button" role="tab" id="tab-sources" data-tab="sources" aria-controls="rail-sources" aria-selected="true" class="active" title="Every index on this host and what it holds">All data</button>
+      <button type="button" role="tab" id="tab-history" data-tab="history" aria-controls="rail-history" aria-selected="false" tabindex="-1" title="The searches you ran here">History</button>
+      <span class="spacer"></span>
+      <button type="button" id="rail-hide" class="icon" title="Hide the panel" aria-label="Hide the panel">&#x2039;</button>
+    </div>
+    <div id="rail-fields" class="rail-pane" role="tabpanel" aria-labelledby="tab-fields" hidden></div>
+    <div id="rail-sources" class="rail-pane" role="tabpanel" aria-labelledby="tab-sources"></div>
+    <div id="rail-history" class="rail-pane" role="tabpanel" aria-labelledby="tab-history" hidden></div>
+  </aside>
+  <button type="button" id="rail-show" class="rail-show" title="Show the panel" aria-label="Show the panel" hidden>&#x203A;</button>
+  <div class="search-body">
+    <div id="search-hero" class="search-hero hero-only">
+      <h1 class="hero-title">What are you looking for?</h1>
+      <p class="hero-lead">Search every log this host keeps. Type a search, or start from one of the suggestions below.</p>
+      <p id="hero-stats" class="hero-stats" aria-live="polite"></p>
+    </div>
+    <form id="search-form" class="searchbar" autocomplete="off" role="search" aria-label="Search">
+      <textarea id="query" rows="1" placeholder="index=* | stats count by sourcetype" spellcheck="false" aria-label="Search" title="Enter runs the search, Shift+Enter makes a new line. Drag the corner to make the box taller."></textarea>
+      <span class="range-pick">
+        <svg class="sv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <select id="preset" title="Time range: how far back to search" aria-label="Time range">
+          <option value="-15m">Last 15 minutes</option>
+          <option value="-60m">Last 60 minutes</option>
+          <option value="-4h">Last 4 hours</option>
+          <option value="-24h" selected>Last 24 hours</option>
+          <option value="-7d">Last 7 days</option>
+          <option value="-30d">Last 30 days</option>
+          <option value="all">All time</option>
+          <option value="custom">Custom</option>
+        </select>
+      </span>
+      <span id="custom-range" class="custom-range" hidden>
+        <input id="earliest" placeholder="earliest, e.g. -7d@d" aria-label="Earliest time" title="Earliest: a relative time such as -7d@d, or a date such as 2026-11-30T08:00:00">
+        <input id="latest" placeholder="latest, e.g. now" aria-label="Latest time" title="Latest: now, a relative time such as -1h, or a date">
+      </span>
+      <button type="submit" id="run" class="primary"><svg class="sv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span class="run-text">Search</span></button>
+    </form>
+    <p class="hero-keys hero-only"><kbd>Enter</kbd> searches, <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line, <kbd>Tab</kbd> takes a suggestion.</p>
+    <div id="search-starters" class="hero-starters hero-only"></div>
+
+    <div id="shared-banner" class="shared-banner" hidden></div>
+    <div id="status" class="status" hidden></div>
+    <div id="error" class="error" hidden></div>
+    <details id="sql" class="sql" hidden><summary>Inspect</summary><div class="stages"></div><pre></pre></details>
+
+    <section id="timeline" class="timeline" hidden></section>
+
+    <div id="views" class="views" hidden></div>
+    <section id="main" class="main"></section>
+  </div>
+</main>
+
+<main id="page-dashboards" class="dashboards" hidden></main>
+
+<main id="page-saved" class="settings saved" hidden></main>
+
+<main id="page-jobs" class="settings saved jobs" hidden></main>
+
+<main id="page-detections" class="detections-page" hidden></main>
+
+<main id="page-intel" class="sv-page ti-page" hidden></main>
+
+<main id="page-unusual" class="ua-main" hidden></main>
+<main id="page-vulns" class="sv-page vu-page" hidden></main>
+
+<main id="page-fields" class="sv-page fx-page" hidden></main>
+
+<main id="page-summaries" class="sv-page sm-page" hidden></main>
+
+<main id="page-inbox" class="inbox-page" hidden></main>
+
+<main id="page-agents" class="agents-page" hidden></main>
+
+<main id="page-inputs" class="ip-main" hidden>
+  <div id="inputs-body"></div>
+  <!-- apps.js's connector editor draws here when it is used on its own. -->
+  <section id="input-editor" hidden></section>
+</main>
+
+<main id="page-cluster" hidden>
+  <div class="health-head">
+    <h2>Cluster</h2>
+    <span id="cluster-summary" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="cluster-refresh" class="small">Refresh</button>
+  </div>
+  <div id="cluster-notice" class="notice" hidden></div>
+  <h3>Nodes</h3>
+  <p class="muted small-note">Health is what this node sees: each Keeper's answer, each data node's replica as the search picker last found it, each engine's record of itself. Remove, Drain and Change address show what they would do, and what they refuse, before anything changes.</p>
+  <div id="cluster-nodes"></div>
+  <div id="cluster-change"></div>
+  <div id="cluster-joins" hidden></div>
+  <div class="two-col">
+    <div>
+      <h3>Shards</h3><p class="muted small-note">Each shard as one of its replicas reports it: this node's for its own shard while it is in step, else the first of the shard's nodes that is. Remove shard previews where each of its hosts goes and the room on the shards that take them before anything moves.</p><div id="cluster-shards"></div>
+      <h3>Replicas on this node</h3><p class="muted small-note">The replicated tables as this node's ClickHouse reports them: how many replicas are active, how far this one is behind, what waits in its queue.</p><div id="cluster-tables"></div></div>
+    <div><h3>Searches</h3><p class="muted small-note">Where this engine sends searches: to its own replica while it answers, is writable and is no more than thirty seconds behind, else to the fittest other data node.</p><div id="cluster-replicas"></div>
+      <h3>Leader and backups</h3><div id="cluster-facts"></div></div>
+  </div>
+  <h3>Encryption of the cluster's own traffic</h3>
+  <div id="cluster-tls"></div>
+  <h3>Upgrade order</h3>
+  <p class="muted small-note">One node at a time, each whole again before the next: the witness, the data nodes one replica of every shard at a time with the leader last, then the ingest nodes. What each runs is its own record; "on the newest" is the newest version any node records. Upgrade runs the check, then the upgrade, on that node through its own helper; a node out of turn is refused unless forced.</p>
+  <div id="cluster-order"></div>
+  <div id="cluster-upgrade"></div>
+  <div id="cluster-steps" hidden></div>
+</main>
+<main id="page-health" hidden>
+  <div id="health-root"></div>
+  <div id="service-logs" class="logs" hidden></div>
+</main>
+
+<main id="page-settings" class="settings" hidden>
+  <aside class="settings-nav" id="settings-nav"></aside>
+  <div class="settings-body">
+    <section id="set-account" hidden>
+  <div id="must-change" class="notice" hidden>Your password was set by an administrator. Choose a new one to continue.</div>
+  <h2>Account</h2>
+  <p id="sso-account-note" class="muted" hidden></p>
+  <h3 id="password-heading">Password</h3>
+  <form id="password-form" class="form" autocomplete="on">
+    <label>Current password<input id="pw-current" type="password" autocomplete="current-password" required></label>
+    <label>New password<input id="pw-new" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Repeat new password<input id="pw-repeat" type="password" autocomplete="new-password" minlength="12" required></label>
+    <div id="password-msg" class="msg" hidden></div>
+    <button class="primary" type="submit">Change password</button>
+  </form>
+
+  <section id="links-section" hidden>
+    <h3>Sign-in providers</h3>
+    <p class="muted">Link an identity provider to sign in to this account through it as well as with your password. You prove both: you are signed in here, and you sign in at the provider. Your role stays the one this account has.</p>
+    <div id="links-msg" class="msg" hidden></div>
+    <div id="links-table"></div>
+  </section>
+
+  <section id="tokens-section">
+    <h3>API tokens</h3>
+    <p class="muted">A token lets a script, a wall screen or another tool use the API as you, sent as <code>Authorization: Bearer ll_...</code>. You choose what it may do when you make it: search only or the whole API, some of your indexes and capabilities, one saved search's results, whether it reads results other people share, and when it stops working. It never reaches more than you do at the time it is used.</p>
+    <div id="tokens-table"></div>
+    <div id="token-secret" class="secret tb-created" hidden></div>
+    <div id="token-builder"></div>
+  </section>
+    </section>
+    <section id="set-users" hidden>
+  <h2>Users</h2>
+  <p class="muted">Accounts and their roles. A local account has a password here; an account made by a single sign-on holds the roles its directory groups map to, set again at every sign-in. Any account may carry an index list of its own that replaces its role's.</p>
+  <div id="users-table"></div>
+  <h3>Add a user</h3>
+  <form id="user-form" class="form inline" autocomplete="off">
+    <label>Username<input id="user-name" required pattern="[a-z0-9][a-z0-9._\-]{0,63}" placeholder="jdoe"></label>
+    <label>Display name<input id="user-display" placeholder="Jane Doe"></label>
+    <label>Role<select id="user-role"><option value="user">user</option></select></label>
+    <label>Password<input id="user-password" type="password" autocomplete="new-password" minlength="12" placeholder="leave empty to generate"></label>
+    <button class="primary" type="submit">Add user</button>
+  </form>
+  <div id="user-secret" class="secret" hidden></div>
+    </section>
+    <section id="set-roles" hidden>
+  <h2>Roles</h2>
+  <p class="muted">A role is a set of capabilities and the indexes its accounts may search. An account may have an index list of its own, set on the Users page, which replaces its role's. A search over an index the account may not read finds nothing, as if the index did not exist. You can only grant what you hold yourself.</p>
+  <div id="roles-table"></div>
+  <p><button id="role-new" class="small" type="button">New role</button></p>
+  <section id="role-editor" class="panel" hidden></section>
+  <h3>SSO group mapping</h3>
+  <p class="muted">Which roles an account signing in through SSO gets from its directory groups: every role one of its groups maps to, else the default role. Takes effect with OIDC and LDAP sign-in.</p>
+  <div id="sso-mapping"></div>
+    </section>
+    <section id="set-auth" hidden>
+      <h2>Authentication</h2>
+      <div id="auth-body"></div>
+    </section>
+    <section id="set-firewall" hidden>
+      <div id="firewall-body"></div>
+    </section>
+    <section id="set-sourcetypes" hidden>
+      <div id="sourcetypes-body"></div>
+    </section>
+    <section id="set-workbench" hidden>
+      <div id="workbench-body"></div>
+    </section>
+    <section id="set-indexes" hidden>
+      <div id="indexes-body"></div>
+    </section>
+    <section id="set-storage" hidden>
+      <div id="storage-body"></div>
+    </section>
+    <section id="set-guard" hidden>
+      <div id="guard-body"></div>
+    </section>
+    <section id="set-mail" hidden>
+      <div id="mail-body"></div>
+    </section>
+    <section id="set-destinations" hidden>
+      <div id="destinations-body"></div>
+    </section>
+    <section id="set-egress" hidden>
+      <div id="egress-body"></div>
+    </section>
+    <section id="set-lookups" hidden>
+      <div id="lookups-body"></div>
+    </section>
+    <section id="set-macros" hidden>
+      <div id="macros-body"></div>
+    </section>
+    <section id="set-limits" hidden>
+      <div id="limits-body"></div>
+    </section>
+    <section id="set-backups" hidden>
+      <div id="backups-body"></div>
+    </section>
+    <section id="set-retention" hidden>
+      <div id="retention-body"></div>
+    </section>
+    <section id="set-tune" hidden>
+      <div id="tune-body"></div>
+    </section>
+    <section id="set-service" hidden>
+      <div id="service-body"></div>
+    </section>
+    <section id="set-upgrade" hidden>
+      <div id="upgrade-body"></div>
+    </section>
+    <section id="set-config" hidden>
+      <div id="config-body"></div>
+    </section>
+    <section id="set-about" hidden>
+      <div id="about-body"></div>
+    </section>
+  </div>
+</main>
+
+<div id="popover" class="popover" hidden></div>
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/vendor/gridstack-all.js"></script>
+<script src="/static/editor.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/kit.js"></script>
+<script src="/static/contentmenu.js"></script>
+<script src="/static/page-storage.js"></script>
+<script src="/static/page-limits.js"></script>
+<script src="/static/page-mail.js"></script>
+<script src="/static/page-macros.js"></script>
+<script src="/static/page-service.js"></script>
+<script src="/static/page-config.js"></script>
+<script src="/static/page-about.js"></script>
+<script src="/static/page-inputs.js"></script>
+<script src="/static/page-sourcetypes.js"></script>
+<script src="/static/page-health.js"></script>
+<script src="/static/page-indexes.js"></script>
+<script src="/static/page-lookups.js"></script>
+<script src="/static/dashboards.js"></script>
+<script src="/static/notify.js"></script>
+<script src="/static/egress.js"></script>
+<script src="/static/saved.js"></script>
+<script src="/static/jobs.js"></script>
+<script src="/static/tokens.js"></script>
+<script src="/static/agents.js"></script>
+<script src="/static/agentconfig.js"></script>
+<script src="/static/agentenroll.js"></script>
+<script src="/static/ops.js"></script>
+<script src="/static/clustertls.js"></script>
+<script src="/static/backups.js"></script>
+<script src="/static/firewall.js"></script>
+<script src="/static/upgrade.js"></script>
+<script src="/static/upgradenotice.js"></script>
+<script src="/static/guard.js"></script>
+<script src="/static/apps.js"></script>
+<script src="/static/detections.js"></script>
+<script src="/static/intel.js"></script>
+<script src="/static/unusual.js"></script>
+<script src="/static/extract.js"></script>
+<script src="/static/vulns.js"></script>
+<script src="/static/summaries.js"></script>
+<script src="/static/inbox.js"></script>
+<script src="/static/geoip.js"></script>
+</body>
+</html>

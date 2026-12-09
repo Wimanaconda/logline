@@ -1,0 +1,20 @@
+-- query: index=app | timechart span=12h avg(duration_ms) AS avg_ms, max(duration_ms) AS max_ms
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: _time:time avg_ms:number max_ms:number
+-- sql:
+SELECT `_time`, avgMerge(`__s1`) AS `avg_ms`, maxMerge(`__s2`) AS `max_ms`
+FROM cluster('logline', view(
+    SELECT toDateTime64(toStartOfInterval(t1.`_time`, INTERVAL 12 HOUR, 'UTC'), 3, 'UTC') AS `_time`, avgState(toFloat64OrNull(toString(t1.`fields`.`duration_ms`))) AS `__s1`, maxState(toFloat64OrNull(toString(t1.`fields`.`duration_ms`))) AS `__s2`
+    FROM (
+        SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+        FROM `logline`.`events`
+        WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+          AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+          AND (`index` = 'app')
+    ) AS t1
+    GROUP BY `_time`
+)) AS t2
+GROUP BY `_time`
+ORDER BY `_time` WITH FILL FROM toDateTime64(toStartOfInterval(fromUnixTimestamp64Milli(1791288000000, 'UTC'), INTERVAL 12 HOUR, 'UTC'), 3, 'UTC') TO fromUnixTimestamp64Milli(1793880000000, 'UTC') STEP INTERVAL 12 HOUR

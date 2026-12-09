@@ -1,0 +1,30 @@
+-- query: index=web | stats values(method) AS methods by host | mvexpand methods
+-- range: 2026-10-06T12:00:00Z to 2026-11-05T12:00:00Z
+-- cluster: logline
+-- output: results
+-- schema: host:string methods:string
+-- sql:
+SELECT * EXCEPT (`__mvexpand_pos3`)
+FROM (
+    WITH if(empty(t3.`methods`), [NULL], t3.`methods`) AS __mv_values
+    SELECT * REPLACE (__mv.1 AS `methods`), __mv.2 AS `__mvexpand_pos3`
+    FROM (
+        SELECT `host`, arraySort(groupUniqArrayMerge(`__s1`)) AS `methods`
+        FROM cluster('logline', view(
+            SELECT t1.`host` AS `host`, groupUniqArrayState(toString(t1.`fields`.`method`)) AS `__s1`
+            FROM (
+                SELECT `_time`, `_raw`, `host`, `source`, `sourcetype`, `index`, `_indextime`, `fields`
+                FROM `logline`.`events`
+                WHERE `_time` >= fromUnixTimestamp64Milli(1791288000000, 'UTC')
+                  AND `_time` < fromUnixTimestamp64Milli(1793880000000, 'UTC')
+                  AND (`index` = 'web')
+            ) AS t1
+            WHERE t1.`host` IS NOT NULL
+            GROUP BY `host`
+        )) AS t2
+        GROUP BY `host`
+        ORDER BY `host`
+    ) AS t3
+    ARRAY JOIN arrayZip(__mv_values, arrayEnumerate(__mv_values)) AS __mv
+) AS t4
+ORDER BY t4.`host` ASC, t4.`__mvexpand_pos3` ASC
