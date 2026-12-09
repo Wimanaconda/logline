@@ -4,13 +4,13 @@ go 1.26.0
 
 toolchain go1.27.4
 
-require golang.org/x/crypto v0.59.0
+require golang.org/x/crypto v0.60.0
 
 require (
-	github.com/coreos/go-oidc/v3 v3.21.0
+	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/go-ldap/ldap/v3 v3.4.15
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	golang.org/x/tools v0.53.0
 )
 
