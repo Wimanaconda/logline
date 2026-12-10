@@ -30,7 +30,7 @@ import (
 )
 
 // version is set by release builds: -ldflags "-X main.version=1.3.0".
-var version = "1.9.0-dev"
+var version = "1.10.0-dev"
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
