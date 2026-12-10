@@ -98,7 +98,43 @@ witness) was started for this release.
 
 ## The build
 
-(filled in by the coordinator)
+Built on 2026-12-09 on the Windows build machine from a clean worktree
+of the tag `v1.9.0` (d639fa62 of the public repository,
+`SOURCE_DATE_EPOCH` 1796860451, Go 1.27.4, `CGO_ENABLED=0`,
+`GOAMD64=v1`, `GOARM64=v8.0`) with the recipe of VERSIONING.md,
+"Building and signing a release": `mkagents` with the release key (five
+agent builds, each signed), `mkreach`, the two engines with `-tags
+agents,reach -trimpath -buildvcs=true`, the packages, the SBOMs and
+`SHA256SUMS` in a `golang:1.27` container, and `NOTES.md` (the notes
+below, from *Upgrading* down). `release sign --min-version 1.6.0` wrote
+`SHA256SUMS.sig` and `manifest.json` signed by the release key
+(`4574e0ad2e7c51ad`): release 1.9.0 for hosts on 1.6.0 or later.
+`release verify` passed. The key was restored into a file for the two
+signing commands only and deleted after each.
+
+| File | SHA-256 |
+|---|---|
+| `logline_1.9.0_amd64.deb` | `5abb392a8050f9ac2b547f18a9ce847e60cb7529147b819ba03dc4418e3e806e` |
+| `logline_1.9.0_arm64.deb` | `990d486d179faab9a0e1da2325f51426403f1df0c29aeb1db0c729e7e73ed30e` |
+| `logline-linux-amd64` | `d1f67c9e2e7c13917ad989a357ec2fb8a7831761e5f595ce8a6007ff8c69adc3` |
+| `logline-linux-arm64` | `e91c05df22fee7d8c44c8ff08749dac02f9501f4a911421d27b612b1398475dd` |
+
+**Reproduced:** in a clean `golang:1.27` Linux container, a fresh clone
+of `https://github.com/Wimanaconda/logline` at `v1.9.0` ran
+`scripts/release-check.sh 1.9.0 --against dist/release --sigs
+dist/agent-sigs`, rebuilt d639fa62 and matched file for file (both
+packages, both engines; the SBOMs are not compared by design). Anyone
+can repeat it from the public repository.
+
+**Uploaded and checked as served:** `scripts/upload-release.mjs` put the
+ten files in the releases bucket after checking `manifest.json` against
+the six files it lists. The 1.7.0 lab host `logline-ubuntu` ran
+`upgrade fetch --version 1.9.0` (the manifest from logline.cloud
+verified with the release key, the binary arrived with the signed
+SHA-256), `upgrade --staged 1.9.0 --check` (4 ok, 0 warnings: no
+agreement to accept) and `upgrade --staged 1.9.0 --yes`; it runs 1.9.0,
+doctor 31 ok, 3 warnings, 0 failures, and searches. The GitHub release
+carries the notes only.
 
 ## The gate
 

@@ -153,15 +153,19 @@ container, and the Agents page offers the downloads (the `agents` tag).
 
 **Logline is open source under the Apache License 2.0 from 1.9.0**
 (`LICENSE`, `NOTICE`, `TRADEMARKS.md`, [docs/LICENSING.md](docs/LICENSING.md)).
-The license key, the agreement, the check-in, the beacon and limited
-mode are gone; their commands, flags and endpoints stay as shims that
-do nothing until 2.0 ([docs/VERSIONING.md](docs/VERSIONING.md),
-"Deprecated in 1.9.0"). The engine reaches logline.cloud only for the
-update check, support cases (proven by claim codes) and the app
-library. The source moves to the public repository
-`github.com/Wimanaconda/logline` (the same module path; the private one
-becomes an archive), and development continues there in the open.
-Main builds as 1.9.0-dev.
+**1.9.0 was released on 2026-12-09** (tag `v1.9.0` on d639fa62, the
+first release from this public repository; issue #4,
+[docs/review/RELEASE-1.9.md](docs/review/RELEASE-1.9.md)). The license
+key, the agreement, the check-in, the beacon and limited mode are gone;
+their commands, flags and endpoints stay as shims that do nothing until
+2.0 ([docs/VERSIONING.md](docs/VERSIONING.md), "Deprecated in 1.9.0").
+The engine reaches logline.cloud only for the update check, support
+cases (proven by claim codes) and the app library. The history before
+1.9.0 is in the private archive `Wimanaconda/logline-archive`; issue
+and pull request numbers in these docs from before 1.9.0 refer to it.
+Reproduced from a clean clone of this repository file for file; a 1.7.0
+lab host fetched it from logline.cloud and upgraded. Main builds as
+1.10.0-dev. Open: #1, #2.
 
 ## State (2026-12-03)
 
