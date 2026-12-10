@@ -33,7 +33,7 @@ import (
 
 // version is the engine's version; a build sets another with
 // `-ldflags "-X main.version=..."`.
-var version = "1.9.0-dev"
+var version = "1.10.0-dev"
 
 func usage() {
 	fmt.Fprint(os.Stderr, `logline `+version+`, open source under the Apache License 2.0 (https://logline.cloud)
